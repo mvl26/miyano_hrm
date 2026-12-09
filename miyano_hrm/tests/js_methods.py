@@ -9,14 +9,6 @@ import re
 
 import frappe
 
-# Đường dẫn tới DocType Bảng Công Tháng (Task 10): nút "Chốt công tháng" của báo cáo và trang Soát công gọi
-# tới đây. Task 10 xoá phần tử khỏi tập này khi DocType có mặt, để test kiểm cả nó.
-WAITING_FOR_TASK_10 = frozenset(
-	{
-		"miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet.get_or_create_sheet",
-	}
-)
-
 METHOD = re.compile(r"""(?:method|cmd):\s*["']([\w.]+)["']""")
 
 
@@ -33,8 +25,6 @@ def assert_methods_resolve(case, js_path: str, allowed_outside=frozenset()):
 	methods = server_methods(js_path)
 	case.assertTrue(methods, f"{js_path}: không thấy lời gọi server nào")
 	for method in sorted(methods):
-		if method in WAITING_FOR_TASK_10:
-			continue
 		if method not in allowed_outside:
 			case.assertTrue(method.startswith("miyano_hrm."), f"{js_path} còn gọi đường dẫn cũ: {method}")
 		frappe.is_whitelisted(frappe.get_attr(method))

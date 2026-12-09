@@ -9,9 +9,9 @@ tháng và bước soát công gọi nó) cùng các test chỉ gọi hàm của
 savepoint cho test đọc bảng công (N5). Còn lại:
 - cần cờ được đặt khi LƯU ngày công (`Attendance.set_lunch_flag`): `TestLunchReport`,
   `test_period_source_matches_old_before_migrate`, `test_lunch_days_map_matches_per_employee`, `TestLunchFlagOnSave`,
-  `TestLunchDoesNotMovePayrollDays` — Task 13;
-- `test_recompute_noop_before_migrate` (`recompute_lunch_flags` import `period_lock`) và `TestSheetLunch` (DocType
-  Bảng Công Tháng) — Task 10.
+  `TestLunchDoesNotMovePayrollDays` — Task 13; `TestSheetLunch` cũng vậy (Task 10 thử: Bảng Công Tháng đếm
+  `custom_lunch` qua `lunch_days_map`, chưa có `set_lunch_flag` thì cờ còn 0, `0 != 2`) — Task 13.
+`test_recompute_noop_before_migrate` (`recompute_lunch_flags` import `period_lock`) chuyển ở Task 10.
 """
 
 import json
@@ -270,6 +270,17 @@ class TestLunchRecompute(PerTestRollback, FrappeTestCase):
 		flags = compute_lunch_flags_for_period(5, 2099, self.company)
 		self.assertEqual(flags[a1.name], 1)
 		self.assertEqual(flags[a2.name], 0)
+
+	def test_recompute_noop_before_migrate(self):
+		# field custom_lunch chưa lên site → recompute an toàn, trả 0 (không vỡ payroll).
+		# Giả lập tình huống đó thay vì trông vào trạng thái site: mọi site đã migrate (kể cả
+		# test_site của CI, nơi fixture sync sẵn custom field) đều có field, test sẽ không đo
+		# đúng thứ nó định đo.
+		from miyano_hrm.miyano_payroll.lunch import recompute_lunch_flags
+
+		with patch("frappe.get_meta") as get_meta:
+			get_meta.return_value.has_field.return_value = False
+			self.assertEqual(recompute_lunch_flags(5, 2099, self.company), 0)
 
 	def test_backfill_dry_run_safe_before_migrate(self):
 		# L7: backfill an toàn khi field chưa migrate — không ghi gì.

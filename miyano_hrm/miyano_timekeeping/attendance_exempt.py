@@ -11,10 +11,9 @@ Ngày tự sinh ghi bằng MÃ CÔNG (`X`) — `status` / `leave_type` / `custom
 
 Xem `docs/spec/attendance-exempt-employees.md` của fork.
 
-Chuyển từ `hrms/hr/attendance_exempt.py` của fork `0c2e5de` (Task 8), đổi import. Ba chỗ gọi module của task
-sau chưa có ở đây, đi cùng task đó (ghi ở "Nhận từ Task 8" của plan), có chú thích đúng chỗ chèn:
-- `plan_day` hỏi khoá kỳ (`period_lock.is_period_locked`, lý do `locked`): Task 10, cần DocType Bảng Công
-  Tháng;
+Chuyển từ `hrms/hr/attendance_exempt.py` của fork `0c2e5de` (Task 8), đổi import. `plan_day` hỏi khoá kỳ
+(`period_lock.is_period_locked`, lý do `locked`) từ Task 10, cùng DocType Bảng Công Tháng. Hai chỗ gọi module của
+task sau chưa có ở đây, đi cùng task đó (ghi ở "Nhận từ Task 8" của plan), có chú thích đúng chỗ chèn:
 - `plan_day` hỏi Yêu cầu chấm công đã duyệt (`approved_request_for`, lý do `request`) và `ensure_full_day`
   dựng lại ngày theo đơn (`reapply_attendance_request`): Task 11.
 
@@ -152,6 +151,8 @@ def plan_day(employee: str, date) -> frappe._dict:
 	Nguồn luật DUY NHẤT cho cả xem trước lẫn lúc ghi, nên hai bên không thể hứa một đằng làm một nẻo.
 	`action` ∈ create / repair / attach / skip; `reason` giải thích vì sao bỏ qua (xem spec §3.6).
 	"""
+	from miyano_hrm.miyano_timekeeping.period_lock import is_period_locked
+
 	date = getdate(date)
 	out = frappe._dict(
 		action="skip", reason=None, code_cu=None, attendance=None, date=date, employee=employee
@@ -162,7 +163,9 @@ def plan_day(employee: str, date) -> frappe._dict:
 	if not is_working_day(employee, date):
 		out.reason = "rest_day"  # T7/CN/lễ: không ai có công, kể cả người miễn chấm công
 		return out
-	# Task 10: kỳ đã chốt là đóng băng — `if is_period_locked(employee, date): out.reason = "locked"`.
+	if is_period_locked(employee, date):
+		out.reason = "locked"  # kỳ đã chốt là đóng băng
+		return out
 
 	row = existing_day(employee, date)
 	if row:

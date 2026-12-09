@@ -112,9 +112,9 @@ theo đề xuất**.
 - Từ Task 6, đơn nghỉ, calendar Attendance/Đơn nghỉ, lịch PWA, hộp thoại *Mark Attendance*, template upload và report
   `Employees working on a holiday` hỏi lịch tuần qua `work_schedule`, như fork. Từ Task 9 thêm: báo cáo *Monthly
   Attendance Report* (bảng chấm công tháng), trang *Soát công tháng*, cột giờ định mức của report chuẩn *Monthly
-  Attendance Sheet*. Nhân viên không có ca khai
-  `custom_working_days`, và Work Calendar Settings chưa có `default_working_days`, thì báo "Chưa khai ngày làm việc
-  trong tuần..." (`WorkScheduleNotConfigured`). Fork cố ý dừng ở đây thay vì coi mọi ngày là ngày làm việc.
+  Attendance Sheet*. Từ Task 10 thêm: Bảng Công Tháng (nút "Lấy dữ liệu chấm công", "Chốt công tháng", chốt bảng).
+  Nhân viên không có ca khai `custom_working_days`, và Work Calendar Settings chưa có `default_working_days`, thì báo
+  "Chưa khai ngày làm việc trong tuần..." (`WorkScheduleNotConfigured`). Fork cố ý dừng ở đây thay vì coi mọi ngày là ngày làm việc.
 - Production đã khai: kiểm kê cloud ghi Work Calendar Settings là Single có dữ liệu; spec fork
   `work-calendar-single-source.md` đo `Ca Hành Chính` và lịch mặc định công ty đều T2–T6. `miyano2` thì chưa: Work
   Calendar Settings trống, hai Shift Type chưa khai `custom_working_days`, Holiday List vẫn còn dòng nghỉ tuần.
@@ -166,15 +166,18 @@ theo đề xuất**.
   (DocType và module của task sau). Nhánh chưa phát hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
 
-### N8. Ghi nhận: Task 9 (nhánh chưa đủ tới Task 10, 13; `lunch.py`, `working_hours.py` chuyển sớm)
+### N8. Ghi nhận: Task 9, 10 (nhánh chưa đủ tới Task 11, 13, 17; `lunch.py`, `working_hours.py` chuyển sớm)
 
 - Báo cáo chấm công tháng đọc `lunch_days_map` (`lunch.py`, inventory xếp Task 13) và giờ có mặt (`working_hours.py`,
   Task 14). Không có hai module này thì báo cáo không chạy, mà Bảng Công Tháng (Task 10) lại dựng từ báo cáo, nên Task 9
   chuyển sớm cả hai file cùng test của chúng; nơi gọi khác của chúng vẫn chuyển ở task của mình.
-- Trên nhánh, tới Task 10: nút "Chốt công tháng" (báo cáo, trang Soát công) gọi DocType Bảng Công Tháng chưa có; sửa
-  mã công ở trang Soát công chưa hỏi khoá kỳ (chỗ gọi đánh dấu "Task 10"; trước Task 10 cũng chưa có kỳ nào chốt
-  được); `recompute_lunch_flags` và nút "Đồng bộ mã công → Áp dụng" của báo cáo (`apply_sync`) chưa chạy được (import
-  `period_lock`). Tới Task 13: cờ ăn trưa chưa tự đặt khi lưu
-  ngày công (`set_lunch_flag`), nên cột "Số buổi ăn trưa" của báo cáo đếm cờ đang có trong DB. Nhánh chưa phát hành
-  nên không ảnh hưởng production.
+- Từ Task 10 đã chạy trên nhánh: DocType Bảng Công Tháng và mẫu in; nút "Chốt công tháng" (báo cáo, trang Soát công);
+  khoá kỳ (Attendance, Yêu cầu chấm công, đơn nghỉ, sửa mã ở trang Soát công, job chấm công tự động, người miễn chấm
+  công); `recompute_lunch_flags`; nút "Đồng bộ mã công → Áp dụng" của báo cáo (`apply_sync`) cho ngày không có Yêu cầu
+  chấm công (ngày có phiếu: Task 11).
+- Trên nhánh, tới Task 13: nút "Tính lương" của Bảng Công Tháng đã chốt (`create_salary_slips`) lỗi vì
+  `miyano_payroll/probation_split.py` chưa có; cờ ăn trưa chưa tự đặt khi lưu ngày công (`set_lunch_flag`), nên cột
+  "Số buổi ăn trưa" của báo cáo và cột "Ăn trưa" của Bảng Công Tháng đếm cờ đang có trong DB. Tới Task 17: tên DocType
+  hiện tiếng Anh "Monthly Attendance Sheet" (bản dịch "Bảng Công Tháng" nằm trong `vi.csv` của fork). Nhánh chưa phát
+  hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì.

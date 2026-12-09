@@ -80,6 +80,20 @@ class TestTimekeepingApisAreHrOnly(PerTestRollback, FrappeTestCase):
 		frappe.set_user(HR_USER)
 		self.assertIn("changes", preview_sync({"month": 9, "year": 2099, "company": self.company}))
 
+	def test_lunch_recompute_refuses_a_plain_employee(self):
+		"""Hàm này GHI cờ ăn trưa cho cả kỳ — cờ đó đi thẳng vào khoản ăn trưa trên phiếu lương."""
+		from miyano_hrm.miyano_payroll.lunch import recompute_lunch_flags
+
+		frappe.set_user(PLAIN_USER)
+		with self.assertRaises(frappe.PermissionError):
+			recompute_lunch_flags(9, 2099, self.company)
+
+	def test_lunch_recompute_still_runs_for_hr(self):
+		from miyano_hrm.miyano_payroll.lunch import recompute_lunch_flags
+
+		frappe.set_user(HR_USER)
+		self.assertEqual(recompute_lunch_flags(9, 2099, self.company), 0)
+
 	def test_creating_a_day_from_the_review_grid_refuses_a_plain_employee(self):
 		from miyano_hrm.miyano_timekeeping.attendance_review import create_reviewed_day
 

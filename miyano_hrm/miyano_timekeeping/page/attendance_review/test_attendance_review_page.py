@@ -31,6 +31,8 @@ class TestAttendanceReviewPage(FrappeTestCase):
 			# sinh công cho người miễn chấm công (Task 8)
 			f"{base}.attendance_exempt.preview_month",
 			f"{base}.attendance_exempt.generate_for_month",
+			# nút "Chốt công tháng" (Task 10)
+			f"{base}.doctype.monthly_attendance_sheet.monthly_attendance_sheet.get_or_create_sheet",
 		):
 			self.assertIn(expected, methods)
 

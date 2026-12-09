@@ -4,7 +4,7 @@
 Chuyển từ `hrms/hr/tests/test_attendance_review.py` của fork `0c2e5de` (Task 9), đổi đường dẫn import. Khác fork:
 - lưới soát dựng bảng công cho mọi nhân viên trong kỳ nên cần lịch tuần mặc định T2-T6; dựng trong savepoint
   (`set_company_weekdays`) vì `miyano2` chưa khai lịch đó (N5), site CI của fork tự khai lúc `before_tests`;
-- `test_a_locked_period_is_refused` cần DocType Bảng Công Tháng và `period_lock`: chuyển ở Task 10;
+- `test_a_locked_period_is_refused` cần DocType Bảng Công Tháng và `period_lock`: chuyển ở Task 10, cùng hai thứ đó;
 - `test_correcting_a_work_day_to_leave_clears_the_lunch_flag`, `test_correcting_to_business_trip_gives_no_lunch`
   dựa vào cờ ăn trưa được đặt khi LƯU ngày công (`Attendance.set_lunch_flag`): chuyển ở Task 13.
 """
@@ -383,6 +383,16 @@ class TestCreateDayFromReview(PerTestRollback, FrappeTestCase):
 		with self.assertRaises(frappe.exceptions.ValidationError):
 			create_reviewed_day(self.emp, "2099-12-05", "X", "làm thêm thứ Bảy")
 		self.assertIsNone(self.day("2099-12-05"))
+
+	def test_a_locked_period_is_refused(self):
+		from miyano_hrm.miyano_timekeeping.attendance_review import create_reviewed_day
+
+		frappe.get_doc(
+			{"doctype": "Monthly Attendance Sheet", "company": self.company, "month": "12", "year": 2099}
+		).insert().submit()
+		with self.assertRaises(frappe.exceptions.ValidationError):
+			create_reviewed_day(self.emp, "2099-12-07", "X", "bổ sung sau khi đã chốt")
+		self.assertIsNone(self.day("2099-12-07"))
 
 	def test_bulk_save_handles_new_days_and_edits_together(self):
 		"""Lưới gom mọi ô chờ lưu vào MỘT lần bấm — có ô sửa, có ô tạo mới."""

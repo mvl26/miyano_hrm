@@ -11,7 +11,7 @@ Chuyển từ `hrms/hr/tests/test_attendance_category.py` của fork `0c2e5de` (
   `paid_credit`, vì cầu nối mã công cần nó trước khi báo cáo chấm công tháng chuyển sang;
 - hai test đọc hằng của báo cáo chấm công tháng (`CATEGORY_STATE`, `REPORT_CATEGORIES`, `BUCKET_MARRIAGE`)
   chuyển ở Task 9 cùng báo cáo; phần `NON_PAID_LEAVE_CATEGORIES` của test thứ hai đọc `work_credit.py`;
-- test đọc `CATEGORY_FIELD` của Bảng Công Tháng chuyển ở Task 10.
+- test đọc `CATEGORY_FIELD` của Bảng Công Tháng chuyển ở Task 10, cùng DocType.
 """
 
 import json
@@ -21,6 +21,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.miyano_timekeeping.attendance_category import (
 	CATEGORIES,
+	CATEGORY_WITHOUT_SHEET_COLUMN,
 	select_options,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
@@ -47,6 +48,17 @@ class TestAttendanceCategory(PerTestRollback, FrappeTestCase):
 
 		missing = [c for c in CATEGORIES if c not in CATEGORY_STATE]
 		self.assertEqual(missing, [], f"nhóm chưa có màu: {missing}")
+
+	def test_every_category_has_a_sheet_column(self):
+		"""Thiếu cột trên Bảng Công Tháng thì số ngày của nhóm đó rơi khỏi bản in đã chốt."""
+		from miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet import (
+			CATEGORY_FIELD,
+		)
+
+		missing = [
+			c for c in CATEGORIES if c not in CATEGORY_FIELD and c not in CATEGORY_WITHOUT_SHEET_COLUMN
+		]
+		self.assertEqual(missing, [], f"nhóm chưa có cột: {missing}")
 
 	def test_report_constants_only_name_known_categories(self):
 		"""REPORT_CATEGORIES không được nhắc tới nhóm không tồn tại (phần báo cáo của test cùng tên ở fork)."""

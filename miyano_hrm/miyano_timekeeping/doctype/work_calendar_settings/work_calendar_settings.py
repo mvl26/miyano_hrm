@@ -13,8 +13,7 @@ Vì sao chính sách phải nằm ở một doctype thay vì là tham số truy�
 mà quên tham số là lịch âm thầm đổi, mà lịch là MẪU SỐ của phiếu lương.
 
 Chuyển từ `hrms/hr/doctype/work_calendar_settings/` của fork `0c2e5de` sang module `Miyano Timekeeping`
-(Task 6). `validate_period_not_locked` đọc DocType `Monthly Attendance Sheet` (Bảng Công Tháng), DocType
-đó chuyển ở Task 10.
+(Task 6). `validate_period_not_locked` đọc DocType `Monthly Attendance Sheet` (Bảng Công Tháng) của Task 10.
 """
 
 from calendar import monthrange

@@ -20,7 +20,7 @@ Chuyển từ `hrms/tests/test_timekeeping_e2e.py` của fork `0c2e5de` (Task 9)
   `before_tests`; `miyano2` chưa khai lịch đó (N5);
 - `TestPayrollDaysScenarios` (mục 2, số ngày công trên phiếu lương) chuyển ở Task 13 cùng phần lương MVL;
 - `skip_if_period_locked` (bỏ qua khi kỳ chứa hôm nay đã chốt công) cần `period_lock` và DocType Bảng Công
-  Tháng: Task 10 thêm lại cùng hai lời gọi ở mục 4. Trước Task 10 chưa có kỳ nào chốt được.
+  Tháng: Task 10 thêm lại cùng hai lời gọi ở mục 4.
 """
 
 from datetime import datetime, timedelta
@@ -31,7 +31,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import get_time, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, ensure_short_hours_code
+from miyano_hrm.tests.vn_test_utils import default_company, ensure_short_hours_code, test_employee
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays, work_every_day
 
 
@@ -193,9 +193,20 @@ class TestCheckinAutoAttendanceE2E(PerTestRollback, FrappeTestCase):
 			}
 		).submit()
 
+	def skip_if_period_locked(self, date):
+		"""Trên site đã chốt công cho kỳ chứa `date`, auto-attendance CỐ Ý không chấm nữa (kỳ đóng
+		băng). Nhánh đó được kiểm riêng ở `test_period_lock`; ở đây bỏ qua chứ không báo xanh giả."""
+		from miyano_hrm.miyano_timekeeping.period_lock import locking_sheet
+
+		emp = test_employee()
+		sheet = locking_sheet(emp, date) if emp else None
+		if sheet:
+			self.skipTest(f"ky chua {date} da chot tai {sheet} - auto-attendance khong cham nua")
+
 	def test_full_day_checkins_create_present_attendance(self):
 		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
 
+		self.skip_if_period_locked(getdate())
 		st = self._shift("E2E Full Day Shift")
 		emp = make_employee("e2e_checkin_full@codes.com", company=default_company())
 		date = getdate()  # setup_shift_type's process window is anchored on today
@@ -219,6 +230,7 @@ class TestCheckinAutoAttendanceE2E(PerTestRollback, FrappeTestCase):
 		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
 
 		ensure_short_hours_code()
+		self.skip_if_period_locked(getdate())
 		st = self._shift("E2E Split Shift", split=True)
 		emp = make_employee("e2e_checkin_half@codes.com", company=default_company())
 		date = getdate()  # setup_shift_type's process window is anchored on today

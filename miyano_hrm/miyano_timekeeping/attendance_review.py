@@ -13,9 +13,8 @@ Hai nguyên tắc:
    `Attendance Correction Log`. Không mở `allow_on_submit` trên form Attendance — mở ra là có đường
    ghi thứ hai không ai kiểm soát.
 
-Chuyển từ `hrms/hr/attendance_review.py` của fork `0c2e5de` (Task 9), đổi đường dẫn import. Chỗ chờ task sau:
-`apply_correction` hỏi khoá kỳ (`period_lock.guard_period_not_locked`) — `period_lock` cần DocType Bảng Công
-Tháng nên chuyển ở Task 10; chỗ gọi đánh dấu "Task 10" đúng vị trí. Trước Task 10 chưa có kỳ nào chốt được.
+Chuyển từ `hrms/hr/attendance_review.py` của fork `0c2e5de` (Task 9), đổi đường dẫn import. `apply_correction`
+hỏi khoá kỳ (`period_lock.guard_period_not_locked`) từ Task 10, cùng DocType Bảng Công Tháng.
 """
 
 import json
@@ -241,8 +240,9 @@ def apply_correction(attendance: str, code: str, reason: str | None = None) -> d
 	doc = frappe.get_doc("Attendance", attendance)
 	doc.check_permission("write")
 
-	# Task 10: kỳ đã chốt công thì không sửa —
-	# `from miyano_hrm.miyano_timekeeping.period_lock import guard_period_not_locked; guard_period_not_locked(doc)`.
+	from miyano_hrm.miyano_timekeeping.period_lock import guard_period_not_locked
+
+	guard_period_not_locked(doc)
 
 	before = payroll_snapshot(doc)
 

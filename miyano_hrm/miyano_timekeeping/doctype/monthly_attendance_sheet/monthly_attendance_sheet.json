@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-07-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "department",
+  "include_company_descendants",
+  "col_break_period",
+  "month",
+  "year",
+  "from_date",
+  "to_date",
+  "prepared_by",
+  "section_break_selection",
+  "only_employees",
+  "col_break_selection",
+  "excluded_employees",
+  "sort_by",
+  "section_break_emp",
+  "employees",
+  "section_break_more",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "BCT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "BCT-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Công ty",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Phòng ban / Đơn vị",
+   "options": "Department"
+  },
+  {
+   "default": "1",
+   "fieldname": "include_company_descendants",
+   "fieldtype": "Check",
+   "label": "Gồm công ty con"
+  },
+  {
+   "fieldname": "col_break_period",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tháng",
+   "options": "\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+   "reqd": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Năm",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Từ ngày",
+   "read_only": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Đến ngày",
+   "read_only": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Người chấm công",
+   "options": "User"
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.only_employees || doc.excluded_employees",
+   "fieldname": "section_break_selection",
+   "fieldtype": "Section Break",
+   "label": "Phạm vi nhân viên"
+  },
+  {
+   "description": "Mỗi dòng một mã nhân viên. Trống = mọi người trong phạm vi. Đặt từ báo cáo Bảng chấm công tháng (bộ lọc Nhân viên) rồi bấm Chốt công tháng.",
+   "fieldname": "only_employees",
+   "fieldtype": "Small Text",
+   "label": "Chỉ gồm nhân viên",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_selection",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Bảng có chọn/bỏ nhân viên chỉ khoá kỳ đúng những người có tên trong bảng.",
+   "fieldname": "excluded_employees",
+   "fieldtype": "Small Text",
+   "label": "Bỏ nhân viên",
+   "read_only": 1
+  },
+  {
+   "default": "Họ và tên",
+   "fieldname": "sort_by",
+   "fieldtype": "Select",
+   "label": "Sắp xếp",
+   "options": "Họ và tên\nTên\nMã nhân viên\nPhòng ban\nThứ tự đã chọn"
+  },
+  {
+   "fieldname": "section_break_emp",
+   "fieldtype": "Section Break",
+   "label": "Chi tiết chấm công"
+  },
+  {
+   "description": "<b>Tổng công</b> = số ngày công ty trả lương = Công đi làm + Phép + Việc riêng + Nghỉ bù + TNLĐ. Ốm / chăm con ốm / thai sản do <b>BHXH</b> chi trả, nghỉ không lương và vắng không được trả — cả ba nhóm này đứng ngoài Tổng công và có cột riêng. Nghỉ lễ đếm riêng.",
+   "fieldname": "employees",
+   "fieldtype": "Table",
+   "label": "Nhân viên",
+   "options": "Monthly Attendance Sheet Detail"
+  },
+  {
+   "fieldname": "section_break_more",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Monthly Attendance Sheet",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Miyano Timekeeping",
+ "name": "Monthly Attendance Sheet",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "department",
+ "track_changes": 1
+}

@@ -7,7 +7,7 @@ Chuyển từ `hrms/hr/report/monthly_attendance_report/test_monthly_attendance_
   site CI của fork tự khai lịch này lúc `before_tests` (`set_work_calendar_defaults`), `miyano2` thì chưa
   (N5), và bảng công hỏi lịch tuần của MỌI nhân viên trong kỳ;
 - `test_sort_options_are_one_list_for_every_screen`: phần đọc trường `sort_by` của DocType Bảng Công Tháng
-  chuyển ở Task 10, ở đây giữ phần trang Soát công.
+  thêm lại ở Task 10, cùng DocType.
 """
 
 import frappe
@@ -1060,9 +1060,7 @@ class TestEmployeeSelection(PerTestRollback, FrappeTestCase):
 
 	def test_sort_options_are_one_list_for_every_screen(self):
 		"""Trang Soát công và trường `sort_by` của Bảng Công Tháng phải dùng đúng chuỗi này. Báo cáo
-		không còn ô Sắp xếp (2026-12-08): người dùng sắp theo cột ngay trên bảng.
-
-		Phần đọc trường `sort_by` của DocType Bảng Công Tháng chuyển cùng DocType ở Task 10."""
+		không còn ô Sắp xếp (2026-12-08): người dùng sắp theo cột ngay trên bảng."""
 		import os
 
 		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
@@ -1070,6 +1068,8 @@ class TestEmployeeSelection(PerTestRollback, FrappeTestCase):
 		)
 
 		self.assertEqual(SORT_OPTIONS, ("Họ và tên", "Tên", "Mã nhân viên", "Phòng ban", "Thứ tự đã chọn"))
+		meta_options = frappe.get_meta("Monthly Attendance Sheet").get_field("sort_by").options
+		self.assertEqual(tuple(meta_options.split("\n")), SORT_OPTIONS)
 
 		app = frappe.get_app_path("miyano_hrm")
 		for js in ("miyano_timekeeping/page/attendance_review/attendance_review.js",):
@@ -1113,6 +1113,8 @@ class TestReportWiring(FrappeTestCase):
 			f"{base}.attendance_xlsx.download",
 			f"{base}.report.monthly_attendance_report.monthly_attendance_report.get_color_map",
 			f"{base}.report.monthly_attendance_report.monthly_attendance_report.employee_options",
+			# nút "Chốt công tháng" (Task 10)
+			f"{base}.doctype.monthly_attendance_sheet.monthly_attendance_sheet.get_or_create_sheet",
 		):
 			self.assertIn(expected, methods)
 

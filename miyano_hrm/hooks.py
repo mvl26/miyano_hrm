@@ -199,6 +199,20 @@ override_doctype_class = {
 # }
 # Mỗi DocType chỉ một khoá; task sau gộp sự kiện của mình vào khoá đã có.
 doc_events = {
+	# Khoá kỳ (Task 10): Bảng Công Tháng đã chốt thì ngày công trong kỳ không được thêm/sửa/huỷ nữa, nếu không
+	# thì bảng đã ký và phiếu lương lệch nhau trong im lặng.
+	"Attendance": {
+		"before_insert": "miyano_hrm.miyano_timekeeping.period_lock.guard_period_not_locked",
+		"on_update_after_submit": "miyano_hrm.miyano_timekeeping.period_lock.guard_period_not_locked",
+		"before_cancel": "miyano_hrm.miyano_timekeeping.period_lock.guard_period_not_locked",
+	},
+	"Attendance Request": {
+		# Khoá kỳ (Task 10): ngày đã có bản ghi thì upstream sửa status bằng `db_set`, hook của Attendance không
+		# thấy. Fork chạy `attendance_request_miyano.guard_submit` (Task 11) TRƯỚC hàm này.
+		"before_submit": [
+			"miyano_hrm.miyano_timekeeping.period_lock.guard_attendance_request",
+		],
+	},
 	# Gắn mã công cho Loại nghỉ ngay tại form Loại nghỉ (Task 7). Nguồn sự thật vẫn là
 	# `Attendance Code.leave_type` (một loại nghỉ ứng nhiều mã: P và 1/2P); ô trên Leave Type chỉ là
 	# mặt bàn để nhập, lưu thì ghi ngược. Chỉ chạm master data, không đụng ngày công đã ghi.
@@ -207,6 +221,11 @@ doc_events = {
 			"miyano_hrm.miyano_timekeeping.leave_type_code.sync_code_to_leave_type",
 			"miyano_hrm.miyano_timekeeping.leave_type_code.warn_if_unmapped",
 		],
+	},
+	"Leave Application": {
+		# Khoá kỳ (Task 10): đơn nghỉ ghi lên ngày công có sẵn bằng `db_set`, hook của Attendance không thấy.
+		"before_submit": "miyano_hrm.miyano_timekeeping.period_lock.guard_leave_application",
+		"before_cancel": "miyano_hrm.miyano_timekeeping.period_lock.guard_leave_application",
 	},
 }
 

@@ -14,9 +14,10 @@ Chuyển từ `hrms/hr/tests/test_attendance_exempt.py` của fork `0c2e5de` (Ta
   `Absent` (`TestExemptOtherHalf`), lượt chấm thiếu giờ của người miễn chấm công vẫn `Present` khi đi qua
   job chấm công (`TestExemptCheckinPath`).
 
+Ba test khoá kỳ (`test_skips_locked_period`, `test_does_not_repair_locked_period`,
+`test_locked_period_plans_skip_locked`) chuyển ở Task 10 cùng `period_lock` (cần DocType Bảng Công Tháng).
+
 Chờ task sau (cần module của task đó, chuyển cùng nó):
-- `test_skips_locked_period`, `test_does_not_repair_locked_period`, `test_locked_period_plans_skip_locked`:
-  khoá kỳ (`period_lock`, cần DocType Bảng Công Tháng) → Task 10;
 - `TestAttendanceRequestWins` (2), `TestLeaveOverridesGeneratedDay` (3): Yêu cầu chấm công và đơn nghỉ
   của Miyano (`attendance_request_miyano`, `leave_attendance_code`) → Task 11;
 - `TestBusinessTripOverridesGeneratedDay` (2): Công tác → Task 12.
@@ -256,6 +257,17 @@ class TestEnsureFullDay(ExemptCase):
 		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
 
 		self.assertIsNone(ensure_full_day(make_plain_employee("plain3@miyano.test"), ANCHOR))
+
+	def test_skips_locked_period(self):
+		"""Kỳ đã chốt là ĐÓNG BĂNG. Mock `is_period_locked` — luật khoá kỳ đã có test riêng ở
+		`miyano_timekeeping/tests/test_period_lock.py`; ở đây chỉ chứng minh `ensure_full_day` có hỏi nó."""
+		from unittest.mock import patch
+
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		with patch("miyano_hrm.miyano_timekeeping.period_lock.is_period_locked", return_value=True):
+			self.assertIsNone(ensure_full_day(self.emp, ANCHOR))
+		self.assertIsNone(self.attendance_on(ANCHOR))
 
 
 def exempt_test_shift(split=False):
@@ -646,6 +658,16 @@ class TestRepairsWrongDays(ExemptCase):
 		self.assertIsNone(ensure_full_day(self.emp, ANCHOR), "ngày đã đúng thì không sửa nữa")
 		self.assertEqual(frappe.db.count("Attendance", {"employee": self.emp, "attendance_date": ANCHOR}), 1)
 
+	def test_does_not_repair_locked_period(self):
+		from unittest.mock import patch
+
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		self.existing("V")
+		with patch("miyano_hrm.miyano_timekeeping.period_lock.is_period_locked", return_value=True):
+			self.assertIsNone(ensure_full_day(self.emp, ANCHOR))
+		self.assertEqual(self.day().custom_attendance_code, "V")
+
 	def test_does_not_repair_plain_employee(self):
 		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
 
@@ -813,6 +835,12 @@ class TestPlanDay(ExemptCase):
 
 		plain = make_plain_employee("plan_plain@miyano.test")
 		self.assertEqual(plan_day(plain, ANCHOR).reason, "not_exempt")
+
+	def test_locked_period_plans_skip_locked(self):
+		from unittest.mock import patch
+
+		with patch("miyano_hrm.miyano_timekeeping.period_lock.is_period_locked", return_value=True):
+			self.assertEqual(self.plan().reason, "locked")
 
 	def test_plan_day_writes_nothing(self):
 		before = frappe.db.count("Attendance", {"employee": self.emp})

@@ -21,8 +21,10 @@ ghép từng phần:
 - `mark_absent_for_half_day_dates`: giữ hai điều kiện 15.64 thêm (ngày không sau `last_sync_of_checkin`, ca đã
   hết trước mốc đó) và nối ba nhánh bỏ qua của fork.
 
-Phần fork gọi module của task sau chưa có ở đây, đi cùng task đó (ghi ở plan, có chú thích đúng chỗ chèn):
-khoá kỳ (`period_lock`) ở Task 10; dựng lại ngày theo Yêu cầu chấm công đã duyệt
+Khoá kỳ (`period_lock`, Task 10) ở ba chỗ như fork: `get_dates_for_attendance` (không chấm vắng ngày của kỳ
+đã chốt), `should_mark_attendance` (lượt chấm của kỳ đã chốt không sinh ngày công), `mark_absent_for_half_day_dates`
+(không ép nửa còn lại `Absent`); import tại chỗ như fork. Phần fork gọi module của task sau chưa có ở đây, đi cùng
+task đó (ghi ở plan, có chú thích đúng chỗ chèn): dựng lại ngày theo Yêu cầu chấm công đã duyệt
 (`reapply_attendance_request`) ở Task 11.
 
 `process_exempt_employees` (`hourly_long` của `miyano_hrm`) và `process_auto_attendance_for_all_shifts`
@@ -120,9 +122,11 @@ class MiyanoShiftType(ShiftType):
 		# skip dates with attendance
 		marked_attendance_dates = self.get_marked_attendance_dates_between(employee, start_date, end_date)
 
-		# Task 10: ngày thuộc kỳ đã chốt công thì không chấm vắng nữa (kỳ đã đóng băng) —
-		# `[d for d in dates if not is_period_locked(employee, d)]`.
-		return sorted(set(date_range) - set(holiday_dates) - set(marked_attendance_dates))
+		from miyano_hrm.miyano_timekeeping.period_lock import is_period_locked
+
+		dates = sorted(set(date_range) - set(holiday_dates) - set(marked_attendance_dates))
+		# ngày thuộc kỳ đã chốt công thì không chấm vắng nữa — kỳ đã đóng băng (xem should_mark_attendance)
+		return [d for d in dates if not is_period_locked(employee, d)]
 
 	def get_assigned_employees(self, from_date: datetime.date, consider_default_shift=False) -> list[str]:
 		"""Get all such employees who either have this shift assigned that hasn't ended or have this shift as default shift.
@@ -154,8 +158,13 @@ class MiyanoShiftType(ShiftType):
 
 	def should_mark_attendance(self, employee: str, attendance_date: str) -> bool:
 		"""Determines whether attendance should be marked on holidays or not"""
-		# Task 10: kỳ đã chốt công thì ĐÓNG BĂNG, job lặng lẽ bỏ qua thay vì ném lỗi —
-		# `if is_period_locked(employee, attendance_date): return False`.
+		from miyano_hrm.miyano_timekeeping.period_lock import is_period_locked
+
+		if is_period_locked(employee, attendance_date):
+			# Kỳ đã chốt công thì ĐÓNG BĂNG: auto-attendance lặng lẽ bỏ qua thay vì ném lỗi. Ném ở
+			# đây là giết cả job `process_auto_attendance_for_all_shifts` cho mọi nhân viên còn lại,
+			# chỉ vì một kỳ đã khoá — mà khoá vốn có nghĩa là "không đụng nữa", không phải "hỏng".
+			return False
 
 		if self.mark_auto_attendance_on_holidays:
 			# no need to check if date is a holiday or not
@@ -166,6 +175,8 @@ class MiyanoShiftType(ShiftType):
 		return is_working_day(employee, attendance_date)
 
 	def mark_absent_for_half_day_dates(self, employee):
+		from miyano_hrm.miyano_timekeeping.period_lock import is_period_locked
+
 		half_day_attendances = frappe.get_all(
 			"Attendance",
 			filters={
@@ -186,8 +197,10 @@ class MiyanoShiftType(ShiftType):
 				and shift_details.shift_type.name == self.name
 				and shift_details.actual_end < last_sync_of_checkin
 			):
-				# Task 10: kỳ đã chốt thì bỏ qua — `half_day_status` là thứ payroll đọc để trừ 0,5 ngày —
-				# `if is_period_locked(employee, attendance.attendance_date): continue`.
+				if is_period_locked(employee, attendance.attendance_date):
+					# Kỳ đã chốt: `half_day_status` là thứ payroll đọc để trừ 0,5 ngày. Ép Absent ở
+					# đây là đổi lương của một kỳ đã ký bằng `set_value`, không hook nào gác.
+					continue
 
 				if attendance.leave_type:
 					# Nửa nghỉ theo đơn + nửa kia không lượt chấm = COI NHƯ ĐI LÀM (HR chốt 2026-07-28).
