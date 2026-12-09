@@ -128,10 +128,15 @@ after_install = [
 	# (`remove_if_zero_valued`, `do_not_include_in_accounts`), mô tả Custom Field và mẫu in mặc định của
 	# Salary Slip luôn đặt lại như fork
 	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
+	# Dừng job `daily` mới của `hrms` 15.64 đặt Inactive cho phân ca hết hạn: lịch tuần của Miyano chỉ đọc phân ca
+	# Active nên ca của tháng trước sẽ rơi khỏi mẫu số lương (Q-FINAL-1). Job đã có hay chưa đều dừng được
+	"miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs",
 ]
 after_migrate = [
 	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",
 	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
+	# `sync_jobs` đã chạy trước `after_migrate`; cờ dừng được `sync_jobs` giữ ở các lần sau (Q-FINAL-1)
+	"miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs",
 ]
 
 # Uninstallation
