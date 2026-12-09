@@ -3,9 +3,10 @@
 
 Phần còn lại của test fork đi cùng task sở hữu DocType của nó:
 - Workflow Công tác và role `COO` (Q4: không tạo Workflow): Task 12.
-- Gieo Loại nghỉ + Mã công (`TestSeedNeverOverwritesHrChoices`) và cảnh báo loại nghỉ chưa gắn mã: Task 7.
 
 Cảnh báo ca chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở Task 6, cùng `work_schedule`.
+Gieo Loại nghỉ + Mã công (`TestSeedNeverOverwritesHrChoices`) và cảnh báo loại nghỉ chưa gắn mã
+(`test_reports_leave_types_without_any_attendance_code`) đến ở Task 7, cùng DocType Attendance Code.
 """
 
 import json
@@ -21,6 +22,8 @@ from miyano_hrm.miyano_hrm.setup_vn_defaults import (
 	check_fixture_master_data,
 	ensure_defaults,
 	fixture_names,
+	leave_types_without_code,
+	seed_master_data,
 	warn_shifts_without_working_days,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
@@ -80,6 +83,26 @@ class TestSetupVnDefaults(PerTestRollback, FrappeTestCase):
 				f"bộ lọc fixtures của {doctype} trong hooks.py lệch file fixtures",
 			)
 
+	def test_reports_leave_types_without_any_attendance_code(self):
+		"""Loại nghỉ chưa gắn mã phải lộ ra lúc migrate, không đợi tới lúc in bảng công."""
+		# Không đòi cả site sạch: site CI có sẵn loại nghỉ upstream (Casual Leave…) chưa gắn mã.
+		self.assertNotIn("Nghỉ thử chưa gắn mã", leave_types_without_code())
+
+		frappe.get_doc(
+			{"doctype": "Leave Type", "leave_type_name": "Nghỉ thử chưa gắn mã", "is_lwp": 0}
+		).insert(ignore_permissions=True)
+
+		self.assertIn("Nghỉ thử chưa gắn mã", leave_types_without_code())
+		self.assertIn("Nghỉ thử chưa gắn mã", ensure_defaults()["leave_types_without_code"])
+
+	def test_ensure_defaults_seeds_master_data(self):
+		"""`ensure_defaults` gieo bộ mặc định còn thiếu (Task 7 nối `seed_master_data` như fork)."""
+		frappe.db.delete("Attendance Code", {"name": "KH"})
+		frappe.db.delete("Leave Type", {"name": "Nghỉ kết hôn"})
+		summary = ensure_defaults()
+		self.assertEqual(summary["seeded"], {"Leave Type": ["Nghỉ kết hôn"], "Attendance Code": ["KH"]})
+		self.assertEqual(frappe.db.get_value("Attendance Code", "KH", "leave_type"), "Nghỉ kết hôn")
+
 	def test_fixture_constants_are_the_hook_filters(self):
 		"""Hằng trong `setup_vn_defaults` là nguồn duy nhất của bộ lọc fixtures của fork."""
 		filters = name_filters()
@@ -93,8 +116,8 @@ class TestSeedDataIsNotFixture(FrappeTestCase):
 	"""Mã công + Loại nghỉ là dữ liệu GIEO MỘT LẦN, không phải fixture (sự cố 2026-10-29 của fork).
 
 	`sync_fixtures` nạp mọi JSON trong `fixtures/` theo kiểu xoá-rồi-chèn, nên nếu hai file này nằm
-	đó thì mỗi lần migrate sẽ ghi đè lựa chọn của HR. Hàm gieo (`seed_master_data`) đi cùng DocType
-	Attendance Code ở Task 7; Task 5 chỉ chép dữ liệu."""
+	đó thì mỗi lần migrate sẽ ghi đè lựa chọn của HR. Task 5 chép dữ liệu, hàm gieo
+	(`seed_master_data`) đến ở Task 7 cùng DocType Attendance Code."""
 
 	def test_codes_and_leave_types_are_not_fixtures(self):
 		declared = {e if isinstance(e, str) else e["dt"] for e in hooks.fixtures}
@@ -116,6 +139,58 @@ class TestSeedDataIsNotFixture(FrappeTestCase):
 		self.assertEqual(len(codes), 17)
 		# mã công trỏ tới loại nghỉ: mọi loại nghỉ được trỏ phải có trong bộ gieo
 		self.assertLessEqual({c["leave_type"] for c in codes if c.get("leave_type")}, leave_types)
+
+
+class TestSeedNeverOverwritesHrChoices(PerTestRollback, FrappeTestCase):
+	"""Mã công + Loại nghỉ là dữ liệu GIEO MỘT LẦN, không phải fixture.
+
+	Sự cố 2026-10-29: HR gắn `P` sang một loại nghỉ phép năm có lương của họ, rồi mỗi lần
+	`bench migrate` thì `P` lại về "Nghỉ phép năm" mặc định. Lý do: `sync_fixtures` nạp MỌI file
+	JSON trong `hrms/fixtures/` theo kiểu xoá-rồi-chèn (`import_doc(force=True)`), nên nó ghi đè
+	từng mã công và dựng lại từng loại nghỉ mặc định. Công xoay quanh mã công — mã đã có chủ thì
+	app không được đổi chủ, cũng không được đẻ thêm loại nghỉ cho nó.
+
+	Chuyển từ `hrms/tests/test_setup_vn_defaults.py` của fork `0c2e5de` (Task 7). Test thứ sáu của lớp này
+	ở fork (`test_codes_and_leave_types_are_not_fixtures`) đã chuyển ở Task 5 (`TestSeedDataIsNotFixture`)."""
+
+	OWN_TYPE = "Phép năm có lương (HR tự tạo)"
+
+	def setUp(self):
+		frappe.get_doc({"doctype": "Leave Type", "leave_type_name": self.OWN_TYPE, "is_lwp": 0}).insert(
+			ignore_permissions=True
+		)
+		# đổi chủ thẳng ở nguồn sự thật, như HR làm trên form Mã Công
+		for code in ("P", "1/2P"):
+			frappe.db.set_value("Attendance Code", code, "leave_type", self.OWN_TYPE)
+
+	def test_seed_keeps_a_code_on_the_leave_type_hr_chose(self):
+		seed_master_data()
+		self.assertEqual(frappe.db.get_value("Attendance Code", "P", "leave_type"), self.OWN_TYPE)
+		self.assertEqual(frappe.db.get_value("Attendance Code", "1/2P", "leave_type"), self.OWN_TYPE)
+
+	def test_seed_does_not_recreate_a_default_leave_type_whose_codes_are_taken(self):
+		frappe.db.delete("Leave Type", {"name": "Nghỉ phép năm"})
+		seed_master_data()
+		self.assertFalse(frappe.db.exists("Leave Type", "Nghỉ phép năm"))
+
+	def test_seed_keeps_hr_edits_on_an_existing_leave_type(self):
+		frappe.db.set_value("Leave Type", "Nghỉ phép năm", "max_leaves_allowed", 99)
+		seed_master_data()
+		self.assertEqual(frappe.db.get_value("Leave Type", "Nghỉ phép năm", "max_leaves_allowed"), 99)
+
+	def test_seed_still_fills_a_fresh_site(self):
+		"""Site mới (CI, cài lại) vẫn phải có đủ bộ mặc định, đã gắn sẵn với nhau."""
+		frappe.db.delete("Attendance Code", {"name": "KH"})
+		frappe.db.delete("Leave Type", {"name": "Nghỉ kết hôn"})
+		seed_master_data()
+		self.assertTrue(frappe.db.exists("Leave Type", "Nghỉ kết hôn"))
+		self.assertEqual(frappe.db.get_value("Attendance Code", "KH", "leave_type"), "Nghỉ kết hôn")
+
+	def test_seed_is_idempotent(self):
+		seed_master_data()
+		before = (frappe.db.count("Attendance Code"), frappe.db.count("Leave Type"))
+		seed_master_data()
+		self.assertEqual((frappe.db.count("Attendance Code"), frappe.db.count("Leave Type")), before)
 
 
 class TestShiftsWithoutWorkingDays(PerTestRollback, FrappeTestCase):

@@ -4,17 +4,23 @@
 Chuyển từ `hrms/setup_vn_defaults.py` của fork `0c2e5de` (Task 5). Điểm vào duy nhất là `ensure_defaults()`,
 gắn vào `after_install` và `after_migrate` trong `hooks.py`.
 
+- Gieo Loại nghỉ + Mã công từ `seed_data/` MỘT LẦN (`seed_master_data`): chỉ chèn bản ghi còn thiếu,
+  không bao giờ sửa bản ghi đã có, mã công là mỏ neo. Chúng từng là fixtures, và `sync_fixtures` xoá rồi
+  chèn lại mọi bản ghi mỗi lần migrate — HR chuyển `P` sang loại nghỉ phép năm có lương của họ, lần migrate
+  sau lại trả nó về "Nghỉ phép năm" (sự cố 2026-10-29 của fork).
 - Kiểm cấu trúc do fixtures giữ (Custom Field, Property Setter) có đủ trên site, thiếu thì ghi cảnh báo.
   Hàm này **không** tạo lại bản ghi fixtures: cơ chế `fixtures` là chủ của chúng.
+- Cảnh báo Loại nghỉ chưa có mã công cả ngày nào trỏ tới (`leave_types_without_code`): mã công là mỏ neo
+  của tuyến chấm công, loại nghỉ không có mã sẽ ra 0 công trong im lặng. Chỉ CẢNH BÁO, không đoán mã.
 - Không tạo Workflow, Custom DocPerm hay Custom Role: RBAC của `miyano_erp` là chủ (spec mục 5.1, Q4).
 - Không sửa HR Settings, không sửa bản ghi master đã có, không đụng dữ liệu chấm công hay lương.
 
-Phần còn lại của `ensure_defaults` ở fork đi cùng task sở hữu DocType của nó:
-- role `COO`, Workflow State, Workflow Action Master cho Business Trip: Task 12;
-- gieo Loại nghỉ + Mã công từ `seed_data/` (mã công là mỏ neo) và cảnh báo loại nghỉ chưa gắn mã: Task 7.
+Phần còn lại của `ensure_defaults` ở fork đi cùng task sở hữu DocType của nó: role `COO`, Workflow State,
+Workflow Action Master cho Business Trip: Task 12.
 
 Cảnh báo ca bật chấm công tự động mà chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở
-Task 6, cùng `miyano_hrm/miyano_timekeeping/work_schedule.py`.
+Task 6, cùng `miyano_hrm/miyano_timekeeping/work_schedule.py`. Gieo mã công và cảnh báo loại nghỉ chưa
+gắn mã đến ở Task 7, cùng DocType Attendance Code.
 """
 
 import json
@@ -44,6 +50,17 @@ FIXTURE_CUSTOM_FIELDS = [
 	"Employee-custom_exempt_from_checkin",
 	"Employee-custom_auto_lunch_when_exempt",
 	"Employee-custom_exempt_from_checkin_from",
+	# Mã công (Task 7): ba trường Link tới Attendance Code, năm trường còn lại nối `insert_after` từ chúng
+	"Attendance-custom_attendance_code",
+	"Attendance-custom_morning_code",
+	"Attendance-custom_afternoon_code",
+	"Attendance-custom_work_credit",
+	"Attendance-custom_lunch",
+	"Attendance-custom_lunch_override",
+	"Attendance-custom_lunch_kept",
+	"Attendance-custom_auto_filled",
+	"Leave Type-custom_attendance_code",
+	"Leave Application-custom_attendance_code",
 	# Trường fork thêm thẳng vào JSON DocType chuẩn: Custom Field cùng fieldname để dùng lại cột cũ
 	"Employee Advance-designation",
 	"Employee Advance-travel_request",
@@ -106,17 +123,121 @@ FIXTURE_DOCTYPES = {
 	"Property Setter": "property_setter",
 }
 
+# Dữ liệu gieo một lần (`miyano_hrm/miyano_hrm/seed_data/`) — sau đó thuộc về HR. Loại nghỉ trước, mã
+# công sau: mã công trỏ link tới loại nghỉ.
+SEED_LEAVE_TYPES = "leave_type"
+SEED_ATTENDANCE_CODES = "attendance_code"
+# Cột hệ thống trong file xuất — để Frappe tự đặt khi chèn.
+SEED_SKIP_KEYS = ("modified", "creation", "owner", "modified_by", "docstatus")
+
 
 def ensure_defaults() -> dict:
 	"""Chạy sau khi cài và sau mỗi lần migrate. Trả về bản tóm tắt nhỏ để test kiểm."""
+	seeded = seed_master_data()
+
 	missing = check_fixture_master_data()
 	if missing:
 		frappe.logger("miyano_hrm").warning(
 			f"miyano_hrm.setup_vn_defaults.ensure_defaults: thiếu cấu trúc do fixtures giữ "
 			f"(fixtures có thể chưa đồng bộ): {missing}"
 		)
+
 	shifts_without_schedule = warn_shifts_without_working_days()
-	return {"missing": missing, "shifts_without_working_days": shifts_without_schedule}
+
+	unmapped = leave_types_without_code()
+	if unmapped:
+		frappe.logger("miyano_hrm").warning(
+			f"miyano_hrm.setup_vn_defaults.ensure_defaults: loại nghỉ chưa có mã công cả ngày "
+			f"(ngày nghỉ theo chúng sẽ ra 0 công): {unmapped}"
+		)
+
+	return {
+		"seeded": seeded,
+		"missing": missing,
+		"leave_types_without_code": unmapped,
+		"shifts_without_working_days": shifts_without_schedule,
+	}
+
+
+def seed_master_data() -> dict:
+	"""Chèn loại nghỉ + mã công mặc định CÒN THIẾU; không bao giờ sửa bản ghi đã có.
+
+	Công xoay quanh mã công, nên mã công quyết loại nghỉ chứ không ngược lại:
+	  - Mã đã có trên site → để nguyên, kể cả khi HR đã chuyển nó sang loại nghỉ khác.
+	  - Loại nghỉ mặc định chỉ được dựng khi CHƯA mã nào của nó có mặt trên site (site mới). Mã đã
+	    có mà loại nghỉ thì không, nghĩa là HR đã chọn chỗ khác cho mã đó — dựng lại chỉ đẻ ra một
+	    loại nghỉ mồ côi, chính là cái HR vừa xoá.
+	  - Mã mới chèn chỉ gắn loại nghỉ mặc định nếu loại đó có mặt và chưa có mã khác giữ cùng cặp
+	    (trạng thái, loại nghỉ) — nếu không `AttendanceCode.validate` sẽ chặn cả lượt migrate.
+
+	Trả về {"Leave Type": [...], "Attendance Code": [...]} những gì vừa chèn."""
+	leave_types = seed_records(SEED_LEAVE_TYPES)
+	codes = seed_records(SEED_ATTENDANCE_CODES)
+	seeded = {"Leave Type": [], "Attendance Code": []}
+
+	for record in leave_types:
+		name = record["name"]
+		if frappe.db.exists("Leave Type", name):
+			continue
+		own_codes = [c["name"] for c in codes if c.get("leave_type") == name]
+		if any(frappe.db.exists("Attendance Code", code) for code in own_codes):
+			continue
+		insert_seed(record)
+		seeded["Leave Type"].append(name)
+
+	for record in codes:
+		if frappe.db.exists("Attendance Code", record["name"]):
+			continue
+		record = dict(record)
+		leave_type = record.get("leave_type")
+		if leave_type and (
+			not frappe.db.exists("Leave Type", leave_type)
+			or frappe.db.exists(
+				"Attendance Code",
+				{"leave_type": leave_type, "maps_to_status": record.get("maps_to_status")},
+			)
+		):
+			record["leave_type"] = None
+		insert_seed(record)
+		seeded["Attendance Code"].append(record["name"])
+
+	return seeded
+
+
+def insert_seed(record: dict):
+	doc = frappe.get_doc({k: v for k, v in record.items() if k not in SEED_SKIP_KEYS})
+	# Loại nghỉ được chèn TRƯỚC mã của nó, nên hook `warn_if_unmapped` sẽ báo "chưa gắn mã" cho
+	# một tình trạng chỉ kéo dài vài dòng — tắt tiếng để log migrate không đầy cảnh báo giả.
+	muted = frappe.flags.mute_messages
+	frappe.flags.mute_messages = True
+	try:
+		doc.insert(ignore_permissions=True)
+	finally:
+		frappe.flags.mute_messages = muted
+
+
+def seed_records(seed: str) -> list[dict]:
+	"""Bản ghi trong `miyano_hrm/miyano_hrm/seed_data/<seed>.json` (bỏ dòng không có `name`)."""
+	path = frappe.get_app_path("miyano_hrm", "miyano_hrm", "seed_data", f"{seed}.json")
+	# đường dẫn nội bộ của app (frappe.get_app_path), không đến từ request
+	with open(path, encoding="utf-8") as f:  # nosemgrep
+		return [record for record in json.load(f) if record.get("name")]
+
+
+def leave_types_without_code() -> list[str]:
+	"""Loại nghỉ chưa có mã công CẢ NGÀY nào trỏ tới — ngày nghỉ theo chúng sẽ ra 0 công.
+
+	Không tự sửa: mã công là master data do HR quyết, đoán một ký hiệu thay họ chỉ tạo rác. Chốt
+	chặn thật nằm ở Đơn xin nghỉ (`leave_attendance_code.validate_leave_type_has_code`, Task 11); hàm
+	này chỉ để lỗi lộ ra lúc deploy chứ không phải lúc in bảng công."""
+	linked = set(
+		frappe.get_all(
+			"Attendance Code",
+			filters={"maps_to_status": "On Leave", "leave_type": ("is", "set")},
+			pluck="leave_type",
+		)
+	)
+	return sorted(name for name in frappe.get_all("Leave Type", pluck="name") if name not in linked)
 
 
 def warn_shifts_without_working_days() -> list[str]:

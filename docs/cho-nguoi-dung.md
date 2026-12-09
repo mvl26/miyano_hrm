@@ -105,3 +105,20 @@ theo đề xuất**.
 - **Đề xuất:** nếu cần thao tác các màn hình trên ở `miyano2`, HR khai Work Calendar Settings (công ty, ngày làm việc
   mặc định T2–T6) trên `miyano2`. Không ảnh hưởng production.
 - **Trạng thái:** không sửa dữ liệu site; test tự dựng lịch trong savepoint.
+
+### N6. Ghi nhận: Task 7 trên `miyano2` (gieo mã công, bản ghi `_Test ...` của runner, Payroll Settings)
+
+- `migrate` đầu tiên sau Task 7 chạy `ensure_defaults` → `seed_master_data`, như fork làm trên site chưa có mã công: chèn
+  17 Attendance Code và 7 Loại nghỉ còn thiếu (`Nghỉ ốm`, `Nghỉ chăm con ốm`, `Nghỉ thai sản`, `Nghỉ tai nạn lao động`,
+  `Nghỉ kết hôn`, `Nghỉ con kết hôn`, `Nghỉ tang`). Loại nghỉ có sẵn (`Nghỉ phép năm`, `Nghỉ không lương`, `Nghỉ bù`, …)
+  không bị sửa; mã `P`, `K`, `NB`… gắn vào chúng. 81 ngày công có sẵn không bị ghi (cột mã công mới, để trống). Trên
+  production mã công đã có nên lần `migrate` đó không chèn gì.
+- Lần chạy `run-tests --module` đầu tiên của test trong thư mục DocType `attendance_code` (trước khi khai `test_ignore`)
+  để runner commit bộ bản ghi chuẩn của Leave Type và các DocType nó link tới: 4 Loại nghỉ `_Test Leave Type…`,
+  4 Salary Component, 96 Account, 3 Cost Center, 1 Employment Type, 1 Shift Type `Day Shift`. Cùng loại với N4 (giới hạn
+  đã chấp nhận của `miyano2`). Bốn loại nghỉ `_Test…` chưa gắn mã nên có trong cảnh báo `leave_types_without_code` lúc
+  `migrate`. Sau đó hai file test trong thư mục DocType khai `test_ignore`, lần chạy toàn app không commit thêm gì.
+- Lưu Payroll Settings bằng form (hay `change_settings` trong test) trên `miyano2` báo thiếu các trường MVL bắt buộc
+  (`personal_deduction`, `lunch_rate_per_day`, …): trường do fixtures Task 5 tạo, giá trị do `setup_mvl` ghi ở Task 13
+  (inventory mục 7.5). Production đã có giá trị. Test của Task 7 ghi thẳng `payroll_based_on` trong savepoint.
+- **Trạng thái:** không cần làm gì; không sửa dữ liệu site.

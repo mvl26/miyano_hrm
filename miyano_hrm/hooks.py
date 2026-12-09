@@ -47,6 +47,10 @@ required_apps = ["hrms"]
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	# fork bỏ đường dẫn tài liệu Frappe ở bước tour "Is Compensatory Leave" của `leave_type.js` (Task 7)
+	"Leave Type": "public/js/leave_type.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -154,6 +158,11 @@ after_migrate = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
 # override_doctype_class = {
 # 	"ToDo": "custom_app.overrides.CustomToDo"
 # }
+override_doctype_class = {
+	# cầu nối mã công ↔ status/leave_type/half_day_status, `custom_work_credit`, bộ phân loại ca tách
+	# buổi: phần fork sửa trong lớp `Attendance` (Task 7)
+	"Attendance": "miyano_hrm.overrides.attendance.MiyanoAttendance",
+}
 
 # Document Events
 # ---------------
@@ -166,6 +175,18 @@ after_migrate = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
 # 		"on_trash": "method"
 # 	}
 # }
+# Mỗi DocType chỉ một khoá; task sau gộp sự kiện của mình vào khoá đã có.
+doc_events = {
+	# Gắn mã công cho Loại nghỉ ngay tại form Loại nghỉ (Task 7). Nguồn sự thật vẫn là
+	# `Attendance Code.leave_type` (một loại nghỉ ứng nhiều mã: P và 1/2P); ô trên Leave Type chỉ là
+	# mặt bàn để nhập, lưu thì ghi ngược. Chỉ chạm master data, không đụng ngày công đã ghi.
+	"Leave Type": {
+		"on_update": [
+			"miyano_hrm.miyano_timekeeping.leave_type_code.sync_code_to_leave_type",
+			"miyano_hrm.miyano_timekeeping.leave_type_code.warn_if_unmapped",
+		],
+	},
+}
 
 # Scheduled Tasks
 # ---------------
