@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["hrms"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -186,7 +186,7 @@ app_license = "mit"
 # Testing
 # -------
 
-# before_tests = "miyano_hrm.install.before_tests"
+before_tests = ["miyano_hrm.core_patches.apply"]
 
 # Overriding Methods
 # ------------------------------
@@ -213,12 +213,12 @@ app_license = "mit"
 
 # Request Events
 # ----------------
-# before_request = ["miyano_hrm.utils.before_request"]
+before_request = ["miyano_hrm.core_patches.apply"]
 # after_request = ["miyano_hrm.utils.after_request"]
 
 # Job Events
 # ----------
-# before_job = ["miyano_hrm.utils.before_job"]
+before_job = ["miyano_hrm.core_patches.apply"]
 # after_job = ["miyano_hrm.utils.after_job"]
 
 # User Data Protection
@@ -263,4 +263,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

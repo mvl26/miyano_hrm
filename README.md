@@ -12,6 +12,27 @@ bench get-app $URL_OF_THIS_REPO --branch develop
 bench install-app miyano_hrm
 ```
 
+### Chạy test
+
+Chỉ chạy test trên site `miyano2` (bench2), từ thư mục bench:
+
+```bash
+cd /home/miyano/frappe-bench2
+bench --site miyano2 run-tests --app miyano_hrm
+bench --site miyano2 run-tests --module miyano_hrm.tests.test_core_patches --skip-before-tests
+```
+
+Lệnh `--module` không kèm `--app` chạy `before_tests` của mọi app. Hook của `miyano_erp` dựng công ty
+mẫu "Miyano" và vỡ trên `miyano2` (viết tắt "M" đã thuộc công ty khác), nên thêm `--skip-before-tests`
+hoặc dùng `--app miyano_hrm`.
+
+### Lệnh chạy tay
+
+Bản vá hàm lõi (`miyano_hrm/core_patches.py`) chỉ tự áp trong request, job nền và test. Lệnh chạy tay
+(`bench execute`, `bench console`) phải gọi `miyano_hrm.core_patches.apply()` trước.
+
+Mọi chỗ sửa hàm của `hrms` ngoài cơ chế này được ghi ở `CORE_DEVIATIONS.md` (đích là rỗng).
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
