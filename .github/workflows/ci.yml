@@ -5,10 +5,13 @@ on:
   push:
     branches:
       - develop
+      # nhánh tách fork hrms: chạy CI mỗi lần push (spec mục 5.6, plan Task 21)
+      - feature/split-hrms-v15
   pull_request:
 
 concurrency:
-  group: develop-miyano_hrm-${{ github.event.number }}
+  # push không có số PR: nhóm theo nhánh, để push của nhánh này không huỷ lượt chạy của nhánh kia
+  group: ci-miyano_hrm-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -108,6 +111,10 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
+          # `run-tests --app miyano_hrm` chỉ chạy `before_tests` của miyano_hrm. Test chuyển từ fork cần dữ liệu nền mà
+          # CI của fork có nhờ `before_tests` của hrms (setup wizard với `_Test Company`, "Salary Slip Test Holiday
+          # List", mặc định công ty). Chạy nó một lần, chỉ trên site của CI.
+          bench --site test_site execute hrms.tests.test_utils.before_tests
           bench --site test_site run-tests --app miyano_hrm
         env:
           TYPE: server
