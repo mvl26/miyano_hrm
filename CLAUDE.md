@@ -54,8 +54,8 @@ vì `hrms` từ 15.64.11 gọi `get_mode_of_payment_account`, hàm chỉ có t�
 ```bash
 cd /home/miyano/frappe-bench2
 bench --site miyano2 migrate                                    # site dev: kiểm cài và migrate
-bench --site hrm-test.localhost run-tests --app miyano_hrm      # test (chỉ chạy trên site này)
-bench --site hrm-test.localhost run-tests --module <module.test>
+bench --site miyano2 run-tests --app miyano_hrm                 # test (chỉ chạy trên site này)
+bench --site miyano2 run-tests --module <module.test>
 bench build --app miyano_hrm
 ```
 
@@ -64,15 +64,21 @@ ký tự, py310; JS dùng prettier và eslint.
 
 | Site / chỗ | Được làm gì |
 |---|---|
-| `miyano2` (bench2) | `migrate`, `install-app`, `console`. **Không** `run-tests` |
-| `hrm-test.localhost` (bench2) | `run-tests`. Plan tạo ở Task 1; cần mật khẩu root MariaDB của người dùng |
+| `miyano2` (bench2) | Site local dành riêng để viết custom app: `migrate`, `install-app`, `console`, `run-tests` (`allow_tests` đã bật). Không tạo site test riêng. Cài sạch trên site trắng do CI làm |
 | `miyano-before` (bench riêng `$BB`), `miyano-after` (bench riêng `$BR`) | Bản sao DB production, chỉ dùng ở Task 4, 19, 20 sau khi người dùng đưa bản sao lưu (Q2). Luôn tắt scheduler và đặt `mute_emails` |
 | `/home/miyano/frappe-bench` và site `miyano` | **Không ghi, không chạy gì.** Đó là site có dữ liệu thật |
 | Production (cloud) | **Không đụng tới** |
 | Fork `mvl26/hrms` | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (remote `fork`) |
 | `/home/miyano/frappe-bench/apps/hrms` (working tree của fork) | Chỉ đọc. Nó đang ở nhánh khác, **không phải nguồn**. Nguồn là commit `0c2e5de` |
 | `$B2/apps/hrms` | Phải giữ **đúng tag `v15.64.12`, không sửa file nào**. `git -C /home/miyano/frappe-bench2/apps/hrms status --porcelain` phải rỗng |
-| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh do người dùng tạo |
+| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó |
+
+**Hai giới hạn của `miyano2`** (site dev duy nhất, dùng cho mọi việc từ 09/12/2026):
+- Thứ tự cài là `frappe, erpnext, miyano_erp, miyano_hrm, hrms`, khác spec mục 5.2: `miyano_erp` và `miyano_hrm`
+  cài trước `hrms`. Frappe nạp hook theo thứ tự này, nên trên `miyano2` `doc_events` của `hrms` chạy sau
+  `miyano_hrm`, và nếu hai app cùng `override_doctype_class` một DocType thì `hrms` thắng. Thứ tự đúng chỉ được
+  kiểm ở CI.
+- `run-tests` để lại dữ liệu test (`_Test Company`…) trên site.
 
 **Dữ liệu kiểm kê cloud** nằm ở `/home/miyano/frappe-bench/apps/hrms/docs/kiem_ke_cloud/`.
 - Chỉ đọc, không chép vào repo này.
@@ -93,7 +99,7 @@ ký tự, py310; JS dùng prettier và eslint.
   - Cách thay nào làm đổi hành vi người dùng thấy thì dừng lại hỏi.
 
 **Cổng phải chờ người dùng:**
-- Q1 (giao diện PWA): chặn Task 18.
+- Q1 (giao diện PWA): **đã chốt (a)** ngày 09/12/2026, dùng giao diện PWA gốc của `hrms`. Task 18 làm theo (a).
 - Q2 (bản sao lưu production và hai bench riêng): chặn Task 4 Step 5, Task 19 Step 5, Task 20.
 - Task 16, 17 cần bản xuất cấu hình của luồng 04/12 đã có trên `develop`. Việc merge `develop` vào nhánh tách
   là thao tác git, nên phải hỏi.

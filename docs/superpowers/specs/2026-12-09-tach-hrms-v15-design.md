@@ -2,7 +2,7 @@
 
 > Ngày 09/12/2026. Trạng thái: **đã chốt hướng với người dùng**, chờ thực hiện. Sửa lại cùng ngày theo review
 > và theo kiểm kê DB production (mục 3.3, lịch sử sửa ở mục 8). Người dùng chốt Q3, Q4, Q5 cùng ngày (mục 6).
-> Còn mở: Q1, Q2 (mục 7).
+> Còn mở: Q2 (mục 7). Q1 chốt (a) ngày 09/12/2026.
 > Kế hoạch thực hiện: [`docs/superpowers/plans/2026-12-09-tach-hrms-v15.md`](../plans/2026-12-09-tach-hrms-v15.md).
 > Nhánh làm việc: repo `miyano_hrm`, nhánh `feature/split-hrms-v15`.
 > Số liệu code đo ngày 09/12/2026 bằng cách so `mvl26/hrms@0c2e5de` với tag upstream `frappe/hrms@v15.51.0`
@@ -432,7 +432,7 @@ không nạp được và `remove_orphan_doctypes` xoá bản ghi DocType Expens
 | Test viết mới của Miyano | Chuyển, đổi import |
 | 100 test upstream bị sửa | Không chuyển nguyên file. Phần nào khẳng định hành vi Miyano thì viết lại thành test trong `miyano_hrm`. Phần chỉ chỉnh dữ liệu test theo lịch Miyano thì bỏ |
 | Bản dịch `vi.csv` | `miyano_hrm/translations/vi.csv`, chỉ giữ dòng khác bản dịch của 15.64 |
-| PWA `frontend/`, `roster/`, branding | Chờ người dùng chọn (mục 7, Q1) |
+| PWA `frontend/`, `roster/`, branding | **Q1 chốt (a):** dùng giao diện gốc của `hrms`, luật nghiệp vụ giữ ở server (mục 7, Task 18) |
 | Cấu hình chỉ có trong DB cloud (mục 3.3) | Không thuộc kế hoạch này: luồng 04/12. Hai trường mồ côi trên Shift Type không được đưa lại vào app nào |
 
 ### 5.4 Thay sửa core bằng gì
@@ -519,10 +519,17 @@ Trước khi chuyển phải **xả hết hàng đợi RQ**, vì job cũ mang đ
 
 | Site | Bench | Dùng để |
 |---|---|---|
-| `miyano2` | bench2 | Site trắng. Cài sạch từ code phải chạy, `migrate` không lỗi |
-| `hrm-test.localhost` (tạo mới) | bench2 | `run-tests` cho `miyano_hrm`, giống CI |
+| `miyano2` | bench2 | Site dev duy nhất: `migrate` không lỗi, `install-app`, `console`, `run-tests` cho `miyano_hrm` |
+| `test_site` của CI | bench CI | Cài sạch trên site trắng: `erpnext`, `hrms`, `miyano_hrm` đúng thứ tự mục 5.2, rồi `run-tests`. Chạy khi push |
 | `miyano-before` (tạo mới) | **bench "trước", dựng riêng** | Bản sao DB production. Chụp số liệu "production" ở code `2d5fbaa`, rồi migrate lên fork `0c2e5de` và chụp số liệu "trước" |
 | `miyano-after` (tạo mới) | **bench tập dượt, dựng riêng** | Cùng bản sao. Chạy giai đoạn 1 nếu cần, rồi quy trình chuyển (mục 5.7), chụp số liệu "sau" |
+
+**Hai giới hạn của `miyano2`** (site dev duy nhất, dùng cho mọi việc từ 09/12/2026):
+- Thứ tự cài là `frappe, erpnext, miyano_erp, miyano_hrm, hrms`, khác spec mục 5.2: `miyano_erp` và `miyano_hrm`
+  cài trước `hrms`. Frappe nạp hook theo thứ tự này, nên trên `miyano2` `doc_events` của `hrms` chạy sau
+  `miyano_hrm`, và nếu hai app cùng `override_doctype_class` một DocType thì `hrms` thắng. Thứ tự đúng chỉ được
+  kiểm ở CI.
+- `run-tests` để lại dữ liệu test (`_Test Company`…) trên site.
 
 **Yêu cầu với hai bench bản sao:**
 
@@ -533,7 +540,7 @@ Trước khi chuyển phải **xả hết hàng đợi RQ**, vì job cũ mang đ
   `0c2e5de`. Không dùng frappe-bench, vì các site trong frappe-bench dùng chung `apps/` với `miyano`.
 - **Bench tập dượt** là một bench riêng, có thể dùng chung bench staging ở mục 6 của kế hoạch 04/12.
   - Không dùng bench2: tập dượt bắt đầu với `hrms` là fork để chạy giai đoạn 1 (mục 5.5), còn bench2 phải
-    giữ `v15.64.12` cho `miyano2` và `hrm-test.localhost`.
+    giữ `v15.64.12` cho `miyano2`.
   - Ghi rõ `erpnext` dùng bản nào.
   - Nếu `hrms` 15.64.12 chạy được với `erpnext` của production, tập dượt thêm một lượt chỉ đổi `hrms`, để tách
     lệch do `hrms` khỏi lệch do `erpnext`. Điều kiện cần: `erpnext` đó có `get_mode_of_payment_account` (mục 4).
@@ -668,7 +675,7 @@ production sớm bằng nhánh phát hành riêng.
 
 ## 7. Còn mở, cần người dùng trả lời trước task tương ứng
 
-- **Q1. PWA nhân viên (`/hrms`) và branding.** Fork sửa giao diện: form Yêu cầu chấm công tự ẩn/hiện buổi
+- **Q1. PWA nhân viên (`/hrms`) và branding.** **Đã chốt (a) ngày 09/12/2026.** Fork sửa giao diện: form Yêu cầu chấm công tự ẩn/hiện buổi
   nửa ngày và câu hỏi ăn trưa, form nghỉ phép, router, logo, tên "Miyano HR". Một app khác không ghi đè được
   SPA Vue của `hrms`. Ba hướng:
   - **(a) Dùng giao diện gốc.** Quy tắc nghiệp vụ đã được kiểm ở server (`require_lunch_answer`…). Người
@@ -708,6 +715,9 @@ Kiểm trên bản sao, ở Task 4: có bao nhiêu Business Trip, và chúng có
 Kết quả dùng làm đối chiếu cho ca "như production" của E2E, không còn là điều kiện để chốt Q4.
 
 ## 8. Lịch sử sửa
+
+**09/12/2026, người dùng đổi cách kiểm:** không tạo `hrm-test.localhost`, `hrm-clean.localhost`. `miyano2` dùng
+cho mọi việc, kể cả `run-tests`. Cài sạch trên site trắng chuyển cho CI. Sửa mục 5.6, ghi hai giới hạn của `miyano2`.
 
 **09/12/2026, Task 1:** `hrms` từ 15.64.11 cần `erpnext` ≥ 15.128.0 (mục 4). Người dùng chốt nâng `erpnext` bench2
 lên `v15.128.0`, giữ `hrms` `v15.64.12`. Sửa mục 4 và 5.6.
