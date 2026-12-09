@@ -14,9 +14,9 @@ Luật chốt với HR:
 
 Chuyển từ `hrms/tests/test_half_day_request_with_checkin.py` của fork `0c2e5de` (Task 11): 6 test đầu, phần mã
 công và lương, tới `test_request_without_any_checkin_stays_half_paid`. Task 8 đã kiểm phần gộp lượt chấm vào ngày
-nửa buổi của Yêu cầu chấm công (`test_employee_checkin_override.TestHalfDayRequestThenCheckin`). Còn lại đi cùng
-task sở hữu thứ nó đo: 4 test ăn trưa (Task 13, cần cờ ăn trưa đặt khi lưu ngày công), 5 test giờ làm (Task 14,
-cần báo cáo `employee_working_hours`).
+nửa buổi của Yêu cầu chấm công (`test_employee_checkin_override.TestHalfDayRequestThenCheckin`). Task 13: 4 test ăn
+trưa (cần cờ ăn trưa đặt khi lưu ngày công). Task 14: 5 test giờ làm (báo cáo `employee_working_hours`,
+`working_hours.office_hours_map`) cùng helper `report_row`, `office_hours`.
 
 Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
 người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
@@ -145,6 +145,22 @@ class TestHalfDayRequestWithCheckin(PerTestRollback, FrappeTestCase):
 		)
 		return 1 - lwp - absent - 0.5 * half_absent
 
+	def report_row(self):
+		from miyano_hrm.miyano_timekeeping.report.employee_working_hours.employee_working_hours import (
+			get_daily_rows,
+		)
+
+		rows = get_daily_rows(
+			{"from_date": self.date, "to_date": self.date, "employee": self.emp, "company": self.company}
+		)
+		self.assertEqual(len(rows), 1)
+		return rows[0]
+
+	def office_hours(self):
+		from miyano_hrm.miyano_timekeeping.working_hours import office_hours_map
+
+		return office_hours_map([self.emp], self.date, self.date).get(self.emp)
+
 	# --- chấm chiều trước, nộp đơn buổi sáng sau ------------------------------------------------
 	def test_checkin_then_morning_request_is_accepted(self):
 		self.punch("13:30:00", "17:30:00")
@@ -227,3 +243,39 @@ class TestHalfDayRequestWithCheckin(PerTestRollback, FrappeTestCase):
 	def test_full_day_on_duty_still_has_no_lunch(self):
 		self.request("On Duty", half=False)
 		self.assertEqual(self.day().custom_lunch, 0)
+
+	# --- giờ làm ---------------------------------------------------------------------------------
+	def test_half_half_day_counts_a_full_shift_of_hours(self):
+		self.punch("13:30:00", "17:30:00")
+		self.request("On Duty")
+
+		self.assertEqual(self.day().working_hours, 8.0)
+		row = self.report_row()
+		self.assertEqual((row["hours"], row["credited_hours"]), (8.0, 8.0))
+		self.assertEqual(self.office_hours(), {"hours": 8.0, "days": 1.0})
+
+	def test_request_then_checkin_counts_a_full_shift_of_hours(self):
+		self.request("On Duty")
+		self.assertEqual(self.day().working_hours, 4.0)  # mới có nửa buổi đơn
+
+		self.punch("13:30:00", "17:30:00")
+
+		self.assertEqual(self.day().working_hours, 8.0)
+		self.assertEqual(self.report_row()["hours"], 8.0)
+
+	def test_full_day_work_from_home_counts_a_full_shift(self):
+		self.request("Work From Home", half=False)
+
+		self.assertEqual(self.day().working_hours, 8.0)
+		self.assertEqual(self.report_row()["hours"], 8.0)
+		self.assertEqual(self.office_hours(), {"hours": 8.0, "days": 1.0})
+
+	def test_missed_punch_counts_a_full_shift(self):
+		self.request("Missed Punch", half=False)
+		self.assertEqual(self.report_row()["hours"], 8.0)
+
+	def test_late_arrival_keeps_the_real_hours(self):
+		self.punch("09:30:00", "17:30:00")  # 6,5h có mặt
+		self.request("Late Or Early Leave", half=False)
+
+		self.assertEqual(self.report_row()["hours"], 6.5)
