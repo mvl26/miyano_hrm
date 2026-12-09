@@ -9,8 +9,9 @@ nửa vời.
 Chuyển từ `hrms/hr/tests/test_attendance_category.py` của fork `0c2e5de` (Task 7). Khác fork:
 - `NON_PAID_LEAVE_CATEGORIES` (luật "Tổng công") nay nằm ở `miyano_timekeeping/work_credit.py` cùng
   `paid_credit`, vì cầu nối mã công cần nó trước khi báo cáo chấm công tháng chuyển sang;
-- ba test đọc hằng của báo cáo chấm công tháng (`CATEGORY_STATE`, `REPORT_CATEGORIES`,
-  `BUCKET_MARRIAGE`) chuyển ở Task 9; test đọc `CATEGORY_FIELD` của Bảng Công Tháng chuyển ở Task 10.
+- hai test đọc hằng của báo cáo chấm công tháng (`CATEGORY_STATE`, `REPORT_CATEGORIES`, `BUCKET_MARRIAGE`)
+  chuyển ở Task 9 cùng báo cáo; phần `NON_PAID_LEAVE_CATEGORIES` của test thứ hai đọc `work_credit.py`;
+- test đọc `CATEGORY_FIELD` của Bảng Công Tháng chuyển ở Task 10.
 """
 
 import json
@@ -37,6 +38,26 @@ class TestAttendanceCategory(PerTestRollback, FrappeTestCase):
 		self.assertEqual(field["fieldtype"], "Select")
 		self.assertEqual(field.get("reqd"), 1, "thiếu nhóm thì mã lặng lẽ được tính là nghỉ có lương")
 		self.assertEqual(field["options"], select_options())
+
+	def test_every_category_has_a_colour_state(self):
+		"""Thiếu trong CATEGORY_STATE thì ô của mã đó không được tô màu."""
+		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
+			CATEGORY_STATE,
+		)
+
+		missing = [c for c in CATEGORIES if c not in CATEGORY_STATE]
+		self.assertEqual(missing, [], f"nhóm chưa có màu: {missing}")
+
+	def test_report_constants_only_name_known_categories(self):
+		"""REPORT_CATEGORIES không được nhắc tới nhóm không tồn tại (phần báo cáo của test cùng tên ở fork)."""
+		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
+			BUCKET_MARRIAGE,
+			REPORT_CATEGORIES,
+		)
+
+		known = set(CATEGORIES) | {BUCKET_MARRIAGE}
+		for cat, _label in REPORT_CATEGORIES:
+			self.assertIn(cat, known, f"cột báo cáo trỏ tới nhóm lạ: {cat}")
 
 	def test_paid_credit_rule_only_names_known_categories(self):
 		"""NON_PAID_LEAVE_CATEGORIES không được nhắc tới nhóm không tồn tại (phần này của test

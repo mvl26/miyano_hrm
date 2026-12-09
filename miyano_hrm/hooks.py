@@ -30,6 +30,11 @@ required_apps = ["hrms"]
 # include js, css files in header of desk.html
 # app_include_css = "/assets/miyano_hrm/css/miyano_hrm.css"
 # app_include_js = "/assets/miyano_hrm/js/miyano_hrm.js"
+app_include_js = [
+	# bộ lọc "Working Hours By" của report chuẩn Monthly Attendance Sheet (Task 9): report không có hook
+	# `doctype_js`, file này gài bộ lọc lúc script của report được nạp; cột giờ làm ở `core_patches`
+	"/assets/miyano_hrm/js/monthly_attendance_sheet.js",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/miyano_hrm/css/miyano_hrm.css"
@@ -89,6 +94,13 @@ doctype_js = {
 # 	"methods": "miyano_hrm.utils.jinja_methods",
 # 	"filters": "miyano_hrm.utils.jinja_filters"
 # }
+jinja = {
+	# màu ô mã công trên bản in Bảng Công Tháng (Task 10): cùng nguồn màu với báo cáo chấm công tháng (Task 9)
+	"methods": [
+		"miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report.attendance_cell_style",
+		"miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report.attendance_state_styles",
+	],
+}
 
 # Installation
 # ------------

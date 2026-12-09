@@ -433,6 +433,56 @@ PATCHES: tuple[CorePatch, ...] = (
 		),
 		reason="Lượt chấm về sau gộp vào ngày nửa buổi do Yêu cầu chấm công sinh (fork 0c2e5de).",
 	),
+	# --- Task 9: report chuẩn `Monthly Attendance Sheet` — cột giờ làm net, định mức, chênh lệch ---
+	# Phần tính nằm ở `miyano_timekeeping/monthly_attendance_sheet_hours.py`; bộ lọc "Working Hours By" do
+	# `public/js/monthly_attendance_sheet.js` chèn. Hai hàm chỉ được gọi qua module (Frappe tra `execute` lúc
+	# chạy report, `set_defaults_for_summarized_view` gọi `get_columns` qua globals) nên không cần `also_bound_in`.
+	CorePatch(
+		key="monthly_attendance_sheet_get_columns",
+		module="hrms.hr.report.monthly_attendance_sheet.monthly_attendance_sheet",
+		attr="get_columns",
+		sha256="3aa8e5b72ca8f8705910a1f295d9f5da242b237cdfc7ddbbc0d17e28b1eb5500",
+		edits=(
+			(
+				"""\
+		columns.extend(get_columns_for_days(filters))
+
+	return columns""",
+				"""\
+		columns.extend(get_columns_for_days(filters))
+
+	# Miyano (fork 0c2e5de): cột tổng giờ làm net (từng tuần nếu xem theo tuần), giờ định mức, chênh lệch
+	from miyano_hrm.miyano_timekeeping.monthly_attendance_sheet_hours import get_working_hours_columns
+
+	columns.extend(get_working_hours_columns(filters))
+
+	return columns""",
+			),
+		),
+		reason="Report chuẩn có thêm cột giờ làm net, giờ định mức, chênh lệch ở cuối (fork 0c2e5de).",
+	),
+	CorePatch(
+		key="monthly_attendance_sheet_execute",
+		module="hrms.hr.report.monthly_attendance_sheet.monthly_attendance_sheet",
+		attr="execute",
+		sha256="c3ad6780a5c0224cba86c845c7b508ec071b3b05ee216664d58cbe3f7c36cd99",
+		edits=(
+			(
+				"""\
+	data = get_data(filters, attendance_map)
+""",
+				"""\
+	data = get_data(filters, attendance_map)
+	# Miyano (fork 0c2e5de): giờ làm net, giờ định mức theo ca + lịch làm việc, chênh lệch trên từng dòng
+	# nhân viên (xem chi tiết lẫn tổng hợp)
+	from miyano_hrm.miyano_timekeeping.monthly_attendance_sheet_hours import set_working_hours
+
+	set_working_hours(filters, data)
+""",
+			),
+		),
+		reason="Report chuẩn điền giờ làm net, giờ định mức, chênh lệch cho từng dòng nhân viên (fork 0c2e5de).",
+	),
 )
 
 APPLIED: dict[str, bool] = {}

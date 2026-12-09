@@ -43,6 +43,20 @@ theo đề xuất**.
 - **Đề xuất:** giữ ma trận như hiện tại (đang chạy trên production). Người phụ trách RBAC xác nhận.
 - **Trạng thái:** đang làm theo đề xuất, không tạo Custom DocPerm.
 
+### Q-T9-1. Task 9: cột giờ làm của report chuẩn Monthly Attendance Sheet ở chế độ "Date Range" của 15.64
+
+- Fork thêm vào report chuẩn *Monthly Attendance Sheet* bộ lọc "Working Hours By" (Tháng / Tuần) và các cột tổng giờ
+  làm net (từng tuần nếu chọn Tuần), giờ định mức, chênh lệch. `miyano_hrm` giữ nguyên các cột và số liệu này ở chế
+  độ xem theo tháng (như production hôm nay).
+- `hrms` 15.64 thêm vào report này ô "Filter Based On" với chế độ mới "Date Range" (chọn khoảng ngày, tối đa 90 ngày).
+  Production chưa có chế độ này; fork chưa từng tính giờ làm cho nó.
+- **Câu hỏi:** ở chế độ "Date Range", các cột giờ làm tính thế nào?
+- **Đề xuất (đang làm):** tính trên đúng khoảng ngày đã chọn: tổng giờ net, giờ định mức theo ca + lịch làm việc của
+  khoảng đó, chênh lệch. Chọn Tuần thì chia theo tuần dương lịch T2–CN trong khoảng, cùng luật chia tuần của tháng;
+  cột tổng mang nhãn "Total Working Hours" (nhãn "Total (Month)" của fork chỉ đúng khi xem theo tháng).
+- **Trạng thái:** đang làm theo đề xuất (`miyano_timekeeping/monthly_attendance_sheet_hours.py`, test
+  `TestDateRangeMode`). Chế độ xem theo tháng không đổi so với fork.
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`
@@ -96,7 +110,9 @@ theo đề xuất**.
 ### N5. Task 6: `miyano2` chưa khai lịch tuần, nên vài màn hình nhân sự báo lỗi cấu hình
 
 - Từ Task 6, đơn nghỉ, calendar Attendance/Đơn nghỉ, lịch PWA, hộp thoại *Mark Attendance*, template upload và report
-  `Employees working on a holiday` hỏi lịch tuần qua `work_schedule`, như fork. Nhân viên không có ca khai
+  `Employees working on a holiday` hỏi lịch tuần qua `work_schedule`, như fork. Từ Task 9 thêm: báo cáo *Monthly
+  Attendance Report* (bảng chấm công tháng), trang *Soát công tháng*, cột giờ định mức của report chuẩn *Monthly
+  Attendance Sheet*. Nhân viên không có ca khai
   `custom_working_days`, và Work Calendar Settings chưa có `default_working_days`, thì báo "Chưa khai ngày làm việc
   trong tuần..." (`WorkScheduleNotConfigured`). Fork cố ý dừng ở đây thay vì coi mọi ngày là ngày làm việc.
 - Production đã khai: kiểm kê cloud ghi Work Calendar Settings là Single có dữ liệu; spec fork
@@ -105,6 +121,8 @@ theo đề xuất**.
 - **Đề xuất:** nếu cần thao tác các màn hình trên ở `miyano2`, HR khai Work Calendar Settings (công ty, ngày làm việc
   mặc định T2–T6) trên `miyano2`. Không ảnh hưởng production.
 - **Trạng thái:** không sửa dữ liệu site; test tự dựng lịch trong savepoint.
+- Từ Task 9, bản vá report Monthly Attendance Sheet cũng làm test gốc của `hrms` (`test_monthly_attendance_sheet`)
+  báo `WorkScheduleNotConfigured` trên site chưa khai lịch tuần. Chỉ chạy `run-tests --app miyano_hrm` thì không gặp.
 
 ### N6. Ghi nhận: Task 7 trên `miyano2` (gieo mã công, bản ghi `_Test ...` của runner, Payroll Settings)
 
@@ -147,3 +165,16 @@ theo đề xuất**.
 - Nhánh: khoá kỳ (Task 10) và dựng lại ngày theo Yêu cầu chấm công đã duyệt (Task 11) chưa có trên nhánh tới task đó
   (DocType và module của task sau). Nhánh chưa phát hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
+
+### N8. Ghi nhận: Task 9 (nhánh chưa đủ tới Task 10, 13; `lunch.py`, `working_hours.py` chuyển sớm)
+
+- Báo cáo chấm công tháng đọc `lunch_days_map` (`lunch.py`, inventory xếp Task 13) và giờ có mặt (`working_hours.py`,
+  Task 14). Không có hai module này thì báo cáo không chạy, mà Bảng Công Tháng (Task 10) lại dựng từ báo cáo, nên Task 9
+  chuyển sớm cả hai file cùng test của chúng; nơi gọi khác của chúng vẫn chuyển ở task của mình.
+- Trên nhánh, tới Task 10: nút "Chốt công tháng" (báo cáo, trang Soát công) gọi DocType Bảng Công Tháng chưa có; sửa
+  mã công ở trang Soát công chưa hỏi khoá kỳ (chỗ gọi đánh dấu "Task 10"; trước Task 10 cũng chưa có kỳ nào chốt
+  được); `recompute_lunch_flags` và nút "Đồng bộ mã công → Áp dụng" của báo cáo (`apply_sync`) chưa chạy được (import
+  `period_lock`). Tới Task 13: cờ ăn trưa chưa tự đặt khi lưu
+  ngày công (`set_lunch_flag`), nên cột "Số buổi ăn trưa" của báo cáo đếm cờ đang có trong DB. Nhánh chưa phát hành
+  nên không ảnh hưởng production.
+- **Trạng thái:** không cần làm gì.

@@ -7,8 +7,9 @@ Chuyển từ `hrms/hr/doctype/attendance/test_attendance_code_bridge.py` của 
 nối nằm ở `miyano_hrm.overrides.attendance.MiyanoAttendance`. Khác fork:
 - nhân viên test tự dựng (`test_employee`) thay cho "nhân viên Active đầu tiên" của site, để test không
   chạm người thật trên site;
-- `TestWorkCreditIsPaidCong.test_it_matches_the_sheet_total_for_the_same_day` cần
-  `monthly_attendance_report.get_sheet_rows`, chuyển ở Task 9.
+- `TestWorkCreditIsPaidCong.test_it_matches_the_sheet_total_for_the_same_day` (cần
+  `monthly_attendance_report.get_sheet_rows`) chuyển ở Task 9; bảng công hỏi lịch tuần của mọi nhân viên
+  trong kỳ nên test dựng lịch mặc định T2-T6 trong savepoint (`miyano2` chưa khai lịch đó, N5).
 """
 
 import frappe
@@ -17,6 +18,7 @@ from frappe.utils import getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
 from miyano_hrm.tests.vn_test_utils import ensure_short_hours_code, test_employee
+from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 
 class TestAttendanceCodeBridge(PerTestRollback, FrappeTestCase):
@@ -361,3 +363,22 @@ class TestWorkCreditIsPaidCong(PerTestRollback, FrappeTestCase):
 		self.assertEqual(self.credit("1/2P"), 1.0, "nửa làm + nửa phép có lương = trả đủ ngày")
 		self.assertEqual(self.credit("1/2K"), 0.5, "nửa làm + nửa không lương")
 		self.assertEqual(self.credit("1/2X"), 0.5, "nửa làm + nửa thiếu giờ không phép")
+
+	def test_it_matches_the_sheet_total_for_the_same_day(self):
+		"""Số trên form và cột Tổng công của bảng công phải là một — hai nguồn lệch nhau là bẫy."""
+		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
+			get_sheet_rows,
+		)
+
+		set_company_weekdays(MON_TO_FRI)  # 2099-04-06 là thứ Hai
+		frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": "2099-04-06",
+				"custom_attendance_code": "P",
+			}
+		).insert().submit()
+
+		row = next(r for r in get_sheet_rows({"month": 4, "year": 2099}) if r["employee"] == self.emp)
+		self.assertEqual(row["totals"].get("Tổng công", 0), self.credit("P"))

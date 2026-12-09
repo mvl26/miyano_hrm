@@ -68,6 +68,15 @@ bench --site <site> execute miyano_hrm.miyano_timekeeping.rebuild_attendance_fro
 `employee_checkin.py`) nên tự gọi `miyano_hrm.core_patches.apply()` trước. `reset_wrongly_skipped` có
 `'apply': True` và `rebuild` có `'apply': True` ghi dữ liệu chấm công: trên site thật phải hỏi trước.
 
+Cờ ăn trưa trên ngày công (Task 9 chuyển sớm `lunch.py`). Ở fork, đường dẫn là `hrms.vn_payroll.lunch...`:
+
+```bash
+# Đặt cờ `custom_lunch` cho mọi ngày công đã submit từ lượt chấm: mặc định chỉ đếm, ghi thật thêm 'dry_run': 0
+bench --site <site> execute miyano_hrm.miyano_payroll.lunch.backfill_lunch_flags
+```
+
+Hàm không gọi hàm `hrms` nào đã vá. `'dry_run': 0` ghi dữ liệu ngày công: trên site thật phải hỏi trước.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

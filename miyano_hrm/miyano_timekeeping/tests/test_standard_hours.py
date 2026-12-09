@@ -10,9 +10,10 @@ ty bị báo "thiếu giờ".
 
 Chuyển từ `hrms/hr/tests/test_standard_hours.py` của fork `0c2e5de`. Task 6 chuyển phần chạy được với
 `work_schedule` đứng một mình; Task 7 chuyển giờ ca (`shift_hours_per_day` có ca, cần `vn_day_classifier`)
-và `standard_hours_between` (trừ ngày nghỉ ghi bằng mã công). Hai nơi tiêu thụ
-(`TestStandardHoursConsumers`: `working_hours.get_standard_hours_map`, report `monthly_attendance_sheet`)
-chuyển ở Task 14 và Task 9.
+và `standard_hours_between` (trừ ngày nghỉ ghi bằng mã công). Task 9 chuyển hai nơi tiêu thụ
+(`TestStandardHoursConsumers`): `working_hours.get_standard_hours_map` (module `working_hours` chuyển sớm ở
+Task 9) và cột định mức của report chuẩn `Monthly Attendance Sheet` (`set_standard_and_variance`, ở fork nằm
+trong report chuẩn, nay ở `miyano_timekeeping/monthly_attendance_sheet_hours.py`).
 """
 
 from calendar import monthrange
@@ -178,3 +179,24 @@ class TestStandardHours(StandardHoursBase):
 		finally:
 			frappe.flags.generating_work_calendar = False
 		self.assertEqual(standard_hours_between(self.emp, *JUNE), before)
+
+
+class TestStandardHoursConsumers(StandardHoursBase):
+	"""Hai nơi tiêu thụ định mức phải dùng chung nguồn ở trên."""
+
+	def test_the_kpi_map_uses_the_work_schedule(self):
+		from miyano_hrm.miyano_timekeeping.working_hours import get_standard_hours_map
+
+		got = get_standard_hours_map(
+			{"month": 6, "year": 2027, "company": self.company}, employees=[self.emp]
+		)
+		self.assertEqual(got, {self.emp: (weekdays_in(2027, 6) - 1) * 8.0})
+
+	def test_the_report_row_uses_the_work_schedule(self):
+		from miyano_hrm.miyano_timekeeping.monthly_attendance_sheet_hours import set_standard_and_variance
+
+		row = {"total_working_hours": 100.0}
+		set_standard_and_variance(row, self.emp, *JUNE)
+		standard = (weekdays_in(2027, 6) - 1) * 8.0
+		self.assertEqual(row["standard_hours"], standard)
+		self.assertEqual(row["variance"], round(100.0 - standard, 2))
