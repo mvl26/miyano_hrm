@@ -66,14 +66,15 @@ module `miyano_erp/miyano_hr`.
 | Hạng mục | Số lượng |
 |---|---|
 | Gốc của fork | bản chụp `hrms` 15.51.0, commit gốc `3078af3` (không có lịch sử upstream). Khác tag `v15.51.0` ở 24 file: JSON doctype, workspace, `vi.csv` xuất từ site |
-| `develop@0c2e5de` so với `v15.51.0` | 274 file thêm, 541 file sửa, 31 file xoá, 2 file đổi tên |
-| File sửa mà chỉ bỏ dòng copyright | khoảng 317 file, **bỏ qua** |
-| File sửa thật | `.py` core: 27 file, khoảng 1.800 dòng. Test upstream: 100 file. JSON: 24 file (11 DocType, 13 workspace). JS: 7 file. CSV bản dịch: 6 file. Ảnh PWA: khoảng 35 file |
+| `develop@0c2e5de` so với `v15.51.0` | 274 file thêm, 541 file sửa, 31 file xoá, 2 file đổi tên. Bỏ `.github/`, `node_modules/`, `frappe-ui/` thì còn 274 A, 537 M, 16 D, 2 R: 15 file xoá và 4 file sửa nằm trong `.github/` |
+| File sửa mà chỉ khác dòng copyright, license hoặc dòng trắng | 403 file, **bỏ qua**. Tính cả dòng `# See license.txt`, `# For license information…`, `MIT License…` |
+| File sửa thật | 134 file. `.py` core: 24 file, 1.766 dòng. Test upstream: 20 file. JSON: 26 file (12 DocType, 10 workspace, mẫu in `Salary Slip Standard`, module onboarding Payroll, 2 `package.json`). JS và Vue: 15 file (5 JS desk của `hrms`, 9 của `frontend/` và `roster/`, `commitlint.config.js`). CSV bản dịch: 6 file. Ảnh PWA: 36 file. Khác: 7 file (`README.md`, `pyproject.toml`, `.pre-commit-config.yaml`, 2 `yarn.lock`, `frontend/index.html`, `patches.txt`) |
+| Đo lại | Ngày 09/12/2026 ở Task 3, bằng `scripts/inventory_fork.py`. Bản đo trước ghi 317 file chỉ khác copyright và khoảng 200 file sửa thật (100 file test): bộ lọc cũ không coi `# See license.txt`, `MIT License…` là dòng copyright. Danh sách từng file ở `docs/inventory-tach-hrms.md` |
 | Production (cloud) | `develop@2d5fbaa` (04/11/2026). `0c2e5de` đi trước 31 commit: không có patch mới, nhưng thêm Custom Field `Attendance Request-custom_had_lunch` và sửa JSON của Monthly Attendance Sheet và Print Format `Phiếu lương MVL`. Tách từ `0c2e5de` theo chốt của người dùng |
 
-**File core sửa nặng nhất:** `attendance.py` 456 dòng, `hooks.py` 307 dòng, `salary_slip.py` 234 dòng,
-`employee_checkin.py` 115 dòng, report `monthly_attendance_sheet.py` 105 dòng, `attendance_request.py` 92 dòng,
-`shift_type.py` 85 dòng, `leave_application.py` 72 dòng.
+**File core sửa nặng nhất** (không tính dòng trắng, dòng copyright): `attendance.py` 456 dòng, `hooks.py` 303 dòng,
+`salary_slip.py` 230 dòng, `employee_checkin.py` 115 dòng, report `monthly_attendance_sheet.py` 105 dòng,
+`attendance_request.py` 90 dòng, `shift_type.py` 85 dòng, `leave_application.py` 72 dòng.
 
 **Upstream sửa trùng file của Miyano.** Từ 15.51.0 lên 15.64.12, upstream sửa đúng các file Miyano đã sửa,
 nên mọi chỗ sửa core phải đọc lại trên code 15.64:
@@ -89,6 +90,10 @@ nên mọi chỗ sửa core phải đọc lại trên code 15.64:
 | `attendance.py` | 78 |
 | `api/__init__.py` | 62 |
 | `hr/utils.py` | 61 |
+
+Đo lại ngày 09/12/2026 ở Task 3: khớp. Bảng đủ mọi file ở mục 3 của `docs/inventory-tach-hrms.md`; trong đó có
+thêm `monthly_attendance_sheet.js` (85 dòng) và 6 file `hrms/translations/*.csv` mà 15.64 **đã bỏ**: bản dịch
+chuyển sang `hrms/locale/*.po`, nên `vi.csv` của fork phải so với `hrms/locale/vi.po` (Task 17).
 
 **Trường thêm thẳng vào JSON DocType chuẩn**, không phải Custom Field. Khi `hrms` về bản gốc, meta của các
 trường này mất nhưng cột vẫn còn trong DB:
@@ -133,7 +138,7 @@ trường (5 trên Salary Slip, 7 trên Salary Structure Assignment) ở `after_
 - Package `vn_payroll/`, `seed_data/`, `fixtures/`, khoảng 20 file `.py` lẻ trong `hrms/` và `hrms/hr/`.
 - 14 patch v15_0. Các patch này **đã chạy** trên production (có trong Patch Log).
 
-**Spec từng tính năng:** 23 file trong `docs/spec/` của fork. Đây là nguồn chính để hiểu hành vi.
+**Spec từng tính năng:** 26 file trong `docs/spec/` của fork (đo lại ở Task 3). Đây là nguồn chính để hiểu hành vi.
 
 ### 3.2 Phần `hrms` đang nằm trong `miyano_erp`
 
@@ -152,7 +157,9 @@ trên production**.
 - Patch:
   - `chuyen_doctype_tuy_bien`: đổi Employment Contract sang `custom = 0`, module `Miyano HR`;
   - `tat_script_cu`: **tắt, không xoá** 5 Server Script và 2 Client Script của cloud đã được viết lại thành
-    code, để không chạy hai lần.
+    code, để không chạy hai lần;
+  - `gieo_lan_dau`: gọi `setup.dam_bao_cau_truc` và `setup.gieo_du_lieu` ở lần migrate đầu (thêm ngày 09/12/2026
+    ở Task 3, bản trước bỏ sót).
 
   5 Server Script là 3 script HĐLĐ, script người duyệt mặc định và API lịch tháng. 2 Client Script là
   "Action travel request" và "Expense Claim List - Do rong cot". Kiểm kê 04/12 có đủ 7 script này, cùng tên,
@@ -333,8 +340,12 @@ không nạp được và `remove_orphan_doctypes` xoá bản ghi DocType Expens
   - Phần cấu hình trong `tuy_bien.json` và role đã có trong bản xuất 04/12 của `miyano_hrm`, nên chỉ cần kiểm
     đủ rồi bỏ khỏi `miyano_erp`. Gồm Custom Field, Property Setter, mẫu in, List View Settings, Custom HTML
     Block.
-  - Patch `chuyen_doctype_tuy_bien` và `tat_script_cu` cũng bỏ khỏi `miyano_erp`. `miyano_erp` chưa cài trên
-    production nên không có Patch Log nào bị ảnh hưởng.
+    - **Ngoại lệ, đo ở Task 3:** 21 trong 28 Property Setter của `tuy_bien.json` (16 `in_list_view`, 2 của HR
+      Settings, 3 mẫu in mặc định) là loại "code / hệ thống" trên cloud. Kế hoạch 04/12 loại loại này khỏi
+      `custom/*.json`, nên chúng **không** có trong bản xuất. Production vẫn giữ trong DB; site mới thì không ai
+      tạo. Task 16 phải quyết chủ hoặc ghi là bỏ (inventory mục 5.9).
+  - Patch `chuyen_doctype_tuy_bien`, `tat_script_cu` và `gieo_lan_dau` cũng bỏ khỏi `miyano_erp`. `miyano_erp`
+    chưa cài trên production nên không có Patch Log nào bị ảnh hưởng.
 - **Không để một DocType có file JSON ở hai app.** Bản Employment Contract trong `miyano_erp` phải gỡ **cùng
   lúc** luồng 04/12 đưa nó vào `miyano_hrm`, không chờ Task 16. Nếu không, mỗi lần migrate trên bench2 nó đổi
   module qua lại.
@@ -617,17 +628,24 @@ trong Patch Log của production, nên Holiday List trên cloud không còn th�
 (`custom_working_days`) và Work Calendar Settings.
 
 **Giữ nguyên thiết kế này.** Đây là hành vi production hiện tại. Hệ quả: mọi chỗ code `hrms` 15.64.12 đọc
-Holiday List phải được xét. Đo ngày 09/12 có 52 hàm đọc Holiday List:
+Holiday List phải được xét. Đo lại ngày 09/12/2026 ở Task 3 có **48** hàm đọc Holiday List. Danh sách và cách
+đếm ở mục 4 của `docs/inventory-tach-hrms.md`: hàm tự đọc bảng `Holiday`/`Holiday List`, gọi `is_holiday` hoặc
+`get_holiday_list_for_employee` của `erpnext`, hoặc gọi một hàm đã tính mà tên có chữ `holiday`. Bản đo trước
+ghi 52 = 19 + 32 + 1 nhưng không ghi cách đếm; phần khác nhau nằm ở nhóm "chưa vá".
 
-- **19 hàm fork đã vá:** phải vá lại trong `miyano_hrm` (Task 6, Task 11).
-- **32 hàm fork chưa từng vá**, ví dụ:
+- **19 hàm fork đã vá:** phải vá lại trong `miyano_hrm`, theo task của file trong danh sách Nguồn của plan: Task 6
+  (hàm cấp module của lịch, đơn nghỉ, `upload_attendance`, báo cáo `employees_working_on_a_holiday`), Task 8
+  (`ShiftType`), Task 11 (`AttendanceRequest`, `LeaveApplication`), Task 13 (`SalarySlip`), Task 15
+  (`EmployeeBoardingController.update_if_holiday`).
+- **28 hàm fork chưa từng vá**, ví dụ:
   - `get_holidays` của roster;
   - `PayrollEntry.get_employees_with_unmarked_attendance`;
   - `validate_holidays` của Compensatory Leave Request;
   - `get_holidays_for_employee` trong `hr/utils`.
 
   Production đang chạy như vậy, nên **giữ nguyên hành vi**: không vá, liệt kê trong inventory là "ngoài phạm
-  vi".
+  vi". 7 hàm trong số này lấy dữ liệu ngày nghỉ qua một hàm đã vá (ví dụ `get_number_of_leave_days` qua
+  `get_holidays`), nên đi theo bản vá của hàm kia mà không cần vá riêng.
 - **1 hàm mới của 15.64:** `AttendanceRequest.get_shifts_by_date` gọi `is_holiday` của `erpnext`. Fork chưa
   từng thấy hàm này. Không xử lý thì Yêu cầu chấm công bắc qua cuối tuần sẽ tạo công cho thứ Bảy, Chủ nhật.
   Phải xử lý ở Task 11.
@@ -715,6 +733,17 @@ Kiểm trên bản sao, ở Task 4: có bao nhiêu Business Trip, và chúng có
 Kết quả dùng làm đối chiếu cho ca "như production" của E2E, không còn là điều kiện để chốt Q4.
 
 ## 8. Lịch sử sửa
+
+**09/12/2026, Task 3 (kiểm kê fork, `docs/inventory-tach-hrms.md`):**
+
+- Mục 3.1: đo lại số file. Chỉ khác copyright là 403 file chứ không phải khoảng 317; sửa thật là 134 file (20
+  file test upstream chứ không phải 100; 10 workspace chứ không phải 13; 12 JSON DocType). Bỏ `.github/` thì còn
+  16 file xoá. Bảng "upstream sửa trùng" khớp; ghi thêm việc 15.64 bỏ `translations/*.csv`. `docs/spec/` có 26
+  file chứ không phải 23.
+- Mục 3.2, 5.1: thêm patch `gieo_lan_dau` của `miyano_erp`; ghi 21 Property Setter của `tuy_bien.json` không có
+  trong bản xuất 04/12.
+- Mục 5.8: 48 = 19 + 28 + 1 hàm đọc Holiday List thay cho 52 = 19 + 32 + 1, ghi cách đếm; hàm đã vá thuộc Task 6,
+  8, 11, 13, 15 chứ không chỉ Task 6, 11.
 
 **09/12/2026, người dùng đổi cách kiểm:** không tạo `hrm-test.localhost`, `hrm-clean.localhost`. `miyano2` dùng
 cho mọi việc, kể cả `run-tests`. Cài sạch trên site trắng chuyển cho CI. Sửa mục 5.6, ghi hai giới hạn của `miyano2`.

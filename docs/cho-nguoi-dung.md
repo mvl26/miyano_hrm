@@ -6,7 +6,16 @@ theo đề xuất**.
 
 ## Cần quyết
 
-_(chưa có)_
+### Q-T3-1. Task 3 → Task 16: chủ của 21 Property Setter trong `tuy_bien.json` của `miyano_erp`
+
+- `miyano_erp/miyano_hr/du_lieu/tuy_bien.json` có 28 Property Setter trên DocType nhân sự. Theo kiểm kê cloud, 21 cái
+  là loại "do hệ thống/code tạo", nên công cụ xuất 04/12 bỏ qua chúng. Khi Task 16 gỡ `tuy_bien.json` khỏi
+  `miyano_erp`, site mới không còn ai tạo 21 Property Setter này. Production vẫn giữ chúng trong DB.
+- **Câu hỏi:** ai là chủ của 21 Property Setter này trên site mới?
+- **Đề xuất:** luồng 04/12 đưa chúng vào `custom/*.json` của `miyano_hrm`. Danh sách tên nằm ở mục "Từ
+  `miyano_erp`" của `docs/inventory-tach-hrms.md`.
+- **Trạng thái:** tạm bỏ qua. Việc gỡ cấu hình khỏi `miyano_erp` vốn đang chờ bản xuất 04/12. Task 16 chỉ làm phần
+  code.
 
 ## Cần làm, ngoài repo này
 
