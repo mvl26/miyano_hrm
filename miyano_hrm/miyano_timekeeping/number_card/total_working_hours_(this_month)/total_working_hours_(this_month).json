@@ -12,7 +12,7 @@
  "is_standard": 1,
  "label": "Total Working Hours (This Month)",
  "method": "miyano_hrm.miyano_timekeeping.working_hours.get_total_working_hours_card",
- "modified": "2026-06-30 00:00:00.000000",
+ "modified": "2026-12-10 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Miyano Timekeeping",
  "name": "Total Working Hours (This Month)",

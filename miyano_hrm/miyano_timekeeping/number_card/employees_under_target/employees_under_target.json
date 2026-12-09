@@ -12,7 +12,7 @@
  "is_standard": 1,
  "label": "Employees Under Target",
  "method": "miyano_hrm.miyano_timekeeping.working_hours.get_under_target_count_card",
- "modified": "2026-06-30 00:00:00.000000",
+ "modified": "2026-12-10 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Miyano Timekeeping",
  "name": "Employees Under Target",

@@ -12,7 +12,7 @@
  "is_standard": 1,
  "label": "Average Working Hours per Employee",
  "method": "miyano_hrm.miyano_timekeeping.working_hours.get_avg_working_hours_card",
- "modified": "2026-06-30 00:00:00.000000",
+ "modified": "2026-12-10 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Miyano Timekeeping",
  "name": "Average Working Hours per Employee",

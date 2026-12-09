@@ -1,9 +1,16 @@
 # Copyright (c) 2026, Miyano Việt Nam.
 """Kiểm chuỗi `hrms.` còn sót trong cấu hình lưu ở DB sau khi tách fork (spec mục 3.3, 5.5).
 
-Chỉ ĐỌC. Kiểm kê cloud 04/12 không thấy chuỗi nào cần đổi, nên không có patch đổi chuỗi; hàm này chạy ở runbook
-(sau `migrate`, và trước khi bật production) để chắc chắn. Dùng được bằng `exec()` trên bench không có `miyano_hrm`,
-như `hr_snapshot`:
+Chỉ ĐỌC. Không có patch đổi chuỗi; hàm này chạy ở runbook (spec mục 5.5, 5.7) hai lần:
+
+- **Trước `migrate`** (giai đoạn 2, code còn là fork): kỳ vọng ra ĐÚNG 3 Number Card chuẩn của báo cáo giờ làm,
+  trường `method`, tiền tố `hrms.hr.working_hours`: "Total Working Hours (This Month)", "Employees Under Target",
+  "Average Working Hours per Employee". Chính `migrate` sửa ba bản ghi này: patch `move_miyano_modules` đổi module,
+  rồi `sync_all` / `sync_dashboards` nạp lại JSON của `miyano_hrm` vì `modified` của JSON mới hơn DB. Thấy thêm chỗ
+  nào khác thì dừng, viết patch cho đúng chỗ đó.
+- **Sau `migrate`**: phải ra rỗng.
+
+Dùng được bằng `exec()` trên bench không có `miyano_hrm`, như `hr_snapshot`:
 
 	bench --site <site> console
 	>>> exec(open("<app>/miyano_hrm/tools/find_hrms_paths.py").read())
