@@ -33,6 +33,20 @@ Bản vá hàm lõi (`miyano_hrm/core_patches.py`) chỉ tự áp trong request,
 
 Mọi chỗ sửa hàm của `hrms` ngoài cơ chế này được ghi ở `CORE_DEVIATIONS.md` (đích là rỗng).
 
+Sinh Holiday List (chỉ ngày lễ) của một năm, theo chính sách ở **Work Calendar Settings**. Ở fork, đường dẫn là
+`hrms.hr.doctype.work_calendar_settings...` và `hrms.setup_vn_holiday...`:
+
+```bash
+bench --site <site> execute \
+  miyano_hrm.miyano_timekeeping.doctype.work_calendar_settings.work_calendar_settings.generate_holiday_list \
+  --kwargs "{'year': 2027}"
+bench --site <site> execute miyano_hrm.miyano_timekeeping.setup_vn_holiday.create_vn_holiday_list \
+  --kwargs "{'year': 2027, 'company': '<Công ty>'}"
+```
+
+Hai lệnh trên tạo dữ liệu công ty: trên site thật phải hỏi trước. Nút "Sinh / Cập nhật Holiday List" trên form Work
+Calendar Settings gọi đúng hàm thứ nhất.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

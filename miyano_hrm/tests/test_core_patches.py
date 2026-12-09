@@ -25,6 +25,11 @@ def sample_function():
 	return "gốc"
 
 
+@frappe.whitelist()
+def sample_whitelisted():
+	return "gốc"
+
+
 class TestCorePatches(FrappeTestCase):
 	def setUp(self):
 		core_patches.apply()
@@ -80,6 +85,29 @@ class TestCorePatches(FrappeTestCase):
 			self.assertIs(module.sample_function._miyano_original, original)
 		finally:
 			module.sample_function = original
+			core_patches.APPLIED.pop(patch.key, None)
+
+	def test_whitelisted_function_is_patched_and_stays_whitelisted(self):
+		"""`frappe.whitelist` bọc hàm (`functools.wraps`); bản vá vẫn phải trỏ về tệp gốc và còn whitelist."""
+		import inspect
+
+		original = sample_whitelisted
+		patch = core_patches.CorePatch(
+			key="_test_whitelisted_original",
+			module=__name__,
+			attr="sample_whitelisted",
+			sha256=core_patches.source_hash(original),
+			edits=(('"gốc"', '"đã vá"'),),
+			reason="test",
+		)
+		module = sys.modules[__name__]
+		try:
+			core_patches._apply(patch)
+			self.assertEqual(module.sample_whitelisted(), "đã vá")
+			frappe.is_whitelisted(module.sample_whitelisted)
+			self.assertEqual(inspect.unwrap(module.sample_whitelisted).__code__.co_filename, __file__)
+		finally:
+			module.sample_whitelisted = original
 			core_patches.APPLIED.pop(patch.key, None)
 
 	def test_missing_anchor_is_an_error(self):

@@ -4,7 +4,8 @@
 Phần còn lại của test fork đi cùng task sở hữu DocType của nó:
 - Workflow Công tác và role `COO` (Q4: không tạo Workflow): Task 12.
 - Gieo Loại nghỉ + Mã công (`TestSeedNeverOverwritesHrChoices`) và cảnh báo loại nghỉ chưa gắn mã: Task 7.
-- Cảnh báo ca chưa khai lịch tuần: Task 6.
+
+Cảnh báo ca chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở Task 6, cùng `work_schedule`.
 """
 
 import json
@@ -20,8 +21,10 @@ from miyano_hrm.miyano_hrm.setup_vn_defaults import (
 	check_fixture_master_data,
 	ensure_defaults,
 	fixture_names,
+	warn_shifts_without_working_days,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
+from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, ensure_shift, set_company_weekdays
 
 ENSURE_DEFAULTS = "miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"
 
@@ -113,3 +116,42 @@ class TestSeedDataIsNotFixture(FrappeTestCase):
 		self.assertEqual(len(codes), 17)
 		# mã công trỏ tới loại nghỉ: mọi loại nghỉ được trỏ phải có trong bộ gieo
 		self.assertLessEqual({c["leave_type"] for c in codes if c.get("leave_type")}, leave_types)
+
+
+class TestShiftsWithoutWorkingDays(PerTestRollback, FrappeTestCase):
+	"""Ca bật chấm công tự động mà chưa khai lịch tuần, trong khi công ty cũng chưa có lịch mặc định.
+
+	Chuyển từ `hrms/setup_vn_defaults.py::warn_shifts_without_working_days` của fork (Task 6). Chỉ CẢNH
+	BÁO, không tự vá: lịch tuần là mẫu số của phiếu lương, đoán hộ một giá trị là thay đổi im lặng."""
+
+	def setUp(self):
+		set_company_weekdays([])
+		self.shift = ensure_shift("_Test VN Ca chua khai lich tuan", [])
+		frappe.db.set_value("Shift Type", self.shift, "enable_auto_attendance", 1)
+
+	def test_reports_an_auto_attendance_shift_without_a_schedule(self):
+		self.assertIn(self.shift, warn_shifts_without_working_days())
+		self.assertIn(self.shift, ensure_defaults()["shifts_without_working_days"])
+
+	def test_company_default_schedule_covers_every_shift(self):
+		set_company_weekdays(MON_TO_FRI)
+		self.assertEqual(warn_shifts_without_working_days(), [])
+
+	def test_shift_without_auto_attendance_is_not_reported(self):
+		frappe.db.set_value("Shift Type", self.shift, "enable_auto_attendance", 0)
+		self.assertNotIn(self.shift, warn_shifts_without_working_days())
+
+	def test_warning_does_not_fill_in_a_schedule(self):
+		warn_shifts_without_working_days()
+		ensure_defaults()
+		self.assertFalse(
+			frappe.db.exists(
+				"Assignment Rule Day", {"parent": self.shift, "parentfield": "custom_working_days"}
+			)
+		)
+		self.assertFalse(
+			frappe.db.exists(
+				"Assignment Rule Day",
+				{"parent": "Work Calendar Settings", "parentfield": "default_working_days"},
+			)
+		)

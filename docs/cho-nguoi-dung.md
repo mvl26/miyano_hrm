@@ -78,3 +78,30 @@ theo đề xuất**.
 - **Đề xuất:** người phụ trách `tuy_bien.json` / luồng 04/12 bỏ Property Setter này, hoặc đặt về 0, khi cần sửa
   Employee Checkin bằng Customize Form.
 - **Trạng thái:** không sửa dữ liệu site.
+
+### N4. Ghi nhận: Task 6 để lại bản ghi `_Test ...` của runner trên `miyano2`
+
+- Lần chạy `run-tests --app miyano_hrm` đầu tiên có test đặt trong thư mục DocType
+  (`work_calendar_settings/test_work_calendar_settings.py`) đã commit bộ bản ghi test chuẩn của runner lên `miyano2`:
+  `make_test_records` chạy cho DocType đó và mọi DocType nó link tới (trường Link `company` kéo theo bộ của `erpnext`).
+- Số đếm (theo `creation` sau 18:30 ngày 09/12): 9 Company (`_Test Company` … `_Test Company 7`,
+  `_Test Company with perpetual inventory`), 751 Account, 108 Department, 45 Warehouse, 18 Cost Center,
+  `_Test Holiday List`, 3 Tax Category, 4 Role, 2 Email Account, 2 Email Domain, 1 Report, 1 Connected App,
+  1 Country, 1 Terms and Conditions. Các User `test*@example.com` và 2 Contact do runner tạo đã bị `after_migrate`
+  của `miyano_erp` xoá ở lần migrate sau. Danh sách DocType runner đã ghi nhận nằm ở `sites/miyano2/.test_log`.
+- Không bản ghi nào của `Miyano2` bị sửa.
+- Đây là giới hạn đã chấp nhận của `miyano2` (CLAUDE.md, "Hai giới hạn của miyano2"). Không cần làm gì, không khôi
+  phục bản sao lưu, app không có hook tắt việc này.
+
+### N5. Task 6: `miyano2` chưa khai lịch tuần, nên vài màn hình nhân sự báo lỗi cấu hình
+
+- Từ Task 6, đơn nghỉ, calendar Attendance/Đơn nghỉ, lịch PWA, hộp thoại *Mark Attendance*, template upload và report
+  `Employees working on a holiday` hỏi lịch tuần qua `work_schedule`, như fork. Nhân viên không có ca khai
+  `custom_working_days`, và Work Calendar Settings chưa có `default_working_days`, thì báo "Chưa khai ngày làm việc
+  trong tuần..." (`WorkScheduleNotConfigured`). Fork cố ý dừng ở đây thay vì coi mọi ngày là ngày làm việc.
+- Production đã khai: kiểm kê cloud ghi Work Calendar Settings là Single có dữ liệu; spec fork
+  `work-calendar-single-source.md` đo `Ca Hành Chính` và lịch mặc định công ty đều T2–T6. `miyano2` thì chưa: Work
+  Calendar Settings trống, hai Shift Type chưa khai `custom_working_days`, Holiday List vẫn còn dòng nghỉ tuần.
+- **Đề xuất:** nếu cần thao tác các màn hình trên ở `miyano2`, HR khai Work Calendar Settings (công ty, ngày làm việc
+  mặc định T2–T6) trên `miyano2`. Không ảnh hưởng production.
+- **Trạng thái:** không sửa dữ liệu site; test tự dựng lịch trong savepoint.

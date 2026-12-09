@@ -200,6 +200,17 @@ before_tests = ["miyano_hrm.core_patches.apply"]
 # 	"frappe.desk.doctype.event.event.get_events": "miyano_hrm.event.get_events"
 # }
 #
+override_whitelisted_methods = {
+	# Lịch tuần tách khỏi Holiday List (Task 6, spec mục 5.8). Hai endpoint chỉ được gọi qua HTTP nên
+	# thay bằng hook; hàm đọc Holiday List còn được gọi trong Python thì vá ở `core_patches.py`.
+	"hrms.api.get_holidays_for_employee": (
+		"miyano_hrm.miyano_timekeeping.work_calendar_api.get_holidays_for_employee"
+	),
+	"hrms.hr.doctype.attendance.attendance.get_unmarked_days": (
+		"miyano_hrm.miyano_timekeeping.work_calendar_api.get_unmarked_days"
+	),
+}
+
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps

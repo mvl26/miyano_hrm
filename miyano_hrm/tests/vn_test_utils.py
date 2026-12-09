@@ -34,6 +34,17 @@ def working_days_details(employee, start, end):
 	)
 
 
+def call_endpoint(cmd: str, **kwargs):
+	"""Gọi một endpoint đúng đường `/api/method` (`frappe.handler.execute_cmd`).
+
+	Đi qua `override_whitelisted_methods` rồi kiểm whitelist, nên test thấy đúng hàm mà trình duyệt
+	nhận được. Gọi thẳng hàm của `hrms` thì bỏ qua override của `miyano_hrm` và đo nhầm hàm gốc.
+	"""
+	method = frappe.get_attr(frappe.override_whitelisted_method(cmd))
+	frappe.is_whitelisted(method)
+	return method(**kwargs)
+
+
 def default_company() -> str:
 	"""Công ty để dựng dữ liệu test — KHÔNG hardcode tên.
 

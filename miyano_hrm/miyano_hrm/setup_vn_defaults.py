@@ -11,8 +11,10 @@ gắn vào `after_install` và `after_migrate` trong `hooks.py`.
 
 Phần còn lại của `ensure_defaults` ở fork đi cùng task sở hữu DocType của nó:
 - role `COO`, Workflow State, Workflow Action Master cho Business Trip: Task 12;
-- gieo Loại nghỉ + Mã công từ `seed_data/` (mã công là mỏ neo) và cảnh báo loại nghỉ chưa gắn mã: Task 7;
-- cảnh báo ca bật chấm công tự động mà chưa khai lịch tuần: Task 6.
+- gieo Loại nghỉ + Mã công từ `seed_data/` (mã công là mỏ neo) và cảnh báo loại nghỉ chưa gắn mã: Task 7.
+
+Cảnh báo ca bật chấm công tự động mà chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở
+Task 6, cùng `miyano_hrm/miyano_timekeeping/work_schedule.py`.
 """
 
 import json
@@ -113,7 +115,29 @@ def ensure_defaults() -> dict:
 			f"miyano_hrm.setup_vn_defaults.ensure_defaults: thiếu cấu trúc do fixtures giữ "
 			f"(fixtures có thể chưa đồng bộ): {missing}"
 		)
-	return {"missing": missing}
+	shifts_without_schedule = warn_shifts_without_working_days()
+	return {"missing": missing, "shifts_without_working_days": shifts_without_schedule}
+
+
+def warn_shifts_without_working_days() -> list[str]:
+	"""Ca đang bật chấm công tự động mà chưa khai ngày làm việc trong tuần.
+
+	CẢNH BÁO, không tự vá: lịch tuần là MẪU SỐ của phiếu lương, đoán hộ một giá trị "hợp lý" là
+	đúng kiểu thay đổi im lặng mà repo này cấm. Có lịch mặc định của công ty thì chưa nguy hiểm —
+	ca sẽ rơi về đó — nên chỉ cảnh báo khi cả hai đều trống.
+	"""
+	from miyano_hrm.miyano_timekeeping.work_schedule import company_default_weekdays, shift_weekdays
+
+	if company_default_weekdays():
+		return []
+	shifts = frappe.get_all("Shift Type", filters={"enable_auto_attendance": 1}, pluck="name")
+	missing = [s for s in shifts if shift_weekdays(s) is None]
+	if missing:
+		frappe.logger("miyano_hrm").warning(
+			f"miyano_hrm.setup_vn_defaults.ensure_defaults: ca chưa khai ngày làm việc trong tuần và "
+			f"công ty cũng chưa có lịch mặc định (chấm công sẽ nổ lỗi cấu hình): {missing}"
+		)
+	return missing
 
 
 def check_fixture_master_data() -> dict:

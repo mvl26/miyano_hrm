@@ -136,13 +136,13 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `frontend/src/views/leave/Form.vue` | 38 | 18 |  |  |  |
 | M | `frontend/vite.config.js` | 7 | 18 |  |  |  |
 | M | `frontend/yarn.lock` | 20 | 18 |  |  |  |
-| M | `hrms/api/__init__.py` | 24 | 6 |  |  |  |
+| M | `hrms/api/__init__.py` | 24 | 6 | `miyano_hrm/core_patches.py`, `miyano_hrm/miyano_timekeeping/work_calendar_api.py` | `get_holidays_for_calendar`: CorePatch `api_get_holidays_for_calendar` (gọi trong Python từ `get_attendance_calendar_events`); `get_holidays_for_employee`: `override_whitelisted_methods` (chỉ PWA gọi qua HTTP), chép thân 15.64 kể cả kiểm quyền. `get_attendance_for_calendar`: fork không sửa. Bỏ import `get_holiday_list_for_employee` của fork: không chuyển (chỉ dọn code chết) | 09/12/2026 |
 | A | `hrms/attendance_payroll_consistency.py` | 68 | 13 |  |  |  |
 | M | `hrms/controllers/employee_boarding_controller.py` | 24 | 15 |  |  |  |
 | A | `hrms/db_utils.py` | 15 | 5 | `miyano_hrm/miyano_hrm/db_utils.py` | chép nguyên; import mới `miyano_hrm.miyano_hrm.db_utils`; test `miyano_hrm/miyano_hrm/tests/test_db_utils.py` | 09/12/2026 |
 | A | `hrms/fixtures/custom_field.json` | 1712 | 5 | `miyano_hrm/fixtures/custom_field.json` | fixtures, cùng tên bản ghi; 19/30 trường chuyển nguyên văn. Chờ Task 7: 8 trường Attendance, `Leave Type-custom_attendance_code`, `Leave Application-custom_attendance_code`; chờ Task 12: `Expense Claim-custom_business_trip` (mục 7.5) | 09/12/2026 (một phần) |
 | A | `hrms/fixtures/property_setter.json` | 17 | 5 | `miyano_hrm/fixtures/property_setter.json` | fixtures, chép nguyên văn; bộ lọc hooks đổi từ `doc_type`+`field_name` sang `name in` (mục 7.1) | 09/12/2026 |
-| M | `hrms/hooks.py` | 303 | 5-17 | `miyano_hrm/hooks.py` | mỗi task chuyển phần hook của mình. Task 5: `fixtures` (`_FORK_FIXTURES`), `after_install` + `after_migrate` → `ensure_defaults`, `override_doctype_dashboards` Travel Request | Task 5: 09/12/2026; còn Task 6-17 |
+| M | `hrms/hooks.py` | 303 | 5-17 | `miyano_hrm/hooks.py` | mỗi task chuyển phần hook của mình. Task 5: `fixtures` (`_FORK_FIXTURES`), `after_install` + `after_migrate` → `ensure_defaults`, `override_doctype_dashboards` Travel Request. Task 6: `override_whitelisted_methods` (`hrms.api.get_holidays_for_employee`, `attendance.get_unmarked_days`) | Task 5, 6: 09/12/2026; còn Task 7-17 |
 | A | `hrms/hr/attendance_category.py` | 30 | 7 |  |  |  |
 | A | `hrms/hr/attendance_code_sync.py` | 174 | 7 |  |  |  |
 | A | `hrms/hr/attendance_exempt.py` | 329 | 8 |  |  |  |
@@ -160,7 +160,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/dashboard_chart_source/working_hours_by_week/working_hours_by_week.json` | 13 | 14 |  |  |  |
 | A | `hrms/hr/dashboard_chart_source/working_hours_by_week/working_hours_by_week.py` | 24 | 14 |  |  |  |
 | M | `hrms/hr/doctype/attendance/attendance.json` | 11 | 5 | không chuyển | `status.search_index` bỏ: chỉ là chỉ mục DB, không đổi hành vi người dùng thấy; `half_day_status.depends_on` tương đương bản gốc (mục 7.3) | 09/12/2026 |
-| M | `hrms/hr/doctype/attendance/attendance.py` | 456 | 6,7 |  |  |  |
+| M | `hrms/hr/doctype/attendance/attendance.py` | 456 | 6,7 | Task 6: `miyano_hrm/core_patches.py`, `miyano_hrm/miyano_timekeeping/work_calendar_api.py`; Task 7: lớp `Attendance` | Task 6: `add_holidays` CorePatch `attendance_add_holidays`; `get_unmarked_days` `override_whitelisted_methods` (chỉ `attendance_list.js` gọi qua HTTP), chép thân 15.64 kể cả kiểm quyền. Task 7: phần trong lớp | Task 6: 09/12/2026; còn Task 7 |
 | A | `hrms/hr/doctype/attendance/test_attendance_code_bridge.py` | 312 | 7 |  |  |  |
 | A | `hrms/hr/doctype/attendance/test_code_resync_on_leave_record.py` | 320 | 7 |  |  |  |
 | A | `hrms/hr/doctype/attendance/test_lunch_flag.py` | 570 | 7 |  |  |  |
@@ -207,7 +207,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/doctype/expense_invoice/expense_invoice.py` | 3 | 12 |  |  |  |
 | M | `hrms/hr/doctype/full_and_final_statement/test_full_and_final_statement.py` | 8 | 15 |  |  |  |
 | M | `hrms/hr/doctype/leave_allocation/leave_allocation.json` | 18 | 5 | `miyano_hrm/fixtures/property_setter.json` | Property Setter `expired-hidden`, `expired-read_only`; không chuyển `total_leaves_allocated-read_only` (chủ khác trên cloud); quyền không chuyển, so sánh ở mục 7.4 | 09/12/2026 |
-| M | `hrms/hr/doctype/leave_application/leave_application.py` | 72 | 6,11 |  |  |  |
+| M | `hrms/hr/doctype/leave_application/leave_application.py` | 72 | 6,11 | Task 6: `miyano_hrm/core_patches.py`; Task 11: lớp `LeaveApplication` | Task 6: `get_holidays` CorePatch `leave_application_get_holidays` (còn được `get_number_of_leave_days`, `validate_applicable_after` gọi trong Python); `add_holidays` CorePatch `leave_application_add_holidays`. Task 11: phần trong lớp (`update_attendance`, `validate_attendance`) | Task 6: 09/12/2026; còn Task 11 |
 | A | `hrms/hr/doctype/leave_application/leave_attendance_code.py` | 132 | 11 |  |  |  |
 | A | `hrms/hr/doctype/leave_application/test_half_day_leave_payroll.py` | 78 | 11 |  |  |  |
 | M | `hrms/hr/doctype/leave_application/test_leave_application.py` | 137 | 11 |  |  |  |
@@ -236,15 +236,15 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/hr/doctype/shift_type/shift_type.py` | 85 | 8 |  |  |  |
 | M | `hrms/hr/doctype/shift_type/test_shift_type.py` | 316 | 8 |  |  |  |
 | M | `hrms/hr/doctype/travel_request/travel_request.json` | 25 | 5 | `miyano_hrm/fixtures/custom_field.json`, `miyano_hrm/miyano_business_trip/dashboards.py` | Custom Field `designation`; `links` thành hook `override_doctype_dashboards`; không chuyển `main-field_order` (chủ khác trên cloud) (mục 7.2, 7.3) | 09/12/2026 |
-| M | `hrms/hr/doctype/upload_attendance/upload_attendance.py` | 23 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_day/__init__.py` | 0 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_day/work_calendar_day.json` | 62 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_day/work_calendar_day.py` | 16 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_settings/__init__.py` | 0 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_settings/test_work_calendar_settings.py` | 165 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.js` | 70 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.json` | 113 | 6 |  |  |  |
-| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.py` | 137 | 6 |  |  |  |
+| M | `hrms/hr/doctype/upload_attendance/upload_attendance.py` | 23 | 6 | `miyano_hrm/core_patches.py` | CorePatch `upload_attendance_get_data` (khoá ngày nghỉ theo nhân viên, bỏ `get_holiday_list_for_employee`), `upload_attendance_get_holidays_for_employees` (`non_working_days_between`) | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_day/__init__.py` | 0 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_day/__init__.py` | chép nguyên | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_day/work_calendar_day.json` | 62 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_day/work_calendar_day.json` | chép, `module` HR → Miyano Timekeeping; DB của production đổi module ở Task 19 | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_day/work_calendar_day.py` | 16 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_day/work_calendar_day.py` | chép nguyên | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_settings/__init__.py` | 0 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/__init__.py` | chép nguyên | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_settings/test_work_calendar_settings.py` | 165 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/test_work_calendar_settings.py` | chép, đổi import; 11/12 test. Test chốt kỳ đã khoá cần DocType `Monthly Attendance Sheet`: chờ Task 10 | 09/12/2026 (một phần); còn Task 10 |
+| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.js` | 70 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js` | chép; đường dẫn `generate_holiday_list` đổi sang `miyano_hrm.miyano_timekeeping...` | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.json` | 113 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.json` | chép, `module` HR → Miyano Timekeeping; DB của production đổi module ở Task 19 | 09/12/2026 |
+| A | `hrms/hr/doctype/work_calendar_settings/work_calendar_settings.py` | 137 | 6 | `miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.py` | chép, đổi import. `validate_period_not_locked` đọc DocType `Monthly Attendance Sheet` của Task 10 (chưa có bảng thì không chặn) | 09/12/2026 |
 | A | `hrms/hr/employee_picker.js` | 114 | 9 |  |  |  |
 | A | `hrms/hr/hr_dashboard/working_hours/working_hours.json` | 35 | 14 |  |  |  |
 | A | `hrms/hr/leave_type_code.py` | 91 | 7 |  |  |  |
@@ -268,8 +268,8 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/report/employee_working_hours/employee_working_hours.json` | 32 | 14 |  |  |  |
 | A | `hrms/hr/report/employee_working_hours/employee_working_hours.py` | 361 | 14 |  |  |  |
 | A | `hrms/hr/report/employee_working_hours/test_employee_working_hours.py` | 332 | 14 |  |  |  |
-| M | `hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py` | 54 | 6 |  |  |  |
-| M | `hrms/hr/report/employees_working_on_a_holiday/test_employees_working_on_a_holiday.py` | 104 | 6 |  |  |  |
+| M | `hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py` | 54 | 6 | `miyano_hrm/core_patches.py` | CorePatch `employees_working_on_a_holiday_get_columns` (nhãn cột "Loại ngày"), `employees_working_on_a_holiday_get_data` (nghỉ tuần theo ca + lễ, bộ lọc `holiday_list` hết tác dụng như fork). `.js` chỉ khác copyright | 09/12/2026 |
+| M | `hrms/hr/report/employees_working_on_a_holiday/test_employees_working_on_a_holiday.py` | 104 | 6 | `miyano_hrm/miyano_timekeeping/tests/test_holiday_list_readers.py` (`TestEmployeesWorkingOnAHoliday`) | viết lại thành test mới: lịch tuần theo ca của từng người, Holiday List chỉ ngày lễ, cột cuối gọi tên loại ngày. Bỏ `frappe.db.delete("Attendance")` của fork (lọc theo nhân viên test) | 09/12/2026 |
 | M | `hrms/hr/report/leave_ledger/test_leave_ledger.py` | 17 | 11 |  |  |  |
 | A | `hrms/hr/report/monthly_attendance_report/__init__.py` | 0 | 9 |  |  |  |
 | A | `hrms/hr/report/monthly_attendance_report/monthly_attendance_report.js` | 422 | 9 |  |  |  |
@@ -288,11 +288,11 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/tests/test_custom_leave_type_end_to_end.py` | 126 | 7 |  |  |  |
 | A | `hrms/hr/tests/test_leave_type_code.py` | 148 | 7 |  |  |  |
 | A | `hrms/hr/tests/test_period_lock.py` | 299 | 8 |  |  |  |
-| A | `hrms/hr/tests/test_standard_hours.py` | 158 | 6 |  |  |  |
-| A | `hrms/hr/tests/test_work_schedule.py` | 288 | 6 |  |  |  |
+| A | `hrms/hr/tests/test_standard_hours.py` | 158 | 6 | `miyano_hrm/miyano_timekeeping/tests/test_standard_hours.py` | 2 test chạy được với `work_schedule`. Chờ Task 7: giờ ca, `standard_hours_between` (cần `vn_day_classifier`, mã công); Task 9, 14: hai nơi tiêu thụ | 09/12/2026 (một phần); còn Task 7, 9, 14 |
+| A | `hrms/hr/tests/test_work_schedule.py` | 288 | 6 | `miyano_hrm/miyano_timekeeping/tests/test_work_schedule.py` | chép, đổi import | 09/12/2026 |
 | A | `hrms/hr/tests/test_working_hours.py` | 253 | 14 |  |  |  |
 | M | `hrms/hr/utils.py` | 11 | 8 |  |  |  |
-| A | `hrms/hr/work_schedule.py` | 406 | 6 |  |  |  |
+| A | `hrms/hr/work_schedule.py` | 406 | 6 | `miyano_hrm/miyano_timekeeping/work_schedule.py` | chép, đổi import. `shift_hours_per_day` (có ca) và `shift_window` (có `first_punch`) import `miyano_hrm.miyano_timekeeping.vn_day_classifier`, đặt ở Task 7 | 09/12/2026 |
 | A | `hrms/hr/working_hours.py` | 466 | 14 |  |  |  |
 | M | `hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json` | 226 | 17 |  |  |  |
 | M | `hrms/hr/workspace/expense_claims/expense_claims.json` | 79 | 17 |  |  |  |
@@ -314,13 +314,13 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | D | `hrms/patches/v15_0/create_marginal_relief_field_for_india_localisation.py` | 8 | 15 |  |  |  |
 | A | `hrms/patches/v15_0/merge_mvl_payroll_settings.py` | 61 | 13 |  |  |  |
 | A | `hrms/patches/v15_0/recompute_work_credit_as_paid_cong.py` | 44 | 7 |  |  |  |
-| A | `hrms/patches/v15_0/remove_weekly_off_from_holiday_list.py` | 81 | 6 |  |  |  |
+| A | `hrms/patches/v15_0/remove_weekly_off_from_holiday_list.py` | 81 | 6 | không chuyển | đã có trong Patch Log production (`#2026-09-14`). Site mới: generator không sinh dòng nghỉ tuần | 09/12/2026 |
 | A | `hrms/patches/v15_0/rename_bang_cham_cong_thang_report.py` | 8 | 9 |  |  |  |
 | A | `hrms/patches/v15_0/rename_bang_cong_thang_doctypes.py` | 21 | 10 |  |  |  |
 | A | `hrms/patches/v15_0/rename_bang_luong_mvl_report.py` | 12 | 13 |  |  |  |
 | A | `hrms/patches/v15_0/rename_cong_tac_doctypes.py` | 21 | 12 |  |  |  |
 | A | `hrms/patches/v15_0/rename_custom_cong.py` | 24 | 7 |  |  |  |
-| A | `hrms/patches/v15_0/rename_lunar_holiday_doctype.py` | 21 | 6 |  |  |  |
+| A | `hrms/patches/v15_0/rename_lunar_holiday_doctype.py` | 21 | 6 | không chuyển | đã có trong Patch Log production (`#2026-08-30`). Site mới tạo thẳng `Work Calendar Day` | 09/12/2026 |
 | A | `hrms/patches/v15_0/rename_sheet_detail_fields.py` | 33 | 10 |  |  |  |
 | A | `hrms/patches/v15_0/repair_half_day_leave_other_half_absent.py` | 94 | 11 |  |  |  |
 | A | `hrms/patches/v15_0/setup_cong_tac_workflow.py` | 68 | 12 |  |  |  |
@@ -400,7 +400,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/seed_data/leave_type.json` | 292 | 5 | `miyano_hrm/miyano_hrm/seed_data/leave_type.json` | chép nguyên văn, không vào `fixtures`; hàm gieo `seed_master_data` ở Task 7 (mã công là mỏ neo) | 09/12/2026 |
 | M | `hrms/setup.py` | 2 | 15 |  |  |  |
 | A | `hrms/setup_vn_defaults.py` | 153 | 5 | `miyano_hrm/miyano_hrm/setup_vn_defaults.py` | `ensure_defaults`, `check_fixture_master_data`, `fixture_names`, hằng `FIXTURE_CUSTOM_FIELDS`, `FIXTURE_PROPERTY_SETTERS`. Chờ Task 6: `warn_shifts_without_working_days`; Task 7: `seed_master_data`, `insert_seed`, `seed_records`, `leave_types_without_code`; Task 12: role `COO`, Workflow State, Workflow Action Master, không Workflow (Q4) | 09/12/2026 (một phần) |
-| A | `hrms/setup_vn_holiday.py` | 103 | 6 |  |  |  |
+| A | `hrms/setup_vn_holiday.py` | 103 | 6 | `miyano_hrm/miyano_timekeeping/setup_vn_holiday.py` | chép, đổi import; đường dẫn `bench execute` mới ghi ở README | 09/12/2026 |
 | A | `hrms/setup_vn_leave.py` | 174 | 11 |  |  |  |
 | A | `hrms/skip_attendance_diag.py` | 252 | 8 |  |  |  |
 | D | `hrms/subscription_utils.py` | 139 | 15 |  |  |  |
@@ -410,27 +410,27 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/tests/test_flex_shift_payroll_gate.py` | 158 | 8,13 |  |  |  |
 | A | `hrms/tests/test_half_day_leave_other_half.py` | 389 | 7,11 |  |  |  |
 | A | `hrms/tests/test_half_day_request_with_checkin.py` | 220 | 8 |  |  |  |
-| A | `hrms/tests/test_holiday_separation_e2e.py` | 171 | 6 |  |  |  |
-| A | `hrms/tests/test_holiday_separation_migration.py` | 134 | 6 |  |  |  |
+| A | `hrms/tests/test_holiday_separation_e2e.py` | 171 | 6 | `miyano_hrm/tests/test_holiday_separation_e2e.py` | cần `monthly_attendance_report.get_sheet_rows` (Task 9), `salary_slip_hook.set_working_days` (Task 13) | chờ Task 13 |
+| A | `hrms/tests/test_holiday_separation_migration.py` | 134 | 6 | không chuyển | test của patch `remove_weekly_off_from_holiday_list`, patch không chuyển | 09/12/2026 |
 | A | `hrms/tests/test_isolation.py` | 32 | 2 |  |  |  |
-| A | `hrms/tests/test_leave_on_public_holiday.py` | 114 | 6 |  |  |  |
-| A | `hrms/tests/test_manual_attendance_on_rest_day.py` | 115 | 6 |  |  |  |
+| A | `hrms/tests/test_leave_on_public_holiday.py` | 114 | 6 | `miyano_hrm/tests/test_leave_on_public_holiday.py` | cần `get_sheet_rows` (Task 9), `set_working_days` (Task 13), mã công (Task 7) | chờ Task 13 |
+| A | `hrms/tests/test_manual_attendance_on_rest_day.py` | 115 | 6 | `miyano_hrm/tests/test_manual_attendance_on_rest_day.py` | cần `get_sheet_rows` (Task 9), `set_working_days` (Task 13), mã công (Task 7) | chờ Task 13 |
 | A | `hrms/tests/test_merge_mvl_payroll_settings.py` | 106 | 13 |  |  |  |
 | A | `hrms/tests/test_payroll_gate.py` | 294 | 13 |  |  |  |
 | A | `hrms/tests/test_rebuild_attendance_from_checkin.py` | 85 | 8 |  |  |  |
 | A | `hrms/tests/test_setup_vn_defaults.py` | 109 | 5 | `miyano_hrm/tests/test_setup_vn_defaults.py` | chuyển 5 test, thêm 4 test (hook, không ghi quyền/Workflow, hằng = bộ lọc, file gieo). Chờ Task 12: 2 test Workflow/role viết lại theo Q4; Task 7: `test_reports_leave_types_without_any_attendance_code` và 5 test `TestSeedNeverOverwritesHrChoices` | 09/12/2026 (một phần) |
-| A | `hrms/tests/test_setup_vn_holiday.py` | 133 | 6 |  |  |  |
+| A | `hrms/tests/test_setup_vn_holiday.py` | 133 | 6 | `miyano_hrm/miyano_timekeeping/tests/test_setup_vn_holiday.py` | chép, đổi import | 09/12/2026 |
 | A | `hrms/tests/test_setup_vn_leave.py` | 448 | 11 |  |  |  |
 | A | `hrms/tests/test_skip_attendance_diag.py` | 133 | 8 |  |  |  |
 | A | `hrms/tests/test_timekeeping_api_permissions.py` | 76 | 9 |  |  |  |
 | A | `hrms/tests/test_timekeeping_e2e.py` | 261 | 9 |  |  |  |
-| M | `hrms/tests/test_utils.py` | 19 | 6 |  |  |  |
+| M | `hrms/tests/test_utils.py` | 19 | 6 | không chuyển | `set_work_calendar_defaults` dựng lịch mặc định cho site test của `hrms`; test của app tự dựng lịch bằng `work_calendar_fixture` trong savepoint | 09/12/2026 |
 | A | `hrms/tests/test_vn_translations.py` | 48 | 17 |  |  |  |
-| A | `hrms/tests/test_work_calendar_fixture.py` | 114 | 6 |  |  |  |
-| A | `hrms/tests/test_work_calendar_integration.py` | 129 | 6 |  |  |  |
+| A | `hrms/tests/test_work_calendar_fixture.py` | 114 | 6 | `miyano_hrm/tests/test_work_calendar_fixture.py` | chép, đổi import | 09/12/2026 |
+| A | `hrms/tests/test_work_calendar_integration.py` | 129 | 6 | `miyano_hrm/tests/test_work_calendar_integration.py` | chép, đổi import; hai endpoint override gọi qua `call_endpoint` (đúng đường `/api/method`) | 09/12/2026 |
 | A | `hrms/tests/test_workspace_links.py` | 62 | 17 |  |  |  |
 | A | `hrms/tests/vn_test_utils.py` | 110 | 2 |  |  |  |
-| A | `hrms/tests/work_calendar_fixture.py` | 165 | 6 |  |  |  |
+| A | `hrms/tests/work_calendar_fixture.py` | 165 | 6 | `miyano_hrm/tests/work_calendar_fixture.py` | harness, chép, đổi import | 09/12/2026 |
 | M | `hrms/translations/bs.csv` | 2 | 17 |  |  |  |
 | M | `hrms/translations/de.csv` | 2 | 17 |  |  |  |
 | M | `hrms/translations/fa.csv` | 1 | 17 |  |  |  |
@@ -438,7 +438,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/translations/tr.csv` | 1 | 17 |  |  |  |
 | M | `hrms/translations/vi.csv` | 1740 | 17 |  |  |  |
 | M | `hrms/uninstall.py` | 11 | 15 |  |  |  |
-| M | `hrms/utils/holiday_list.py` | 16 | 6 |  |  |  |
+| M | `hrms/utils/holiday_list.py` | 16 | 6 | không chuyển | fork chỉ gỡ `get_holiday_dates_between` khi hết người gọi. Ở 15.64 người gọi là `ShiftType.get_dates_for_attendance` (Task 8) và `SalarySlip.get_holidays_for_employee` (Task 13), thay ở task đó; bản thân hàm không đổi nghĩa | 09/12/2026 |
 | A | `hrms/vn_payroll/__init__.py` | 0 | 13 |  |  |  |
 | A | `hrms/vn_payroll/lunch.py` | 431 | 13 |  |  |  |
 | A | `hrms/vn_payroll/mvl.py` | 170 | 13 |  |  |  |
@@ -553,8 +553,8 @@ Hàm trong `hrms` `v15.64.12` đọc Holiday List: **48** = 19 fork đã vá + 2
 | file | hàm | đọc qua | fork | task | đích | cách | xong |
 |---|---|---|---|---|---|---|---|
 | `hrms/api/__init__.py` | `get_attendance_calendar_events` | `get_holidays_for_calendar` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `get_holidays_for_calendar` (đã vá) | không cần |
-| `hrms/api/__init__.py` | `get_holidays_for_calendar` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
-| `hrms/api/__init__.py` | `get_holidays_for_employee` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/api/__init__.py` | `get_holidays_for_calendar` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `api_get_holidays_for_calendar` → `non_working_days_between`; test `test_work_calendar_integration.TestCalendarEndpoints`, `test_holiday_list_readers.TestPwaAttendanceCalendar` | xong |
+| `hrms/api/__init__.py` | `get_holidays_for_employee` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/miyano_timekeeping/work_calendar_api.py` | `override_whitelisted_methods` (chỉ PWA gọi qua HTTP) → `holiday_list_for(employee, today)`, giữ kiểm quyền 15.64; test `TestUpcomingHolidays`, mã băm hàm gốc `OVERRIDDEN_UPSTREAM` | xong |
 | `hrms/api/roster.py` | `get_events` | `get_holidays` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/api/roster.py` | `get_holidays` | trực tiếp; `get_holiday_list_for_employee` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/controllers/employee_boarding_controller.py` | `EmployeeBoardingController.create_task_and_notify_user` | `get_holiday_list` | chưa vá | — | giữ hành vi production, ngoài phạm vi | fork chỉ sửa mô tả task (`activity_name`), không sửa phần ngày nghỉ | không cần |
@@ -564,9 +564,9 @@ Hàm trong `hrms` `v15.64.12` đọc Holiday List: **48** = 19 fork đã vá + 2
 | `hrms/controllers/employee_reminders.py` | `send_advance_holiday_reminders` | `get_holidays_for_employee` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/controllers/employee_reminders.py` | `send_reminders_in_advance_monthly` | `send_advance_holiday_reminders` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/controllers/employee_reminders.py` | `send_reminders_in_advance_weekly` | `send_advance_holiday_reminders` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
-| `hrms/hr/doctype/attendance/attendance.py` | `add_holidays` | `get_holidays_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/hr/doctype/attendance/attendance.py` | `add_holidays` | `get_holidays_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `attendance_add_holidays` → nghỉ tuần + lễ, tên "Ngày nghỉ"/"Holiday"; test `TestCalendarEndpoints.test_desk_*` | xong |
 | `hrms/hr/doctype/attendance/attendance.py` | `get_events` | `add_holidays` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `add_holidays` (đã vá) | không cần |
-| `hrms/hr/doctype/attendance/attendance.py` | `get_unmarked_days` | `get_holiday_dates_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/hr/doctype/attendance/attendance.py` | `get_unmarked_days` | `get_holiday_dates_for_employee` | fork đã vá | 6 | `miyano_hrm/miyano_timekeeping/work_calendar_api.py` | `override_whitelisted_methods` (chỉ `attendance_list.js` gọi qua HTTP) → `non_working_days_between`, giữ kiểm quyền 15.64; test `TestMarkAttendanceSuggestions`, `TestUnmarkedDaysEndpoint` | xong |
 | `hrms/hr/doctype/attendance_request/attendance_request.py` | `AttendanceRequest.get_attendance_warnings` | `is_holiday` | fork đã vá | 11 |  |  |  |
 | `hrms/hr/doctype/attendance_request/attendance_request.py` | `AttendanceRequest.get_shifts_by_date` | `is_holiday` | mới ở 15.64 | 11 |  |  |  |
 | `hrms/hr/doctype/attendance_request/attendance_request.py` | `AttendanceRequest.should_mark_attendance` | `is_holiday` | fork đã vá | 11 |  |  |  |
@@ -578,16 +578,16 @@ Hàm trong `hrms` `v15.64.12` đọc Holiday List: **48** = 19 fork đã vá + 2
 | `hrms/hr/doctype/leave_application/leave_application.py` | `LeaveApplication.create_separate_ledger_entries` | `get_holiday_list_for_employee` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/hr/doctype/leave_application/leave_application.py` | `LeaveApplication.update_attendance` | `get_holiday_dates_for_employee` | fork đã vá | 11 |  |  |  |
 | `hrms/hr/doctype/leave_application/leave_application.py` | `LeaveApplication.validate_applicable_after` | `get_holidays` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `get_holidays` (đã vá) | không cần |
-| `hrms/hr/doctype/leave_application/leave_application.py` | `add_holidays` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/hr/doctype/leave_application/leave_application.py` | `add_holidays` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `leave_application_add_holidays` → nghỉ tuần + lễ; test `TestLeaveDays.test_leave_calendar_shows_rest_days_and_names_holidays` | xong |
 | `hrms/hr/doctype/leave_application/leave_application.py` | `get_events` | `add_holidays` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `add_holidays` (đã vá) | không cần |
-| `hrms/hr/doctype/leave_application/leave_application.py` | `get_holidays` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/hr/doctype/leave_application/leave_application.py` | `get_holidays` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `leave_application_get_holidays` → `len(non_working_days_between)`, bỏ qua `holiday_list` như fork; test `TestLeaveDays.test_leave_spanning_weekend_excludes_rest_days` (T6→T2 = 2 ngày) | xong |
 | `hrms/hr/doctype/leave_application/leave_application.py` | `get_number_of_leave_days` | `get_holidays` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `get_holidays` (đã vá) | không cần |
 | `hrms/hr/doctype/shift_type/shift_type.py` | `ShiftType.get_dates_for_attendance` | `get_holiday_dates_between`; `get_holiday_list` | fork đã vá | 8 |  |  |  |
 | `hrms/hr/doctype/shift_type/shift_type.py` | `ShiftType.get_holiday_list` | `get_holiday_list_for_employee` | fork đã vá | 8 |  |  |  |
 | `hrms/hr/doctype/shift_type/shift_type.py` | `ShiftType.should_mark_attendance` | `get_holiday_list`; `is_holiday` | fork đã vá | 8 |  |  |  |
-| `hrms/hr/doctype/upload_attendance/upload_attendance.py` | `get_data` | `get_holiday_list_for_employee`; `get_holidays_for_employees` | fork đã vá | 6 |  |  |  |
-| `hrms/hr/doctype/upload_attendance/upload_attendance.py` | `get_holidays_for_employees` | `get_holiday_dates_for_employee`; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
-| `hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py` | `get_data` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 |  |  |  |
+| `hrms/hr/doctype/upload_attendance/upload_attendance.py` | `get_data` | `get_holiday_list_for_employee`; `get_holidays_for_employees` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `upload_attendance_get_data` (khoá theo nhân viên); test `TestUploadAttendanceTemplate` | xong |
+| `hrms/hr/doctype/upload_attendance/upload_attendance.py` | `get_holidays_for_employees` | `get_holiday_dates_for_employee`; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `upload_attendance_get_holidays_for_employees` → `{nhân viên: non_working_days_between}`; test `TestMarkAttendanceSuggestions.test_upload_*` | xong |
+| `hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py` | `get_data` | trực tiếp; `get_holiday_list_for_employee` | fork đã vá | 6 | `miyano_hrm/core_patches.py` | CorePatch `employees_working_on_a_holiday_get_data` (+ `get_columns`: cột "Loại ngày"); test `TestWorkingOnOffDaysReport`, `TestEmployeesWorkingOnAHoliday` | xong |
 | `hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py` | `get_data` | `get_holiday_map` | chưa vá | — | giữ hành vi production, ngoài phạm vi | fork chỉ thêm `net_hours_map`, không sửa phần ngày nghỉ | không cần |
 | `hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py` | `get_holiday_map` | trực tiếp | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
 | `hrms/hr/utils.py` | `get_holiday_dates_for_employee` | `get_holidays_for_employee` | chưa vá | — | giữ hành vi production, ngoài phạm vi | không vá | không cần |
@@ -599,7 +599,7 @@ Hàm trong `hrms` `v15.64.12` đọc Holiday List: **48** = 19 fork đã vá + 2
 | `hrms/payroll/doctype/salary_slip/salary_slip.py` | `SalarySlip.get_holidays_for_employee` | `get_holiday_dates_between`; `get_holiday_list_for_employee` | fork đã vá | 13 |  |  |  |
 | `hrms/payroll/doctype/salary_slip/salary_slip.py` | `SalarySlip.get_payment_days` | `get_holidays_for_employee` | chưa vá | — | giữ hành vi production, ngoài phạm vi | đi theo `SalarySlip.get_holidays_for_employee` (đã vá) | không cần |
 | `hrms/payroll/doctype/salary_slip/salary_slip.py` | `SalarySlip.get_working_days_details` | `get_holidays_for_employee` | fork đã vá | 13 |  |  |  |
-| `hrms/utils/holiday_list.py` | `get_holiday_dates_between` | trực tiếp | fork đã vá | 6 |  |  |  |
+| `hrms/utils/holiday_list.py` | `get_holiday_dates_between` | trực tiếp | fork đã vá | 6 | không vá | fork chỉ gỡ hàm khi hết người gọi; hàm không đổi nghĩa. Người gọi ở 15.64: `ShiftType.get_dates_for_attendance` (Task 8), `SalarySlip.get_holidays_for_employee` (Task 13) | xong (không cần vá) |
 <!-- /bang:holiday -->
 
 <!-- viet-tay: script giu nguyen moi thu tu dong nay tro xuong -->
@@ -1040,7 +1040,7 @@ Không dùng kiểu "có DocType thì làm": phần nào cần DocType hay trư�
 | Custom Field `Expense Claim-custom_business_trip` | Link tới Business Trip | 12 | chờ Task 12 |
 | Custom Field Payroll Settings `tax_brackets`, `grossup_brackets`, `grossup_section` | Table cần DocType con MVL; `grossup_section` có `insert_after` là `tax_brackets` | 13 | chờ Task 13 |
 | `seed_master_data`, `insert_seed`, `seed_records`, `leave_types_without_code` và 6 test của chúng | cần DocType Attendance Code (mã công là mỏ neo). File `seed_data/*.json` đã chép ở Task 5 | 7 | chờ Task 7 |
-| `warn_shifts_without_working_days` | gọi `work_schedule` (Task 6) | 6 | chờ Task 6 |
+| `warn_shifts_without_working_days` | gọi `work_schedule` (Task 6) | 6 | 09/12/2026: nối vào `ensure_defaults` (khoá `shifts_without_working_days`), test `TestShiftsWithoutWorkingDays` |
 | role `COO`, Workflow State, Workflow Action Master trong `ensure_defaults`; 2 test Workflow/role của fork viết lại theo Q4 | phần của Business Trip | 12 | chờ Task 12 |
 | `test_tax_id_translated_to_mst` | cần `miyano_hrm/translations/vi.csv` | 17 | chờ Task 17 |
 | giá trị tham số MVL trên Payroll Settings ở site mới | `setup_mvl.ensure_mvl_defaults` ghi; Custom Field chỉ có `default`, Single đã có bản ghi thì không áp | 13 | chờ Task 13 |
