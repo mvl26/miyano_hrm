@@ -212,6 +212,10 @@ override_doctype_class = {
 	"Payroll Entry": "miyano_hrm.overrides.payroll_entry.MiyanoPayrollEntry",
 	# tỷ lệ BHXH / KPCĐ của tab "Lương Miyano (VN)" phải là tỷ lệ, không phải phần trăm (Task 13)
 	"Payroll Settings": "miyano_hrm.overrides.payroll_settings.MiyanoPayrollSettings",
+	# onboarding / separation (Task 15): ngày của task theo lịch tuần (không rơi vào thứ Bảy), hoạt động không mô tả
+	# vẫn tạo được task (`Task.description` bắt buộc ở Miyano)
+	"Employee Onboarding": "miyano_hrm.overrides.employee_boarding.MiyanoEmployeeOnboarding",
+	"Employee Separation": "miyano_hrm.overrides.employee_boarding.MiyanoEmployeeSeparation",
 }
 
 # Document Events
@@ -344,6 +348,8 @@ before_tests = ["miyano_hrm.core_patches.apply"]
 # }
 #
 override_whitelisted_methods = {
+	# Chặn endpoint `allow_guest` lộ số nhân viên (Task 15, Q-T15-1): production không có endpoint này.
+	"hrms.subscription_utils.get_add_on_details": "miyano_hrm.miyano_hrm.blocked_endpoints.get_add_on_details",
 	# Lịch tuần tách khỏi Holiday List (Task 6, spec mục 5.8). Hai endpoint chỉ được gọi qua HTTP nên
 	# thay bằng hook; hàm đọc Holiday List còn được gọi trong Python thì vá ở `core_patches.py`.
 	"hrms.api.get_holidays_for_employee": (

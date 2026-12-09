@@ -150,6 +150,21 @@ theo đề xuất**.
   `miyano_hrm` thì gỡ bước CI.
 - **Trạng thái:** tạm bỏ qua (chưa push; không sửa `ci.yml`, không tạo trường).
 
+### Q-T15-1. Task 15: endpoint `get_add_on_details` của `hrms` 15.64 mở cho khách (`allow_guest`)
+
+- Fork xoá cả `hrms/subscription_utils.py` (logic thuê bao SaaS của Frappe Cloud). Bản 15.64 giữ nó. Hai phần:
+  - `update_erpnext_access` (hook `setup_wizard_complete`): chỉ chạy trên site `*.frappehr.com`, vô hại với Miyano;
+  - `get_add_on_details` (`@frappe.whitelist(allow_guest=True)`): người **chưa đăng nhập** gọi được
+    `/api/method/hrms.subscription_utils.get_add_on_details`, và nó trả số nhân viên đang làm việc (phần vượt gói).
+- Không phải hành vi người dùng thấy, nên Task 15 xếp "hỏi" thay vì tự quyết. Không sửa `apps/hrms`.
+- **Câu hỏi:** có chặn endpoint này không?
+- **Đề xuất:** có (đã làm). `override_whitelisted_methods` trỏ `hrms.subscription_utils.get_add_on_details` sang
+  `miyano_hrm.miyano_hrm.blocked_endpoints.get_add_on_details`, hàm này không `allow_guest` và từ chối mọi người
+  bằng `frappe.PermissionError`. Có test qua `frappe.handler.execute_cmd` (khách, người thường, Administrator).
+- **Trạng thái:** đang làm theo đề xuất, endpoint bị chặn như production (production không có endpoint). Vẫn giữ
+  câu hỏi để anh/chị xác nhận. Các hàm khác trong `subscription_utils` không `allow_guest`
+  (`subscription_updated` chỉ POST, cần đăng nhập).
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`
