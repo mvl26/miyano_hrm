@@ -9,6 +9,7 @@ Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_h
 
 import json
 import os
+import sys
 import tempfile
 from unittest import mock
 
@@ -320,3 +321,66 @@ class TestHrSnapshot(PerTestRollback, FrappeTestCase):
 		result = self.tool.snapshot(None, self.out)
 		self.assertIn("2020-03", result["salary"])
 		self.assertNotIn(current.strftime("%Y-%m"), result["salary"])
+
+
+class TestHrSnapshotPatchedRecompute(PerTestRollback, FrappeTestCase):
+	"""Review cuối M7: trên bench có `miyano_hrm`, phiếu tính lại phải đi qua bản vá lõi (`core_patches.apply()`), vì
+	`bench console` không qua hook `before_request`/`before_job`. Bench "trước" không có `miyano_hrm` thì bỏ qua."""
+
+	setUp = TestHrSnapshot.setUp
+	make_data = TestHrSnapshot.make_data
+
+	def test_core_patches_are_applied_before_recompute(self):
+		self.make_data()
+		with mock.patch("miyano_hrm.core_patches.apply") as apply:
+			self.tool.snapshot([MONTH], self.out)
+		apply.assert_called()
+
+	def test_failed_core_patch_stops_the_snapshot(self):
+		self.make_data()
+		with (
+			mock.patch("miyano_hrm.core_patches.apply"),
+			mock.patch.dict("miyano_hrm.core_patches.FAILED", {"_test_patch": "hàm gốc đã đổi"}),
+		):
+			with self.assertRaises(RuntimeError) as raised:
+				self.tool.snapshot([MONTH], self.out)
+		self.assertIn("_test_patch", str(raised.exception))
+		self.assertFalse(os.path.exists(self.out))
+
+	def test_runs_on_a_bench_without_miyano_hrm(self):
+		emp = self.make_data()
+		with mock.patch.dict(sys.modules, {"miyano_hrm.core_patches": None}):  # import -> ImportError
+			result = self.tool.snapshot([MONTH], self.out)
+		self.assertNotIn("error", result["salary"][MONTH][emp], result["salary"][MONTH][emp])
+
+
+class TestHrSnapshotActiveEmployees(PerTestRollback, FrappeTestCase):
+	"""Review cuối T4: chỉ tính lại lương cho nhân viên đang làm trong tháng, theo bộ lọc nhân viên của Payroll Entry
+	(`hrms` `get_filtered_employees`): trạng thái khác Inactive, vào làm không sau cuối tháng, nghỉ việc không trước
+	đầu tháng."""
+
+	setUp = TestHrSnapshot.setUp
+	make_data = TestHrSnapshot.make_data
+
+	def salary_of(self, emp):
+		return self.tool.snapshot([MONTH], self.out)["salary"][MONTH].get(emp)
+
+	def test_relieved_before_the_month_is_skipped(self):
+		emp = self.make_data()
+		frappe.db.set_value("Employee", emp, {"status": "Left", "relieving_date": "2099-05-31"})
+		self.assertIsNone(self.salary_of(emp))
+
+	def test_relieved_during_the_month_is_kept(self):
+		emp = self.make_data()
+		frappe.db.set_value("Employee", emp, {"status": "Left", "relieving_date": "2099-06-20"})
+		self.assertIsNotNone(self.salary_of(emp))
+
+	def test_joined_after_the_month_is_skipped(self):
+		emp = self.make_data()
+		frappe.db.set_value("Employee", emp, "date_of_joining", "2099-07-01")
+		self.assertIsNone(self.salary_of(emp))
+
+	def test_inactive_employee_is_skipped(self):
+		emp = self.make_data()
+		frappe.db.set_value("Employee", emp, "status", "Inactive")
+		self.assertIsNone(self.salary_of(emp))

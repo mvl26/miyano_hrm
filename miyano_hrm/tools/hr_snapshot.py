@@ -14,6 +14,10 @@ Vì vậy file này: chỉ `import frappe` bên trong hàm, không import tươn
 `miyano_hrm` ở mức module. Trường và DocType chỉ có sau khi tách (mã công, Bảng Công Tháng…) được
 đọc nếu có trong meta; vắng thì ghi dấu vắng, không lỗi.
 
+Trên bench có `miyano_hrm` (bench tập dượt), phần tính lại lương gọi `miyano_hrm.core_patches.apply()` trước, vì
+`bench console` không qua hook `before_request`/`before_job` nên bản vá lõi chưa áp; bản vá nào không áp được thì
+dừng hẳn, không chụp số liệu của mã chưa vá (`apply_core_patches`). Bench "trước" không có `miyano_hrm` thì bỏ qua.
+
 Chỉ chạy trên site của bản sao hoặc site dev, KHÔNG BAO GIỜ trên site dữ liệu thật.
 """
 
@@ -272,8 +276,15 @@ def components_of(slip):
 
 
 def assignments_for(month):
-	"""Nhân viên có Salary Structure Assignment còn hiệu lực trong tháng."""
+	"""Nhân viên có Salary Structure Assignment đã gửi, bắt đầu không sau cuối tháng, VÀ đang làm trong tháng.
+
+	"Đang làm trong tháng" theo đúng bộ lọc nhân viên của Payroll Entry (`hrms`, `payroll_entry.get_filtered_employees`),
+	tức người mà một lượt lập lương của tháng sẽ lập phiếu: trạng thái khác `Inactive`; `date_of_joining` trống hoặc
+	không sau cuối tháng; `relieving_date` trống hoặc không trước đầu tháng. Người đã nghỉ trước tháng, vào làm sau
+	tháng hay bị tạm ngưng thì `hrms` từ chối lập phiếu; tính lại cho họ chỉ ra dòng lỗi vô nghĩa ở cả "trước" lẫn
+	"sau"."""
 	import frappe
+	from frappe.utils import getdate
 
 	first, last = month_bounds(month)
 	rows = frappe.get_all(
@@ -283,9 +294,28 @@ def assignments_for(month):
 		order_by="employee",
 		limit_page_length=0,
 	)
+	employees = {
+		e.name: e
+		for e in frappe.get_all(
+			"Employee",
+			filters={"name": ["in", sorted({r.employee for r in rows}) or [""]]},
+			fields=["name", "status", "date_of_joining", "relieving_date"],
+			limit_page_length=0,
+		)
+	}
+
+	def active_in_month(employee):
+		e = employees.get(employee)
+		return bool(
+			e
+			and e.status != "Inactive"
+			and (not e.date_of_joining or getdate(e.date_of_joining) <= last)
+			and (not e.relieving_date or getdate(e.relieving_date) >= first)
+		)
+
 	seen, result = set(), []
 	for r in rows:
-		if r.employee not in seen:
+		if r.employee not in seen and active_in_month(r.employee):
 			seen.add(r.employee)
 			result.append(r)
 	return result
@@ -356,14 +386,31 @@ def recompute_slip(employee, month):
 	return out
 
 
+def apply_core_patches():
+	"""Áp bản vá lõi của `miyano_hrm` nếu bench có app đó; bản vá nào không áp được thì raise.
+
+	Bench "trước" (fork `hrms`, không có `miyano_hrm`, hoặc `miyano_hrm` giai đoạn 1 chưa có `core_patches`) thì không
+	làm gì: ở đó hành vi Miyano nằm sẵn trong fork."""
+	try:
+		from miyano_hrm.core_patches import FAILED, apply
+	except ImportError:
+		return
+	apply()
+	if FAILED:
+		raise RuntimeError(
+			f"Bản vá lõi của miyano_hrm không áp được, số liệu tính lại sẽ là của hrms gốc: {dict(FAILED)}"
+		)
+
+
 def collect_salary(months):
 	"""`salary[month][emp]` — tính lại bằng Salary Slip nháp trong savepoint.
 
-	Sau khi tính xong, số Salary Slip phải bằng lúc đầu; lệch nghĩa là có phiếu nháp còn sót lại
-	(rollback hỏng hoặc commit lọt qua) nên báo lỗi, không im lặng.
+	Bản vá lõi của `miyano_hrm` được áp trước (`apply_core_patches`). Sau khi tính xong, số Salary Slip phải bằng lúc
+	đầu; lệch nghĩa là có phiếu nháp còn sót lại (rollback hỏng hoặc commit lọt qua) nên báo lỗi, không im lặng.
 	"""
 	import frappe
 
+	apply_core_patches()
 	count_before = frappe.db.count("Salary Slip")
 	result = {}
 	for month in months:
@@ -411,9 +458,22 @@ def collect_workflows(doctypes):
 
 
 def collect_server_scripts(doctypes):
-	"""Script nhân sự: có `reference_doctype` nhân sự, hoặc (không gắn DocType) nhắc tên DocType nhân sự.
+	"""Script nhân sự theo một luật đoán, chỉ ghi tên và cờ, không ghi nội dung script.
 
-	Chỉ ghi tên và cờ, không ghi nội dung script.
+	Luật đoán:
+	- script có `reference_doctype` là DocType nhân sự (`hr_doctypes()`: DocType của 6 module nhân sự cùng Employee,
+	  Holiday List, Holiday) thì lấy;
+	- script không gắn DocType (API, Scheduler Event, Permission Query không có `reference_doctype`) thì lấy nếu nội dung
+	  có chứa nguyên văn tên một DocType nhân sự, kể cả trong tên bảng (`tabAttendance` chứa "Attendance");
+	- script gắn DocType ngoài nhân sự (ví dụ `User`) thì không lấy, dù nội dung có đụng tới dữ liệu nhân sự.
+
+	Đây là so khớp chuỗi con nên có nhiễu theo cả hai chiều: tên ngắn như "Employee", "Holiday" kéo vào script không
+	thuộc nhân sự; script viết tên DocType theo kiểu khác (biến, ghép chuỗi) bị sót. Chấp nhận được vì "trước" và "sau"
+	dùng cùng một luật, trên cùng tập DocType nhân sự: lệch chỉ có thể do script đổi cờ, đổi `reference_doctype` hay
+	DocType đổi module, không do luật. Không dựa vào luật này để kiểm 7 script của `CONVERTED_SCRIPTS` (ví dụ
+	Employment Contract chỉ vào `hr_doctypes()` khi DocType đó mang module `HR`): Task 20 Step 4 kiểm riêng chúng.
+
+	Script loại Scheduler Event có Scheduled Job Type đi kèm thì ghi thêm `stopped` của job đó.
 	"""
 	import frappe
 
