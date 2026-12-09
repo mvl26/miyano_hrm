@@ -140,6 +140,18 @@ class TestHrSnapshot(PerTestRollback, FrappeTestCase):
 		att.submit()
 		return emp
 
+	def test_works_when_exec_splits_globals_and_locals(self):
+		# `bench console` nhúng IPython trong một hàm: `exec()` gõ ở dấu nhắc chạy với globals khác locals, nên mọi
+		# hàm/hằng định nghĩa rơi vào locals mà `__globals__` của hàm là dict kia. Công cụ vẫn phải chạy.
+		local_scope = {}
+		with open(TOOL_PATH, encoding="utf-8") as handle:
+			exec(compile(handle.read(), TOOL_PATH, "exec"), {}, local_scope)  # nosemgrep
+		out = os.path.join(self.tmp.name, "split.json")
+		result = local_scope["snapshot"]([MONTH], out)
+		self.assertTrue(TOP_KEYS <= set(result))
+		self.assertTrue(os.path.exists(out))
+		self.assertEqual(local_scope["compare"](result, result), [])
+
 	def test_refuses_other_sites(self):
 		original = frappe.local.site
 		frappe.local.site = "miyano"

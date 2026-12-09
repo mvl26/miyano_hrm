@@ -3,8 +3,12 @@
 
 Dùng được bằng `exec()` trên bench KHÔNG có `miyano_hrm` (bench "trước" chạy fork `hrms`):
 
-	exec(open("<app>/miyano_hrm/tools/hr_snapshot.py").read())
-	snapshot(None, "/đường/dẫn/snap.json")
+	bench --site <site> console
+	>>> exec(open("<app>/miyano_hrm/tools/hr_snapshot.py").read())
+	>>> snapshot(None, "/đường/dẫn/snap.json")
+
+Chạy được trong `bench console` (IPython tách globals khỏi locals): cuối file có `globals().update(locals())` để
+các hàm thấy nhau; test `test_works_when_exec_splits_globals_and_locals` giữ điều này.
 
 Vì vậy file này: chỉ `import frappe` bên trong hàm, không import tương đối, không import gì của
 `miyano_hrm` ở mức module. Trường và DocType chỉ có sau khi tách (mã công, Bảng Công Tháng…) được
@@ -525,3 +529,9 @@ def compare(before, after, ignore=frozenset()):
 		if b != a:
 			diffs.append({"path": path, "before": b, "after": a})
 	return diffs
+
+
+# `bench console` chạy `exec()` với locals khác globals (IPython nhúng trong một hàm), nên mọi hàm/hằng vừa định nghĩa
+# nằm ở locals mà `__globals__` của hàm là dict kia: gọi chéo giữa các hàm sẽ `NameError`. Chép sang globals để các
+# hàm thấy nhau. Khi `import` thường hai dict là một, dòng này không làm gì.
+globals().update(locals())
