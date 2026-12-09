@@ -139,10 +139,10 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/api/__init__.py` | 24 | 6 |  |  |  |
 | A | `hrms/attendance_payroll_consistency.py` | 68 | 13 |  |  |  |
 | M | `hrms/controllers/employee_boarding_controller.py` | 24 | 15 |  |  |  |
-| A | `hrms/db_utils.py` | 15 | 5 |  |  |  |
-| A | `hrms/fixtures/custom_field.json` | 1712 | 5 |  |  |  |
-| A | `hrms/fixtures/property_setter.json` | 17 | 5 |  |  |  |
-| M | `hrms/hooks.py` | 303 | 5-17 |  |  |  |
+| A | `hrms/db_utils.py` | 15 | 5 | `miyano_hrm/miyano_hrm/db_utils.py` | chép nguyên; import mới `miyano_hrm.miyano_hrm.db_utils`; test `miyano_hrm/miyano_hrm/tests/test_db_utils.py` | 09/12/2026 |
+| A | `hrms/fixtures/custom_field.json` | 1712 | 5 | `miyano_hrm/fixtures/custom_field.json` | fixtures, cùng tên bản ghi; 19/30 trường chuyển nguyên văn. Chờ Task 7: 8 trường Attendance, `Leave Type-custom_attendance_code`, `Leave Application-custom_attendance_code`; chờ Task 12: `Expense Claim-custom_business_trip` (mục 7.5) | 09/12/2026 (một phần) |
+| A | `hrms/fixtures/property_setter.json` | 17 | 5 | `miyano_hrm/fixtures/property_setter.json` | fixtures, chép nguyên văn; bộ lọc hooks đổi từ `doc_type`+`field_name` sang `name in` (mục 7.1) | 09/12/2026 |
+| M | `hrms/hooks.py` | 303 | 5-17 | `miyano_hrm/hooks.py` | mỗi task chuyển phần hook của mình. Task 5: `fixtures` (`_FORK_FIXTURES`), `after_install` + `after_migrate` → `ensure_defaults`, `override_doctype_dashboards` Travel Request | Task 5: 09/12/2026; còn Task 6-17 |
 | A | `hrms/hr/attendance_category.py` | 30 | 7 |  |  |  |
 | A | `hrms/hr/attendance_code_sync.py` | 174 | 7 |  |  |  |
 | A | `hrms/hr/attendance_exempt.py` | 329 | 8 |  |  |  |
@@ -159,7 +159,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/dashboard_chart_source/working_hours_by_week/working_hours_by_week.js` | 39 | 14 |  |  |  |
 | A | `hrms/hr/dashboard_chart_source/working_hours_by_week/working_hours_by_week.json` | 13 | 14 |  |  |  |
 | A | `hrms/hr/dashboard_chart_source/working_hours_by_week/working_hours_by_week.py` | 24 | 14 |  |  |  |
-| M | `hrms/hr/doctype/attendance/attendance.json` | 11 | 5 |  |  |  |
+| M | `hrms/hr/doctype/attendance/attendance.json` | 11 | 5 | không chuyển | `status.search_index` bỏ: chỉ là chỉ mục DB, không đổi hành vi người dùng thấy; `half_day_status.depends_on` tương đương bản gốc (mục 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/attendance/attendance.py` | 456 | 6,7 |  |  |  |
 | A | `hrms/hr/doctype/attendance/test_attendance_code_bridge.py` | 312 | 7 |  |  |  |
 | A | `hrms/hr/doctype/attendance/test_code_resync_on_leave_record.py` | 320 | 7 |  |  |  |
@@ -178,7 +178,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/doctype/attendance_correction_log/attendance_correction_log.py` | 41 | 7 |  |  |  |
 | A | `hrms/hr/doctype/attendance_correction_log/test_attendance_correction_log.py` | 65 | 7 |  |  |  |
 | M | `hrms/hr/doctype/attendance_request/attendance_request.js` | 20 | 11 |  |  |  |
-| M | `hrms/hr/doctype/attendance_request/attendance_request.json` | 13 | 5 |  |  |  |
+| M | `hrms/hr/doctype/attendance_request/attendance_request.json` | 13 | 5 | `miyano_hrm/fixtures/property_setter.json` | 8 Property Setter trên `half_day`, `half_day_date`, `include_holidays` (mục 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/attendance_request/attendance_request.py` | 90 | 11 |  |  |  |
 | A | `hrms/hr/doctype/attendance_request/attendance_request_miyano.py` | 314 | 11 |  |  |  |
 | M | `hrms/hr/doctype/attendance_request/test_attendance_request.py` | 59 | 11 |  |  |  |
@@ -192,21 +192,21 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/doctype/business_trip_traveler/business_trip_traveler.json` | 75 | 12 |  |  |  |
 | A | `hrms/hr/doctype/business_trip_traveler/business_trip_traveler.py` | 3 | 12 |  |  |  |
 | M | `hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py` | 13 | 11 |  |  |  |
-| M | `hrms/hr/doctype/employee_advance/employee_advance.json` | 19 | 5 |  |  |  |
+| M | `hrms/hr/doctype/employee_advance/employee_advance.json` | 19 | 5 | `miyano_hrm/fixtures/custom_field.json` | Custom Field `designation`, `travel_request` (mục 7.2) | 09/12/2026 |
 | M | `hrms/hr/doctype/employee_advance/test_employee_advance.py` | 12 | 12 |  |  |  |
 | M | `hrms/hr/doctype/employee_checkin/employee_checkin.js` | 39 | 8 |  |  |  |
-| M | `hrms/hr/doctype/employee_checkin/employee_checkin.json` | 21 | 5 |  |  |  |
+| M | `hrms/hr/doctype/employee_checkin/employee_checkin.json` | 21 | 5 | `miyano_hrm/fixtures/custom_field.json`, `property_setter.json` | Custom Field `device_ip`, `verification_image`; Property Setter `time-read_only_depends_on`; không chuyển `time-in_list_view` (chủ khác trên cloud), `naming_rule` (mục 7.2, 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/employee_checkin/employee_checkin.py` | 115 | 8 |  |  |  |
 | M | `hrms/hr/doctype/employee_checkin/test_employee_checkin.py` | 160 | 8 |  |  |  |
 | A | `hrms/hr/doctype/employee_checkin/test_outside_schedule.py` | 211 | 8 |  |  |  |
 | M | `hrms/hr/doctype/employee_transfer/test_employee_transfer.py` | 16 | 15 |  |  |  |
-| M | `hrms/hr/doctype/expense_claim/expense_claim.json` | 42 | 5 |  |  |  |
+| M | `hrms/hr/doctype/expense_claim/expense_claim.json` | 42 | 5 | `miyano_hrm/fixtures/custom_field.json`, `property_setter.json` | Custom Field `to_employee`, `recipients_name`, `travel_request`; Property Setter `main-track_changes`, `expense_details-label`; không chuyển `main-field_order` (chủ khác trên cloud), `name_case` (mục 7.2, 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/expense_claim/test_expense_claim.py` | 23 | 12 |  |  |  |
 | A | `hrms/hr/doctype/expense_invoice/__init__.py` | 0 | 12 |  |  |  |
 | A | `hrms/hr/doctype/expense_invoice/expense_invoice.json` | 162 | 12 |  |  |  |
 | A | `hrms/hr/doctype/expense_invoice/expense_invoice.py` | 3 | 12 |  |  |  |
 | M | `hrms/hr/doctype/full_and_final_statement/test_full_and_final_statement.py` | 8 | 15 |  |  |  |
-| M | `hrms/hr/doctype/leave_allocation/leave_allocation.json` | 18 | 5 |  |  |  |
+| M | `hrms/hr/doctype/leave_allocation/leave_allocation.json` | 18 | 5 | `miyano_hrm/fixtures/property_setter.json` | Property Setter `expired-hidden`, `expired-read_only`; không chuyển `total_leaves_allocated-read_only` (chủ khác trên cloud); quyền không chuyển, so sánh ở mục 7.4 | 09/12/2026 |
 | M | `hrms/hr/doctype/leave_application/leave_application.py` | 72 | 6,11 |  |  |  |
 | A | `hrms/hr/doctype/leave_application/leave_attendance_code.py` | 132 | 11 |  |  |  |
 | A | `hrms/hr/doctype/leave_application/test_half_day_leave_payroll.py` | 78 | 11 |  |  |  |
@@ -231,11 +231,11 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/hr/doctype/mvl_tax_bracket/mvl_tax_bracket.py` | 3 | 13 |  |  |  |
 | M | `hrms/hr/doctype/shift_assignment_tool/test_shift_assignment_tool.py` | 6 | 8 |  |  |  |
 | M | `hrms/hr/doctype/shift_location/shift_location.js` | 45 | 8 |  |  |  |
-| M | `hrms/hr/doctype/shift_location/shift_location.json` | 25 | 5 |  |  |  |
-| M | `hrms/hr/doctype/shift_type/shift_type.json` | 8 | 5 |  |  |  |
+| M | `hrms/hr/doctype/shift_location/shift_location.json` | 25 | 5 | `miyano_hrm/fixtures/property_setter.json` | Property Setter `latitude-precision`, `longitude-precision`; thứ tự mảng `fields` đổi nhưng `field_order` giữ nguyên nên form không đổi (mục 7.3) | 09/12/2026 |
+| M | `hrms/hr/doctype/shift_type/shift_type.json` | 8 | 5 | `miyano_hrm/fixtures/property_setter.json` | Property Setter `main-documentation`, `mark_auto_attendance_on_holidays-label`, `-description` (mục 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/shift_type/shift_type.py` | 85 | 8 |  |  |  |
 | M | `hrms/hr/doctype/shift_type/test_shift_type.py` | 316 | 8 |  |  |  |
-| M | `hrms/hr/doctype/travel_request/travel_request.json` | 25 | 5 |  |  |  |
+| M | `hrms/hr/doctype/travel_request/travel_request.json` | 25 | 5 | `miyano_hrm/fixtures/custom_field.json`, `miyano_hrm/miyano_business_trip/dashboards.py` | Custom Field `designation`; `links` thành hook `override_doctype_dashboards`; không chuyển `main-field_order` (chủ khác trên cloud) (mục 7.2, 7.3) | 09/12/2026 |
 | M | `hrms/hr/doctype/upload_attendance/upload_attendance.py` | 23 | 6 |  |  |  |
 | A | `hrms/hr/doctype/work_calendar_day/__init__.py` | 0 | 6 |  |  |  |
 | A | `hrms/hr/doctype/work_calendar_day/work_calendar_day.json` | 62 | 6 |  |  |  |
@@ -329,16 +329,16 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/payroll/doctype/employee_tax_exemption_proof_submission/test_employee_tax_exemption_proof_submission.py` | 45 | 15 |  |  |  |
 | M | `hrms/payroll/doctype/gratuity/test_gratuity.py` | 35 | 15 |  |  |  |
 | M | `hrms/payroll/doctype/payroll_entry/payroll_entry.py` | 35 | 13 |  |  |  |
-| M | `hrms/payroll/doctype/payroll_settings/payroll_settings.json` | 141 | 5 |  |  |  |
+| M | `hrms/payroll/doctype/payroll_settings/payroll_settings.json` | 141 | 5 | `miyano_hrm/fixtures/custom_field.json` | 14 Custom Field `mvl_tab` … `tax_section`. Chờ Task 13: `tax_brackets`, `grossup_brackets` (Table, cần DocType con), `grossup_section` (`insert_after` là `tax_brackets`). Quyền không chuyển (mục 7.4) | 09/12/2026 (một phần) |
 | M | `hrms/payroll/doctype/payroll_settings/payroll_settings.py` | 13 | 13 |  |  |  |
-| M | `hrms/payroll/doctype/salary_slip/salary_slip.json` | 25 | 5 |  |  |  |
+| M | `hrms/payroll/doctype/salary_slip/salary_slip.json` | 25 | 5 | `miyano_hrm/fixtures/custom_field.json`, `property_setter.json` | Custom Field `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh`; 4 Property Setter `precision` của ngày công (mục 7.2, 7.3) | 09/12/2026 |
 | M | `hrms/payroll/doctype/salary_slip/salary_slip.py` | 230 | 13 |  |  |  |
 | A | `hrms/payroll/doctype/salary_slip/test_attendance_code_payroll_invariance.py` | 147 | 13 |  |  |  |
 | A | `hrms/payroll/doctype/salary_slip/test_exempt_payroll.py` | 52 | 13 |  |  |  |
 | M | `hrms/payroll/doctype/salary_slip/test_salary_slip.py` | 291 | 13 |  |  |  |
 | A | `hrms/payroll/doctype/salary_slip/test_salary_slip_email.py` | 163 | 13 |  |  |  |
 | A | `hrms/payroll/doctype/salary_slip/test_working_days_invariance.py` | 155 | 13 |  |  |  |
-| M | `hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json` | 5 | 5 |  |  |  |
+| M | `hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json` | 5 | 5 | không chuyển | fork chỉ đổi `modified`, `row_format` | 09/12/2026 |
 | M | `hrms/payroll/module_onboarding/payroll/payroll.json` | 4 | 15 |  |  |  |
 | M | `hrms/payroll/print_format/salary_slip_standard/salary_slip_standard.json` | 16 | 13 |  |  |  |
 | M | `hrms/payroll/report/income_tax_deductions/income_tax_deductions.py` | 8 | 13 |  |  |  |
@@ -396,17 +396,17 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | D | `hrms/regional/india/setup.py` | 266 | 15 |  |  |  |
 | D | `hrms/regional/india/utils.py` | 178 | 15 |  |  |  |
 | D | `hrms/regional/united_arab_emirates/setup.py` | 48 | 15 |  |  |  |
-| A | `hrms/seed_data/attendance_code.json` | 240 | 5 |  |  |  |
-| A | `hrms/seed_data/leave_type.json` | 292 | 5 |  |  |  |
+| A | `hrms/seed_data/attendance_code.json` | 240 | 5 | `miyano_hrm/miyano_hrm/seed_data/attendance_code.json` | chép nguyên văn, không vào `fixtures`; hàm gieo `seed_master_data` đi cùng DocType Attendance Code ở Task 7 | 09/12/2026 |
+| A | `hrms/seed_data/leave_type.json` | 292 | 5 | `miyano_hrm/miyano_hrm/seed_data/leave_type.json` | chép nguyên văn, không vào `fixtures`; hàm gieo `seed_master_data` ở Task 7 (mã công là mỏ neo) | 09/12/2026 |
 | M | `hrms/setup.py` | 2 | 15 |  |  |  |
-| A | `hrms/setup_vn_defaults.py` | 153 | 5 |  |  |  |
+| A | `hrms/setup_vn_defaults.py` | 153 | 5 | `miyano_hrm/miyano_hrm/setup_vn_defaults.py` | `ensure_defaults`, `check_fixture_master_data`, `fixture_names`, hằng `FIXTURE_CUSTOM_FIELDS`, `FIXTURE_PROPERTY_SETTERS`. Chờ Task 6: `warn_shifts_without_working_days`; Task 7: `seed_master_data`, `insert_seed`, `seed_records`, `leave_types_without_code`; Task 12: role `COO`, Workflow State, Workflow Action Master, không Workflow (Q4) | 09/12/2026 (một phần) |
 | A | `hrms/setup_vn_holiday.py` | 103 | 6 |  |  |  |
 | A | `hrms/setup_vn_leave.py` | 174 | 11 |  |  |  |
 | A | `hrms/skip_attendance_diag.py` | 252 | 8 |  |  |  |
 | D | `hrms/subscription_utils.py` | 139 | 15 |  |  |  |
 | A | `hrms/tests/isolation.py` | 54 | 2 |  |  |  |
 | A | `hrms/tests/test_backfill_attendance_codes.py` | 59 | 7 |  |  |  |
-| A | `hrms/tests/test_employee_identity_fields.py` | 48 | 5 |  |  |  |
+| A | `hrms/tests/test_employee_identity_fields.py` | 48 | 5 | `miyano_hrm/tests/test_employee_identity_fields.py` | 3/4 test chuyển, thêm test meta; `test_tax_id_translated_to_mst` chờ Task 17 (bản dịch) | 09/12/2026 (một phần) |
 | A | `hrms/tests/test_flex_shift_payroll_gate.py` | 158 | 8,13 |  |  |  |
 | A | `hrms/tests/test_half_day_leave_other_half.py` | 389 | 7,11 |  |  |  |
 | A | `hrms/tests/test_half_day_request_with_checkin.py` | 220 | 8 |  |  |  |
@@ -418,7 +418,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/tests/test_merge_mvl_payroll_settings.py` | 106 | 13 |  |  |  |
 | A | `hrms/tests/test_payroll_gate.py` | 294 | 13 |  |  |  |
 | A | `hrms/tests/test_rebuild_attendance_from_checkin.py` | 85 | 8 |  |  |  |
-| A | `hrms/tests/test_setup_vn_defaults.py` | 109 | 5 |  |  |  |
+| A | `hrms/tests/test_setup_vn_defaults.py` | 109 | 5 | `miyano_hrm/tests/test_setup_vn_defaults.py` | chuyển 5 test, thêm 4 test (hook, không ghi quyền/Workflow, hằng = bộ lọc, file gieo). Chờ Task 12: 2 test Workflow/role viết lại theo Q4; Task 7: `test_reports_leave_types_without_any_attendance_code` và 5 test `TestSeedNeverOverwritesHrChoices` | 09/12/2026 (một phần) |
 | A | `hrms/tests/test_setup_vn_holiday.py` | 133 | 6 |  |  |  |
 | A | `hrms/tests/test_setup_vn_leave.py` | 448 | 11 |  |  |  |
 | A | `hrms/tests/test_skip_attendance_diag.py` | 133 | 8 |  |  |  |
@@ -649,15 +649,16 @@ Department, Designation (spec mục 5.1, Q3).
 
 | DocType | trường | số | trên cloud | chủ dự kiến | task | xong |
 |---|---|---|---|---|---|---|
-| Attendance | `custom_afternoon_code`, `custom_attendance_code`, `custom_auto_filled`, `custom_lunch`, `custom_lunch_kept`, `custom_lunch_override`, `custom_morning_code`, `custom_work_credit` | 8 | code | fixtures fork | 5 |  |
-| Attendance Request | `custom_half_day_session` | 1 | code | fixtures fork | 5 |  |
-| Attendance Request | `custom_approver` | 1 | code | fixtures fork; cũng có trong `tuy_bien.json` của `miyano_erp` | 5 |  |
-| Employee | `custom_auto_lunch_when_exempt`, `custom_citizen_id`, `custom_exempt_from_checkin`, `custom_exempt_from_checkin_from`, `custom_social_insurance_no` | 5 | code | fixtures fork | 5 |  |
-| Employee Checkin | `custom_outside_reason`, `custom_outside_schedule` | 2 | code | fixtures fork | 5 |  |
-| Expense Claim | `custom_business_trip` | 1 | code | fixtures fork | 5 |  |
-| Leave Application | `custom_attendance_code`, `custom_half_day_period`, `custom_leave_reason` | 3 | code | fixtures fork | 5 |  |
-| Leave Type | `custom_attendance_code` | 1 | code | fixtures fork | 5 |  |
-| Shift Type | `custom_flex_band_minutes`, `custom_flexible_shift`, `custom_lunch_end`, `custom_lunch_start`, `custom_min_work_hours`, `custom_split_half_day`, `custom_working_days` | 7 | code | fixtures fork | 5 |  |
+| Attendance | `custom_afternoon_code`, `custom_attendance_code`, `custom_auto_filled`, `custom_lunch`, `custom_lunch_kept`, `custom_lunch_override`, `custom_morning_code`, `custom_work_credit` | 8 | code | fixtures fork | 7 (từ 5) | chờ Task 7 (mục 7.5) |
+| Attendance Request | `custom_half_day_session` | 1 | code | fixtures fork | 5 | 09/12/2026 |
+| Attendance Request | `custom_approver` | 1 | code | fixtures fork; cũng có trong `tuy_bien.json` của `miyano_erp` | 5 | 09/12/2026 (mục 7.6) |
+| Employee | `custom_auto_lunch_when_exempt`, `custom_citizen_id`, `custom_exempt_from_checkin`, `custom_exempt_from_checkin_from`, `custom_social_insurance_no` | 5 | code | fixtures fork | 5 | 09/12/2026 |
+| Employee Checkin | `custom_outside_reason`, `custom_outside_schedule` | 2 | code | fixtures fork | 5 | 09/12/2026 |
+| Expense Claim | `custom_business_trip` | 1 | code | fixtures fork | 12 (từ 5) | chờ Task 12 (mục 7.5) |
+| Leave Application | `custom_half_day_period`, `custom_leave_reason` | 2 | code | fixtures fork | 5 | 09/12/2026 |
+| Leave Application | `custom_attendance_code` | 1 | code | fixtures fork | 7 (từ 5) | chờ Task 7 (mục 7.5) |
+| Leave Type | `custom_attendance_code` | 1 | code | fixtures fork | 7 (từ 5) | chờ Task 7 (mục 7.5) |
+| Shift Type | `custom_flex_band_minutes`, `custom_flexible_shift`, `custom_lunch_end`, `custom_lunch_start`, `custom_min_work_hours`, `custom_split_half_day`, `custom_working_days` | 7 | code | fixtures fork | 5 | 09/12/2026 |
 | Salary Slip | `custom_coefficient`, `custom_dependents_slip`, `custom_lunch_days`, `custom_mvl_section`, `custom_salary_type` | 5 | code | code fork (`setup_mvl.ensure_custom_fields`) | 13 |  |
 | Salary Structure Assignment | `custom_bhxh_salary`, `custom_dependents`, `custom_is_resident`, `custom_lunch_days_override`, `custom_mvl_section`, `custom_register_personal_deduction`, `custom_salary_type` | 7 | code | code fork (`setup_mvl.ensure_custom_fields`) | 13 |  |
 | Department | `custom_truong_bo_phan` | 1 | tạo tay | `custom/*.json` luồng 04/12; cũng có trong `tuy_bien.json` của `miyano_erp` | 16 |  |
@@ -670,13 +671,13 @@ Department, Designation (spec mục 5.1, Q3).
 | Employee | `approvers_section`, `column_break_45`, `default_shift`, `employment_type`, `expense_approver`, `grade`, `health_insurance_no`, `health_insurance_provider`, `health_insurance_section`, `job_applicant`, `leave_approver`, `payroll_cost_center`, `salary_cb`, `shift_request_approver` | 14 | code | hrms gốc (`setup.py`) | — | không cần |
 | Clinical Procedure Template | 20 trường `custom_*` tạo tay | 20 | tạo tay | bỏ (luồng 04/12 bỏ DocType này) | 16 |  |
 | Shift Type | `custom_half_day_grace_minutes`, `custom_half_day_min_fraction` | 2 | tạo tay | bỏ (trường mồ côi, fork đã bỏ ở `4bc2c60`) | 16 |  |
-| Attendance Request | `custom_had_lunch` | 0 | chưa có (thuộc 31 commit chưa deploy) | fixtures fork | 5 |  |
+| Attendance Request | `custom_had_lunch` | 0 | chưa có (thuộc 31 commit chưa deploy) | fixtures fork | 5 | 09/12/2026 |
 
 ### 5.3 Property Setter
 
 | DocType | Property Setter (`trường-thuộc tính`) | số | trên cloud | chủ dự kiến | task | xong |
 |---|---|---|---|---|---|---|
-| Attendance Request | `reason-options` | 1 | tạo tay | fixtures fork | 5 |  |
+| Attendance Request | `reason-options` | 1 | tạo tay | fixtures fork | 5 | 09/12/2026 |
 | Salary Slip | `main-default_print_format` | 1 | code / hệ thống | code fork (`setup_mvl`) | 13 |  |
 | Expense Claim | `employee_name-in_list_view`, `main-field_order`, `posting_date-in_list_view`, `total_amount_reimbursed-in_list_view`, `total_claimed_amount-in_list_view` | 5 | tạo tay | `custom/*.json` luồng 04/12; cũng có trong `tuy_bien.json` của `miyano_erp` | 16 |  |
 | Leave Allocation | `total_leaves_allocated-read_only` | 1 | tạo tay | `custom/*.json` luồng 04/12 | 16 |  |
@@ -823,6 +824,8 @@ DocType này không có hiệu lực trên production (spec mục 3.3). Task 5 g
    - `Employee Checkin-time-in_list_view`: JSON fork bỏ `in_list_view`; cloud "code / hệ thống" = 1, giữ trong DB.
 
    Sinh fixtures fork cho bốn chỗ này thì một bản ghi có hai chủ, và giá trị trên production đổi.
+   **Task 5: không chuyển — chủ khác trên cloud** (mục 7.3). Test `test_cloud_owned_property_setters_are_not_fixtures`
+   giữ điều này.
 4. **Danh sách loại của công cụ 04/12** phải có: 30 Custom Field và `Attendance Request-reason-options` của
    fixtures fork (kiểm kê ghi Property Setter này là "tạo tay"); 2 trường mồ côi `Shift Type-custom_half_day_*`.
    Clinical Procedure Template (20 Custom Field, 4 Property Setter) kế hoạch 04/12 đã bỏ.
@@ -886,3 +889,176 @@ DocType này không có hiệu lực trên production (spec mục 3.3). Task 5 g
 | Custom HTML Block "Chi phí (Tạm ứng + hoàn ứng)" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 |  |  |  |
 | Custom HTML Block "Phần dưới module chi phí" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 |  |  |  |
 | 4 Custom HTML Block HR dùng chung với "Home": "Attendance", "Biểu đồ chấm công của tôi", "Chưa chấm công hôm nay + …", "Phần dưới module nhân sự" | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 | ở lại `miyano_erp` ("Home" còn dùng) |  |  |
+
+## 7. Task 5: cấu hình nền (viết tay)
+
+> Viết tay ngày 09/12/2026 ở Task 5. Nguồn: JSON DocType và `hrms/fixtures/` của fork `0c2e5de`, so với `v15.51.0` và
+> `v15.64.12`; quyền cloud đọc từ `$KK` (chỉ vai trò, cờ, số đếm); ma trận RBAC `miyano_erp/access/permissions/matrix/`.
+
+### 7.1 Fixtures của fork trong `miyano_hrm` (chủ của bản ghi)
+
+`miyano_hrm/hooks.py`: `fixtures = _FORK_FIXTURES`, lọc `name in` theo hai hằng `FIXTURE_CUSTOM_FIELDS`,
+`FIXTURE_PROPERTY_SETTERS` của `miyano_hrm/miyano_hrm/setup_vn_defaults.py`. Công cụ 04/12 phải loại mọi tên dưới đây
+khỏi `custom/*.json`, kể cả `Attendance Request-reason-options` (kiểm kê ghi "tạo tay") và các tên còn chờ task sau.
+
+| loại | tên | số | task | xong |
+|---|---|---|---|---|
+| Custom Field | Leave Application: `custom_leave_reason`, `custom_half_day_period` | 2 | 5 | 09/12/2026 |
+| Custom Field | Attendance Request: `custom_approver`, `custom_half_day_session`, `custom_had_lunch` | 3 | 5 | 09/12/2026 |
+| Custom Field | Shift Type: `custom_split_half_day`, `custom_lunch_start`, `custom_lunch_end`, `custom_flexible_shift`, `custom_flex_band_minutes`, `custom_min_work_hours`, `custom_working_days` | 7 | 5 | 09/12/2026 |
+| Custom Field | Employee Checkin: `custom_outside_schedule`, `custom_outside_reason`, `verification_image`, `device_ip` | 4 | 5 | 09/12/2026 |
+| Custom Field | Employee: `custom_citizen_id`, `custom_social_insurance_no`, `custom_exempt_from_checkin`, `custom_auto_lunch_when_exempt`, `custom_exempt_from_checkin_from` | 5 | 5 | 09/12/2026 |
+| Custom Field | Employee Advance: `designation`, `travel_request` | 2 | 5 | 09/12/2026 |
+| Custom Field | Expense Claim: `travel_request`, `to_employee`, `recipients_name` | 3 | 5 | 09/12/2026 |
+| Custom Field | Travel Request: `designation` | 1 | 5 | 09/12/2026 |
+| Custom Field | Salary Slip: `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh` | 2 | 5 | 09/12/2026 |
+| Custom Field | Payroll Settings: `mvl_tab`, `mvl_intro_html`, `deductions_section`, `personal_deduction`, `dependent_deduction`, `column_break_ded`, `lunch_rate_per_day`, `probation_coefficient`, `insurance_section`, `insurance_company_rate`, `column_break_ins`, `insurance_employee_rate`, `union_fee_rate`, `tax_section` | 14 | 5 | 09/12/2026 |
+| Custom Field | Attendance: `custom_attendance_code`, `custom_morning_code`, `custom_afternoon_code`, `custom_work_credit`, `custom_lunch`, `custom_lunch_override`, `custom_lunch_kept`, `custom_auto_filled`; Leave Type: `custom_attendance_code`; Leave Application: `custom_attendance_code` | 10 | 7 | chờ Task 7 |
+| Custom Field | Expense Claim: `custom_business_trip` | 1 | 12 | chờ Task 12 |
+| Custom Field | Payroll Settings: `tax_brackets`, `grossup_section`, `grossup_brackets` | 3 | 13 | chờ Task 13 |
+| Property Setter | Attendance Request: `reason-options`, `half_day-depends_on`, `half_day-description`, `half_day_date-description`, `half_day_date-hidden`, `half_day_date-mandatory_depends_on`, `half_day_date-read_only`, `include_holidays-description`, `include_holidays-label` | 9 | 5 | 09/12/2026 |
+| Property Setter | Employee Checkin: `time-read_only_depends_on` | 1 | 5 | 09/12/2026 |
+| Property Setter | Expense Claim: `main-track_changes`, `expense_details-label` | 2 | 5 | 09/12/2026 |
+| Property Setter | Leave Allocation: `expired-hidden`, `expired-read_only` | 2 | 5 | 09/12/2026 |
+| Property Setter | Shift Location: `latitude-precision`, `longitude-precision` | 2 | 5 | 09/12/2026 |
+| Property Setter | Shift Type: `main-documentation`, `mark_auto_attendance_on_holidays-description`, `mark_auto_attendance_on_holidays-label` | 3 | 5 | 09/12/2026 |
+| Property Setter | Salary Slip: `payment_days-precision`, `absent_days-precision`, `total_working_days-precision`, `leave_without_pay-precision` | 4 | 5 | 09/12/2026 |
+
+Hiện có 43 Custom Field, 23 Property Setter. Đủ khi xong Task 7, 12, 13: 57 Custom Field (30 của fixtures fork,
+27 trường chuẩn), 23 Property Setter. 12 Custom Field MVL do `setup_mvl.ensure_custom_fields` tạo bằng code không vào
+fixtures (Task 13).
+
+### 7.2 Trường fork thêm thẳng vào JSON chuẩn → Custom Field
+
+Mỗi trường thành Custom Field cùng `fieldname`, `fieldtype`, `options`, nhãn và mọi thuộc tính khác của DocField
+fork (bỏ `oldfieldname`, `oldfieldtype` mà Custom Field không có). `insert_after` = trường đứng trước trong `field_order`
+của fork. `is_system_generated = 1`. Không trường nào có sẵn trong JSON của `v15.64.12`, nên không bỏ trường nào.
+Cột cũ trên DB production được dùng lại: `test_existing_column_is_reused`.
+
+| DocType | fieldname | fieldtype | options | insert_after | có ở 15.64 | cách | xong |
+|---|---|---|---|---|---|---|---|
+| Employee Advance | `designation` | Data | — | `employee_name` | không | Custom Field trong fixtures | 09/12/2026 |
+| Employee Advance | `travel_request` | Link | Travel Request | `purpose` | không | Custom Field trong fixtures | 09/12/2026 |
+| Employee Checkin | `verification_image` | Attach Image | — | `shift` | không | Custom Field trong fixtures | 09/12/2026 |
+| Employee Checkin | `device_ip` | Data | — | `attendance` | không | Custom Field trong fixtures | 09/12/2026 |
+| Expense Claim | `travel_request` | Link | Travel Request | `company` | không | Custom Field trong fixtures | 09/12/2026 |
+| Expense Claim | `to_employee` | Link | Employee | `naming_series` | không | Custom Field trong fixtures | 09/12/2026 |
+| Expense Claim | `recipients_name` | Data | — | `to_employee` | không | Custom Field trong fixtures | 09/12/2026 |
+| Travel Request | `designation` | Data | — | `company` | không | Custom Field trong fixtures | 09/12/2026 |
+| Salary Slip | `so_nguoi_phu_thuoc` | Int | — | `branch` | không | Custom Field trong fixtures | 09/12/2026 |
+| Salary Slip | `ma_chinh_sach_bhxh` | Data | — | `so_nguoi_phu_thuoc` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `mvl_tab` | Tab Break | — | `column_break_zi9y` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `mvl_intro_html` | HTML | HTML giới thiệu | `mvl_tab` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `deductions_section` | Section Break | — | `mvl_intro_html` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `personal_deduction` | Currency | — | `deductions_section` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `dependent_deduction` | Currency | — | `personal_deduction` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `column_break_ded` | Column Break | — | `dependent_deduction` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `lunch_rate_per_day` | Currency | — | `column_break_ded` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `probation_coefficient` | Float | — | `lunch_rate_per_day` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `insurance_section` | Section Break | — | `probation_coefficient` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `insurance_company_rate` | Float | — | `insurance_section` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `column_break_ins` | Column Break | — | `insurance_company_rate` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `insurance_employee_rate` | Float | — | `column_break_ins` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `union_fee_rate` | Float | — | `insurance_employee_rate` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `tax_section` | Section Break | — | `union_fee_rate` | không | Custom Field trong fixtures | 09/12/2026 |
+| Payroll Settings | `tax_brackets` | Table | Mvl Tax Bracket | `tax_section` | không | chờ Task 13: Table cần DocType con MVL | chờ Task 13 |
+| Payroll Settings | `grossup_section` | Section Break | — | `tax_brackets` | không | chờ Task 13: `insert_after` là `tax_brackets` | chờ Task 13 |
+| Payroll Settings | `grossup_brackets` | Table | Mvl Grossup Bracket | `grossup_section` | không | chờ Task 13: Table cần DocType con MVL | chờ Task 13 |
+
+### 7.3 Thuộc tính fork đổi trong JSON chuẩn → Property Setter
+
+Giá trị lấy từ JSON của fork, bỏ qua `row_format`, `modified`, `modified_by`. Kiểu thuộc tính theo `docfield_properties` /
+`doctype_properties` của Customize Form. Property Setter mới có `is_system_generated = 1` ("Reset to defaults" của
+Customize Form không xoá). Test: `test_changed_properties_match_fork`, `test_salary_slip_day_precisions`.
+
+| Property Setter | giá trị fork | 15.64.12 | cách | xong |
+|---|---|---|---|---|
+| `Attendance Request-reason-options` | `Work From Home On Duty Remote Work Misse…` | `Work From Home On Duty` | fixtures fork, chép nguyên văn | 09/12/2026 |
+| `Attendance Request-half_day-depends_on` | `eval:doc.from_date && doc.to_date && doc…` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-half_day-description` | `Chỉ chọn được khi Từ ngày và Đến ngày là…` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-half_day_date-description` | `Tự lấy theo Từ ngày khi chọn nửa ngày.` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-half_day_date-hidden` | `1` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-half_day_date-mandatory_depends_on` | (bỏ) | `half_day` | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-half_day_date-read_only` | `1` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-include_holidays-description` | `Gồm cả ngày KHÔNG phải đi làm — nghỉ cuố…` | `Select if any of the days selected for r…` | Property Setter trong fixtures | 09/12/2026 |
+| `Attendance Request-include_holidays-label` | `Include Non-Working Days` | `Include Holidays` | Property Setter trong fixtures | 09/12/2026 |
+| `Employee Checkin-time-read_only_depends_on` | (bỏ) | `eval:doc.attendance;` | Property Setter trong fixtures | 09/12/2026 |
+| `Expense Claim-main-track_changes` | `1` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Expense Claim-expense_details-label` | `Expense` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Leave Allocation-expired-hidden` | `0` | `1` | Property Setter trong fixtures | 09/12/2026 |
+| `Leave Allocation-expired-read_only` | `0` | `1` | Property Setter trong fixtures | 09/12/2026 |
+| `Shift Location-latitude-precision` | `5` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Shift Location-longitude-precision` | `5` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Shift Type-main-documentation` | (bỏ) | `https://docs.frappe.io/hr/shift-type` | Property Setter trong fixtures | 09/12/2026 |
+| `Shift Type-mark_auto_attendance_on_holidays-description` | `Ngày nghỉ (T7/CN/lễ) mà nhân viên có chấ…` | `If enabled, auto attendance will be mark…` | Property Setter trong fixtures | 09/12/2026 |
+| `Shift Type-mark_auto_attendance_on_holidays-label` | `Mark Auto Attendance on Non-Working Days` | `Mark Auto Attendance on Holidays` | Property Setter trong fixtures | 09/12/2026 |
+| `Salary Slip-payment_days-precision` | `2` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Salary Slip-absent_days-precision` | `2` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Salary Slip-total_working_days-precision` | `2` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Salary Slip-leave_without_pay-precision` | `2` | (bỏ) | Property Setter trong fixtures | 09/12/2026 |
+| `Leave Allocation-total_leaves_allocated-read_only` | (bỏ) | `1` | **không chuyển — chủ khác trên cloud**: Property Setter "tạo tay" = 1, chủ `custom/*.json` (mục 5.9 ghi chú 3) | 09/12/2026 |
+| `Expense Claim-main-field_order` | thứ tự fork | thứ tự gốc | **không chuyển — chủ khác trên cloud**: Property Setter "tạo tay", chủ `custom/*.json` | 09/12/2026 |
+| `Travel Request-main-field_order` | thứ tự fork (chỉ thêm `designation`) | thứ tự gốc | **không chuyển — chủ khác trên cloud**: Property Setter "tạo tay", chủ `custom/*.json` | 09/12/2026 |
+| `Employee Checkin-time-in_list_view` | (bỏ) | `1` | **không chuyển — chủ khác trên cloud**: Property Setter "code / hệ thống" = 1, giữ trong DB | 09/12/2026 |
+| `Attendance-status-search_index` | (bỏ) | `1` | không chuyển: chỉ là chỉ mục DB, người dùng không thấy khác | 09/12/2026 |
+| `Attendance-half_day_status-depends_on` | `eval: doc.status == "Half Day"` | `eval:doc.status=="Half Day";` | không chuyển: cùng điều kiện, chỉ khác khoảng trắng và dấu `;` | 09/12/2026 |
+| `Employee Checkin-main-naming_rule` | `Expression` | `Expression (old style)` | không chuyển: `autoname` hai bản giống nhau (`EMP-CKIN-.MM.-.YYYY.-.######`), `naming_rule` không đổi cách đặt tên | 09/12/2026 |
+| `Expense Claim-main-name_case` | (bỏ) | `Title Case` | không chuyển: frappe 15 không đọc `name_case` ở Python hay JS | 09/12/2026 |
+| Travel Request: `links` | Expense Claim, Employee Advance qua `travel_request` | không có | hook `override_doctype_dashboards` → `miyano_hrm.miyano_business_trip.dashboards.travel_request`; test `test_travel_request_connections` | 09/12/2026 |
+
+### 7.4 Quyền fork đổi trên Leave Allocation và Payroll Settings
+
+Không tạo Custom DocPerm (spec mục 5.3). Cả hai DocType đã có Custom DocPerm trên cloud do RBAC ghi ngày 26/10/2026,
+nên quyền trong JSON không có hiệu lực. Chữ theo ô ma trận RBAC: C tạo, R đọc, W sửa, D xoá, S gửi, X huỷ, A sửa đổi,
+P in, E email, B báo cáo, O xuất, I nhập, H chia sẻ. Cột RBAC là ô ma trận `doctypes_hrms.json` sau khi
+`expand.py` mở rộng (thêm B cho dòng có R, G1 thêm System Manager R và MVL Viewer RP). Cloud khớp ma trận ở mọi dòng.
+
+| DocType | vai trò | 15.64.12 (gốc) | fork `0c2e5de` | cloud (Custom DocPerm) | ma trận RBAC | lệch với ý fork |
+|---|---|---|---|---|---|---|
+| Leave Allocation | HR Manager | CRWDSXAPEBOIH | CRWDSPEBOH (bỏ X, A, I) | CRWSXAB | `CRWSXA` → CRWSXAB | fork bỏ huỷ và sửa đổi; RBAC cho cả hai. Fork giữ D, P, E, O, H; RBAC không cho |
+| Leave Allocation | HR User | CRWDSXAPEBH | CRWDSPEBOH (bỏ X, A; thêm O) | CRWB | `CRW` → CRWB | fork cho gửi (S), xoá, in, email, xuất, chia sẻ; RBAC không cho. Không huỷ, không sửa đổi: khớp |
+| Leave Allocation | Employee | — | — | RB | `R`, phạm vi `e` → RB | RBAC thêm, fork không có dòng này |
+| Leave Allocation | MVL Department Head | — | — | RB | `R`, phạm vi `d` → RB | RBAC thêm |
+| Leave Allocation | System Manager | — | — | RB | G1 → RB | RBAC thêm |
+| Leave Allocation | MVL Viewer | — | — | RPB | G1 → RPB | RBAC thêm |
+| Payroll Settings | System Manager | CRWPEH | CRWPEH (giữ như gốc) | RB | G1 → RB | fork và bản gốc cho sửa; RBAC chỉ cho đọc |
+| Payroll Settings | HR Manager | — | CRWPEH (fork thêm) | RWB | `RW` → RWB | ý chính khớp (HR Manager sửa được tham số lương MVL); fork cho thêm tạo, in, email, chia sẻ |
+| Payroll Settings | Accounts Manager | — | — | RB | `R` → RB | RBAC thêm |
+| Payroll Settings | MVL Viewer | — | — | RPB | G1 → RPB | RBAC thêm |
+
+Chỗ lệch đã ghi cho người phụ trách RBAC quyết: `docs/cho-nguoi-dung.md` mục Q-T5-1 (Leave Allocation), Q-T5-2 (Payroll
+Settings). Production không đổi vì Custom DocPerm là dữ liệu, `migrate` không đụng.
+
+### 7.5 Phần của Task 5 chờ task sau
+
+Không dùng kiểu "có DocType thì làm": phần nào cần DocType hay trường của task sau thì chuyển cùng task đó.
+
+| phần | lý do | task | xong |
+|---|---|---|---|
+| 8 Custom Field Attendance (`custom_attendance_code`, `custom_morning_code`, `custom_afternoon_code`, `custom_work_credit`, `custom_lunch`, `custom_lunch_override`, `custom_lunch_kept`, `custom_auto_filled`) | 3 trường Link tới Attendance Code; 5 trường còn lại có `insert_after` nối chuỗi từ chúng | 7 | chờ Task 7 |
+| Custom Field `Leave Type-custom_attendance_code`, `Leave Application-custom_attendance_code` | Link tới Attendance Code | 7 | chờ Task 7 |
+| Custom Field `Expense Claim-custom_business_trip` | Link tới Business Trip | 12 | chờ Task 12 |
+| Custom Field Payroll Settings `tax_brackets`, `grossup_brackets`, `grossup_section` | Table cần DocType con MVL; `grossup_section` có `insert_after` là `tax_brackets` | 13 | chờ Task 13 |
+| `seed_master_data`, `insert_seed`, `seed_records`, `leave_types_without_code` và 6 test của chúng | cần DocType Attendance Code (mã công là mỏ neo). File `seed_data/*.json` đã chép ở Task 5 | 7 | chờ Task 7 |
+| `warn_shifts_without_working_days` | gọi `work_schedule` (Task 6) | 6 | chờ Task 6 |
+| role `COO`, Workflow State, Workflow Action Master trong `ensure_defaults`; 2 test Workflow/role của fork viết lại theo Q4 | phần của Business Trip | 12 | chờ Task 12 |
+| `test_tax_id_translated_to_mst` | cần `miyano_hrm/translations/vi.csv` | 17 | chờ Task 17 |
+| giá trị tham số MVL trên Payroll Settings ở site mới | `setup_mvl.ensure_mvl_defaults` ghi; Custom Field chỉ có `default`, Single đã có bản ghi thì không áp | 13 | chờ Task 13 |
+
+### 7.6 Đo trên `miyano2` (09/12/2026)
+
+- `Attendance Request-custom_approver`: `miyano_erp` (`tuy_bien.json`) đã tạo trước với `module = Miyano HR`. `sync_fixtures`
+  xoá rồi chèn bản của fixtures fork (`module` trống). Nhãn, mô tả, `insert_after`, `options` hai bản giống nhau. Task 16
+  bỏ trường này khỏi `tuy_bien.json`.
+- `Employee Checkin-verification_image-in_list_view = 1` (`tuy_bien.json` của `miyano_erp`; trên cloud là bản "code / hệ
+  thống") được `miyano_erp` tạo ở `after_migrate` ngay khi trường có. Ngoài `migrate`, `validate_fields` của Frappe báo
+  "'In List View' not allowed for type Attach Image" khi lưu Customize Form hay Custom Field của Employee Checkin. Lúc
+  `migrate` luật này không chạy (`frappe.flags.in_migrate`), nên go-live không vướng. Production đang có cùng tình trạng
+  với trường chuẩn của fork, không do việc tách: ghi ở `docs/cho-nguoi-dung.md` mục N3.
+- Salary Slip `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh` lấy (`fetch_from`) từ trường cùng tên trên Employee. Trên
+  production hai trường này nằm trong JSON Employee của `mvl26/erpnext`; trên bench2 là Custom Field của `miyano_erp`
+  (module `Miyano Core`). Site không có hai trường này (CI chỉ cài `miyano_hrm`) sẽ lỗi cột khi lưu Salary Slip có nhân
+  viên. Task 16 (Q3: tuỳ biến Employee về `miyano_hrm`) quyết chủ của hai trường Employee.
+- Sau `migrate`: 24 trường chuẩn có trong meta, mọi thuộc tính khớp DocField fork; số bản ghi Employee, Attendance,
+  Expense Claim, Employee Advance, Employee Checkin, Travel Request, Salary Slip, Leave Type và bản ghi Singles của Payroll
+  Settings không đổi so với trước `migrate`.

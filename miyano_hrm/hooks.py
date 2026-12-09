@@ -1,3 +1,6 @@
+from miyano_hrm.miyano_hrm.setup_vn_defaults import FIXTURE_CUSTOM_FIELDS as _FIXTURE_CUSTOM_FIELDS
+from miyano_hrm.miyano_hrm.setup_vn_defaults import FIXTURE_PROPERTY_SETTERS as _FIXTURE_PROPERTY_SETTERS
+
 app_name = "miyano_hrm"
 app_title = "Miyano HRM"
 app_publisher = "miyano"
@@ -83,7 +86,9 @@ required_apps = ["hrms"]
 # ------------
 
 # before_install = "miyano_hrm.install.before_install"
-# after_install = "miyano_hrm.install.after_install"
+# Cấu hình nền chạy lại an toàn: kiểm fixtures; các task sau nối thêm phần của mình (spec mục 5.3)
+after_install = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
+after_migrate = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
 
 # Uninstallation
 # ------------
@@ -201,6 +206,10 @@ before_tests = ["miyano_hrm.core_patches.apply"]
 # override_doctype_dashboards = {
 # 	"Task": "miyano_hrm.task.get_dashboard_data"
 # }
+override_doctype_dashboards = {
+	# fork thêm `links` Expense Claim / Employee Advance vào JSON chuẩn của Travel Request (Task 5)
+	"Travel Request": "miyano_hrm.miyano_business_trip.dashboards.travel_request",
+}
 
 # exempt linked doctypes from being automatically cancelled
 #
@@ -263,3 +272,14 @@ before_job = ["miyano_hrm.core_patches.apply"]
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+# Fixtures
+# --------
+# Fixtures của fork `hrms` (Task 5). Danh sách này là chủ của các bản ghi trong nó: công cụ của luồng
+# 04/12 phải loại chúng khỏi `custom/*.json`. Tên bản ghi nằm ở `setup_vn_defaults`, dùng chung với test.
+# Khi luồng 04/12 có danh sách fixtures sinh ra, ghép: `fixtures = <danh sách sinh ra> + _FORK_FIXTURES`.
+_FORK_FIXTURES = [
+	{"dt": "Custom Field", "filters": {"name": ["in", _FIXTURE_CUSTOM_FIELDS]}},
+	{"dt": "Property Setter", "filters": {"name": ["in", _FIXTURE_PROPERTY_SETTERS]}},
+]
+fixtures = _FORK_FIXTURES
