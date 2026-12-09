@@ -6,8 +6,9 @@
   ghim mã băm trên `hrms` v15.64.12. Nâng `hrms` làm đổi chúng thì test đỏ: đọc lại phương thức gốc và
   lớp con, đừng chỉ cập nhật mã băm.
 - `reset_skipped_checkins` khi huỷ / xoá ngày công. Ở fork hai hành vi này được test qua
-  `ShiftType.process_auto_attendance` trong `test_shift_type.py` (test upstream bị sửa); test đó đi cùng
-  lớp `ShiftType` của Miyano ở Task 8. Ở đây dựng thẳng lượt chấm đã bị bỏ qua.
+  `ShiftType.process_auto_attendance` trong `test_shift_type.py` (test upstream bị sửa); Task 8 viết lại test đó
+  cùng lớp `MiyanoShiftType` (`test_shift_type_override.TestResetSkippedCheckinsThroughAutoAttendance`). Ở đây
+  dựng thẳng lượt chấm đã bị bỏ qua.
 """
 
 import frappe

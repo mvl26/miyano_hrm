@@ -8,7 +8,7 @@ Chuyển từ `hrms/hr/tests/test_attendance_code_sync.py` của fork `0c2e5de` 
 còn lại đi cùng task sở hữu thứ nó cần:
 - `TestSyncRespectsAttendanceRequestSource`: phiếu Yêu cầu chấm công và hook ghi mã của nó, Task 11;
 - `TestAttendanceCodeSync`, `TestSyncFixesWorkCredit` (`preview_sync`, `apply_sync`): quyền soát công
-  (`attendance_review`, Task 9), khoá kỳ (`period_lock`, Task 8), Bảng Công Tháng (Task 10), cờ ăn trưa
+  (`attendance_review`, Task 9), khoá kỳ (`period_lock`, Task 10), Bảng Công Tháng (Task 10), cờ ăn trưa
   (`lunch`, Task 13); chuyển ở Task 13.
 """
 

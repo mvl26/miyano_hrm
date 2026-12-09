@@ -47,6 +47,27 @@ bench --site <site> execute miyano_hrm.miyano_timekeeping.setup_vn_holiday.creat
 Hai lệnh trên tạo dữ liệu công ty: trên site thật phải hỏi trước. Nút "Sinh / Cập nhật Holiday List" trên form Work
 Calendar Settings gọi đúng hàm thứ nhất.
 
+Chấm công tự động (Task 8). Ở fork, đường dẫn là `hrms.skip_attendance_diag...` và
+`hrms.rebuild_attendance_from_checkin...`:
+
+```bash
+# Vì sao lượt chấm bị `skip_auto_attendance` (chỉ đọc), rồi xem trước / bật lại các lượt chấm chưa gắn ngày công
+bench --site <site> execute miyano_hrm.miyano_timekeeping.skip_attendance_diag.diagnose
+bench --site <site> execute miyano_hrm.miyano_timekeeping.skip_attendance_diag.reset_wrongly_skipped
+bench --site <site> execute miyano_hrm.miyano_timekeeping.skip_attendance_diag.reset_wrongly_skipped \
+  --kwargs "{'apply': True}"
+bench --site <site> execute miyano_hrm.miyano_timekeeping.skip_attendance_diag.export_csv \
+  --kwargs "{'path': '/tmp/skipped_checkins.csv'}"
+
+# Dựng lại Attendance một tháng từ lượt chấm: chạy thử trước, làm thật thêm 'apply': True
+bench --site <site> execute miyano_hrm.miyano_timekeeping.rebuild_attendance_from_checkin.rebuild \
+  --kwargs "{'year': 2026, 'month': 6}"
+```
+
+`skip_attendance_diag` không gọi hàm `hrms` nào đã vá. `rebuild` chạy job chấm công (dùng bản vá của
+`employee_checkin.py`) nên tự gọi `miyano_hrm.core_patches.apply()` trước. `reset_wrongly_skipped` có
+`'apply': True` và `rebuild` có `'apply': True` ghi dữ liệu chấm công: trên site thật phải hỏi trước.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

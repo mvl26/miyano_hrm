@@ -16,7 +16,7 @@ Chuyển từ `hrms/tests/test_half_day_leave_other_half.py` của fork `0c2e5de
 cần cầu nối mã công của Attendance (mục 5 của fork: bản ghi Attendance nhập TAY trên ngày có đơn nghỉ
 nửa ngày đã duyệt). `setUp` rút gọn cho đúng hai test này: không dựng ca chấm công tự động, không hỏi
 khoá kỳ, ngày cố định 2099-06-17 (thứ Tư) thay vì hôm nay vì không còn cửa sổ xử lý của
-`setup_shift_type`. Phần còn lại cần job chấm công tự động (Task 8), khoá kỳ (Task 8), Yêu cầu chấm công
+`setup_shift_type`. Phần còn lại cần job chấm công tự động (Task 8), khoá kỳ (Task 10), Yêu cầu chấm công
 và đơn nghỉ của Miyano (Task 11), bước soát công (Task 9), patch sửa dữ liệu và đối soát công-lương
 (Task 13); chuyển ở Task 11 (danh sách ở plan, mục "Nhận từ Task 7").
 """

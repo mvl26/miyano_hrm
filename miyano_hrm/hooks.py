@@ -50,6 +50,10 @@ required_apps = ["hrms"]
 doctype_js = {
 	# fork bỏ đường dẫn tài liệu Frappe ở bước tour "Is Compensatory Leave" của `leave_type.js` (Task 7)
 	"Leave Type": "public/js/leave_type.js",
+	# bản đồ geofence (Task 8): vòng tròn vùng được phép quanh lượt chấm; Shift Location bấm bản đồ để đặt
+	# toạ độ, đổi bán kính/toạ độ thì vẽ lại vòng tròn
+	"Employee Checkin": "public/js/employee_checkin.js",
+	"Shift Location": "public/js/shift_location.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -162,6 +166,12 @@ override_doctype_class = {
 	# cầu nối mã công ↔ status/leave_type/half_day_status, `custom_work_credit`, bộ phân loại ca tách
 	# buổi: phần fork sửa trong lớp `Attendance` (Task 7)
 	"Attendance": "miyano_hrm.overrides.attendance.MiyanoAttendance",
+	# chấm công tự động theo lịch tuần của ca, người miễn chấm công, chỉ chấm người đang làm việc (Task 8)
+	"Shift Type": "miyano_hrm.overrides.shift_type.MiyanoShiftType",
+	# cờ "ngoài lịch làm việc" trên lượt chấm (Task 8)
+	"Employee Checkin": "miyano_hrm.overrides.employee_checkin.MiyanoEmployeeCheckin",
+	# điểm có bán kính chấm công vẽ thành vòng tròn geofence (Task 8)
+	"Shift Location": "miyano_hrm.overrides.shift_location.MiyanoShiftLocation",
 }
 
 # Document Events
@@ -208,6 +218,16 @@ doc_events = {
 # 		"miyano_hrm.tasks.monthly"
 # 	],
 # }
+scheduler_events = {
+	"hourly_long": [
+		# Người miễn chấm công (Task 8): lấp đủ công mọi ngày làm việc, kể cả người không được phân ca.
+		# Fork khai job này SAU `process_auto_attendance_for_all_shifts` của hrms, nhưng Frappe không chạy
+		# job theo thứ tự khai (`enqueue_events` xáo ngẫu nhiên rồi đẩy từng Scheduled Job Type thành một job
+		# riêng ở hàng đợi `long`); hai job được thiết kế để thứ tự không đổi kết quả
+		# (`test_attendance_exempt.TestJobOrder`).
+		"miyano_hrm.miyano_timekeeping.attendance_exempt.process_exempt_employees",
+	],
+}
 
 # Testing
 # -------

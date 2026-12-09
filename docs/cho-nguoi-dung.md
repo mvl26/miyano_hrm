@@ -122,3 +122,28 @@ theo đề xuất**.
   (`personal_deduction`, `lunch_rate_per_day`, …): trường do fixtures Task 5 tạo, giá trị do `setup_mvl` ghi ở Task 13
   (inventory mục 7.5). Production đã có giá trị. Test của Task 7 ghi thẳng `payroll_based_on` trong savepoint.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
+
+### N7. Ghi nhận: Task 8 (thứ tự job miễn chấm công, Scheduled Job Type trên production, `miyano2`)
+
+- **Thứ tự hai job `hourly_long`.** Fork khai `process_exempt_employees` sau `process_auto_attendance_for_all_shifts`
+  và ghi "chạy SAU auto-attendance để không đua với nhánh chấm vắng". Frappe v15 không chạy job theo thứ tự khai:
+  `frappe/utils/scheduler.py::enqueue_events` xáo ngẫu nhiên mọi Scheduled Job Type rồi đẩy mỗi job thành một RQ job
+  riêng ở hàng đợi `long`. Ở `miyano_hrm` hai job còn thuộc hai app. Thiết kế của fork vốn không cần thứ tự (job chấm
+  công tự sinh đủ công cho người miễn chấm công trước khi chấm vắng; lượt quét sửa ngày `V`/`1/2X` về `X`): test
+  `TestJobOrder` chạy cả hai thứ tự, ra cùng kết quả.
+  - Rủi ro có sẵn từ fork, không do việc tách: nếu site chạy từ 2 worker hàng đợi `long` trở lên, hai job có thể chạy
+    CÙNG LÚC. Với người miễn chấm công chưa có ngày công, cả hai cùng thấy "chưa có bản ghi" và cùng tạo, vì Attendance
+    chỉ chặn trùng ở mức ứng dụng; kết quả có thể là hai Attendance cho một ngày. Không sửa (không thêm tính năng).
+  - **Đề xuất:** người vận hành xem số worker `long` trên cloud; nếu từ 2 trở lên và muốn chặn hẳn, mở một việc riêng
+    (ví dụ gộp lượt quét vào cuối job chấm công, hoặc khoá theo nhân viên).
+- **Scheduled Job Type trên production.** Kiểm kê cloud 30/11 có job `attendance_exempt.process_exempt_employees`
+  (method `hrms.hr.attendance_exempt.process_exempt_employees`, đang chạy). Job mới của `miyano_hrm` có cùng tên. Lần
+  `migrate` sau khi tách, `sync_jobs` thấy method mới chưa có, chèn job mới, vấp trùng tên nên xoá bản cũ rồi chèn lại
+  (`insert_single_event`). Bản ghi cũ bị xoá thì `ScheduledJobType.on_trash` xoá luôn lịch sử Scheduled Job Log của
+  job đó, ngay ở lần migrate đầu. Không ảnh hưởng nghiệp vụ, không cần làm gì; Task 20 kiểm lại trên bản sao.
+- **`miyano2`:** hook người duyệt cố định của Yêu cầu chấm công (`miyano_erp`, Task 16 gộp) ghi người duyệt là một User
+  có trên production nhưng không có trên `miyano2`, nên tạo Yêu cầu chấm công trên `miyano2` vấp kiểm liên kết. Test của
+  Task 8 đặt `flags.ignore_links` cho đúng bản ghi đó.
+- Nhánh: khoá kỳ (Task 10) và dựng lại ngày theo Yêu cầu chấm công đã duyệt (Task 11) chưa có trên nhánh tới task đó
+  (DocType và module của task sau). Nhánh chưa phát hành nên không ảnh hưởng production.
+- **Trạng thái:** không cần làm gì; không sửa dữ liệu site.

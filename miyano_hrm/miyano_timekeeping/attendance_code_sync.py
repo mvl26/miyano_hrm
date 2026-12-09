@@ -17,8 +17,8 @@ THUẦN HIỂN THỊ: chỉ ghi ``custom_attendance_code`` / ``custom_morning_co
 
 Chuyển từ `hrms/hr/attendance_code_sync.py` của fork `0c2e5de` (Task 7), chỉ đổi đường dẫn import. Những
 module các hàm dưới đây import tại chỗ (lazy) chuyển ở task sau, tới đúng đường dẫn ghi ở đây:
-`attendance_review` (Task 9), `period_lock` (Task 8), `attendance_request_miyano` (Task 11),
-`miyano_payroll/lunch.py` (Task 13). Trước khi các task đó xong, `preview_sync`, `apply_sync` và
+`attendance_review` (Task 9), `period_lock` (Task 10, dời từ Task 8 vì cần DocType Bảng Công Tháng),
+`attendance_request_miyano` (Task 11), `miyano_payroll/lunch.py` (Task 13). Trước khi các task đó xong, `preview_sync`, `apply_sync` và
 `request_code` cho ngày có phiếu Yêu cầu chấm công chưa chạy được; `matching_codes`, `expected_credit`
 và `expected_code` cho ngày không có phiếu thì chạy được.
 """

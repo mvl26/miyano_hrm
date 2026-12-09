@@ -374,6 +374,65 @@ PATCHES: tuple[CorePatch, ...] = (
 		),
 		reason="Báo cáo tìm người đi làm vào ngày KHÔNG phải đi làm: nghỉ tuần theo ca lẫn ngày lễ (fork 0c2e5de).",
 	),
+	# --- Task 8: chấm công tự động, hàm cấp module của `employee_checkin.py` (lớp ở `overrides/`) ---
+	# Task 11 nối thêm đoạn thứ hai của fork vào `mark_attendance_and_link_log`: sau `frappe.db.set_value` của
+	# nhánh gộp nửa ngày, ngày có `attendance_request` thì `set_attendance_request_code` dựng lại mã buổi.
+	CorePatch(
+		key="employee_checkin_mark_attendance_and_link_log",
+		module="hrms.hr.doctype.employee_checkin.employee_checkin",
+		attr="mark_attendance_and_link_log",
+		sha256="9df2024fb1cf760350036021879c19d64205fc67540428961523249786021bb7",
+		edits=(
+			(
+				"""\
+			if attendance := get_existing_half_day_attendance(employee, attendance_date):
+				frappe.db.set_value(""",
+				"""\
+			if attendance := get_existing_half_day_attendance(employee, attendance_date):
+				if attendance.leave_type and attendance_status == "Absent":
+					# Miyano (fork 0c2e5de): nửa còn lại của ngày nghỉ theo đơn. Ngưỡng VẮNG của ca đặt cho
+					# CẢ ngày (nửa buổi tối đa ~4h), nên chấm muộn / về sớm ở nửa này không được lật thành
+					# Absent — phiếu lương sẽ trừ 0,5 trong khi mã 1/2P vẫn ghi đủ công (HR chốt 2026-11-03:
+					# mã công là chuẩn). Thiếu giờ để bước soát công bắt.
+					attendance_status = "Present"
+				frappe.db.set_value(""",
+			),
+		),
+		reason="Lượt chấm thiếu giờ ở nửa đi làm của ngày nghỉ nửa buổi không lật nửa đó thành Absent (fork 0c2e5de).",
+		also_bound_in=("hrms.hr.doctype.shift_type.shift_type",),
+	),
+	CorePatch(
+		key="employee_checkin_get_existing_half_day_attendance",
+		module="hrms.hr.doctype.employee_checkin.employee_checkin",
+		attr="get_existing_half_day_attendance",
+		sha256="e5a692912b9fc3695cc38328a94a9f3444c5c99b351d8ed703ffd9c4f91851e2",
+		edits=(
+			(
+				"""\
+	if attendance_name:
+		attendance_doc = frappe.get_doc("Attendance", attendance_name)""",
+				"""\
+	# Miyano (fork 0c2e5de): ngày nửa buổi do Yêu cầu chấm công sinh ra (sáng ra ngoài) mà chưa có lượt
+	# chấm. Lượt chấm chiều về sau phải GỘP vào đúng ngày đó như nửa ngày nghỉ phép ở trên — không thì nó
+	# đâm vào bản ghi đã có, bị bỏ qua, và buổi chiều đã làm mãi mãi là `K` không lương.
+	attendance_name = attendance_name or frappe.db.exists(
+		"Attendance",
+		{
+			"employee": employee,
+			"attendance_date": attendance_date,
+			"status": "Half Day",
+			"docstatus": 1,
+			"attendance_request": ("is", "set"),
+			"in_time": ("is", "not set"),
+		},
+	)
+
+	if attendance_name:
+		attendance_doc = frappe.get_doc("Attendance", attendance_name)""",
+			),
+		),
+		reason="Lượt chấm về sau gộp vào ngày nửa buổi do Yêu cầu chấm công sinh (fork 0c2e5de).",
+	),
 )
 
 APPLIED: dict[str, bool] = {}

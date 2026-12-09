@@ -14,7 +14,8 @@ phương thức nào của lớp `Attendance` so với 15.51 (gốc của fork),
 
 Hai phần của lớp fork đi cùng task sở hữu module chúng gọi:
 - cờ ăn trưa (`set_lunch_flag`, `before_update_after_submit`) gọi `vn_payroll/lunch.py`: Task 13;
-- nhánh người miễn chấm công trong `apply_vn_half_day_classifier` gọi `attendance_exempt`: Task 8.
+- nhánh người miễn chấm công trong `apply_vn_half_day_classifier` gọi `attendance_exempt`: đã chèn ở
+  Task 8.
 
 **Bất biến lương** (CLAUDE.md): payroll chỉ đọc `status`, `leave_type`, `half_day_status`. Cầu nối chỉ
 đặt đúng những field mà người nhập gốc đặt; mã công và `custom_work_credit` là field hiển thị. Không đổi
@@ -183,8 +184,13 @@ class MiyanoAttendance(Attendance):
 			min_work_hours=flt(cfg.get("custom_min_work_hours")) or self.VN_DEFAULT_MIN_WORK_HOURS,
 		)
 		self.working_hours = ket_qua.hours
-		# Task 8: nhánh người miễn chấm công (`attendance_exempt.is_exempt_working_day` → mã
-		# `EXEMPT_CODE`, giờ vào/ra chỉ để báo cáo) chạy ở đây, trước khi ghi mã theo giờ, như fork.
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import EXEMPT_CODE, is_exempt_working_day
+
+		if is_exempt_working_day(self.employee, self.attendance_date):
+			# Người miễn chấm công: giờ vào/ra chỉ để BÁO CÁO, không bao giờ quyết định công. Bỏ
+			# bước này thì giám đốc ghé một tiếng bị quy 1/2K và mất nửa ngày lương.
+			self.custom_attendance_code = EXEMPT_CODE
+			return
 		self.custom_attendance_code = ket_qua.code
 
 	def apply_attendance_code_bridge(self):
