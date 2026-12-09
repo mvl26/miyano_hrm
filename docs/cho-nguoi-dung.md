@@ -323,9 +323,8 @@ theo đề xuất**.
   chấm công (ngày có phiếu: chạy từ Task 11).
 - Hai chỗ chỉ chạy được từ Task 13 nay đã chạy: nút "Tính lương" của Bảng Công Tháng đã chốt (`create_salary_slips`,
   cần `miyano_payroll/probation_split.py`) và cờ ăn trưa tự đặt khi lưu ngày công (`MiyanoAttendance.set_lunch_flag`, kể
-  cả sửa ô "Ăn trưa" trên ngày đã submit). Tới Task 17: tên DocType
-  hiện tiếng Anh "Monthly Attendance Sheet" (bản dịch "Bảng Công Tháng" nằm trong `vi.csv` của fork). Nhánh chưa phát
-  hành nên không ảnh hưởng production.
+  cả sửa ô "Ăn trưa" trên ngày đã submit). Task 17 đã đưa bản dịch
+  ("Bảng Công Tháng" và các nhãn khác) vào `miyano_hrm/translations/vi.csv`: tên DocType hiện tiếng Việt trở lại (N12).
 - **Trạng thái:** không cần làm gì.
 
 ### N9. Ghi nhận: Task 11 (Yêu cầu chấm công và nghỉ phép trên `hrms` 15.64; phép năm theo thâm niên)
@@ -419,3 +418,23 @@ theo đề xuất**.
   phần cấu hình, chạy bằng `frappe.utils.safe_exec.safe_exec` (như `chay_goc` cũ của `miyano_erp`, Task 16 đã gỡ).
 - **Chờ bản xuất 04/12:** xem plan Task 16 "Chờ bản xuất 04/12".
 - **Trạng thái:** không cần quyết ngoài Q-T16-1, Q-T16-2.
+
+### N12. Ghi nhận: Task 17 (bản dịch, branding; workspace chờ bản xuất 04/12)
+
+- **Bản dịch tiếng Việt:** `miyano_hrm/translations/vi.csv` giữ 777 dòng của fork mà bản dịch khác `hrms/locale/vi.po`
+  của `hrms` 15.64 (636 dòng khác bản upstream, 141 dòng upstream chưa có chuỗi); 117 dòng trùng upstream bỏ. `vi_backup.csv`
+  bỏ. Người dùng tiếng Việt vẫn thấy "Bảng Công Tháng", "Công Tác", "Bảng lương MVL"... như trước.
+- **Thứ tự cài quyết định ai thắng khi cùng chuỗi mà hai app dịch khác nhau** (Frappe: app cài sau thắng): với 636
+  chuỗi như vậy. Production/CI/spec cài `hrms` trước `miyano_hrm`: người dùng thấy bản của Miyano (634 chuỗi; 2 chuỗi
+  `miyano_erp` thắng, như trước khi tách). Site dev `miyano2` cài `miyano_hrm` trước `hrms`: thấy bản upstream của `hrms`.
+  Chuỗi chỉ `miyano_hrm` dịch (nhãn DocType, Report của Miyano) ra tiếng Việt ở cả hai thứ tự. Không cần làm gì trên
+  production; ai so giao diện `miyano2` với production sẽ thấy vài nhãn chung khác chữ.
+- **Bản dịch của năm ngôn ngữ khác** (`bs, de, fa, sv, tr`): fork chỉ bỏ chữ "Frappe HR" ở màn Cài đặt/Đăng nhập; dùng lại bản
+  upstream (xem mục branding).
+- **Branding (theo Q1(a), thông tin cho người dùng cuối, Task 18 gom cùng danh sách PWA):** tên ứng dụng hiện "Frappe HR"
+  thay "Miyano HR" ở màn Apps và màn đăng nhập/cài đặt của `hrms`; logo hiện logo Frappe HR thay logo Miyano HR. Bản chất
+  nghiệp vụ không đổi.
+- **Workspace chờ bản xuất 04/12:** 13 workspace HR/Payroll vẫn ở `miyano_workspace` của `miyano_erp` tới khi bản xuất về;
+  chưa đối chiếu với phần fork sửa (inventory mục 5.8.1) và `test_workspace_links` chưa chạy. Không đổi gì người dùng
+  thấy ở nhánh này.
+- **Trạng thái:** không cần làm gì.

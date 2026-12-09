@@ -57,7 +57,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `docs/audit-timekeeping-leave-2026-09-23.md` | 523 | 21 |  |  |  |
 | A | `docs/audit-work-schedule-integration-2026-08-30.md` | 137 | 21 |  |  |  |
 | A | `docs/bao-cao-data-test-an-trua.md` | 154 | 21 |  |  |  |
-| R | `hrms.png` → `docs/hrms.png` | 0 | 17 |  |  |  |
+| R | `hrms.png` → `docs/hrms.png` | 0 | 17 | không chuyển | bỏ: ảnh README/logo của fork; bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
 | A | `docs/huong-dan-test-demo-bang-luong.md` | 85 | 21 |  |  |  |
 | A | `docs/nghiem-thu-bang-luong-xlsx.md` | 183 | 21 |  |  |  |
 | A | `docs/spec/attendance-code-as-anchor.md` | 223 | 21 |  |  |  |
@@ -118,7 +118,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `docs/tasks/plan-work-schedule-and-holiday-separation.md` | 899 | 21 |  |  |  |
 | A | `docs/tasks/plan-work-schedule-integration-hardening.md` | 318 | 21 |  |  |  |
 | A | `docs/tasks/plan.md` | 29 | 21 |  |  |  |
-| A | `docs/vi_backup.csv` | 846 | 21 |  |  |  |
+| A | `docs/vi_backup.csv` | 846 | 21 | không chuyển | bỏ (Task 17): bản sao lưu của `vi.csv` cũ, không có ai đọc | 10/12/2026 |
 | R | `frontend/.eslintrc.js` → `frontend/.eslintrc.cjs` | 0 | 18 |  |  |  |
 | M | `frontend/index.html` | 4 | 18 |  |  |  |
 | M | `frontend/package.json` | 2 | 18 |  |  |  |
@@ -294,14 +294,14 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/hr/utils.py` | 11 | 8 | `miyano_hrm/overrides/shift_location.py`, `miyano_hrm/miyano_timekeeping/geofence.py` | `set_geolocation_from_coordinates` không vá: chỉ Shift Location có `checkin_radius`, nên lớp con `MiyanoShiftLocation.set_geolocation` (whitelisted) gọi bản gốc rồi `draw_checkin_radius` (cùng hai điều kiện thoát sớm, JSON trùng từng ký tự bản fork); mã băm hàm gốc ghim. Employee Checkin giữ Point | 09/12/2026 |
 | A | `hrms/hr/work_schedule.py` | 406 | 6 | `miyano_hrm/miyano_timekeeping/work_schedule.py` | chép, đổi import. `shift_hours_per_day` (có ca) và `shift_window` (có `first_punch`) import `miyano_hrm.miyano_timekeeping.vn_day_classifier`, đặt ở Task 7 | 09/12/2026 |
 | A | `hrms/hr/working_hours.py` | 466 | 14 | `miyano_hrm/miyano_timekeeping/working_hours.py` | chuyển sớm ở Task 9: báo cáo chấm công tháng (`office_hours_map`, cột "TB giờ/ngày") và cột giờ làm của report chuẩn (`compute_net_hours`, `get_week_buckets`) đọc nó. Chép, đổi import (AST trùng fork). Report, chart, number card dùng nó vẫn ở Task 14 | 09/12/2026 |
-| M | `hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json` | 226 | 17 |  |  |  |
-| M | `hrms/hr/workspace/expense_claims/expense_claims.json` | 79 | 17 |  |  |  |
-| M | `hrms/hr/workspace/hr/hr.json` | 341 | 17 |  |  |  |
-| M | `hrms/hr/workspace/leaves/leaves.json` | 10 | 17 |  |  |  |
-| M | `hrms/hr/workspace/performance/performance.json` | 150 | 17 |  |  |  |
-| M | `hrms/hr/workspace/recruitment/recruitment.json` | 13 | 17 |  |  |  |
-| M | `hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json` | 223 | 17 |  |  |  |
-| D | `hrms/hrms.png` | nhị phân | 17 |  |  |  |
+| M | `hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json` | 226 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/expense_claims/expense_claims.json` | 79 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/hr/hr.json` | 341 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/leaves/leaves.json` | 10 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/performance/performance.json` | 150 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/recruitment/recruitment.json` | 13 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json` | 223 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| D | `hrms/hrms.png` | nhị phân | 17 | không chuyển | bỏ: ảnh README/logo của fork; bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
 | M | `hrms/install.py` | 14 | 15 | `miyano_hrm/hooks.py` `after_install` → `setup_vn_defaults.ensure_defaults` (Task 5) | chuyển phần có hành vi (`ensure_defaults` lúc cài) đã làm ở Task 5, test `test_setup_vn_defaults`; thông báo tiếng Việt, tên Miyano HR, email IT là nhãn hiệu: bỏ, theo upstream | 10/12/2026 |
 | A | `hrms/miyano_xlsx.py` | 187 | 9 | `miyano_hrm/miyano_hrm/miyano_xlsx.py` | chép (AST trùng fork); dùng chung với bảng lương `salary_xlsx` (Task 13) nên đặt ở module nền `Miyano HRM`, cạnh `db_utils` | 09/12/2026 |
 | M | `hrms/overrides/company.py` | 46 | 15 | — | bỏ, theo upstream: fork chỉ bỏ nhánh India/UAE (`run_regional_setup`, `delete_company_fixtures`, `make_salary_components(country)`). Với công ty VN bản 15.64 không đổi hành vi: không có file regional thì `read_data_file` trả `{}`, không tạo gì thêm. Test `test_upstream_parity_task15` | 10/12/2026 |
@@ -349,13 +349,13 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/payroll/report/mvl_salary_register/mvl_salary_register.py` | 146 | 13 | `miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py` | chép, chỉ đổi đường dẫn import (AST trùng fork sau khi đổi) | 09/12/2026 |
 | A | `hrms/payroll/report/mvl_salary_register/test_mvl_salary_register.py` | 161 | 13 | `miyano_hrm/miyano_payroll/report/mvl_salary_register/test_mvl_salary_register.py` | chép, đổi import; lịch tuần mặc định trong savepoint | 09/12/2026 |
 | A | `hrms/payroll/report/mvl_salary_register/test_salary_xlsx.py` | 395 | 13 | `miyano_hrm/miyano_payroll/report/mvl_salary_register/test_salary_xlsx.py` | chép, đổi import | 09/12/2026 |
-| M | `hrms/payroll/workspace/payroll/payroll.json` | 14 | 17 |  |  |  |
-| M | `hrms/payroll/workspace/salary_payout/salary_payout.json` | 222 | 17 |  |  |  |
-| M | `hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json` | 95 | 17 |  |  |  |
+| M | `hrms/payroll/workspace/payroll/payroll.json` | 14 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/payroll/workspace/salary_payout/salary_payout.json` | 222 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
+| M | `hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json` | 95 | 17 | fixtures 04/12 (Q5) | chờ bản xuất 04/12: workspace thuộc fixtures 04/12 (Q5, spec 5.1); không tạo ở `miyano_hrm`, không sửa `miyano_workspace`. Phần fork sửa: mục 5.8.1 | chờ bản xuất 04/12 |
 | A | `hrms/payroll_gate.py` | 275 | 13 | `miyano_hrm/miyano_payroll/payroll_gate.py` | chép, chỉ đổi đường dẫn import (AST trùng fork sau khi đổi); lệnh `bench execute` ghi ở README | 09/12/2026 |
-| D | `hrms/public/images/frappe-hr-logo.png` | nhị phân | 17 |  |  |  |
-| D | `hrms/public/images/frappe-hr-logo.svg` | 12 | 17 |  |  |  |
-| A | `hrms/public/images/miyano-hr-logo.png` | nhị phân | 17 |  |  |  |
+| D | `hrms/public/images/frappe-hr-logo.png` | nhị phân | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
+| D | `hrms/public/images/frappe-hr-logo.svg` | 12 | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
+| A | `hrms/public/images/miyano-hr-logo.png` | nhị phân | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
 | M | `hrms/public/manifest/apple-icon-180.png` | nhị phân | 18 |  |  |  |
 | M | `hrms/public/manifest/apple-splash-1125-2436.jpg` | nhị phân | 18 |  |  |  |
 | M | `hrms/public/manifest/apple-splash-1136-640.jpg` | nhị phân | 18 |  |  |  |
@@ -406,7 +406,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | D | `hrms/subscription_utils.py` | 139 | 15 | `override_whitelisted_methods` -> `miyano_hrm/miyano_hrm/blocked_endpoints.py` | xong (đề xuất, chờ xác nhận Q-T15-1). Fork xoá module thuê bao SaaS. `update_erpnext_access` vô hại (chỉ chạy trên `*.frappehr.com`); `get_add_on_details` là endpoint `allow_guest` trả số nhân viên, nay bị chặn cho mọi người như production. Chi tiết ở `docs/cho-nguoi-dung.md` | 10/12/2026 |
 | A | `hrms/tests/isolation.py` | 54 | 2 |  |  |  |
 | A | `hrms/tests/test_backfill_attendance_codes.py` | 59 | 7 | `miyano_hrm/miyano_timekeeping/tests/test_backfill_attendance_codes.py` | chép; `test_dry_run_writes_nothing` đếm chênh lệch (site test có sẵn ngày công chưa mã) | 09/12/2026 |
-| A | `hrms/tests/test_employee_identity_fields.py` | 48 | 5 | `miyano_hrm/tests/test_employee_identity_fields.py` | 3/4 test chuyển, thêm test meta; `test_tax_id_translated_to_mst` chờ Task 17 (bản dịch) | 09/12/2026 (một phần) |
+| A | `hrms/tests/test_employee_identity_fields.py` | 48 | 5 | `miyano_hrm/tests/test_employee_identity_fields.py` | 3/4 test chuyển, thêm test meta; `test_tax_id_translated_to_mst` chuyển ở Task 17 (bản dịch có "Tax ID,Mã số thuế") | 10/12/2026 |
 | A | `hrms/tests/test_flex_shift_payroll_gate.py` | 158 | 8,13 | `miyano_hrm/tests/test_flex_shift_payroll_gate.py` | chép cả file, đổi import; `TestLiveSalarySlipsAreUnmoved` dựng lịch tuần mặc định trong savepoint. Cổng đo dữ liệu thật của site: trên `miyano2` `TestEveryLiveDayKeepsItsPaidFraction` bỏ qua (không có ngày công có giờ vào/ra), 13 phiếu đã submit tính lại ra đúng số | 09/12/2026 |
 | A | `hrms/tests/test_half_day_leave_other_half.py` | 389 | 7,11 | `miyano_hrm/tests/test_half_day_leave_other_half.py` | Task 7: 2 test bản ghi nhập tay (mục 5 của fork). Task 11: `setUp` của fork (ca `setup_shift_type` neo hôm nay, phân ca, hỏi khoá kỳ) và 11 test còn lại, `only_own_doc_events` (Task 16 thay bằng `use_fixed_approver(self, None)`). Không chuyển 3 test của patch `repair_half_day_leave_other_half_absent` (patch đã chạy trên production, spec mục 5.3). Task 13: `test_consistency_scan_flags_the_broken_day_and_clears_after_the_fix` (viết lại không qua patch: dựng ngày hỏng bằng tay như `damage_like_the_old_hourly_job`, sửa tay `half_day_status`) | 09/12/2026 |
 | A | `hrms/tests/test_half_day_request_with_checkin.py` | 220 | 8 | `miyano_hrm/miyano_timekeeping/tests/test_employee_checkin_override.py` (Task 8); `miyano_hrm/tests/test_half_day_request_with_checkin.py` (Task 11) | Task 8: gộp lượt chấm chiều vào ngày nửa buổi của Yêu cầu chấm công (`TestHalfDayRequestThenCheckin`). Task 11: 6 test đầu của fork (mã công, số công, lương; cần đoạn `set_attendance_request_code` của CorePatch checkin). Task 13: 4 test ăn trưa. Task 14: 5 test giờ làm + `report_row`, `office_hours` | 09/12/2026 (đủ) |
@@ -425,18 +425,18 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `hrms/tests/test_timekeeping_api_permissions.py` | 76 | 9 | `miyano_hrm/tests/test_timekeeping_api_permissions.py` | chép; lịch tuần mặc định trong savepoint; nhân viên tự dựng thay nhân viên Active của site; 2 test `recompute_lunch_flags` thêm ở Task 10 (hàm import `period_lock` trước khi kiểm vai trò) | 09/12/2026 |
 | A | `hrms/tests/test_timekeeping_e2e.py` | 261 | 9 | `miyano_hrm/tests/test_timekeeping_e2e.py` | chép; `PerTestRollback` (job chấm công commit giữa chừng); lịch tuần mặc định trong savepoint; `TestPayrollDaysScenarios` thêm ở Task 13; `skip_if_period_locked` + hai lời gọi thêm ở Task 10 | 09/12/2026 |
 | M | `hrms/tests/test_utils.py` | 19 | 6 | không chuyển | `set_work_calendar_defaults` dựng lịch mặc định cho site test của `hrms`; test của app tự dựng lịch bằng `work_calendar_fixture` trong savepoint | 09/12/2026 |
-| A | `hrms/tests/test_vn_translations.py` | 48 | 17 |  |  |  |
+| A | `hrms/tests/test_vn_translations.py` | 48 | 17 | `miyano_hrm/tests/test_vn_translations.py` | viết lại cho nhà mới: đọc `miyano_hrm/translations/vi.csv`; thêm test chỉ giữ dòng khác `hrms/locale/vi.po`, `vi_backup.csv` đã bỏ, chuỗi chỉ miyano_hrm dịch ra tiếng Việt, miyano_hrm thắng hrms theo thứ tự cài của spec | 10/12/2026 |
 | A | `hrms/tests/test_work_calendar_fixture.py` | 114 | 6 | `miyano_hrm/tests/test_work_calendar_fixture.py` | chép, đổi import | 09/12/2026 |
 | A | `hrms/tests/test_work_calendar_integration.py` | 129 | 6 | `miyano_hrm/tests/test_work_calendar_integration.py` | chép, đổi import; hai endpoint override gọi qua `call_endpoint` (đúng đường `/api/method`) | 09/12/2026 |
-| A | `hrms/tests/test_workspace_links.py` | 62 | 17 |  |  |  |
+| A | `hrms/tests/test_workspace_links.py` | 62 | 17 | `miyano_hrm/tests/` (chưa viết) | chờ bản xuất 04/12: phải chạy trên workspace fixtures 04/12 (nay chưa có trong `miyano_hrm`); không viết test bỏ qua | chờ bản xuất 04/12 |
 | A | `hrms/tests/vn_test_utils.py` | 110 | 2 |  |  |  |
 | A | `hrms/tests/work_calendar_fixture.py` | 165 | 6 | `miyano_hrm/tests/work_calendar_fixture.py` | harness, chép, đổi import | 09/12/2026 |
-| M | `hrms/translations/bs.csv` | 2 | 17 |  |  |  |
-| M | `hrms/translations/de.csv` | 2 | 17 |  |  |  |
-| M | `hrms/translations/fa.csv` | 1 | 17 |  |  |  |
-| M | `hrms/translations/sv.csv` | 2 | 17 |  |  |  |
-| M | `hrms/translations/tr.csv` | 1 | 17 |  |  |  |
-| M | `hrms/translations/vi.csv` | 1740 | 17 |  |  |  |
+| M | `hrms/translations/bs.csv` | 2 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
+| M | `hrms/translations/de.csv` | 2 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
+| M | `hrms/translations/fa.csv` | 1 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
+| M | `hrms/translations/sv.csv` | 2 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
+| M | `hrms/translations/tr.csv` | 1 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
+| M | `hrms/translations/vi.csv` | 1740 | 17 | `miyano_hrm/miyano_hrm/translations/vi.csv` | 894 dòng của fork: 117 trùng `hrms/locale/vi.po` 15.64 (bỏ), 777 giữ (636 khác bản upstream, 141 upstream chưa có chuỗi đó) | 10/12/2026 |
 | M | `hrms/uninstall.py` | 11 | 15 | — | bỏ, theo upstream: chỉ thông báo tiếng Việt và email IT; không đổi hành vi | 10/12/2026 |
 | M | `hrms/utils/holiday_list.py` | 16 | 6 | không chuyển | fork chỉ gỡ `get_holiday_dates_between` khi hết người gọi. Ở 15.64 người gọi là `ShiftType.get_dates_for_attendance` (Task 8) và `SalarySlip.get_holidays_for_employee` (Task 13), thay ở task đó; bản thân hàm không đổi nghĩa | 09/12/2026 |
 | A | `hrms/vn_payroll/__init__.py` | 0 | 13 | `miyano_hrm/miyano_payroll/__init__.py` | có sẵn (module Task 2) | 09/12/2026 |
@@ -788,19 +788,46 @@ DocType này không có hiệu lực trên production (spec mục 3.3). Task 5 g
 
 | workspace | module | chủ dự kiến | task | xong |
 |---|---|---|---|---|
-| Nhân sự Miyano | không có | fixtures 04/12 (Q5) | 17 |  |
-| Bếp ăn | HR | fixtures 04/12 (Q5) | 17 |  |
-| Employee Lifecycle | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Expense Claims | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| HR | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Leaves | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Performance | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Recruitment | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Shift & Attendance | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Tổng quan | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Payroll | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Salary Payout | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
-| Tax & Benefits | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 |  |
+| Nhân sự Miyano | không có | fixtures 04/12 (Q5) | 17 | chờ bản xuất 04/12 |
+| Bếp ăn | HR | fixtures 04/12 (Q5) | 17 | chờ bản xuất 04/12 |
+| Employee Lifecycle | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Expense Claims | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| HR | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Leaves | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Performance | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Recruitment | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Shift & Attendance | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Tổng quan | HR | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Payroll | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Salary Payout | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+| Tax & Benefits | Payroll | fixtures 04/12 (Q5); còn trong `miyano_workspace` của `miyano_erp`, phải bỏ | 17 | chờ bản xuất 04/12 |
+
+### 5.8.1 Phần fork sửa trong 10 workspace (chuẩn bị đối chiếu, Task 17 chờ bản xuất 04/12)
+
+Đo ngày 10/12/2026: `git diff v15.51.0 0c2e5de` trên `hrms/hr/workspace/*` và `hrms/payroll/workspace/*`
+(10 file JSON; upstream `v15.64.12` không đổi 10 file này so với `v15.51.0`). Chỉ ghi tên thẻ, DocType, Report; Workspace
+"Tổng quan", "Nhân sự Miyano", "Bếp ăn" không nằm trong cây `hrms` của fork nên không có diff. Mọi workspace còn có
+đổi các trường hiển thị (`sequence_id`, `parent_page`, `icon`, `indicator_color`, `is_hidden`, `custom_blocks`, `roles`
+tuỳ cái) và `content`. Khi bản xuất 04/12 về: với mỗi workspace dưới đây, kiểm bản xuất có các link thêm, không còn các
+link bỏ; thiếu thì báo người dùng (sửa theo quy trình 04/12, không sửa tay).
+
+| workspace | link/shortcut thêm | link/shortcut bỏ | thẻ (Card Break) đổi |
+|---|---|---|---|
+| Employee Lifecycle | shortcut Employee Promotion, Employee Transfer | link Employee Promotion, Employee Transfer, Exit Interview, Full and Final Statement | thêm Employee Grievance, Employee Separation, Report, Train; bỏ Employee Exit, Employee Journey, Grievance, Reports, Training |
+| Expense Claims | không | link Driver, Vehicle, Vehicle Log, Vehicle Service Item | bỏ Fleet Management; biểu đồ "Expense Claims" |
+| HR | không | không | thêm HR Settings, Report, Setting; bỏ Key Reports, Settings, Setup; biểu đồ "Hiring vs Attrition Count" |
+| Leaves | không | không | không (chỉ trường hiển thị, `content`) |
+| Performance | link Daily Work Summary, Daily Work Summary Group, Training Event, Training Feedback, Training Program, Training Result, Report Daily Work Summary Replies | link Appraisal Template, Employee Feedback Criteria, KRA; shortcut Employee Performance Feedback | thêm Employee Promotion, Report, Train, "Đào tạo"; bỏ Masters, Promotion, Reports |
+| Recruitment | không | không | biểu đồ "Department Wise Openings" |
+| Shift & Attendance | link Attendance Code, Attendance Correction Log, Business Trip, Monthly Attendance Sheet, Shift Location, Work Calendar Settings, Report Employee Working Hours, Report Monthly Attendance Report; shortcut Monthly Attendance Sheet, Report Employee Working Hours | link Report Monthly Attendance Sheet | thêm "Báo cáo", "Bảng chấm công", "Chấm công VN"; bỏ Reports, Time |
+| Payroll | không | không | biểu đồ "Outgoing Salary" |
+| Salary Payout | không | không | thêm Salary, bỏ Payroll; biểu đồ "Outgoing Salary" |
+| Tax & Benefits | không | không | thêm Deduction, Report, Setting; bỏ Exemption, Reports, Tax Setup |
+
+Chờ bản xuất 04/12 (không làm ở nhánh này): (1) đối chiếu bảng trên với `fixtures/workspace.json` của luồng 04/12;
+(2) `test_workspace_links` (mọi link tới DocType, Report, Page Miyano trỏ tới bản ghi có thật) chạy trên workspace fixtures
+đó; (3) bỏ 11 workspace HR/Payroll, 4 biểu đồ, 2 khối HTML khỏi `miyano_erp` `miyano_workspace/du_lieu/` (các dòng
+`| 17 |` ở bảng trên).
 
 ### 5.9 Chỗ phải để ý (đo ở Task 3)
 
@@ -871,23 +898,23 @@ DocType này không có hiệu lực trên production (spec mục 3.3). Task 5 g
 | Property Setter và Settings của RBAC | `access/permissions/matrix/config.json`: 3 Property Setter trên Employee, 1 trên Business Trip, giá trị HR Settings, Payroll Settings | RBAC | 16 | ở lại `miyano_erp` | không chuyển (ngoại lệ spec mục 5.1); `miyano_hrm` không khai cùng bản ghi / hook (`test_single_owner`) | T16 (kiểm) |
 | Lọc quyền theo phạm vi | `hooks.py` `permission_query_conditions` (35 DocType nhân sự), `has_permission` (34) trỏ `access.scope` | RBAC | 16 | ở lại `miyano_erp` | không chuyển (ngoại lệ spec mục 5.1); `miyano_hrm` không khai cùng bản ghi / hook (`test_single_owner`) | T16 (kiểm) |
 | Báo cáo quyết toán thuế TNCN | `vietnam_accounting/report/quyet_toan_tncn` (chỉ đọc Salary Slip) | report | 16 | ở lại `miyano_erp` | không chuyển (ngoại lệ spec mục 5.1); `miyano_hrm` không khai cùng bản ghi / hook (`test_single_owner`) | T16 (kiểm) |
-| Workspace "HR" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Employee Lifecycle" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Expense Claims" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Leaves" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Performance" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Recruitment" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Shift & Attendance" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Tổng quan" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Payroll" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Salary Payout" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Workspace "Tax & Benefits" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 |  |  |  |
-| Dashboard Chart "Department Wise Openings" (chỉ Recruitment dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 |  |  |  |
-| Dashboard Chart "Expense Claims" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 |  |  |  |
-| Dashboard Chart "Hiring vs Attrition Count" (chỉ HR dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 |  |  |  |
-| Dashboard Chart "Outgoing Salary" (Payroll, Salary Payout dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 |  |  |  |
-| Custom HTML Block "Chi phí (Tạm ứng + hoàn ứng)" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 |  |  |  |
-| Custom HTML Block "Phần dưới module chi phí" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 |  |  |  |
+| Workspace "HR" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Employee Lifecycle" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Expense Claims" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Leaves" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Performance" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Recruitment" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Shift & Attendance" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Tổng quan" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Payroll" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Salary Payout" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Workspace "Tax & Benefits" | `miyano_workspace/du_lieu/workspaces.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Dashboard Chart "Department Wise Openings" (chỉ Recruitment dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Dashboard Chart "Expense Claims" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Dashboard Chart "Hiring vs Attrition Count" (chỉ HR dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Dashboard Chart "Outgoing Salary" (Payroll, Salary Payout dùng) | `miyano_workspace/du_lieu/dashboard_charts.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Custom HTML Block "Chi phí (Tạm ứng + hoàn ứng)" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
+| Custom HTML Block "Phần dưới module chi phí" (chỉ Expense Claims dùng) | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 | ở lại `miyano_erp` tới bản xuất 04/12 | chờ bản xuất 04/12: không sửa `miyano_workspace` ở nhánh này; bỏ cùng workspace khi bản xuất về (plan Task 17) | chờ bản xuất 04/12 |
 | 4 Custom HTML Block HR dùng chung với "Home": "Attendance", "Biểu đồ chấm công của tôi", "Chưa chấm công hôm nay + …", "Phần dưới module nhân sự" | `miyano_workspace/du_lieu/custom_html_blocks.json` | workspace | 17 | ở lại `miyano_erp` ("Home" còn dùng) |  |  |
 
 ## 7. Task 5: cấu hình nền (viết tay)
@@ -1042,7 +1069,7 @@ Không dùng kiểu "có DocType thì làm": phần nào cần DocType hay trư�
 | `seed_master_data`, `insert_seed`, `seed_records`, `leave_types_without_code` và 6 test của chúng | cần DocType Attendance Code (mã công là mỏ neo). File `seed_data/*.json` đã chép ở Task 5 | 7 | 09/12/2026: nối vào `ensure_defaults`; 6 test ở `miyano_hrm/tests/test_setup_vn_defaults.py`. Migrate đầu trên `miyano2` gieo 7 Loại nghỉ thiếu + 17 mã, không sửa Loại nghỉ có sẵn |
 | `warn_shifts_without_working_days` | gọi `work_schedule` (Task 6) | 6 | 09/12/2026: nối vào `ensure_defaults` (khoá `shifts_without_working_days`), test `TestShiftsWithoutWorkingDays` |
 | role `COO`, Workflow State, Workflow Action Master trong `ensure_defaults`; 2 test Workflow/role của fork viết lại theo Q4 | phần của Business Trip | 12 | 09/12/2026: `ensure_business_trip_defaults`, 4 test `TestBusinessTripDefaults`; không Workflow. `WF-BT` (RBAC, `miyano_erp` `develop`) khớp tên 6 trạng thái và 5 hành động của `business_trip.py` (đối chiếu từng chuỗi) |
-| `test_tax_id_translated_to_mst` | cần `miyano_hrm/translations/vi.csv` | 17 | chờ Task 17 |
+| `test_tax_id_translated_to_mst` | cần `miyano_hrm/translations/vi.csv` | 17 | 10/12/2026: `vi.csv` của `miyano_hrm` có "Tax ID,Mã số thuế"; test chạy xanh |
 | giá trị tham số MVL trên Payroll Settings ở site mới | `setup_mvl.ensure_mvl_defaults` ghi; Custom Field chỉ có `default`, Single đã có bản ghi thì không áp | 13 | 09/12/2026: `after_install` (sau `sync_own_fixtures`) và `after_migrate`; migrate `miyano2` gieo tham số + 5 bậc thuế + 5 bậc quy đổi |
 
 ### 7.6 Đo trên `miyano2` (09/12/2026)
