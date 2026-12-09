@@ -55,7 +55,7 @@ vì `hrms` từ 15.64.11 gọi `get_mode_of_payment_account`, hàm chỉ có t�
 cd /home/miyano/frappe-bench2
 bench --site miyano2 migrate                                    # site dev: kiểm cài và migrate
 bench --site miyano2 run-tests --app miyano_hrm                 # test (chỉ chạy trên site này)
-bench --site miyano2 run-tests --module <module.test>
+bench --site miyano2 run-tests --app miyano_hrm --module <module.test>
 bench build --app miyano_hrm
 ```
 
