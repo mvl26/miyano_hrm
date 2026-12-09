@@ -1,0 +1,167 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code (và người) làm việc trong repo `miyano_hrm`.
+
+## App này là gì
+
+`miyano_hrm` là custom app Frappe chứa **toàn bộ phần nhân sự riêng của Miyano Việt Nam**: chấm công theo mã
+công, Bảng Công Tháng, Công tác, lương MVL, giờ làm, bếp ăn, hợp đồng lao động. App là phần mềm nội bộ của
+Miyano, không phát hành ra ngoài.
+
+- Chạy trên `frappe` + `erpnext` + `hrms` **bản gốc** v15. `required_apps = ["hrms"]`.
+- Thứ tự cài: `frappe → erpnext → hrms → miyano_hrm → miyano_erp`. Thứ tự này quyết định thứ tự chạy hook.
+- Trước đây phần này nằm thẳng trong fork `mvl26/hrms`. Việc đang làm là **tách fork** sang app này (mục
+  dưới).
+
+## Luật git: chỉ làm khi được yêu cầu, không ngoại lệ
+
+Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi ý của công cụ và quy ước khác.
+
+- **Không tự commit, tạo/đổi nhánh, push, mở PR, amend/rebase/reset/stash.** Chỉ làm khi người dùng yêu cầu
+  đúng việc đó trong yêu cầu hiện tại.
+  - Xong task, test xanh, hay một bước skill ghi "commit" **không** phải là cho phép. Mỗi "Điểm commit" trong
+    plan là chỗ dừng để hỏi.
+  - Để thay đổi trong working tree và báo các file đã đổi.
+- **Không tạo hay đổi nhánh** nếu không được bảo rõ: `git checkout -b`, `git switch`, `git worktree add`,
+  `EnterWorktree`, Agent `isolation: "worktree"`, `superpowers:using-git-worktrees`, `gh pr create`.
+- **"Commit" nghĩa là commit trên nhánh đang checkout.**
+  - Chạy `git branch --show-current`.
+  - Chỉ `git add` đúng file của thay đổi, không `git add -A`.
+  - Không push.
+- **Commit bị chặn** (pre-commit, commitlint…) thì dừng và báo. Không dùng `--no-verify`, không đổi nhánh để
+  né.
+- Mỗi lần cho phép chỉ dùng cho một yêu cầu.
+- **Kiểu commit:**
+  - Conventional Commits, scope `(hr)`, tiếng Việt không dấu, ví dụ
+    `feat(hr): chuyen bang cong thang sang miyano_hrm`;
+  - **không** thêm dòng `Co-Authored-By: Claude …`;
+  - mỗi commit một chủ đề, code đi cùng test của nó, nhưng không chẻ một thay đổi thành nhiều commit.
+
+**Nhánh:**
+- `develop` là nhánh chính. Luồng chuyển cấu hình cloud 04/12 phát hành `miyano_hrm` lên production từ nhánh
+  này.
+- Việc tách làm trên `feature/split-hrms-v15`. Nhánh này **không merge vào `develop`** cho tới khi
+  `miyano_hrm` đã cài trên production (spec mục 5.5).
+- `patches.txt` của `develop` không được có patch tách. Lý do: `install-app` đánh dấu mọi patch có sẵn là đã
+  chạy.
+
+## Bench, site và những chỗ không được ghi
+
+Mọi lệnh `bench` chạy ở **bench2**: `/home/miyano/frappe-bench2`. Bench2 gồm `frappe` 15.129, `erpnext` 15.128.0,
+`hrms` gốc, `miyano_erp`, `miyano_hrm`. `erpnext` được nâng từ 15.127 lên tag `v15.128.0` ngày 09/12/2026,
+vì `hrms` từ 15.64.11 gọi `get_mode_of_payment_account`, hàm chỉ có từ `erpnext` 15.128.0.
+
+```bash
+cd /home/miyano/frappe-bench2
+bench --site miyano2 migrate                                    # site dev: kiểm cài và migrate
+bench --site hrm-test.localhost run-tests --app miyano_hrm      # test (chỉ chạy trên site này)
+bench --site hrm-test.localhost run-tests --module <module.test>
+bench build --app miyano_hrm
+```
+
+Lint chạy `pre-commit run --all-files` trong `apps/miyano_hrm`. Cấu hình: ruff, **tab**, **nháy kép**, dòng 110
+ký tự, py310; JS dùng prettier và eslint.
+
+| Site / chỗ | Được làm gì |
+|---|---|
+| `miyano2` (bench2) | `migrate`, `install-app`, `console`. **Không** `run-tests` |
+| `hrm-test.localhost` (bench2) | `run-tests`. Plan tạo ở Task 1; cần mật khẩu root MariaDB của người dùng |
+| `miyano-before` (bench riêng `$BB`), `miyano-after` (bench riêng `$BR`) | Bản sao DB production, chỉ dùng ở Task 4, 19, 20 sau khi người dùng đưa bản sao lưu (Q2). Luôn tắt scheduler và đặt `mute_emails` |
+| `/home/miyano/frappe-bench` và site `miyano` | **Không ghi, không chạy gì.** Đó là site có dữ liệu thật |
+| Production (cloud) | **Không đụng tới** |
+| Fork `mvl26/hrms` | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (remote `fork`) |
+| `/home/miyano/frappe-bench/apps/hrms` (working tree của fork) | Chỉ đọc. Nó đang ở nhánh khác, **không phải nguồn**. Nguồn là commit `0c2e5de` |
+| `$B2/apps/hrms` | Phải giữ **đúng tag `v15.64.12`, không sửa file nào**. `git -C /home/miyano/frappe-bench2/apps/hrms status --porcelain` phải rỗng |
+| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh do người dùng tạo |
+
+**Dữ liệu kiểm kê cloud** nằm ở `/home/miyano/frappe-bench/apps/hrms/docs/kiem_ke_cloud/`.
+- Chỉ đọc, không chép vào repo này.
+- Có email và tên người. Chỉ dùng số đếm và tên cấu hình; **không** đưa email, tên người hay nội dung script
+  vào code, test hay tài liệu.
+
+## Việc đang làm: tách fork `hrms` sang app này
+
+- **Spec:** `docs/superpowers/specs/2026-12-09-tach-hrms-v15-design.md`. Đọc trước khi làm bất cứ task nào.
+- **Plan:** `docs/superpowers/plans/2026-12-09-tach-hrms-v15.md`. Làm theo thứ tự task; mỗi task nghiệp vụ theo
+  chu trình C1–C7.
+- **Nguồn duy nhất:** fork `mvl26/hrms` commit `0c2e5de`, đọc bằng `git -C /home/miyano/frappe-ref/hrms show
+  0c2e5de:<path>`.
+- **Đích:** `hrms` gốc `v15.64.12` không sửa dòng nào, cộng app này.
+- **Không thêm tính năng.** Người dùng phải thấy hành vi như cũ.
+  - Không đổi tên DocType, fieldname, Report, Print Format, Workflow, Role.
+  - Không biến đổi dữ liệu nghiệp vụ.
+  - Cách thay nào làm đổi hành vi người dùng thấy thì dừng lại hỏi.
+
+**Cổng phải chờ người dùng:**
+- Q1 (giao diện PWA): chặn Task 18.
+- Q2 (bản sao lưu production và hai bench riêng): chặn Task 4 Step 5, Task 19 Step 5, Task 20.
+- Task 16, 17 cần bản xuất cấu hình của luồng 04/12 đã có trên `develop`. Việc merge `develop` vào nhánh tách
+  là thao tác git, nên phải hỏi.
+- Đổi logic cầu nối chấm công ↔ lương, chạy patch đổi dữ liệu, sửa Leave Type có sẵn: phải được người dùng
+  duyệt.
+
+**Bất biến lương.** Lương chỉ đọc `status`, `leave_type`, `half_day_status` của Attendance. Mã công,
+`custom_work_credit` và các trường hiển thị không được làm đổi `payment_days`, `absent_days`, LWP hay số tiền
+trên phiếu lương.
+
+## Quy tắc thiết kế
+
+**Thay sửa core theo thứ tự**, chỉ xuống bậc dưới khi bậc trên không làm được:
+
+1. Cấu hình: Custom Field, Property Setter, bản dịch, Settings.
+2. Hook: `doc_events`, `override_doctype_class` (lớp con ở `miyano_hrm/overrides/`, tên `Miyano<LớpGốc>`),
+   `override_whitelisted_methods`, `doctype_js`, `jinja`, `scheduler_events`.
+3. Vá hàm bằng `CorePatch` trong `miyano_hrm/core_patches.py`, có kiểm mã băm mã nguồn hàm gốc trên
+   `v15.64.12`. Mỗi bản vá có test.
+4. Sửa trong `apps/hrms`: chỉ khi người dùng duyệt, ghi vào `CORE_DEVIATIONS.md`. Đích là rỗng.
+
+**Mỗi bản ghi cấu hình chỉ có một chủ** (spec mục 5.1):
+- `miyano_hrm` **không tạo** Custom DocPerm, Workflow hay Custom Role. RBAC trong `miyano_erp/access` là chủ.
+- Workspace HR thuộc fixtures của luồng 04/12.
+- Custom Field và Property Setter của fork nằm trong fixtures của fork. Cái tạo tay trên cloud nằm trong
+  `custom/*.json` của luồng 04/12. Một bản ghi không được có ở cả hai chỗ.
+
+**File do công cụ của luồng 04/12 sinh thì không sửa tay:** `fixtures_khai_bao.py`, `du_lieu_khoi_tao/`,
+`custom/*.json`, và các file trong `fixtures/` do công cụ đó xuất.
+- Fixtures của fork sống cạnh chúng trong `fixtures/` (`custom_field.json`, `property_setter.json`). Danh
+  sách `fixtures` trong `hooks.py` ghép danh sách sinh ra với danh sách của fork.
+- Công cụ không được xoá file mà nó không sinh. Thấy xung đột thì dừng lại báo.
+
+**Lịch tuần tách khỏi Holiday List:** Holiday List trên production không có thứ Bảy, Chủ nhật. Lịch tuần nằm
+ở Shift Type `custom_working_days` và Work Calendar Settings. Hàm `hrms` nào đọc Holiday List phải xét theo
+mục "Holiday List" của inventory (spec mục 5.8).
+
+## Quy ước code
+
+- **Tên DocType và `fieldname` bằng tiếng Anh**; `label` được tiếng Việt. Giá trị dữ liệu là thuật ngữ nghiệp
+  vụ thì giữ tiếng Việt.
+- Comment và docstring bằng tiếng Việt.
+- **Bẫy Frappe:** method của `Document` có tên bắt đầu bằng `_` bị `__getattr__` chặn và trả `None`. Đặt tên
+  helper không có `_` ở đầu.
+- **Chỗ đặt file:**
+  - module `miyano_hrm/{miyano_hrm,miyano_timekeeping,miyano_business_trip,miyano_payroll}/`;
+  - code dùng chung ở `overrides/`, `core_patches.py`, `fixtures/`, `tools/`.
+  - Test của một DocType, Report hoặc Page đặt cạnh nó. Test của một module đặt ở `<module>/tests/`. Test
+    liên module đặt ở `miyano_hrm/tests/`. Tên test có tiền tố `test_`.
+- Đổi schema thì sửa JSON rồi `bench --site miyano2 migrate`. Patch mới phải có dòng trong `patches.txt`,
+  đúng mục `[pre_model_sync]` hoặc `[post_model_sync]`.
+- Lệnh chạy tay (`bench execute`, `console`) gọi `miyano_hrm.core_patches.apply()` trước, vì bản vá chỉ tự áp
+  trong request và job.
+
+## Cách làm việc
+
+- Quy trình theo **superpowers**: TDD, plan, verify, review. Gói `agent-skills` trùng chức năng thì dùng
+  superpowers, không chạy cả hai.
+- Người dùng điều khiển bằng câu ngắn ("chạy tiếp", "hoàn thiện") và muốn Claude tự đi hết vòng đời, không
+  hỏi từng bước.
+  - Vẫn dừng ở các cổng ở trên, ở mỗi "Điểm commit", và khi có quyết định nghiệp vụ thật.
+  - Trả lời ngắn, bằng tiếng Việt.
+- Xong mỗi task thì báo:
+  - đã làm gì;
+  - test nào chạy, kết quả thật;
+  - file nào đổi;
+  - còn gì treo.
+
+  Không nói "xong" khi chưa chạy kiểm chứng.
+- Khi plan và thực tế lệch nhau (code upstream khác, số liệu khác), sửa plan hoặc spec cho đúng và báo, đừng
+  âm thầm làm khác.
