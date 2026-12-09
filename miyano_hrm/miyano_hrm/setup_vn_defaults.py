@@ -15,8 +15,11 @@ gắn vào `after_install` và `after_migrate` trong `hooks.py`.
 - Không tạo Workflow, Custom DocPerm hay Custom Role: RBAC của `miyano_erp` là chủ (spec mục 5.1, Q4).
 - Không sửa HR Settings, không sửa bản ghi master đã có, không đụng dữ liệu chấm công hay lương.
 
-Phần còn lại của `ensure_defaults` ở fork đi cùng task sở hữu DocType của nó: role `COO`, Workflow State,
-Workflow Action Master cho Business Trip: Task 12.
+- Công tác (Task 12, Q4): chỉ tạo role `COO`, Workflow State, Workflow Action Master mà `business_trip.py` cần,
+  và chỉ khi còn thiếu (`ensure_business_trip_defaults`). Fork còn dựng Workflow "Cong Tac Approval" ở đây
+  (`setup_cong_tac_workflow.ensure_workflow`); phần đó bỏ. Trên production workflow đó đang tắt và không có
+  `WF-BT`; workflow của RBAC (`miyano_erp`) là chủ, tên trạng thái của nó khớp `business_trip.py`. Bản ghi
+  workflow có sẵn không bị đọc, sửa hay bật lại.
 
 Cảnh báo ca bật chấm công tự động mà chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở
 Task 6, cùng `miyano_hrm/miyano_timekeeping/work_schedule.py`. Gieo mã công và cảnh báo loại nghỉ chưa
@@ -69,6 +72,8 @@ FIXTURE_CUSTOM_FIELDS = [
 	"Expense Claim-travel_request",
 	"Expense Claim-to_employee",
 	"Expense Claim-recipients_name",
+	# Công tác (Task 12): Link tới Business Trip
+	"Expense Claim-custom_business_trip",
 	"Travel Request-designation",
 	"Salary Slip-so_nguoi_phu_thuoc",
 	"Salary Slip-ma_chinh_sach_bhxh",
@@ -151,12 +156,59 @@ def ensure_defaults() -> dict:
 			f"(ngày nghỉ theo chúng sẽ ra 0 công): {unmapped}"
 		)
 
+	business_trip = ensure_business_trip_defaults()
+
 	return {
 		"seeded": seeded,
+		"business_trip": business_trip,
 		"missing": missing,
 		"leave_types_without_code": unmapped,
 		"shifts_without_working_days": shifts_without_schedule,
 	}
+
+
+# Trạng thái và hành động mà `business_trip.py` và workflow Công tác (`WF-BT` của RBAC) dùng; kiểu hiển thị
+# chép từ `setup_cong_tac_workflow.py` của fork.
+BUSINESS_TRIP_STATES = {
+	"Nháp": "Warning",
+	"Chờ COO duyệt": "Warning",
+	"COO đã duyệt": "Success",
+	"Đã ra QĐ": "Success",
+	"Hoàn tất": "Success",
+	"Từ chối": "Danger",
+}
+BUSINESS_TRIP_ACTIONS = ["Gửi duyệt", "Duyệt", "Từ chối", "Ra QĐ", "Hoàn tất"]
+BUSINESS_TRIP_ROLE = "COO"
+
+
+def ensure_business_trip_defaults() -> dict:
+	"""Role `COO`, Workflow State, Workflow Action Master cho Công tác: chỉ tạo cái CÒN THIẾU.
+
+	KHÔNG tạo, sửa hay bật Workflow (Q4, spec mục 5.1): workflow Công tác thuộc RBAC. Bản ghi đã có không bị
+	sửa. Trả về {"Role": [...], "Workflow State": [...], "Workflow Action Master": [...]} vừa tạo."""
+	created = {"Role": [], "Workflow State": [], "Workflow Action Master": []}
+
+	if not frappe.db.exists("Role", BUSINESS_TRIP_ROLE):
+		frappe.get_doc({"doctype": "Role", "role_name": BUSINESS_TRIP_ROLE, "desk_access": 1}).insert(
+			ignore_permissions=True
+		)
+		created["Role"].append(BUSINESS_TRIP_ROLE)
+
+	for name, style in BUSINESS_TRIP_STATES.items():
+		if not frappe.db.exists("Workflow State", name):
+			frappe.get_doc({"doctype": "Workflow State", "workflow_state_name": name, "style": style}).insert(
+				ignore_permissions=True
+			)
+			created["Workflow State"].append(name)
+
+	for name in BUSINESS_TRIP_ACTIONS:
+		if not frappe.db.exists("Workflow Action Master", name):
+			frappe.get_doc({"doctype": "Workflow Action Master", "workflow_action_name": name}).insert(
+				ignore_permissions=True
+			)
+			created["Workflow Action Master"].append(name)
+
+	return created
 
 
 def seed_master_data() -> dict:

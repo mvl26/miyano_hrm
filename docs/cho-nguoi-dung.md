@@ -74,6 +74,29 @@ theo đề xuất**.
 - **Trạng thái:** đang làm theo đề xuất (`MiyanoAttendanceRequest.get_attendance_doc`, `validate_request_overlap`; test
   `TestOneAttendancePerDayRegardlessOfShift`).
 
+### Q-T12-1. Task 12: workflow RBAC `WF-BT` không dùng role `COO`
+
+- `WF-BT` (`miyano_erp` nhánh `develop`, `access/permissions/matrix/workflows.json`) khớp đúng 6 tên trạng thái và 5
+  hành động của `business_trip.py`. Nhưng người "Duyệt" / "Từ chối" là role `AP` (= "MVL Approver"), ràng buộc thêm
+  `doc.approver_coo == frappe.session.user`; trạng thái "Chờ COO duyệt" cho sửa bởi `LK` ("MVL Khóa sửa"). Role `COO`
+  mà fork dựng (và `ensure_defaults` vẫn tạo, theo yêu cầu Task 12) không còn nằm trong workflow nào.
+- Test `test_trip_generates_ct_and_claims_on_state_change` tự dựng workflow dùng role `COO` như fork, nên không đo
+  đường `AP` của RBAC.
+- **Câu hỏi:** giữ role `COO` làm role mồ côi (đề xuất, vì Task 12 yêu cầu và production có thể đang gán), hay để RBAC
+  quyết bỏ khi bật `WF-BT`?
+- **Đề xuất:** giữ nguyên, chỉ tạo khi thiếu; người phụ trách RBAC xác nhận khi bật `WF-BT`.
+- **Trạng thái:** đang làm theo đề xuất.
+
+### Q-T12-2. Task 12: số đếm Business Trip trên production (Task 4 Step 5) chưa có
+
+- Cổng Q2 (bản sao lưu production) chưa mở nên chưa có số đếm Business Trip / Expense Invoice / "Cong Tac Approval"
+  để đối chiếu hành vi "như production". Task 12 chuyển DocType, print format, hook không đổi logic.
+- Mô tả Task 12 nói chuyến tới "Đã ra QĐ" "sinh Attendance CT và Expense Claim cho từng người đi". Mã của fork không tự
+  tạo Expense Claim: CT sinh ở bước "COO đã duyệt" (`create_travel_attendance`), từ "Đã ra QĐ" mỗi người bấm "Tạo đề
+  nghị thanh toán" (`make_expense_claim` trả bản nháp chưa lưu; hook `after_insert` ghi ngược số chứng từ lên dòng
+  người đi). Giữ nguyên như fork; test viết theo đúng hành vi này. Plan (Task 12, Task 20) đã sửa theo mã fork.
+- **Trạng thái:** không cần quyết; đối chiếu số đếm ở Task 19, 20 khi có bản sao lưu.
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`

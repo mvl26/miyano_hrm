@@ -232,6 +232,10 @@ doc_events = {
 		"on_submit": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_attendance_request_code",
 		"before_cancel": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.release_lunch_answer",
 	},
+	# Công tác (Task 12): Expense Claim tạo từ chuyến thì ghi ngược số chứng từ lên dòng người đi
+	"Expense Claim": {
+		"after_insert": "miyano_hrm.miyano_business_trip.doctype.business_trip.business_trip.link_claim_to_trip",
+	},
 	# Gắn mã công cho Loại nghỉ ngay tại form Loại nghỉ (Task 7). Nguồn sự thật vẫn là
 	# `Attendance Code.leave_type` (một loại nghỉ ứng nhiều mã: P và 1/2P); ô trên Leave Type chỉ là
 	# mặt bàn để nhập, lưu thì ghi ngược. Chỉ chạm master data, không đụng ngày công đã ghi.

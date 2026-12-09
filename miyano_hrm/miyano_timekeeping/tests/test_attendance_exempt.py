@@ -28,8 +28,7 @@ Task 11 chuyển `TestAttendanceRequestWins` (2) và `TestLeaveOverridesGenerate
   buổi không sau mốc đó, thiếu mốc thì ngày 2099 bị bỏ qua vì lý do khác và test xanh mà không đo nhánh của
   fork); tiền đề "người không có cờ vẫn bị ép `Absent`" ở `TestExemptOtherHalf`.
 
-Chờ task sau (cần module của task đó, chuyển cùng nó):
-- `TestBusinessTripOverridesGeneratedDay` (2): Công tác → Task 12.
+Task 12 chuyển `TestBusinessTripOverridesGeneratedDay` (2) cùng DocType Công tác (Business Trip).
 
 Test chỉ ĐỌC custom field, không bao giờ insert Custom Field trong test (DDL → implicit commit).
 """
@@ -437,6 +436,65 @@ class TestNoDowngradeOnCheckin(ExemptCase):
 		# BẤT BIẾN: người không có cờ vẫn đi đúng luật cũ (1/2X / V tuỳ giờ)
 		att = self.mark(make_plain_employee("short2@miyano.test"))
 		self.assertNotEqual(att.custom_attendance_code, "X")
+
+
+class TestBusinessTripOverridesGeneratedDay(ExemptCase):
+	"""E8 — CT phải thắng ngày X tự sinh, nhưng KHÔNG được đè ngày có quẹt thẻ thật."""
+
+	def make_trip(self, employee, date):
+		# `destination` là field BẮT BUỘC của Business Trip; gọi thẳng `create_travel_attendance()`
+		# để test đúng một hàm, không đi qua Workflow duyệt.
+		trip = frappe.get_doc(
+			{
+				"doctype": "Business Trip",
+				"company": frappe.db.get_value("Employee", employee, "company"),
+				"destination": "Hà Nội",
+				"purpose": "Test công tác",
+				"from_date": ANCHOR,
+				"to_date": ANCHOR,
+				"travelers": [{"employee": employee}],
+			}
+		)
+		trip.insert()
+		return trip
+
+	def test_generated_day_becomes_ct(self):
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		emp = make_exempt_employee(email="trip@miyano.test")
+		ensure_full_day(emp, ANCHOR)
+		self.make_trip(emp, ANCHOR).create_travel_attendance()
+		att = frappe.db.get_value(
+			"Attendance",
+			{"employee": emp, "attendance_date": ANCHOR, "docstatus": ["<", 2]},
+			["custom_attendance_code", "status", "custom_auto_filled"],
+			as_dict=True,
+		)
+		self.assertEqual(att.custom_attendance_code, "CT")
+		self.assertEqual(att.status, "Work From Home")
+		self.assertEqual(att.custom_auto_filled, 0, "đã thành ngày công tác thật, không còn là ngày tự sinh")
+		self.assertEqual(frappe.db.count("Attendance", {"employee": emp, "attendance_date": ANCHOR}), 1)
+
+	def test_real_checkin_day_is_not_overwritten(self):
+		emp = make_exempt_employee(email="trip2@miyano.test")
+		att = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": emp,
+				"attendance_date": ANCHOR,
+				"in_time": f"{ANCHOR} 08:00:00",
+				"out_time": f"{ANCHOR} 17:30:00",
+				"custom_attendance_code": "X",
+			}
+		)
+		att.insert()
+		att.submit()
+		self.make_trip(emp, ANCHOR).create_travel_attendance()
+		self.assertEqual(
+			frappe.db.get_value("Attendance", att.name, "custom_attendance_code"),
+			"X",
+			"ngày có giờ vào/ra thật là dữ liệu thật — Công Tác không được đè",
+		)
 
 
 class TestGenerateForMonth(ExemptCase):

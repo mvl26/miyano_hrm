@@ -1,8 +1,8 @@
 # Copyright (c) 2026, Miyano Việt Nam.
 """Cấu hình nền chuyển từ fork `hrms` (`hrms/tests/test_setup_vn_defaults.py`), Task 5.
 
-Phần còn lại của test fork đi cùng task sở hữu DocType của nó:
-- Workflow Công tác và role `COO` (Q4: không tạo Workflow): Task 12.
+Task 12: hai test Workflow/role của fork (tạo "Cong Tac Approval" và role `COO`) viết lại theo Q4: `ensure_defaults`
+không tạo Workflow, chỉ tạo role `COO`, Workflow State, Workflow Action Master còn thiếu cho Business Trip.
 
 Cảnh báo ca chưa khai lịch tuần (`warn_shifts_without_working_days`) đến ở Task 6, cùng `work_schedule`.
 Gieo Loại nghỉ + Mã công (`TestSeedNeverOverwritesHrChoices`) và cảnh báo loại nghỉ chưa gắn mã
@@ -110,6 +110,85 @@ class TestSetupVnDefaults(PerTestRollback, FrappeTestCase):
 		self.assertEqual(filters.get("Property Setter"), FIXTURE_PROPERTY_SETTERS)
 		self.assertEqual(len(set(FIXTURE_CUSTOM_FIELDS)), len(FIXTURE_CUSTOM_FIELDS))
 		self.assertEqual(len(set(FIXTURE_PROPERTY_SETTERS)), len(FIXTURE_PROPERTY_SETTERS))
+
+
+class TestBusinessTripDefaults(PerTestRollback, FrappeTestCase):
+	"""Phần Business Trip của `ensure_defaults` (Task 12, Q4): role + trạng thái + hành động, KHÔNG Workflow."""
+
+	STATES = ("Nháp", "Chờ COO duyệt", "COO đã duyệt", "Đã ra QĐ", "Hoàn tất", "Từ chối")
+	ACTIONS = ("Gửi duyệt", "Duyệt", "Từ chối", "Ra QĐ", "Hoàn tất")
+
+	def clear_workflows(self):
+		for name in frappe.get_all("Workflow", filters={"document_type": "Business Trip"}, pluck="name"):
+			frappe.delete_doc("Workflow", name, force=True, ignore_permissions=True)
+
+	def test_ensure_defaults_creates_no_workflow(self):
+		"""Site không có workflow nào cho Business Trip: chạy xong vẫn không có, role `COO` thì có."""
+		self.clear_workflows()
+		frappe.db.delete("Has Role", {"role": "COO"})
+		frappe.db.delete("Role", {"name": "COO"})
+		self.assertFalse(frappe.db.exists("Role", "COO"))
+
+		ensure_defaults()
+
+		self.assertEqual(frappe.db.count("Workflow", {"document_type": "Business Trip"}), 0)
+		self.assertFalse(frappe.db.exists("Workflow", "Cong Tac Approval"))
+		self.assertTrue(frappe.db.exists("Role", "COO"))
+
+	def test_ensure_defaults_creates_missing_states_and_actions_only(self):
+		for state in self.STATES:
+			frappe.db.delete("Workflow Document State", {"state": state})
+			frappe.db.delete("Workflow Transition", {"state": state})
+			frappe.db.delete("Workflow Transition", {"next_state": state})
+			frappe.db.delete("Workflow State", {"name": state})
+		for action in self.ACTIONS:
+			frappe.db.delete("Workflow Transition", {"action": action})
+			frappe.db.delete("Workflow Action Master", {"name": action})
+		# trạng thái đã có thì giữ nguyên kiểu hiển thị HR/RBAC đã chọn
+		frappe.get_doc(
+			{"doctype": "Workflow State", "workflow_state_name": "Hoàn tất", "style": "Primary"}
+		).insert(ignore_permissions=True)
+
+		ensure_defaults()
+
+		for state in self.STATES:
+			self.assertTrue(frappe.db.exists("Workflow State", state), state)
+		for action in self.ACTIONS:
+			self.assertTrue(frappe.db.exists("Workflow Action Master", action), action)
+		self.assertEqual(frappe.db.get_value("Workflow State", "Hoàn tất", "style"), "Primary")
+
+	def test_ensure_defaults_keeps_existing_workflow_flag(self):
+		"""Workflow có sẵn đang tắt thì vẫn tắt, và không bị sửa gì (Q4: "Cong Tac Approval" trên production)."""
+		self.clear_workflows()
+		ensure_defaults()  # có đủ state/action cho workflow bên dưới
+		frappe.get_doc(
+			{
+				"doctype": "Workflow",
+				"workflow_name": "Cong Tac Approval",
+				"document_type": "Business Trip",
+				"is_active": 0,
+				"workflow_state_field": "workflow_state",
+				"states": [{"state": "Nháp", "doc_status": "0", "allow_edit": "HR User"}],
+				"transitions": [],
+			}
+		).insert(ignore_permissions=True)
+		before = frappe.db.get_value("Workflow", "Cong Tac Approval", ["is_active", "modified"], as_dict=True)
+		self.assertEqual(before.is_active, 0)
+
+		ensure_defaults()
+
+		after = frappe.db.get_value("Workflow", "Cong Tac Approval", ["is_active", "modified"], as_dict=True)
+		self.assertEqual(after, before)
+		self.assertEqual(frappe.db.count("Workflow", {"document_type": "Business Trip"}), 1)
+
+	def test_ensure_defaults_does_not_touch_existing_coo_role(self):
+		frappe.db.set_value("Role", "COO", "desk_access", 0) if frappe.db.exists("Role", "COO") else None
+		ensure_defaults()
+		before = frappe.db.get_value("Role", "COO", ["desk_access", "modified"], as_dict=True)
+		ensure_defaults()
+		self.assertEqual(
+			frappe.db.get_value("Role", "COO", ["desk_access", "modified"], as_dict=True), before
+		)
 
 
 class TestSeedDataIsNotFixture(FrappeTestCase):
