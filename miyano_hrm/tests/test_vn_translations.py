@@ -63,6 +63,14 @@ class TestVnTranslations(PerTestRollback, FrappeTestCase):
 		conflicting = {src: sorted(vals) for src, vals in by_source.items() if len(vals) > 1}
 		self.assertEqual(conflicting, {}, f"vi.csv có chuỗi nguồn trùng bản dịch: {conflicting}")
 
+	def test_no_bom_and_no_spreadsheet_header(self):
+		"""Bản fork có BOM UTF-8 và dòng tiêu đề "Column1,Column2" của bảng tính; frappe đọc chúng thành bản dịch rác
+		("\ufeffColumn1" -> "Column2")."""
+		with open(vi_csv_path(), "rb") as f:
+			self.assertFalse(f.read(3) == b"\xef\xbb\xbf", "vi.csv không được có BOM")
+		sources = [row[0].lstrip("\ufeff") for row in read_vi_csv()]
+		self.assertNotIn("Column1", sources)
+
 	def test_every_row_is_well_formed(self):
 		"""frappe ghi lỗi (và throw) nếu dòng không đủ 2 hoặc 3 cột."""
 		bad = [(i, row) for i, row in enumerate(read_vi_csv(), 1) if len(row) not in (2, 3)]
