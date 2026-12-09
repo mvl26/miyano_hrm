@@ -6,8 +6,8 @@
 - Thuộc tính trường hoặc DocType fork đổi thành Property Setter, giá trị lấy từ JSON của `0c2e5de`.
 - Liên kết (Connections) fork thêm vào Travel Request thành hook `override_doctype_dashboards`.
 
-Bảng dưới chép từ JSON DocType của fork `0c2e5de`. Không có ở đây, kèm task sẽ thêm:
-- Payroll Settings `tax_brackets`, `grossup_section`, `grossup_brackets`: cần DocType con MVL (Task 13).
+Bảng dưới chép từ JSON DocType của fork `0c2e5de`. Payroll Settings `tax_brackets`, `grossup_section`,
+`grossup_brackets` thêm ở Task 13, cùng DocType con MVL của chúng.
 """
 
 from unittest.mock import patch
@@ -51,6 +51,9 @@ FORK_STANDARD_FIELDS = [
 	("Payroll Settings", "insurance_employee_rate", "Float", None),
 	("Payroll Settings", "union_fee_rate", "Float", None),
 	("Payroll Settings", "tax_section", "Section Break", None),
+	("Payroll Settings", "tax_brackets", "Table", "Mvl Tax Bracket"),
+	("Payroll Settings", "grossup_section", "Section Break", None),
+	("Payroll Settings", "grossup_brackets", "Table", "Mvl Grossup Bracket"),
 ]
 
 SHIFT_TYPE_HOLIDAY_DESCRIPTION = (

@@ -18,15 +18,15 @@ Khác fork:
 - mỗi test khai lịch tuần mặc định T2-T6 của công ty (`set_company_weekdays`): đơn nghỉ hỏi
   `work_schedule` để đếm ngày nghỉ, site test không có sẵn lịch như site của fork;
 - `TestPayrollUnmovedByCodeResync` dựng phiếu lương MVL (`setup_mvl`, `test_salary_slip_mvl`), chuyển ở
-  Task 13.
+  Task 13 (cũng khai lịch tuần mặc định trong savepoint).
 """
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests.utils import FrappeTestCase, change_settings
 from hrms.hr.doctype.attendance.attendance import mark_attendance
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import test_employee
+from miyano_hrm.tests.vn_test_utils import default_company, test_employee
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 
@@ -278,3 +278,110 @@ class TestCodeResyncOnLeaveRecord(PerTestRollback, FrappeTestCase):
 		doc.save(ignore_permissions=True)
 
 		self.assertEqual(self.row(date).custom_attendance_code, "Ô")
+
+
+class TestPayrollUnmovedByCodeResync(PerTestRollback, FrappeTestCase):
+	"""Cổng bất biến lương (CLAUDE.md): suy lại mã công KHÔNG được làm xê dịch số của phiếu lương.
+
+	Chọn đúng ca hiểm nhất — nghỉ phép NỬA ngày trên ngày công phải dựng lại: đó là ca duy nhất bản
+	sửa chạm tới `half_day_status` (None → "Present", do cầu nối xuôi điền khi thấy mã `1/2P`). Ba
+	con số lương đọc từ chấm công phải y hệt bản chưa sửa. "Present" cũng chính là giá trị đường đơn
+	nghỉ vẫn ghi (xem `test_half_day_leave_payroll`); chỉ ngày bị dựng lại mới rơi vào None, nên bản
+	sửa kéo hai đường về cùng một chỗ chứ không đẻ ra giá trị mới."""
+
+	def setUp(self):
+		super().setUp()
+		# Bộ này kiểm con số lương, không kiểm cổng chốt công (kỳ 2099 không có Bảng Công Tháng).
+		frappe.flags.skip_sheet_gate = True
+		self.addCleanup(lambda: frappe.flags.pop("skip_sheet_gate", None))
+		set_company_weekdays(MON_TO_FRI)
+
+	@change_settings("Payroll Settings", {"payroll_based_on": "Attendance"})
+	def test_half_day_leave_rebuilt_day_keeps_payroll_numbers(self):
+		from erpnext.setup.doctype.employee.test_employee import make_employee
+
+		from miyano_hrm.miyano_payroll.setup_mvl import ensure_mvl_defaults
+		from miyano_hrm.miyano_payroll.tests.test_salary_slip_mvl import (
+			ensure_fiscal_year_2099,
+			make_slip,
+			make_ssa,
+			mark_full_month,
+		)
+
+		ensure_fiscal_year_2099()
+		ensure_mvl_defaults()
+		company = default_company()
+		emp = make_employee("resync_payroll@codes.com", company=company)
+		make_ssa(emp, base=25_000_000, custom_salary_type="Chính thức", custom_bhxh_salary=25_000_000)
+		mark_full_month(emp)
+
+		date = "2099-06-15"
+		alloc = frappe.get_doc(
+			{
+				"doctype": "Leave Allocation",
+				"employee": emp,
+				"leave_type": "Nghỉ phép năm",
+				"from_date": "2099-01-01",
+				"to_date": "2099-12-31",
+				"new_leaves_allocated": 12,
+				"company": company,
+			}
+		)
+		alloc.insert()
+		alloc.submit()
+
+		# ngày công của mark_full_month phải nhường chỗ cho đơn nghỉ
+		existing = frappe.db.get_value(
+			"Attendance", {"employee": emp, "attendance_date": date, "docstatus": ("<", 2)}
+		)
+		doc = frappe.get_doc("Attendance", existing)
+		doc.cancel()
+		frappe.delete_doc("Attendance", existing, force=1)
+
+		leave = frappe.get_doc(
+			{
+				"doctype": "Leave Application",
+				"employee": emp,
+				"leave_type": "Nghỉ phép năm",
+				"from_date": date,
+				"to_date": date,
+				"half_day": 1,
+				"half_day_date": date,
+				"company": company,
+				"status": "Approved",
+				"custom_leave_reason": "Nghỉ phép năm",
+				"custom_half_day_period": "Sáng",
+			}
+		)
+		leave.insert()
+		leave.submit()
+
+		# ...rồi ngày công ấy bị dựng lại (công cụ rebuild / auto-attendance chấm Vắng)
+		rebuilt = frappe.db.get_value(
+			"Attendance", {"employee": emp, "attendance_date": date, "docstatus": ("<", 2)}
+		)
+		doc = frappe.get_doc("Attendance", rebuilt)
+		doc.cancel()
+		frappe.delete_doc("Attendance", rebuilt, force=1)
+		mark_attendance(emp, date, "Absent")
+
+		row = frappe.db.get_value(
+			"Attendance",
+			{"employee": emp, "attendance_date": date, "docstatus": ("<", 2)},
+			["status", "half_day_status", "custom_attendance_code"],
+			as_dict=True,
+		)
+		self.assertEqual(row.custom_attendance_code, "1/2P", "tiền đề: bản sửa đã suy lại mã")
+		self.assertEqual(row.status, "Half Day")
+		self.assertNotEqual(
+			row.half_day_status, "Absent", "nửa đi làm không được thành Absent — sẽ bị trừ thêm 0,5"
+		)
+
+		ss = make_slip(emp)
+		# Ba con số lương đọc từ chấm công. Giá trị này BẰNG ĐÚNG bản chưa sửa (đã đối chiếu
+		# bằng cách stash bản sửa và chạy lại chính test này) — nghỉ phép năm là nghỉ CÓ LƯƠNG,
+		# nửa còn lại đi làm, nên ngày đó vẫn trả đủ và không tính vắng, không tính LWP.
+		# 22 = đủ mọi ngày thứ Hai-Sáu của 6/2099 (mẫu số theo lịch tuần từ 2026-08-30, trước đó là 30).
+		self.assertEqual(ss.payment_days, 22)
+		self.assertEqual(ss.absent_days, 0)
+		self.assertEqual(ss.leave_without_pay, 0)

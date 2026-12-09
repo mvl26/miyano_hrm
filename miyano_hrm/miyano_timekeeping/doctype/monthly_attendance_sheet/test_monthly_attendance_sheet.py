@@ -9,8 +9,9 @@ Chuyển từ `hrms/hr/doctype/monthly_attendance_sheet/test_monthly_attendance_
 - mọi lớp khai lịch tuần mặc định T2-T6 của công ty trong `setUp` (savepoint): lấy dữ liệu và chốt bảng dựng
   bảng công cho mọi nhân viên trong phạm vi. Site CI của fork tự khai lúc `before_tests`, `miyano2` thì chưa
   (`docs/cho-nguoi-dung.md` N5);
-- cần lương MVL (Task 13, `miyano_payroll`): `test_closing_then_running_payroll_creates_slips_for_the_sheet_employees`,
-  `test_running_payroll_twice_refreshes_drafts_instead_of_duplicating` (`probation_split`),
+- cần lương MVL, chuyển ở Task 13: `test_closing_then_running_payroll_creates_slips_for_the_sheet_employees`,
+  `test_running_payroll_twice_refreshes_drafts_instead_of_duplicating` (`probation_split`; nhân viên test được gán
+  cấu trúc lương MVL thay vì trông vào cấu trúc có sẵn trên site, và test đầu kiểm thêm phiếu của nhân viên đó),
   `test_the_payroll_gate_finds_no_closed_sheet_for_someone_left_off` (`sheet_gate`);
 - thêm `TestSheetWiring`: module của DocType và mẫu in, script form phục vụ cho Desk (hộp chọn nhân viên), mọi lời
   gọi server của script form.
@@ -505,6 +506,56 @@ class TestFlowFromReportToPayroll(PerTestRollback, FrappeTestCase):
 		with self.assertRaises(frappe.exceptions.ValidationError):
 			doc.create_salary_slips()
 
+	def payroll_ready(self):
+		"""Nhân viên test có cấu trúc lương MVL phủ kỳ 08/2099 (fork dựa vào cấu trúc có sẵn trên site thật, site
+		không lập được phiếu thì bỏ qua test). Bảng vẫn lập phiếu cho MỌI người trong bảng, kể cả nhân viên có sẵn
+		của site: phiếu của họ thành công hay lỗi đều được đếm, và mọi thứ rollback cuối test."""
+		from miyano_hrm.miyano_payroll.setup_mvl import ensure_mvl_defaults
+		from miyano_hrm.miyano_payroll.tests.test_salary_slip_mvl import ensure_fiscal_year_2099, make_ssa
+
+		ensure_fiscal_year_2099()
+		ensure_mvl_defaults()
+		if not frappe.db.exists("Salary Structure Assignment", {"employee": self.emp, "docstatus": 1}):
+			make_ssa(self.emp, base=10_000_000, custom_salary_type="Chính thức")
+
+	def test_closing_then_running_payroll_creates_slips_for_the_sheet_employees(self):
+		from miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet import (
+			get_or_create_sheet,
+		)
+
+		self.payroll_ready()
+		doc = frappe.get_doc("Monthly Attendance Sheet", get_or_create_sheet("8", 2099, self.company))
+		doc.submit()
+
+		result = doc.create_salary_slips()
+		self.assertEqual(
+			len(result["created"]) + len(result["failed"]),
+			len(doc.employees),
+			"mỗi nhân viên trong bảng phải được xử lý đúng một lần",
+		)
+		mine = frappe.db.get_value(
+			"Salary Slip", {"employee": self.emp, "start_date": "2099-08-01", "docstatus": 0}
+		)
+		self.assertIn(mine, result["created"], "nhân viên có cấu trúc lương phải có phiếu")
+
+	def test_running_payroll_twice_refreshes_drafts_instead_of_duplicating(self):
+		from miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet import (
+			get_or_create_sheet,
+		)
+
+		self.payroll_ready()
+		doc = frappe.get_doc("Monthly Attendance Sheet", get_or_create_sheet("8", 2099, self.company))
+		doc.submit()
+		first = doc.create_salary_slips()
+		if not first["created"]:
+			self.skipTest("site không lập được phiếu lương cho kỳ này (thiếu cấu trúc lương)")
+
+		second = doc.create_salary_slips()
+		self.assertEqual(second["created"], [], "lần hai không được tạo thêm phiếu")
+		self.assertEqual(
+			len(second["refreshed"]), len(first["created"]), "phiếu nháp phải được lấy lại số công"
+		)
+
 
 class TestSheetEmployeeSelection(PerTestRollback, FrappeTestCase):
 	"""Chốt công theo danh sách chọn/bỏ trên báo cáo (quyết định 2026-12-01).
@@ -585,6 +636,14 @@ class TestSheetEmployeeSelection(PerTestRollback, FrappeTestCase):
 		doc.submit()
 		self.assertEqual(locking_sheet(self.fx.an, self.DAY), doc.name)
 		self.assertIsNone(locking_sheet(self.fx.binh, self.DAY))
+
+	def test_the_payroll_gate_finds_no_closed_sheet_for_someone_left_off(self):
+		from miyano_hrm.miyano_payroll.sheet_gate import submitted_sheet_for
+
+		doc = self.sheet(department=self.fx.dept_a, excluded=[self.fx.an])
+		doc.submit()
+		self.assertEqual(submitted_sheet_for(self.fx.duc, "2097-03-01", "2097-03-31"), doc.name)
+		self.assertIsNone(submitted_sheet_for(self.fx.an, "2097-03-01", "2097-03-31"))
 
 	# ── nhiều bảng cùng phạm vi ──────────────────────────────────────────────────────────────
 

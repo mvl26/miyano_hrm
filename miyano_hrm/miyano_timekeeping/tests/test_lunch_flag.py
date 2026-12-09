@@ -6,12 +6,11 @@ Cờ `custom_lunch` tính từ checkin (đúng luật cũ), report/Bảng Công 
 Chuyển từ `hrms/hr/doctype/attendance/test_lunch_flag.py` của fork `0c2e5de`. Task 7 chuyển phần fixtures
 (trường cờ ăn trưa trên Attendance đi cùng fixtures mã công). Task 9 chuyển sớm `lunch.py` (báo cáo chấm công
 tháng và bước soát công gọi nó) cùng các test chỉ gọi hàm của `lunch.py`; lịch tuần mặc định T2-T6 dựng trong
-savepoint cho test đọc bảng công (N5). Còn lại:
-- cần cờ được đặt khi LƯU ngày công (`Attendance.set_lunch_flag`): `TestLunchReport`,
-  `test_period_source_matches_old_before_migrate`, `test_lunch_days_map_matches_per_employee`, `TestLunchFlagOnSave`,
-  `TestLunchDoesNotMovePayrollDays` — Task 13; `TestSheetLunch` cũng vậy (Task 10 thử: Bảng Công Tháng đếm
-  `custom_lunch` qua `lunch_days_map`, chưa có `set_lunch_flag` thì cờ còn 0, `0 != 2`) — Task 13.
-`test_recompute_noop_before_migrate` (`recompute_lunch_flags` import `period_lock`) chuyển ở Task 10.
+savepoint cho test đọc bảng công (N5). `test_recompute_noop_before_migrate` (`recompute_lunch_flags` import
+`period_lock`) chuyển ở Task 10. Task 13 (cờ được đặt khi LƯU ngày công, `MiyanoAttendance.set_lunch_flag` và
+`before_update_after_submit`): `TestLunchReport`, `TestSheetLunch`, `test_period_source_matches_old_before_migrate`,
+`test_lunch_days_map_matches_per_employee`, `TestLunchFlagOnSave`, `TestLunchDoesNotMovePayrollDays`,
+`TestLunchOverrideAfterSubmit` (inventory chưa giao task nào; cần `before_update_after_submit` nên đi cùng Task 13).
 """
 
 import json
@@ -231,6 +230,103 @@ class TestLunchPayrollInvariance(PerTestRollback, FrappeTestCase):
 			"count_lunch_days chỉ quét checkin nên không thấy ngày chấm tay",
 		)
 
+	def test_period_source_matches_old_before_migrate(self):
+		# field custom_lunch chưa có trên site → lunch_days_for_period fallback = count_lunch_days
+		# (payroll không vỡ trước khi migrate; sau migrate + backfill sẽ đếm từ cờ, cùng số).
+		from miyano_hrm.miyano_payroll.lunch import count_lunch_days, lunch_days_for_period
+
+		for t in ("08:00:00", "17:30:00"):
+			self._checkin(f"2099-02-10 {t}")
+		self._att("2099-02-10", "Present")
+		self.assertEqual(
+			lunch_days_for_period(self.emp, "2099-02-01", "2099-02-28"),
+			count_lunch_days(self.emp, "2099-02-01", "2099-02-28"),
+		)
+
+
+class TestLunchReport(PerTestRollback, FrappeTestCase):
+	"""L4 — report Bảng chấm công có cột 'Số buổi ăn trưa'."""
+
+	def setUp(self):
+		set_company_weekdays(MON_TO_FRI)  # bảng công hỏi lịch tuần của mọi nhân viên trong kỳ (N5)
+		self.emp = test_employee()
+		self.company = frappe.db.get_value("Employee", self.emp, "company")
+
+	def _checkin(self, dt):
+		frappe.get_doc({"doctype": "Employee Checkin", "employee": self.emp, "time": dt}).insert(
+			ignore_permissions=True
+		)
+
+	def _att(self, date):
+		att = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": date,
+				"company": self.company,
+				"status": "Present",
+			}
+		)
+		att.insert(ignore_permissions=True)
+		att.submit()
+
+	def test_sheet_rows_carry_lunch_days(self):
+		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
+			get_sheet_rows,
+		)
+
+		for day in ("2099-03-04", "2099-03-05"):  # 2 ngày ăn
+			for t in ("08:00:00", "17:30:00"):
+				self._checkin(f"{day} {t}")
+			self._att(day)
+		self._checkin("2099-03-06 14:00:00")  # chỉ chiều → không ăn
+		self._att("2099-03-06")
+
+		rows = get_sheet_rows({"year": 2099, "month": 3, "company": self.company})
+		row = next(r for r in rows if r["employee"] == self.emp)
+		self.assertEqual(row["lunch_days"], 2)
+
+
+class TestSheetLunch(PerTestRollback, FrappeTestCase):
+	"""L5 — Bảng Công Tháng (Monthly Attendance Sheet) mang tổng ăn trưa."""
+
+	def setUp(self):
+		set_company_weekdays(MON_TO_FRI)  # bảng công hỏi lịch tuần của mọi nhân viên trong kỳ (N5)
+		self.emp = test_employee()
+		self.company = frappe.db.get_value("Employee", self.emp, "company")
+
+	def _checkin(self, dt):
+		frappe.get_doc({"doctype": "Employee Checkin", "employee": self.emp, "time": dt}).insert(
+			ignore_permissions=True
+		)
+
+	def _att(self, date):
+		att = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": date,
+				"company": self.company,
+				"status": "Present",
+			}
+		)
+		att.insert(ignore_permissions=True)
+		att.submit()
+
+	def test_populate_sets_lunch_days(self):
+		for day in ("2099-04-06", "2099-04-07"):
+			for t in ("08:00:00", "17:30:00"):
+				self._checkin(f"{day} {t}")
+			self._att(day)
+
+		sheet = frappe.new_doc("Monthly Attendance Sheet")
+		sheet.company = self.company
+		sheet.month = 4
+		sheet.year = 2099
+		sheet.populate_from_attendance()  # bản nháp trong bộ nhớ, không insert
+		row = next(r for r in sheet.employees if r.employee == self.emp)
+		self.assertEqual(row.get("lunch_days") or 0, 2)
+
 
 class TestLunchRecompute(PerTestRollback, FrappeTestCase):
 	"""L6 — tiện ích tính lại cờ ăn trưa (làm mới khi checkin về muộn)."""
@@ -281,6 +377,17 @@ class TestLunchRecompute(PerTestRollback, FrappeTestCase):
 		with patch("frappe.get_meta") as get_meta:
 			get_meta.return_value.has_field.return_value = False
 			self.assertEqual(recompute_lunch_flags(5, 2099, self.company), 0)
+
+	def test_lunch_days_map_matches_per_employee(self):
+		# Round 3: truy vấn gộp cho báo cáo phải ra cùng số với hàm từng-NV.
+		from miyano_hrm.miyano_payroll.lunch import count_lunch_days, lunch_days_map
+
+		for t in ("08:00:00", "17:30:00"):
+			self._checkin(f"2099-07-06 {t}")
+		self._att("2099-07-06")
+		m = lunch_days_map([self.emp], "2099-07-01", "2099-07-31")
+		self.assertEqual(m.get(self.emp), count_lunch_days(self.emp, "2099-07-01", "2099-07-31"))
+		self.assertEqual(lunch_days_map([], "2099-07-01", "2099-07-31"), {})
 
 	def test_backfill_dry_run_safe_before_migrate(self):
 		# L7: backfill an toàn khi field chưa migrate — không ghi gì.
@@ -405,6 +512,52 @@ class TestWFHCodeOnSheet(PerTestRollback, FrappeTestCase):
 		self.assertEqual(att.custom_attendance_code, "CT")  # không phải W
 
 
+class TestLunchFlagOnSave(PerTestRollback, FrappeTestCase):
+	"""L8 — cờ được đặt khi LƯU Attendance, và lựa chọn tay sống sót qua nhiều lần lưu."""
+
+	def setUp(self):
+		self.emp = test_employee()
+
+	def attendance(self, date, status="Present", code="X", override=None):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": date,
+				"status": status,
+				"custom_attendance_code": code,
+				"company": frappe.db.get_value("Employee", self.emp, "company"),
+			}
+		)
+		if override:
+			doc.custom_lunch_override = override
+		doc.insert(ignore_permissions=True)
+		return doc
+
+	def test_manual_full_day_without_checkin_gets_lunch(self):
+		"""Đúng thứ user phản ánh: chấm tay không làm tăng số buổi ăn trưa."""
+		doc = self.attendance("2098-11-02")
+		self.assertEqual(doc.custom_lunch, 1)
+
+	def test_override_no_survives_repeated_saves(self):
+		"""Regression: trước đây before_validate tính đè mỗi lần lưu nên không sửa tay được."""
+		doc = self.attendance("2098-11-03", override="Không")
+		self.assertEqual(doc.custom_lunch, 0)
+		for _ in range(2):
+			doc.save(ignore_permissions=True)
+			self.assertEqual(doc.custom_lunch, 0)
+
+	def test_override_yes_survives_repeated_saves(self):
+		doc = self.attendance("2098-11-04", status="On Leave", code="P", override="Có")
+		self.assertEqual(doc.custom_lunch, 1)
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.custom_lunch, 1)
+
+	def test_business_trip_day_gets_no_lunch(self):
+		doc = self.attendance("2098-11-05", code="CT")
+		self.assertEqual(doc.custom_lunch, 0)
+
+
 class TestRecomputeRespectsOverride(PerTestRollback, FrappeTestCase):
 	"""L9 — lượt tính lại trước khi chốt lương KHÔNG được xoá lựa chọn tay của HR (spec §5.5)."""
 
@@ -449,3 +602,133 @@ class TestRecomputeRespectsOverride(PerTestRollback, FrappeTestCase):
 		a = self.att("2099-07-08", code="CT")
 		flags = compute_lunch_flags_for_period(7, 2099, self.company)
 		self.assertEqual(flags[a.name], 0)
+
+
+class TestLunchDoesNotMovePayrollDays(PerTestRollback, FrappeTestCase):
+	"""L10 — CỔNG: đổi ăn trưa KHÔNG được xê dịch số công.
+
+	Ăn trưa vào phụ cấp J, còn số ngày được trả lương đọc `status`/`leave_type`/`half_day_status`.
+	Hai thứ phải độc lập: bật/tắt ăn trưa mà số công đổi là hỏng payroll."""
+
+	def setUp(self):
+		self.emp = test_employee()
+		self.company = frappe.db.get_value("Employee", self.emp, "company")
+
+	def payroll_fields(self, name):
+		return frappe.db.get_value(
+			"Attendance",
+			name,
+			["status", "leave_type", "half_day_status", "custom_work_credit"],
+			as_dict=True,
+		)
+
+	def test_toggling_lunch_leaves_every_payroll_field_untouched(self):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": "2099-08-03",
+				"company": self.company,
+				"status": "Present",
+				"custom_attendance_code": "X",
+			}
+		).insert(ignore_permissions=True)
+		before = self.payroll_fields(doc.name)
+
+		for override in ("Có", "Không", "Tự động"):
+			doc.custom_lunch_override = override
+			doc.save(ignore_permissions=True)
+			self.assertEqual(self.payroll_fields(doc.name), before, f"số công đổi khi chọn {override}")
+
+		# và cờ ăn trưa thì đúng là có đổi — nếu không thì test trên vô nghĩa
+		doc.custom_lunch_override = "Không"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.custom_lunch, 0)
+		doc.custom_lunch_override = "Có"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.custom_lunch, 1)
+
+
+class TestLunchOverrideAfterSubmit(PerTestRollback, FrappeTestCase):
+	"""L11 — ô "Ăn trưa" phải sửa được TRÊN BẢN GHI ĐÃ SUBMIT.
+
+	Chấm công vận hành thực tế luôn ở trạng thái đã submit (346/346 bản ghi trên site, không có bản
+	nháp nào). Một ô chỉnh tay không sửa được sau submit là ô vô dụng — đúng lỗi HR gặp:
+	"Not allowed to change Ăn trưa after submission from Tự động to Có".
+
+	Hai vế phải cùng đúng: (1) field cho phép sửa sau submit, (2) cờ kết quả được tính lại — vì
+	`before_validate` KHÔNG chạy ở đường update-after-submit, chỉ `before_update_after_submit` chạy."""
+
+	def setUp(self):
+		self.emp = test_employee()
+		self.company = frappe.db.get_value("Employee", self.emp, "company")
+
+	def submitted(self, date, status="Present", code="X"):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": date,
+				"company": self.company,
+				"status": status,
+				"custom_attendance_code": code,
+			}
+		).insert(ignore_permissions=True)
+		doc.submit()
+		return doc
+
+	def test_both_lunch_fields_are_editable_after_submit(self):
+		meta = frappe.get_meta("Attendance")
+		self.assertTrue(
+			meta.get_field("custom_lunch_override").allow_on_submit,
+			"HR phải sửa được ô Ăn trưa trên ngày đã chốt",
+		)
+		self.assertTrue(
+			meta.get_field("custom_lunch").allow_on_submit,
+			"cờ kết quả phải ghi được sau submit, nếu không lựa chọn tay không có tác dụng",
+		)
+
+	def test_switching_to_co_after_submit_grants_lunch(self):
+		doc = self.submitted("2099-12-01", status="On Leave", code="P")
+		self.assertEqual(doc.custom_lunch, 0)
+
+		doc.custom_lunch_override = "Có"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.custom_lunch, 1)
+		self.assertEqual(frappe.db.get_value("Attendance", doc.name, "custom_lunch"), 1)
+
+	def test_switching_to_khong_after_submit_removes_lunch(self):
+		doc = self.submitted("2099-12-02")
+		self.assertEqual(doc.custom_lunch, 1)
+
+		doc.custom_lunch_override = "Không"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(frappe.db.get_value("Attendance", doc.name, "custom_lunch"), 0)
+
+	def test_switching_back_to_tu_dong_restores_the_computed_value(self):
+		doc = self.submitted("2099-12-03")
+		doc.custom_lunch_override = "Không"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(frappe.db.get_value("Attendance", doc.name, "custom_lunch"), 0)
+
+		doc.custom_lunch_override = "Tự động"
+		doc.save(ignore_permissions=True)
+		self.assertEqual(frappe.db.get_value("Attendance", doc.name, "custom_lunch"), 1)
+
+	def test_editing_lunch_after_submit_does_not_move_payroll_fields(self):
+		doc = self.submitted("2099-12-04")
+		before = frappe.db.get_value(
+			"Attendance",
+			doc.name,
+			["status", "leave_type", "half_day_status", "custom_work_credit"],
+			as_dict=True,
+		)
+		doc.custom_lunch_override = "Không"
+		doc.save(ignore_permissions=True)
+		after = frappe.db.get_value(
+			"Attendance",
+			doc.name,
+			["status", "leave_type", "half_day_status", "custom_work_credit"],
+			as_dict=True,
+		)
+		self.assertEqual(dict(after), dict(before))

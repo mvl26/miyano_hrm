@@ -22,6 +22,15 @@ ký whitelist như hàm gốc.
 ``apply()`` chạy lại nhiều lần không sao. Hook ``before_request``, ``before_job`` và
 ``before_tests`` của app gọi nó. Lệnh chạy tay (``bench execute``, ``bench console``) không qua
 các hook đó: gọi ``miyano_hrm.core_patches.apply()`` trước.
+
+**Hàm được xếp hàng làm job RQ phải vá tại chỗ** (``in_place=True``). Ở worker, ``execute_job`` của frappe
+có hàm trong tay TRƯỚC khi chạy hook ``before_job``: đối tượng hàm được bỏ pickle theo tên module, chuỗi
+đường dẫn được ``frappe.get_attr``. Gắn đè tên trên module lúc đó không tới được tham chiếu job đang giữ,
+nên job chạy mã gốc (ví dụ ``frappe.enqueue(create_salary_slips_for_employees, ...)`` của Payroll Entry
+hơn 30 nhân viên). Bản vá tại chỗ còn thay ``__code__`` của chính hàm gốc (cùng globals, hàm cấp module
+không có closure), nên mọi tham chiếu lấy trước ``apply()`` cũng chạy mã đã vá. Mã băm vẫn đo trên mã nguồn
+gốc trong tệp. Gỡ bản vá (test) bằng ``restore()``, đừng chỉ gán lại tên: mã của hàm gốc cũng phải trả lại.
+``test_job_entry_points_are_patched_in_place`` dò các chỗ ``enqueue`` trong ``hrms`` và app để nhắc cờ này.
 """
 
 import ast
@@ -42,6 +51,7 @@ class CorePatch:
 	edits: tuple[tuple[str, str], ...]  # (đoạn neo, đoạn thay), đoạn neo có đúng một lần
 	reason: str
 	also_bound_in: tuple[str, ...] = field(default_factory=tuple)
+	in_place: bool = False  # hàm là đích job RQ: thay cả mã của hàm gốc (docstring module)
 
 
 PATCHES: tuple[CorePatch, ...] = (
@@ -508,6 +518,109 @@ PATCHES: tuple[CorePatch, ...] = (
 		),
 		reason="Report chuẩn điền giờ làm net, giờ định mức, chênh lệch cho từng dòng nhân viên (fork 0c2e5de).",
 	),
+	# --- Task 13: lương MVL (Payroll Entry, báo cáo Income Tax Deductions) ---
+	CorePatch(
+		key="payroll_entry_get_filtered_employees",
+		module="hrms.payroll.doctype.payroll_entry.payroll_entry",
+		attr="get_filtered_employees",
+		sha256="baef1bb11cd4f384cd13726a69ed6bab2e9bbdd90e38ac8a00809ffa540f9595",
+		edits=(
+			(
+				"""\
+			& (Employee.status != "Inactive")
+""",
+				"""\
+			# Miyano (fork 0c2e5de): chỉ lập lương cho người ĐANG làm việc. Bản gốc chỉ trừ `Inactive` nên
+			# người đã `Left` (nghỉ việc) hoặc `Suspended` (đình chỉ) mà chưa điền ngày nghỉ việc vẫn được lập
+			# phiếu. Nhánh `relieving_date` phải giữ: nghỉ việc giữa kỳ thì những ngày đã làm vẫn phải trả
+			# (điều kiện `relieving_date >= start_date` ngay dưới lo phần giới hạn kỳ).
+			& ((Employee.status == "Active") | (Employee.relieving_date.isnotnull()))
+""",
+			),
+		),
+		reason="Payroll Entry chỉ lấy người đang làm việc hoặc nghỉ việc trong kỳ, không lấy người Left/Suspended chưa có ngày nghỉ việc (fork 0c2e5de).",
+	),
+	CorePatch(
+		key="payroll_entry_remove_payrolled_employees",
+		module="hrms.payroll.doctype.payroll_entry.payroll_entry",
+		attr="remove_payrolled_employees",
+		sha256="3688c3cc26a3f7dfd5288818a6e9149ca35fd41a1025ea04061a2d0fe4d8b33e",
+		edits=(
+			(
+				"""\
+			& (SalarySlip.start_date == start_date)
+			& (SalarySlip.end_date == end_date)
+""",
+				"""\
+			# Miyano (fork 0c2e5de): phiếu nằm trong kỳ, kể cả 2 phiếu đoạn của tháng tách
+			# (`MiyanoPayrollEntry.validate_existing_salary_slips`)
+			& (SalarySlip.start_date >= start_date)
+			& (SalarySlip.end_date <= end_date)
+""",
+			),
+		),
+		reason="Người đã có phiếu submit trong kỳ (kể cả 2 phiếu đoạn thử việc / chính thức) không được lấy lại vào Payroll Entry (fork 0c2e5de).",
+	),
+	CorePatch(
+		key="payroll_entry_create_salary_slips_for_employees",
+		module="hrms.payroll.doctype.payroll_entry.payroll_entry",
+		attr="create_salary_slips_for_employees",
+		sha256="cca74946d7b6deb2b710d0bf28bd0e7d9e56e9104147c46f7f882a1b5104a442",
+		edits=(
+			(
+				"""\
+		for emp in employees:
+			args.update({"doctype": "Salary Slip", "employee": emp})
+			frappe.get_doc(args).insert()
+""",
+				"""\
+		from miyano_hrm.miyano_payroll.probation_split import segments
+
+		for emp in employees:
+			# Miyano (fork 0c2e5de): tháng chuyển thử việc → chính thức giữa kỳ lập 2 phiếu thật, mỗi đoạn một
+			# phiếu (`miyano_payroll/probation_split.py`). Dựng dict riêng cho từng phiếu — `args` là ngày kỳ
+			# dùng chung cho mọi nhân viên sau, không được ghi đè.
+			periods = segments(emp, args.start_date, args.end_date) or [(args.start_date, args.end_date)]
+			for start_date, end_date in periods:
+				frappe.get_doc(
+					{
+						**args,
+						"doctype": "Salary Slip",
+						"employee": emp,
+						"start_date": start_date,
+						"end_date": end_date,
+					}
+				).insert()
+""",
+			),
+		),
+		reason="Payroll Entry lập 2 phiếu cho tháng chuyển thử việc → chính thức giữa kỳ (fork 0c2e5de).",
+		# `PayrollEntry.create_salary_slips` xếp hàng chính hàm này (hơn 30 nhân viên hoặc cờ
+		# `enqueue_payroll_entry`): job giữ hàm gốc từ trước `before_job`
+		in_place=True,
+	),
+	CorePatch(
+		key="income_tax_deductions_execute",
+		module="hrms.payroll.report.income_tax_deductions.income_tax_deductions",
+		attr="execute",
+		sha256="70bb354463d3edcbdef30ce986ca4e7e41bd1d42784b7f7e542aef4897f8e6df",
+		edits=(
+			(
+				"""\
+	is_indian_company = erpnext.get_region(filters.get("company")) == "India"
+""",
+				"""\
+	# Miyano (fork 0c2e5de): cột PAN chỉ dựng được khi Employee THỰC SỰ có trường `pan_number` (bộ regional
+	# India tạo). Chỉ xét country là chưa đủ: công ty khai country=India mà Employee không có trường đó thì
+	# truy vấn vỡ với OperationalError (1054, "Unknown column 'pan_number' in 'SELECT'").
+	is_indian_company = erpnext.get_region(filters.get("company")) == "India" and frappe.get_meta(
+		"Employee"
+	).has_field("pan_number")
+""",
+			),
+		),
+		reason="Báo cáo Income Tax Deductions không vỡ khi công ty India mà Employee không có trường PAN (fork 0c2e5de).",
+	),
 )
 
 APPLIED: dict[str, bool] = {}
@@ -562,12 +675,41 @@ def _apply(patch: CorePatch):
 	replacement = _compile(original, module, patched_source(inspect.getsource(original), patch.edits))
 	replacement._miyano_core_patch = patch.key
 	replacement._miyano_original = original
+	if patch.in_place:
+		replacement._miyano_original_code = swap_code(inspect.unwrap(original), inspect.unwrap(replacement))
 	setattr(owner, name, replacement)
 	for other in patch.also_bound_in:
 		other_module = importlib.import_module(other)
 		if getattr(other_module, name, None) is original:
 			setattr(other_module, name, replacement)
 	APPLIED[patch.key] = True
+
+
+def swap_code(target, source) -> tuple:
+	"""Cho hàm ``target`` chạy mã của ``source``; trả về mã cũ để ``restore`` đặt lại."""
+	if target.__code__.co_freevars or source.__code__.co_freevars:
+		raise ValueError(f"vá tại chỗ chỉ làm được với hàm không có closure: {target.__qualname__}")
+	previous = (target.__code__, target.__defaults__, target.__kwdefaults__)
+	target.__code__ = source.__code__
+	target.__defaults__, target.__kwdefaults__ = source.__defaults__, source.__kwdefaults__
+	return previous
+
+
+def restore(patch: CorePatch):
+	"""Gỡ một bản vá đã áp (dùng trong test): trả tên về hàm gốc, và mã của hàm gốc nếu vá tại chỗ."""
+	_module, owner, name = _resolve(patch)
+	replacement = getattr(owner, name)
+	if getattr(replacement, "_miyano_core_patch", None) == patch.key:
+		original = replacement._miyano_original
+		if patch.in_place:
+			inner = inspect.unwrap(original)
+			inner.__code__, inner.__defaults__, inner.__kwdefaults__ = replacement._miyano_original_code
+		setattr(owner, name, original)
+		for other in patch.also_bound_in:
+			other_module = sys.modules.get(other)
+			if other_module and getattr(other_module, name, None) is replacement:
+				setattr(other_module, name, original)
+	APPLIED.pop(patch.key, None)
 
 
 def _compile(original, module, source: str):

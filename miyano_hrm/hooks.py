@@ -109,8 +109,22 @@ jinja = {
 
 # before_install = "miyano_hrm.install.before_install"
 # Cấu hình nền chạy lại an toàn: kiểm fixtures; các task sau nối thêm phần của mình (spec mục 5.3)
-after_install = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
-after_migrate = ["miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults"]
+after_install = [
+	# `install-app` chạy `after_install` TRƯỚC `sync_fixtures`; tham số lương MVL nằm trên Custom Field của
+	# fixtures (fork để trong JSON chuẩn nên có sẵn lúc cài). Đồng bộ fixtures của app trước để cấu hình có đủ
+	# ngay khi cài, như fork (Task 13)
+	"miyano_hrm.miyano_hrm.setup_vn_defaults.sync_own_fixtures",
+	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",
+	# Lương MVL (Task 13): component, cấu trúc theo loại lương, Custom Field tạo bằng code, tham số và biểu
+	# thuế, mẫu in mặc định. Chạy lại an toàn, chỉ chèn cái còn thiếu, trừ vài cờ của component MVL
+	# (`remove_if_zero_valued`, `do_not_include_in_accounts`), mô tả Custom Field và mẫu in mặc định của
+	# Salary Slip luôn đặt lại như fork
+	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
+]
+after_migrate = [
+	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",
+	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
+]
 
 # Uninstallation
 # ------------
@@ -191,6 +205,13 @@ override_doctype_class = {
 	"Attendance Request": "miyano_hrm.overrides.attendance_request.MiyanoAttendanceRequest",
 	# đơn nghỉ không sinh ngày công cho ngày nghỉ tuần; ngày tự sinh của người miễn chấm công không chặn đơn (Task 11)
 	"Leave Application": "miyano_hrm.overrides.leave_application.MiyanoLeaveApplication",
+	# lương MVL (Task 13): ngày nghỉ theo lịch tuần + ngày lễ, nghỉ/vắng trên ngày lễ vẫn trừ, phiếu đoạn thử việc
+	# không nhận khoản định kỳ, email phiếu lương trong thân thư và gửi ở job nền
+	"Salary Slip": "miyano_hrm.overrides.salary_slip.MiyanoSalarySlip",
+	# phiếu đã có = mọi phiếu nằm trong kỳ (2 phiếu đoạn của tháng tách thử việc / chính thức) (Task 13)
+	"Payroll Entry": "miyano_hrm.overrides.payroll_entry.MiyanoPayrollEntry",
+	# tỷ lệ BHXH / KPCĐ của tab "Lương Miyano (VN)" phải là tỷ lệ, không phải phần trăm (Task 13)
+	"Payroll Settings": "miyano_hrm.overrides.payroll_settings.MiyanoPayrollSettings",
 }
 
 # Document Events
@@ -258,6 +279,25 @@ doc_events = {
 		"before_cancel": "miyano_hrm.miyano_timekeeping.period_lock.guard_leave_application",
 		"on_submit": "miyano_hrm.miyano_timekeeping.leave_attendance_code.set_leave_attendance_code",
 	},
+	# Lương MVL (Task 13): lương NET gross-up theo công thức MVL, chạy sau `validate` của lớp Salary Slip.
+	# THỨ TỰ CÁC BƯỚC LÀ BẮT BUỘC, như fork, đừng đổi:
+	# 0. `probation_split`: tháng chuyển thử việc → chính thức giữa kỳ là 2 phiếu thật. Chặn phiếu phủ qua ngày
+	#    chính thức ở `before_validate` (trước lỗi gốc của hrms), chặn phiếu Chính thức của kỳ trước ngày chính
+	#    thức ở đầu `validate`.
+	# 1. `set_working_days`: ĐẶT `total_working_days`/`payment_days` từ lịch tuần. Phải chạy TRƯỚC cổng, vì cổng
+	#    so `payment_days` với "Tổng công" của bảng đã chốt mà bảng đã đếm lễ.
+	# 2. `sheet_gate.gate`: chặn phiếu khi kỳ chưa chốt công và đối soát với bảng đã chốt. Mặc định TẮT, bật
+	#    bằng site config `hrms_enforce_sheet_gate`.
+	# 3. `apply_mvl`: engine lương, đọc số ngày đã chuẩn hoá ở bước 1.
+	"Salary Slip": {
+		"before_validate": "miyano_hrm.miyano_payroll.probation_split.before_validate",
+		"validate": [
+			"miyano_hrm.miyano_payroll.probation_split.check_official_before_confirmation",
+			"miyano_hrm.miyano_payroll.salary_slip_hook.set_working_days",
+			"miyano_hrm.miyano_payroll.sheet_gate.gate",
+			"miyano_hrm.miyano_payroll.salary_slip_hook.apply_mvl",
+		],
+	},
 }
 
 # Scheduled Tasks
@@ -311,6 +351,11 @@ override_whitelisted_methods = {
 	),
 	"hrms.hr.doctype.attendance.attendance.get_unmarked_days": (
 		"miyano_hrm.miyano_timekeeping.work_calendar_api.get_unmarked_days"
+	),
+	# Gửi email phiếu lương từ danh sách (Task 13): chỉ `salary_slip_list.js` gọi qua HTTP. Kiểm người nhận ngay
+	# lúc bấm, xếp hàng `miyano_hrm.overrides.salary_slip.email_salary_slips`
+	"hrms.payroll.doctype.salary_slip.salary_slip.enqueue_email_salary_slips": (
+		"miyano_hrm.overrides.salary_slip.enqueue_email_salary_slips"
 	),
 }
 

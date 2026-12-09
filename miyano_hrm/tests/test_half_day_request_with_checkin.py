@@ -15,7 +15,8 @@ Luật chốt với HR:
 Chuyển từ `hrms/tests/test_half_day_request_with_checkin.py` của fork `0c2e5de` (Task 11): 6 test đầu, phần mã
 công và lương, tới `test_request_without_any_checkin_stays_half_paid`. Task 8 đã kiểm phần gộp lượt chấm vào ngày
 nửa buổi của Yêu cầu chấm công (`test_employee_checkin_override.TestHalfDayRequestThenCheckin`). Còn lại đi cùng
-task sở hữu thứ nó đo: 4 test ăn trưa (Task 13), 5 test giờ làm (Task 14, cần báo cáo `employee_working_hours`).
+task sở hữu thứ nó đo: 4 test ăn trưa (Task 13, cần cờ ăn trưa đặt khi lưu ngày công), 5 test giờ làm (Task 14,
+cần báo cáo `employee_working_hours`).
 
 Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
 người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
@@ -203,3 +204,26 @@ class TestHalfDayRequestWithCheckin(PerTestRollback, FrappeTestCase):
 		self.assertEqual(d.custom_work_credit, 0.5)
 		self.assertEqual(self.payable_days(), 0.5)
 		self.assertEqual(d.custom_lunch, 0)
+
+	# --- ăn trưa ---------------------------------------------------------------------------------
+	def test_half_outside_half_office_day_has_lunch(self):
+		self.punch("13:30:00", "17:30:00")
+		self.request("On Duty")
+		self.assertEqual(self.day().custom_lunch, 1)
+
+	def test_lunch_survives_when_checkin_arrives_after_the_request(self):
+		self.request("Work From Home")
+		self.punch("13:30:00", "17:30:00")
+		self.assertEqual(self.day().custom_lunch, 1)
+
+	def test_lunch_recompute_before_payroll_keeps_the_half_half_day(self):
+		from miyano_hrm.miyano_payroll.lunch import compute_lunch_flags_for_period
+
+		self.punch("13:30:00", "17:30:00")
+		self.request("On Duty")
+		flags = compute_lunch_flags_for_period(self.date.month, self.date.year, self.company)
+		self.assertEqual(flags[self.day().name], 1)
+
+	def test_full_day_on_duty_still_has_no_lunch(self):
+		self.request("On Duty", half=False)
+		self.assertEqual(self.day().custom_lunch, 0)

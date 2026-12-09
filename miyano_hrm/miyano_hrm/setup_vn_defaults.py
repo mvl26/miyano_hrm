@@ -91,6 +91,10 @@ FIXTURE_CUSTOM_FIELDS = [
 	"Payroll Settings-insurance_employee_rate",
 	"Payroll Settings-union_fee_rate",
 	"Payroll Settings-tax_section",
+	# Lương MVL (Task 13): hai bảng bậc cần DocType con `Mvl Tax Bracket` / `Mvl Grossup Bracket` của app
+	"Payroll Settings-tax_brackets",
+	"Payroll Settings-grossup_section",
+	"Payroll Settings-grossup_brackets",
 ]
 
 # Tên Property Setter do fixtures của app giữ: thuộc tính fork đổi trong JSON DocType chuẩn.
@@ -134,6 +138,18 @@ SEED_LEAVE_TYPES = "leave_type"
 SEED_ATTENDANCE_CODES = "attendance_code"
 # Cột hệ thống trong file xuất — để Frappe tự đặt khi chèn.
 SEED_SKIP_KEYS = ("modified", "creation", "owner", "modified_by", "docstatus")
+
+
+def sync_own_fixtures():
+	"""Đồng bộ fixtures của app ngay trong `after_install` (Task 13).
+
+	`install-app` của Frappe chạy `after_install` TRƯỚC `sync_fixtures`. Fork để các trường MVL của Payroll
+	Settings trong JSON chuẩn nên `ensure_mvl_defaults` gieo được tham số ngay lúc cài; ở `miyano_hrm` chúng là
+	Custom Field của fixtures, chưa đồng bộ thì `ensure_settings` bỏ qua và site mới không có tham số lương tới
+	lần `migrate` đầu. `sync_fixtures` xoá rồi chèn lại theo file nên chạy hai lần không sao."""
+	from frappe.utils.fixtures import sync_fixtures
+
+	sync_fixtures("miyano_hrm")
 
 
 def ensure_defaults() -> dict:

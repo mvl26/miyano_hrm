@@ -1,0 +1,6 @@
+# Copyright (c) 2026, Miyano Việt Nam.
+from frappe.model.document import Document
+
+
+class MvlTaxBracket(Document):
+	pass

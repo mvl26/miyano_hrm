@@ -20,8 +20,10 @@ hỏi khoá kỳ), trừ:
   `test_patch_leaves_locked_periods_alone`, `test_patch_does_not_reopen_a_day_whose_punches_are_already_merged`)
   cùng helper `damage_like_the_old_hourly_job`: patch đã chạy trên production (`patches.txt` của `2d5fbaa`), nên
   không chuyển (spec mục 5.3); site mới không có dữ liệu hỏng để sửa;
-- `test_consistency_scan_flags_the_broken_day_and_clears_after_the_patch`: cần `attendance_payroll_consistency`
-  (Task 13), và dựng dữ liệu hỏng bằng chính patch ấy.
+- `test_consistency_scan_flags_the_broken_day_and_clears_after_the_patch` (Task 13): viết lại thành
+  `test_consistency_scan_flags_the_broken_day_and_clears_after_the_fix`. Ngày hỏng dựng bằng tay đúng như
+  `damage_like_the_old_hourly_job` của fork (nửa kia `Absent`, `modify_half_day_status = 0`), sửa bằng tay đúng phần
+  patch sửa trên ngày đó (`half_day_status = Present`), không gọi patch.
 
 Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
 người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
@@ -382,3 +384,26 @@ class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 		self.assertEqual(day.custom_attendance_code, "1/2P")
 		self.assertEqual(self.payable_days(), day.custom_work_credit)
 		self.assertEqual(self.payable_days(), 1.0)
+
+	# --- 6. quét đối soát Công ↔ phiếu lương (Task 13) -------------------------------------------
+
+	def test_consistency_scan_flags_the_broken_day_and_clears_after_the_fix(self):
+		"""`attendance_payroll_consistency.mismatches` thấy đúng ngày mà bảng công ghi 1 công còn phiếu
+		lương trả 0,5, và hết thấy khi ngày đó được sửa."""
+		from miyano_hrm.miyano_payroll.attendance_payroll_consistency import mismatches
+
+		# ngày hỏng như bản job cũ để lại: nửa kia Absent, cờ gộp tắt (fork: `damage_like_the_old_hourly_job`)
+		self.leave(ANNUAL, "Chiều")
+		frappe.db.set_value(
+			"Attendance", self.day().name, {"half_day_status": "Absent", "modify_half_day_status": 0}
+		)
+		self.assertEqual(self.payable_days(), 0.5, "tiền đề: bản ghi hỏng làm phiếu lương trừ 0,5")
+
+		rows = mismatches(self.date, self.date, self.emp)
+		self.assertEqual([r.name for r in rows], [self.day().name])
+		self.assertEqual((rows[0].cong, rows[0].payroll_days), (1.0, 0.5))
+
+		# sửa tay đúng phần patch `repair_half_day_leave_other_half_absent` sửa trên ngày này
+		frappe.db.set_value("Attendance", self.day().name, "half_day_status", "Present")
+		self.assertEqual(self.payable_days(), 1.0)
+		self.assertEqual(mismatches(self.date, self.date, self.emp), [])

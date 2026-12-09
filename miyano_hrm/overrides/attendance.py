@@ -13,7 +13,7 @@ phương thức nào của lớp `Attendance` so với 15.51 (gốc của fork),
   `apply_codes_forward`, `_derive_attendance_code_reverse` → `derive_attendance_code_reverse`.
 
 Hai phần của lớp fork đi cùng task sở hữu module chúng gọi:
-- cờ ăn trưa (`set_lunch_flag`, `before_update_after_submit`) gọi `vn_payroll/lunch.py`: Task 13;
+- cờ ăn trưa (`set_lunch_flag`, `before_update_after_submit`) gọi `miyano_payroll/lunch.py`: chèn ở Task 13;
 - nhánh người miễn chấm công trong `apply_vn_half_day_classifier` gọi `attendance_exempt`: đã chèn ở
   Task 8.
 
@@ -61,7 +61,7 @@ class MiyanoAttendance(Attendance):
 	def before_validate(self):
 		self.apply_vn_half_day_classifier()
 		self.apply_attendance_code_bridge()
-		# Task 13: `self.set_lunch_flag()` (cờ ăn trưa, `vn_payroll/lunch.py`) chạy ở đây, như fork.
+		self.set_lunch_flag()
 		# Ghi lại Ý ĐỊNH trước khi validate chạy. check_leave_record sẽ ép half_day_status="Absent"
 		# khi không có Leave Application; restore_code_driven_half_day_status chỉ được hoàn tác ĐÚNG
 		# lần ép đó, tuyệt đối không đè giá trị "Absent" do người gọi cố ý đặt (payroll đọc field này).
@@ -70,6 +70,44 @@ class MiyanoAttendance(Attendance):
 		# tức SAU cầu nối) có thể lật status/leave_type theo đơn nghỉ đã duyệt. Chụp lại ở đây để
 		# biết chính xác nó có đổi hay không.
 		self.flags.vn_status_before_leave_record = (self.status, self.leave_type)
+
+	def before_update_after_submit(self):
+		"""Sửa ô "Ăn trưa" trên ngày ĐÃ CHỐT thì cờ kết quả phải theo kịp.
+
+		`run_before_save_methods` chỉ gọi `before_validate` cho `save`/`submit`; đường
+		update-after-submit chỉ chạy đúng method này. Không móc vào đây thì HR đổi ô Ăn trưa mà
+		`custom_lunch` đứng yên — lựa chọn tay không có tác dụng gì. Chấm công vận hành thực tế
+		luôn ở trạng thái đã submit nên đây mới là đường đi chính, không phải ngoại lệ."""
+		self.set_lunch_flag()
+
+	def set_lunch_flag(self):
+		"""Miyano: ghi cờ ăn trưa (custom_lunch) — nguồn duy nhất cho số buổi ăn trưa (report + Bảng
+		Công Tháng + phiếu lương đều đếm từ cờ). Thuần dữ liệu; không đụng status/leave_type/
+		half_day_status → số công không đổi, chỉ phụ cấp ăn đổi.
+
+		Ô "Ăn trưa" (`custom_lunch_override`) do người chọn thì THẮNG: chạy lại bao nhiêu lần cũng
+		không đè lên lựa chọn tay (spec §5.3)."""
+		meta = frappe.get_meta("Attendance")
+		if not meta.has_field("custom_lunch"):
+			return  # field chưa migrate
+		from miyano_hrm.miyano_payroll.lunch import lunch_flag_for_attendance
+
+		override = self.get("custom_lunch_override") if meta.has_field("custom_lunch_override") else None
+		self.custom_lunch = (
+			1
+			if lunch_flag_for_attendance(
+				self.employee,
+				self.attendance_date,
+				self.status,
+				self.shift,
+				self.get("custom_attendance_code"),
+				override,
+				self.get("custom_auto_filled"),
+				self.get("custom_morning_code"),
+				self.get("custom_afternoon_code"),
+			)
+			else 0
+		)
 
 	def restore_code_driven_half_day_status(self):
 		"""A half-day *leave* entered via mã công (1/2P, 1/2K, or a worked+leave split like X|P)

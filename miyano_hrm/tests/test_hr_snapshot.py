@@ -18,6 +18,7 @@ from frappe.utils import getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
 from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 MONTH = "2099-06"
 TOOL_PATH = os.path.join(os.path.dirname(__file__), "..", "tools", "hr_snapshot.py")
@@ -106,6 +107,9 @@ def make_assignment(employee, structure="ZZ Snapshot Test Structure"):
 
 class TestHrSnapshot(PerTestRollback, FrappeTestCase):
 	def setUp(self):
+		# Từ Task 13 phiếu lương là `MiyanoSalarySlip`: ngày nghỉ của phiếu đọc lịch tuần (`work_schedule`), như
+		# fork. `miyano2` chưa khai lịch tuần (cho-nguoi-dung N5) nên dựng mặc định T2-T6 trong savepoint.
+		set_company_weekdays()
 		self.tool = load_tool()
 		self.tmp = tempfile.TemporaryDirectory()
 		self.addCleanup(self.tmp.cleanup)

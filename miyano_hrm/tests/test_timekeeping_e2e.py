@@ -18,7 +18,8 @@ Chuyển từ `hrms/tests/test_timekeeping_e2e.py` của fork `0c2e5de` (Task 9)
   động COMMIT giữa chừng, `PerTestRollback` chặn commit để test không để lại dữ liệu trên site;
 - lịch tuần mặc định T2-T6 dựng trong savepoint (`set_company_weekdays`), đúng lịch site CI của fork tự khai lúc
   `before_tests`; `miyano2` chưa khai lịch đó (N5);
-- `TestPayrollDaysScenarios` (mục 2, số ngày công trên phiếu lương) chuyển ở Task 13 cùng phần lương MVL;
+- `TestPayrollDaysScenarios` (mục 2, số ngày công trên phiếu lương) chuyển ở Task 13 cùng phần lương MVL (lớp
+  `MiyanoSalarySlip`: ngày nghỉ theo lịch tuần, nghỉ/vắng trên ngày lễ vẫn trừ);
 - `skip_if_period_locked` (bỏ qua khi kỳ chứa hôm nay đã chốt công) cần `period_lock` và DocType Bảng Công
   Tháng: Task 10 thêm lại cùng hai lời gọi ở mục 4.
 """
@@ -27,7 +28,7 @@ from datetime import datetime, timedelta
 
 import frappe
 from erpnext.setup.doctype.employee.test_employee import make_employee
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import get_time, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
@@ -91,6 +92,79 @@ class TestAllCodesForwardBridge(ShortHoursCodeMixin, PerTestRollback, FrappeTest
 				self.assertEqual(att.leave_type, leave_type, f"{code}: leave_type")
 			if hds is not None:
 				self.assertEqual(att.half_day_status, hds, f"{code}: half_day_status")
+
+
+class TestPayrollDaysScenarios(ShortHoursCodeMixin, PerTestRollback, FrappeTestCase):
+	"""Attendance-based payroll figures for a full month mixing every deduction shape."""
+
+	@change_settings(
+		"Payroll Settings",
+		{
+			"payroll_based_on": "Attendance",
+			"daily_wages_fraction_for_half_day": 0.5,
+			"consider_unmarked_attendance_as": "Present",
+		},
+	)
+	def test_month_mixed_codes_payment_days(self):
+		emp = make_employee("e2e_payroll@codes.com", company=default_company())
+		company = frappe.db.get_value("Employee", emp, "company")
+		# Ca 7 ngày: test này đo cách payroll đọc MÃ CÔNG, không đo lịch nghỉ.
+		work_every_day(emp)
+		plan = {
+			1: "X",  # present        -> 0
+			2: "P",  # annual leave   -> 0 (paid, not in LWP map)
+			3: "Ô",  # nghỉ ốm        -> lwp 1.0 (BHXH trả, công ty không - từ 2026-07-30)
+			4: "KH",  # personal leave (kết hôn) -> 0 (paid)
+			5: "CT",  # business trip  -> 0 (WFH, not read by payroll)
+			6: "K",  # unpaid leave   -> lwp 1.0
+			7: "V",  # absent         -> absent 1.0
+			8: "1/2P",  # half paid leave  -> 0 (the fix; was 0.5)
+			9: "1/2K",  # half unpaid leave -> lwp 0.5 (not doubled by the fix)
+			10: "1/2X",  # thiếu giờ       -> half-absent 0.5
+		}
+		for day, code in plan.items():
+			mk_attendance(emp, f"2099-06-{day:02d}", custom_attendance_code=code)
+
+		ss = frappe.new_doc("Salary Slip")
+		ss.employee = emp
+		ss.company = company
+		ss.start_date = getdate("2099-06-01")
+		ss.end_date = getdate("2099-06-30")
+		ss.get_working_days_details()
+
+		self.assertEqual(ss.leave_without_pay, 2.5, "K 1.0 + 1/2K 0.5 + Ô 1.0 (BHXH trả)")
+		self.assertEqual(ss.absent_days, 1.5, "V 1.0 + 1/2X half-absent 0.5")
+		# payment_days = total_working_days - lwp(2.5) - absent(V 1.0) - half_absent(1/2X 0.5)
+		self.assertEqual(ss.total_working_days - ss.payment_days, 4.0)
+
+	@change_settings(
+		"Payroll Settings",
+		{
+			"payroll_based_on": "Attendance",
+			"daily_wages_fraction_for_half_day": 0.5,
+			"consider_unmarked_attendance_as": "Absent",
+		},
+	)
+	def test_half_paid_leave_not_docked_even_when_unmarked_is_absent(self):
+		# regression for the fix: a paid half-day leave must never be docked, even in the strict
+		# "unmarked = Absent" mode where every other blank day is docked.
+		emp = make_employee("e2e_payroll_strict@codes.com", company=default_company())
+		company = frappe.db.get_value("Employee", emp, "company")
+		# mark the whole month present except one 1/2P day, so unmarked-absent does not interfere
+		for day in range(1, 31):
+			code = "1/2P" if day == 15 else "X"
+			mk_attendance(emp, f"2099-06-{day:02d}", custom_attendance_code=code)
+
+		ss = frappe.new_doc("Salary Slip")
+		ss.employee = emp
+		ss.company = company
+		ss.start_date = getdate("2099-06-01")
+		ss.end_date = getdate("2099-06-30")
+		ss.get_working_days_details()
+
+		self.assertEqual(ss.leave_without_pay, 0.0)
+		self.assertEqual(ss.absent_days, 0.0)  # 1/2P must NOT count as a half-absent
+		self.assertEqual(ss.total_working_days, ss.payment_days)  # full pay
 
 
 class TestBangCongMonthEndToEnd(ShortHoursCodeMixin, PerTestRollback, FrappeTestCase):

@@ -97,6 +97,59 @@ theo đề xuất**.
   người đi). Giữ nguyên như fork; test viết theo đúng hành vi này. Plan (Task 12, Task 20) đã sửa theo mã fork.
 - **Trạng thái:** không cần quyết; đối chiếu số đếm ở Task 19, 20 khi có bản sao lưu.
 
+### Q-T13-1. Task 13: phần tính tiền của phiếu lương mà `hrms` 15.64 đổi, ngoài engine MVL
+
+- Số ngày trên phiếu (`total_working_days`, `payment_days`, `absent_days`, `leave_without_pay`) KHÔNG đổi: mọi phương thức
+  đếm ngày của `SalarySlip` ở 15.64 giống hệt 15.51 (gốc của fork); `miyano_hrm` chép đúng phần fork sửa và ghim mã băm
+  (`miyano_payroll/tests/test_salary_slip_override.py`). Test chép từ fork khẳng định đúng các con số của fork (nửa ngày,
+  nghỉ không lương, vắng trên ngày lễ / ngày nghỉ tuần, phiếu tách thử việc / chính thức, ăn trưa, thuế, BHXH, KPCĐ).
+- Số tiền của phiếu dùng cấu trúc MVL (5 cấu trúc của `setup_mvl`) cũng không đổi: `apply_mvl` chạy sau phần tính của
+  `hrms` và ghi lại số tiền mọi khoản MVL, tổng thu nhập, tổng trừ, thực lĩnh.
+- 15.64 đổi phần tính tiền của `hrms` ở các chỗ sau. Chúng chỉ đổi số trên phiếu **không** dùng cấu trúc MVL, hoặc trên
+  dòng thuế tính theo Income Tax Slab (thành phần `variable_based_on_taxable_salary`), mà `apply_mvl` không ghi lại:
+  - thuế theo biểu thuế chia theo số ngày công (`payment_days_share`), số kỳ còn lại làm tròn `round` thay vì `ceil`,
+    bỏ thành phần thuế đã tắt;
+  - công thức `default_amount` tính trên kỳ đủ công (`payment_days = total_working_days`);
+  - khoản Additional Salary bằng 0 của thành phần `remove_if_zero_valued` không còn thêm dòng; dòng chưa có tiền chỉ lấy
+    `additional_amount`;
+  - Timesheet "Partially Billed" được tính cho phiếu theo Timesheet.
+  Fork chú thích rằng trên production cả 5 cấu trúc đều là MVL; kiểm kê cloud không cho biết có Income Tax Slab hay không.
+- **Câu hỏi:** chấp nhận cách tính của 15.64 cho phiếu không dùng cấu trúc MVL và cho dòng thuế theo biểu thuế, hay giữ
+  cách tính của 15.51?
+- **Đề xuất:** chấp nhận 15.64 (bản sửa lỗi của upstream; giữ 15.51 thì phải chép lại nhiều hàm tính thuế lớn, tức tự
+  viết lại logic). Khi có bản sao lưu (Q2), Task 19/20 chụp và so số tiền phiếu lương trước/sau (`tools/hr_snapshot.py`):
+  nếu có phiếu không MVL hoặc có Income Tax Slab thì xem lại mục này.
+- **Trạng thái:** đang làm theo đề xuất (không vá các hàm đó).
+
+### Q-T13-2. Task 13 → Task 16: chủ của hai trường Employee `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh` trước khi push
+
+- Hai Custom Field cùng tên trên Salary Slip (fixtures của app, Task 5) lấy giá trị từ Employee (`fetch_from`). Khi lưu
+  phiếu, Frappe đọc thẳng cột của Employee, nên trên site không có hai trường Employee đó mọi lần lưu Salary Slip có nhân
+  viên sẽ lỗi cột không có. CI (`.github/workflows/ci.yml`) chỉ cài `erpnext`, `hrms`, `miyano_hrm`, nên phần lớn test
+  lương của Task 13 sẽ đỏ ở CI. Điều này đọc từ mã Frappe, chưa chạy trên site như vậy (`miyano2` có hai trường qua
+  `miyano_erp`).
+- Trên production hai trường này là trường chuẩn trong JSON Employee của fork `mvl26/erpnext` (inventory mục 7.6).
+  Trên bench2, `miyano_erp` tạo chúng thành Custom Field (`miyano_erp/miyano_core/du_lieu/tuy_bien.json`, module
+  `Miyano Core`, phần chuyển lõi `erpnext` đã sửa sang app): `so_nguoi_phu_thuoc` kiểu Int, nhãn "Số người phụ thuộc";
+  `ma_chinh_sach_bhxh` kiểu Select, nhãn "Mã chính sách BHXH", hai lựa chọn `vn-standard-gross` và `vn-net-to-gross`.
+  Vì trên production chúng không phải Custom Field, bản xuất 04/12 có sẵn
+  (`miyano_erp/docs/kiem_ke_cloud/miyano_20261204_1708/custom/employee.json`, 21 Custom Field Employee) không có hai
+  trường này, chỉ có Property Setter `Employee-ma_chinh_sach_bhxh-in_list_view`.
+- **Câu hỏi:** trước khi push nhánh (CI chạy), ai tạo hai trường Employee này trên site chỉ cài `miyano_hrm`?
+- **Phương án:**
+  - (a) Chờ Task 16 và bản xuất 04/12 quyết chủ. Theo Q3, tuỳ biến Employee về `miyano_hrm`: nếu chủ là `miyano_hrm`
+    thì hai Custom Field rời `tuy_bien.json` của `miyano_erp` sang `miyano_hrm`, một chủ (bản xuất hiện có không chứa
+    chúng nên phải thêm tay vào lần xuất đó). Nếu chúng ở lại `Miyano Core` của `miyano_erp` thì CI của `miyano_hrm`
+    vẫn thiếu, phải làm (b) lâu dài. Tới lúc quyết, CI đỏ phần lớn test lương.
+  - (b) Thêm một bước chỉ cho CI trong `.github/workflows/ci.yml`, sau `install-app miyano_hrm`: tạo hai Custom Field
+    Employee trên `test_site` theo đúng kiểu, nhãn, lựa chọn ở trên (lấy từ `tuy_bien.json`, bản chuyển từ JSON fork
+    `erpnext` mà production đang chạy), ví dụ `bench --site test_site execute
+    frappe.custom.doctype.custom_field.custom_field.create_custom_fields --kwargs "{...}"`. Bước này không vào app,
+    không đổi chủ bản ghi. Chỉ là đề nghị, chưa áp dụng.
+- **Đề xuất:** làm (b) trước khi push để CI đo được test lương; Task 16 vẫn quyết chủ theo (a), và nếu chủ về
+  `miyano_hrm` thì gỡ bước CI.
+- **Trạng thái:** tạm bỏ qua (chưa push; không sửa `ci.yml`, không tạo trường).
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`
@@ -178,7 +231,8 @@ theo đề xuất**.
   `migrate`. Sau đó hai file test trong thư mục DocType khai `test_ignore`, lần chạy toàn app không commit thêm gì.
 - Lưu Payroll Settings bằng form (hay `change_settings` trong test) trên `miyano2` báo thiếu các trường MVL bắt buộc
   (`personal_deduction`, `lunch_rate_per_day`, …): trường do fixtures Task 5 tạo, giá trị do `setup_mvl` ghi ở Task 13
-  (inventory mục 7.5). Production đã có giá trị. Test của Task 7 ghi thẳng `payroll_based_on` trong savepoint.
+  (inventory mục 7.5). Production đã có giá trị. Test của Task 7 ghi thẳng `payroll_based_on` trong savepoint. Từ
+  Task 13, `migrate` đã gieo các giá trị này trên `miyano2` nên lưu Payroll Settings không còn báo thiếu.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
 
 ### N7. Ghi nhận: Task 8 (thứ tự job miễn chấm công, Scheduled Job Type trên production, `miyano2`)
@@ -219,9 +273,9 @@ theo đề xuất**.
   khoá kỳ (Attendance, Yêu cầu chấm công, đơn nghỉ, sửa mã ở trang Soát công, job chấm công tự động, người miễn chấm
   công); `recompute_lunch_flags`; nút "Đồng bộ mã công → Áp dụng" của báo cáo (`apply_sync`) cho ngày không có Yêu cầu
   chấm công (ngày có phiếu: chạy từ Task 11).
-- Trên nhánh, tới Task 13: nút "Tính lương" của Bảng Công Tháng đã chốt (`create_salary_slips`) lỗi vì
-  `miyano_payroll/probation_split.py` chưa có; cờ ăn trưa chưa tự đặt khi lưu ngày công (`set_lunch_flag`), nên cột
-  "Số buổi ăn trưa" của báo cáo và cột "Ăn trưa" của Bảng Công Tháng đếm cờ đang có trong DB. Tới Task 17: tên DocType
+- Hai chỗ chỉ chạy được từ Task 13 nay đã chạy: nút "Tính lương" của Bảng Công Tháng đã chốt (`create_salary_slips`,
+  cần `miyano_payroll/probation_split.py`) và cờ ăn trưa tự đặt khi lưu ngày công (`MiyanoAttendance.set_lunch_flag`, kể
+  cả sửa ô "Ăn trưa" trên ngày đã submit). Tới Task 17: tên DocType
   hiện tiếng Anh "Monthly Attendance Sheet" (bản dịch "Bảng Công Tháng" nằm trong `vi.csv` của fork). Nhánh chưa phát
   hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì.
@@ -249,3 +303,36 @@ theo đề xuất**.
     không phát hiện được, vì nó không tạo Leave Policy).
 - **Trạng thái:** không cần quyết; không sửa dữ liệu site.
 
+### N10. Ghi nhận: Task 13 (lương MVL trên `miyano2`, CI, lỗi có sẵn của fork, phần 15.64 mang tới)
+
+- **`migrate` trên `miyano2`** chạy `setup_mvl.ensure_mvl_defaults` lần đầu, như fork làm trên site chưa có cấu hình lương
+  MVL: tạo 5 Salary Structure (`Chính thức`, `Thử việc`, `Bán thời gian`, `Khoán`, `Chuyên gia`, công ty `Miyano2`), các
+  Salary Component MVL còn thiếu, 13 Custom Field trên Salary Slip / Salary Structure Assignment, tham số MVL + 5 bậc thuế
+  + 5 bậc quy đổi trên Payroll Settings, mẫu in mặc định `Phiếu lương MVL` của Salary Slip. `miyano2` có sẵn hai
+  component trùng tên với MVL (`Phụ cấp ăn trưa`, `Thưởng KPI`, tạo tay 09/12): `ensure_components` không sửa cấu hình
+  của chúng nhưng đặt `remove_if_zero_valued = 0` và cờ hạch toán (`do_not_include_in_accounts = 0`), như fork làm mỗi
+  lần `migrate`. `Phụ cấp ăn trưa` của `miyano2` chịu thuế và tính theo ngày công, khác component fork tạo (miễn thuế,
+  không theo ngày công); engine MVL ghi lại số tiền nên phiếu MVL không đổi, phiếu của cấu trúc khác dùng component đó
+  thì vẫn theo cấu hình tay. Không có tài khoản số `6421`/`3335`/`3383`/`3382` ở công ty `Miyano2` nên chưa gắn tài khoản
+  hạch toán. 13 phiếu lương đã có trên `miyano2` (11/2026, cấu trúc `Lương văn phòng Miyano 2026`) không bị đụng; tính
+  lại bằng lớp phiếu của Miyano ra đúng số đã lưu (`test_flex_shift_payroll_gate.TestLiveSalarySlipsAreUnmoved`).
+  Production đã có đủ các thứ trên nên `migrate` không tạo thêm.
+- **Lỗi có sẵn của fork, không sửa (không thêm tính năng):** `ensure_custom_fields` chỉ tạo Custom Field khi site CHƯA
+  có hai trường mốc (`Salary Slip-custom_lunch_days`, `Salary Structure Assignment-custom_is_resident`). Trường
+  `Salary Slip-custom_lunch_kept_days` (số buổi giữ lại tiền ăn, fork thêm sau) vì thế không bao giờ được tạo trên
+  production (kiểm kê cloud chỉ có 5 trường Salary Slip), nên phiếu lương và bảng lương không ghi số buổi giữ lại. Site
+  mới (CI, `miyano2`) có đủ 6 trường. **Đề xuất:** nếu HR cần số buổi giữ lại trên phiếu, mở việc riêng sau go-live
+  (thêm trường đó vào điều kiện của guard).
+- **Site không có trường Employee `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh`** (CI): chuyển lên mục Cần quyết,
+  **Q-T13-2**. Task 13 không tự tạo trường.
+- **Cài mới (CI):** `install-app` chạy `after_install` trước khi đồng bộ fixtures, mà tham số MVL nằm trên Custom Field
+  của fixtures (fork để trong JSON chuẩn). `after_install` của app vì thế đồng bộ fixtures của chính nó trước
+  (`setup_vn_defaults.sync_own_fixtures`), rồi `ensure_defaults`, `ensure_mvl_defaults`. Site cài mới chưa có Company
+  thì cấu trúc lương MVL dựng ở lần `migrate` (hoặc lần gọi `ensure_mvl_defaults`) đầu tiên có Company, như fork.
+- **Email phiếu lương: phần 15.64 mang tới** (`miyano_hrm` giữ): phiếu có ngày hạch toán ở tương lai thì email giữ tới
+  ngày đó (`send_after`); huỷ hoặc xoá phiếu thì email chưa gửi bị xoá; nút gửi hàng loạt chỉ nhận POST. Phần còn lại như
+  fork: chọn người nhận ngay lúc bấm, phiếu trong thân email (không PDF trừ khi bật mã hoá), gửi ở job nền sau commit.
+- **Go-live (Task 19):** Report `MVL Salary Register` (module `Payroll` trên production), mẫu in `Phiếu lương MVL`
+  (module `HR`) giữ `modified` của fork, nên `migrate` không tự đổi module; patch module của Task 19 phải đổi cả hai
+  (bảng ánh xạ lấy từ JSON của app nên có sẵn). Hai DocType `Mvl Tax Bracket`, `Mvl Grossup Bracket` đồng bộ theo mã băm.
+- **Trạng thái:** không cần làm gì ngoài Q-T13-1, Q-T13-2; không sửa dữ liệu site.

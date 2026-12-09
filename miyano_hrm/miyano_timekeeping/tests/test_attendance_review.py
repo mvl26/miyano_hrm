@@ -6,7 +6,7 @@ Chuyển từ `hrms/hr/tests/test_attendance_review.py` của fork `0c2e5de` (Ta
   (`set_company_weekdays`) vì `miyano2` chưa khai lịch đó (N5), site CI của fork tự khai lúc `before_tests`;
 - `test_a_locked_period_is_refused` cần DocType Bảng Công Tháng và `period_lock`: chuyển ở Task 10, cùng hai thứ đó;
 - `test_correcting_a_work_day_to_leave_clears_the_lunch_flag`, `test_correcting_to_business_trip_gives_no_lunch`
-  dựa vào cờ ăn trưa được đặt khi LƯU ngày công (`Attendance.set_lunch_flag`): chuyển ở Task 13.
+  dựa vào cờ ăn trưa được đặt khi LƯU ngày công (`MiyanoAttendance.set_lunch_flag`): chuyển ở Task 13.
 """
 
 import frappe
@@ -289,6 +289,16 @@ class TestApplyCorrectionLunchFlag(PerTestRollback, FrappeTestCase):
 	def lunch(self, att):
 		return frappe.db.get_value("Attendance", att.name, "custom_lunch")
 
+	def test_correcting_a_work_day_to_leave_clears_the_lunch_flag(self):
+		"""Đúng ca đang sai tiền trên dữ liệu thật: X (có ăn) → P thì phải hết ăn trưa."""
+		self.checkin(1, "08:00")
+		self.checkin(1, "17:30")
+		att = self.mk(1, status="Present", custom_attendance_code="X")
+		self.assertEqual(self.lunch(att), 1)
+
+		apply_correction(att.name, "P", "có đơn nghỉ phép đã duyệt")
+		self.assertEqual(self.lunch(att), 0)
+
 	def test_correcting_absent_to_a_full_day_grants_lunch(self):
 		"""Chiều ngược lại: vắng → X chấm tay (không checkin) thì được tính ăn."""
 		att = self.mk(2, status="Absent")
@@ -296,6 +306,15 @@ class TestApplyCorrectionLunchFlag(PerTestRollback, FrappeTestCase):
 
 		apply_correction(att.name, "X", "quên chấm công, quản lý xác nhận")
 		self.assertEqual(self.lunch(att), 1)
+
+	def test_correcting_to_business_trip_gives_no_lunch(self):
+		self.checkin(3, "08:00")
+		self.checkin(3, "17:30")
+		att = self.mk(3, status="Present", custom_attendance_code="X")
+		self.assertEqual(self.lunch(att), 1)
+
+		apply_correction(att.name, "CT", "đi công tác theo quyết định")
+		self.assertEqual(self.lunch(att), 0)
 
 	def test_a_manual_override_is_not_overwritten_by_a_correction(self):
 		"""Người đã quyết thì soát công cũng không đè."""
