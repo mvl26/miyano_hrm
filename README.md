@@ -33,6 +33,14 @@ Bản vá hàm lõi (`miyano_hrm/core_patches.py`) chỉ tự áp trong request,
 
 Mọi chỗ sửa hàm của `hrms` ngoài cơ chế này được ghi ở `CORE_DEVIATIONS.md` (đích là rỗng).
 
+Sau mỗi lần `migrate`, hook `after_migrate` của app:
+
+- `miyano_hrm.core_patches.check_after_migrate`: kiểm lại mọi bản vá trên `hrms` đang cài. Bản vá nào không áp được thì
+  ghi Error Log tiêu đề "miyano_hrm: bản vá lõi không áp được trên hrms đang cài" và in cảnh báo vào log migrate; không
+  chặn migrate.
+- `miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs`: dừng job `mark_expired_shift_assignments_as_inactive` của
+  `hrms` 15.64 (Q-FINAL-1 trong `docs/cho-nguoi-dung.md`). Bật lại trên giao diện thì lần `migrate` sau dừng lại.
+
 Sinh Holiday List (chỉ ngày lễ) của một năm, theo chính sách ở **Work Calendar Settings**. Ở fork, đường dẫn là
 `hrms.hr.doctype.work_calendar_settings...` và `hrms.setup_vn_holiday...`:
 

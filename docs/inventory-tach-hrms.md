@@ -436,7 +436,7 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | M | `hrms/translations/fa.csv` | 1 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
 | M | `hrms/translations/sv.csv` | 2 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
 | M | `hrms/translations/tr.csv` | 1 | 17 | không chuyển | bỏ: fork chỉ xoá dòng "Install/Login to Frappe HR" (branding); theo Q1(a) dùng upstream | 10/12/2026 |
-| M | `hrms/translations/vi.csv` | 1740 | 17 | `miyano_hrm/miyano_hrm/translations/vi.csv` | 894 dòng của fork: 117 trùng `hrms/locale/vi.po` 15.64 (bỏ), 777 giữ (636 khác bản upstream, 141 upstream chưa có chuỗi đó) | 10/12/2026 |
+| M | `hrms/translations/vi.csv` | 1740 | 17 | `miyano_hrm/miyano_hrm/translations/vi.csv` | 894 dòng của fork: BOM và dòng tiêu đề bảng tính `Column1,Column2` (bỏ, 10/12/2026), 117 trùng `hrms/locale/vi.po` 15.64 (bỏ), 776 giữ (636 khác bản upstream, 140 upstream chưa có chuỗi đó) | 10/12/2026 |
 | M | `hrms/uninstall.py` | 11 | 15 | — | bỏ, theo upstream: chỉ thông báo tiếng Việt và email IT; không đổi hành vi | 10/12/2026 |
 | M | `hrms/utils/holiday_list.py` | 16 | 6 | không chuyển | fork chỉ gỡ `get_holiday_dates_between` khi hết người gọi. Ở 15.64 người gọi là `ShiftType.get_dates_for_attendance` (Task 8) và `SalarySlip.get_holidays_for_employee` (Task 13), thay ở task đó; bản thân hàm không đổi nghĩa | 09/12/2026 |
 | A | `hrms/vn_payroll/__init__.py` | 0 | 13 | `miyano_hrm/miyano_payroll/__init__.py` | có sẵn (module Task 2) | 09/12/2026 |

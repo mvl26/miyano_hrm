@@ -234,8 +234,11 @@ Phần `miyano_erp` nhắc tới DocType `hrms` mà **không phụ thuộc cứn
 - 4 Client Script trên Travel Request, Expense Claim, Employee Checkin: 2 đang bật.
 
 **Đường dẫn `hrms.` trong DB.** Không có trong Custom Field, Print Format, Report, Client Script, Server
-Script, Notification, Workspace, Custom HTML Block, Number Card hay Dashboard Chart. Chỉ có ở Scheduled Job
-Type, do `sync_jobs` tự đồng bộ, và ở Patch Log.
+Script, Notification, Workspace, Custom HTML Block hay Dashboard Chart. Có ở Scheduled Job Type, do `sync_jobs` tự
+đồng bộ, và ở Patch Log. Ngoại lệ (sửa 10/12/2026, review cuối): **3 Number Card chuẩn** của báo cáo giờ làm ("Total
+Working Hours (This Month)", "Employees Under Target", "Average Working Hours per Employee") có `method`
+`hrms.hr.working_hours.get_*_card`, lấy từ JSON của fork; bản ghi trên cloud có `modified` đúng bằng JSON fork
+(`standard_vs_file/Number Card` của kiểm kê). Chính `migrate` sửa ba bản ghi này (mục 5.5).
 
 **DocType tạo trên giao diện, module `HR`.** Có 10 DocType, đều `custom = 1`:
 - 6 DocType bếp ăn: Lunch Settings, Lunch Adjustment, Lunch Fund Entry, Lunch Fund Excluded Employee, Daily
@@ -495,10 +498,15 @@ Bảng dữ liệu đặt theo tên DocType, nên dữ liệu không di chuyển
    Number Card thuộc Miyano. Bảng ánh xạ lấy từ chính JSON trong `miyano_hrm`, nên không có danh sách viết
    tay để quên.
 
-**Không viết patch đổi chuỗi `hrms.` trong DB.** Kiểm kê 04/12 không thấy chuỗi nào cần đổi (mục 3.3).
+**Không viết patch đổi chuỗi `hrms.` trong DB.** Kiểm kê 04/12 chỉ thấy 3 Number Card chuẩn có chuỗi cần đổi (mục
+3.3), và `migrate` tự sửa chúng: patch ở trên đổi module, rồi `sync_all` nạp lại JSON của `miyano_hrm`, vì JSON có
+`modified` mới hơn DB (`import_file_by_path` bỏ qua bản ghi không phải DocType khi `modified` trong DB không cũ hơn
+JSON). Test `TestMovedRecordsReimport` giữ điều kiện này cho mọi bản ghi chuyển từ fork: JSON đổi nội dung so với
+fork thì phải có `modified` mới hơn.
 - Scheduled Job Type cũ do `sync_jobs` tự xoá, vì job không còn trong hooks thì bị xoá.
 - Cloud vẫn đang bị sửa, nên runbook chạy hàm kiểm `find_hrms_paths()` trước migrate. Hàm này quét các bảng
-  kể ở mục 3.3 tìm đường dẫn tới phần đã chuyển. Thấy thì dừng, viết patch cho đúng chỗ đó.
+  kể ở mục 3.3 tìm đường dẫn tới phần đã chuyển. Kỳ vọng ra đúng 3 Number Card kể trên. Thấy chỗ nào khác thì dừng,
+  viết patch cho đúng chỗ đó. Sau migrate hàm phải ra rỗng.
 
 **Thứ tự cài: hai giai đoạn.** Có hai sự thật của Frappe:
 
@@ -519,6 +527,11 @@ Vì vậy:
   lần `migrate`**. Patch tách được thêm vào `patches.txt` sau lần cài, nên lần này nó chạy.
 - **Ràng buộc nhánh.** `feature/split-hrms-v15` không được vào nhánh mà luồng 04/12 cài lên cloud (nhánh chính
   của `miyano_hrm`) cho tới khi giai đoạn 1 đã chạy trên production.
+- **Ràng buộc nhánh của `miyano_erp`** (sửa 10/12/2026, review cuối). Nhánh `feature/split-hrms-v15` của `miyano_erp`
+  (phần Task 16: gỡ code HR đã chuyển sang `miyano_hrm`) **không được merge vào `develop` của `miyano_erp`**, nhánh mà
+  luồng 04/12 phát hành lên cloud, trước giai đoạn 2. Nó chỉ lên production trong cùng lần `migrate` với nhánh tách
+  của `miyano_hrm` (mục 5.7 bước 4): lên trước thì mất luật (Server Script đã tắt mà code chưa có), lên sau thì code
+  chạy ở cả hai app.
 - Bản sao DB dùng tập dượt phải đi đúng hai giai đoạn. Nếu bản sao lưu được lấy trước giai đoạn 1 thì tập dượt
   làm giai đoạn 1 trước.
 
@@ -531,7 +544,7 @@ Trước khi chuyển phải **xả hết hàng đợi RQ**, vì job cũ mang đ
 | Site | Bench | Dùng để |
 |---|---|---|
 | `miyano2` | bench2 | Site dev duy nhất: `migrate` không lỗi, `install-app`, `console`, `run-tests` cho `miyano_hrm` |
-| `test_site` của CI | bench CI | Cài sạch trên site trắng: `erpnext`, `hrms`, `miyano_hrm` đúng thứ tự mục 5.2, rồi `run-tests`. Chạy khi push |
+| `test_site` của CI | bench CI | Cài sạch trên site trắng: `erpnext`, `hrms`, `miyano_hrm` đúng thứ tự mục 5.2, chạy `before_tests` của `hrms` (dữ liệu nền mà test chuyển từ fork cần), rồi `run-tests`. Chạy khi push lên `develop` hoặc `feature/split-hrms-v15`, và khi mở PR |
 | `miyano-before` (tạo mới) | **bench "trước", dựng riêng** | Bản sao DB production. Chụp số liệu "production" ở code `2d5fbaa`, rồi migrate lên fork `0c2e5de` và chụp số liệu "trước" |
 | `miyano-after` (tạo mới) | **bench tập dượt, dựng riêng** | Cùng bản sao. Chạy giai đoạn 1 nếu cần, rồi quy trình chuyển (mục 5.7), chụp số liệu "sau" |
 
@@ -566,7 +579,10 @@ bench. Công cụ chụp **mọi tháng có Attendance**, từ 11/2025 tới th�
 - tổng của Bảng Công Tháng;
 - `salary_stored`: giá trị đang lưu của mọi Salary Slip có sẵn. Migrate không được làm đổi các giá trị này.
 - `salary`: phiếu lương **tính lại trong savepoint**, cho mọi nhân viên có Salary Structure Assignment còn
-  hiệu lực trong tháng.
+  hiệu lực trong tháng và đang làm trong tháng, theo bộ lọc nhân viên của Payroll Entry (trạng thái khác Inactive,
+  vào làm không sau cuối tháng, nghỉ việc không trước đầu tháng).
+  - Trên bench có `miyano_hrm`, công cụ gọi `miyano_hrm.core_patches.apply()` trước khi tính; bản vá nào không áp
+    được thì dừng.
   - Gồm `payment_days`, `absent_days`, `leave_without_pay`, `total_working_days`, `gross_pay`, `net_pay`,
     từng thành phần lương.
   - Đọc xong thì rollback về savepoint. **Không huỷ, không xoá phiếu đã có.**
@@ -599,7 +615,7 @@ xong.
 2. Kiểm tiền điều kiện:
    - `miyano_hrm` có trong Installed Applications;
    - bản đang cài không chứa patch tách;
-   - `find_hrms_paths()` ra rỗng.
+   - `find_hrms_paths()` ra đúng 3 Number Card chuẩn của báo cáo giờ làm (mục 3.3, 5.5), không gì khác.
 3. Bật maintenance mode và `bench --site <site> scheduler disable`. Chờ job đang chạy xong. Chạy
    `bench purge-jobs --site <site>`.
 4. Đổi code:
@@ -615,6 +631,9 @@ xong.
 6. `bench build`.
 7. Kiểm tra:
    - log migrate không có dòng "Orphaned DocType(s) found";
+   - log migrate không có cảnh báo bản vá lõi không áp được (`core_patches.check_after_migrate`, có Error Log đi kèm);
+   - Scheduled Job Type `shift_assignment.mark_expired_shift_assignments_as_inactive` có `stopped = 1` (mục 7, Q-FINAL-1);
+   - `find_hrms_paths()` ra rỗng;
    - số bản ghi khớp;
    - chụp số liệu và so như mục 5.6;
    - `site_config.json` chỉ khác ở khoá mà patch upstream đổi.
@@ -711,6 +730,12 @@ production sớm bằng nhánh phát hành riêng.
     app, gồm repo riêng `miyano_portal`, `miyano_pda`, `erp_ai`, `miyano_kho_tep` và fork `mvl26/erpnext`.
 
   Không dựng gì trên frappe-bench. Áp dụng cho Task 4 và Task 20.
+- **Q-FINAL-1, Q-FINAL-2 (review cuối, 10/12/2026).** Hai job lịch của `hrms` 15.64 làm đổi số liệu Miyano mà
+  production chưa từng chạy: job mới đặt Inactive cho phân ca hết hạn (lịch tuần Miyano chỉ đọc phân ca Active), và
+  cộng dồn phép năm hằng tháng nay chạy thật. Câu hỏi, phương án, trạng thái ở `docs/cho-nguoi-dung.md`; danh sách đủ
+  các job và hook ghi dữ liệu mà 15.64 đổi ở mục N14 của file đó. Đang làm: dừng job phân ca (Q-FINAL-1 a), chấp nhận
+  cộng dồn phép (Q-FINAL-2).
+
 **Đã chốt ngày 09/12/2026 (mục 6):** Q3 theo kế hoạch 04/12, Q4 theo đề xuất, Q5 workspace HR vào
 `miyano_hrm`.
 
@@ -788,3 +813,13 @@ lên `v15.128.0`, giữ `hrms` `v15.64.12`. Sửa mục 4 và 5.6.
 - Mục 5.3, 5.6, 6, 7 theo các quyết định trên.
 
 **10/12/2026, review Task 16:** mục 5.7 bước 4 ghi `miyano_erp` `feature/split-hrms-v15` phải lên cùng lần migrate với `miyano_hrm`; N11 sửa việc đổi tên Scheduled Job Type cũng xảy ra trên production; thêm Q-T16-2 (controller Employment Contract).
+
+**10/12/2026, review cuối cả nhánh:**
+
+- Mục 3.3, 5.5, 5.7: DB production có chuỗi `hrms.` ở 3 Number Card chuẩn của báo cáo giờ làm; `migrate` tự sửa (JSON
+  có `modified` mới hơn). `find_hrms_paths()` trước migrate ra đúng 3 bản ghi đó, sau migrate ra rỗng.
+- Mục 5.5: thêm ràng buộc nhánh của `miyano_erp`.
+- Mục 5.6: CI chạy khi push `feature/split-hrms-v15` và chạy `before_tests` của `hrms`; công cụ chụp chỉ tính lại lương
+  cho nhân viên đang làm trong tháng và áp bản vá lõi trước khi tính.
+- Mục 5.7: thêm kiểm sau migrate (bản vá lõi, job phân ca hết hạn đã dừng).
+- Mục 7: Q-FINAL-1, Q-FINAL-2; liệt kê thay đổi job lịch và hook của 15.64 (N14 của `docs/cho-nguoi-dung.md`).

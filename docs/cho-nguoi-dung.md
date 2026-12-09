@@ -148,8 +148,10 @@ theo đề xuất**.
     không đổi chủ bản ghi. Chỉ là đề nghị, chưa áp dụng.
 - **Đề xuất:** làm (b) trước khi push để CI đo được test lương; Task 16 vẫn quyết chủ theo (a), và nếu chủ về
   `miyano_hrm` thì gỡ bước CI.
-- **Trạng thái:** tạm bỏ qua (chưa push; không sửa `ci.yml`, không tạo trường). Task 16 (10/12) chỉ làm phần code nên
-  chưa quyết chủ; chờ bản xuất 04/12.
+- **Trạng thái:** tạm bỏ qua (chưa push; không tạo trường). Task 16 (10/12) chỉ làm phần code nên chưa quyết chủ; chờ bản
+  xuất 04/12. Review cuối (10/12) có sửa `ci.yml`, nhưng không vì mục này: CI chạy khi push nhánh tách và chạy
+  `before_tests` của `hrms` trước `run-tests` (dữ liệu nền như CI của fork). CI vẫn có thể đỏ ở test lương cho tới khi
+  quyết mục này.
 
 ### Q-T15-1. Task 15: endpoint `get_add_on_details` của `hrms` 15.64 mở cho khách (`allow_guest`)
 
@@ -206,6 +208,53 @@ theo đề xuất**.
 - **Đề xuất:** chấp nhận cho tới khi thấy đơn ghi sai buổi trên thực tế. Bắt buộc ở server sẽ làm đơn của PWA gốc báo lỗi
   nếu không chọn buổi, và đổi hành vi so với fork (không phải thêm tính năng nhưng là luật mới); chỉ làm khi được duyệt.
 - **Trạng thái:** chưa làm gì.
+
+### Q-FINAL-1. Review cuối: job mới của `hrms` 15.64 đặt Inactive cho phân ca hết hạn, mà lịch tuần Miyano chỉ đọc phân ca Active
+
+- `hrms` 15.64 thêm job hằng ngày `mark_expired_shift_assignments_as_inactive`: mọi Shift Assignment đã gửi có ngày kết thúc
+  trước hôm qua bị đặt `Inactive`. Production (fork 15.51) chưa từng có job này.
+- Lịch tuần của Miyano (`miyano_timekeeping/work_schedule.py`: `shift_runs`, và `employee_shift` qua `get_shifts_for_date`
+  của `hrms`) chỉ đọc phân ca `Active`. Miyano phân ca theo tháng, nên từ ngày 2 của tháng sau, ca của tháng trước biến mất:
+  mọi phép tính theo lịch của tháng đó rơi về ca mặc định của nhân viên hoặc lịch mặc định của công ty. Bị ảnh hưởng: mẫu số
+  phiếu lương (`total_working_days`, `payment_days`, nên cả số tiền), số ngày của đơn nghỉ, bỏ cuối tuần của Yêu cầu chấm
+  công, lấp công người miễn chấm công (lùi 31 ngày, có thể sinh `X` vào thứ Bảy, Chủ nhật), báo cáo chấm công tháng và cột
+  giờ làm. Payroll tháng M chạy sau khi job đã lật phân ca tháng M. Tập dượt Task 20 không thấy được nếu tắt scheduler và
+  chụp ngay sau migrate (plan Task 20 đã thêm bước chạy một vòng job).
+- **Câu hỏi:** giữ hành vi production thế nào?
+- **Phương án:**
+  - (a) Dừng job đó (Scheduled Job Type `stopped = 1`), từ code của app, ở mỗi lần cài và migrate. Lịch tuần không đổi
+    logic. Phân ca hết hạn vẫn `Active` như production hôm nay.
+  - (b) Cho `shift_runs` / `employee_shift` coi phân ca `Inactive` vẫn có hiệu lực ở những ngày không sau `end_date` của
+    nó, như `hrms` 15.64 đã làm trong `AttendanceRequest.get_shifts_by_date` (nhận phân ca `Active`, hoặc có `end_date`
+    đã qua). Job chạy như upstream. Đây là đổi logic Miyano (và các chỗ đọc `get_shifts_for_date` của `hrms` vẫn lọc
+    `Active`), nên cần người dùng duyệt.
+- **Đề xuất:** (a). Không đổi logic, giữ đúng số liệu production; người dùng chọn (b) sau thì bỏ method khỏi
+  `STOPPED_UPSTREAM_JOBS`.
+- **Trạng thái:** đang làm theo đề xuất (a): `miyano_hrm/miyano_hrm/upstream_jobs.py`, gắn `after_install` và
+  `after_migrate`; test `miyano_hrm/miyano_hrm/tests/test_upstream_jobs.py` (job đã có, job chưa có lúc cài, `sync_jobs`
+  sau đó giữ cờ). Trên bản sao (Q2) đếm thêm: số nhân viên có phân ca đã kết thúc mà `custom_working_days` của ca đó khác
+  lịch tuần mặc định của họ (ca mặc định hoặc lịch công ty). Đó là số người sẽ lệch lương nếu chọn để job chạy mà không
+  làm (b).
+
+### Q-FINAL-2. Review cuối: phép năm cộng dồn hằng tháng (earned leave) bắt đầu chạy thật ở `hrms` 15.64
+
+- Job `allocate_earned_leaves` (hằng ngày, nhóm `daily_long`) có ở cả hai bản, nhưng ở 15.51 hàm `check_effective_date` so
+  một `date` với một `datetime`, nên với loại nghỉ cộng dồn vào "First Day" / "Last Day" (tháng, quý, nửa năm, năm) nó
+  **không bao giờ khớp** khi chạy theo lịch. Test của fork đặt `frappe.flags.current_date` là `date` nên không thấy lỗi này.
+  Chỉ kiểu "Date of Joining" là chạy được. `hrms` 15.64 sửa lỗi này (commit `cb414f403`).
+- Seed của app khai "Nghỉ phép năm" là earned leave, cộng hằng tháng vào "Last Day", và `setup_vn_leave.assign_annual_leave`
+  được viết để dựa vào job này ("12 ngày/năm cộng dồn hằng tháng"). Nếu production dùng đúng cấu hình đó thì: hôm nay phân bổ
+  phép năm qua Leave Policy không tự tăng; sau go-live, mỗi cuối tháng tăng thêm phần của tháng. Số dư phép và việc đơn
+  nghỉ phép năm có được duyệt hay không sẽ đổi. Lương không đổi (lương đọc `status`, `leave_type`, `half_day_status`).
+- 15.64 còn đổi hai chỗ khi chạm `max_leaves_allowed`: chỉ cộng phần còn lại tới mức trần (15.51 đặt tổng bằng trần nhưng
+  ghi sổ cái cả phần cộng, nên sổ cái lệch tổng); và hết hạn mức thì bỏ qua.
+- **Câu hỏi:** chấp nhận hành vi 15.64 (cộng dồn chạy thật) không?
+- **Đề xuất:** chấp nhận. Đó là hành vi Miyano đã thiết kế (`setup_vn_leave`), và dừng job thì chặn luôn kiểu "Date of
+  Joining" đang chạy được. Trước go-live, HR kiểm trên bản sao (Q2): loại nghỉ earned leave nào đang bật, cộng vào ngày nào;
+  phân bổ của chúng có được HR cộng tay bù cho phần job không chạy không. Nếu có, job sẽ cộng thêm lần nữa, phải điều chỉnh
+  phân bổ trước khi bật scheduler.
+- **Trạng thái:** đang làm theo đề xuất (không vá, không dừng job). Task 20 chạy một vòng job `daily_long` trên bản sao và
+  ghi thay đổi của phân bổ.
 
 ## Cần làm, ngoài repo này
 
@@ -411,7 +460,9 @@ theo đề xuất**.
   `miyano_hrm` (cùng tên, như N7). Production cũng gặp việc đổi tên này ở giai đoạn 2, vì giai đoạn 1 đã cài `miyano_erp` (bản
   `develop`, còn `miyano_hr/cham_cong.py` và hook HR).
 - **Hai repo phải lên cùng một lần migrate:** `miyano_erp` `feature/split-hrms-v15` (phần Task 16) cùng `miyano_hrm`
-  nhánh tách. Nếu chỉ `miyano_hrm` lên, code chạy ở cả hai app: doc event chạy hai lần, `mg_lich_thang` rơi vào
+  nhánh tách. **Ràng buộc nhánh** (review cuối, như của `miyano_hrm`): nhánh `feature/split-hrms-v15` của `miyano_erp`
+  **không được merge vào `develop` của `miyano_erp`** (nhánh luồng 04/12 phát hành lên cloud) cho tới giai đoạn 2; nó chỉ
+  lên production trong cùng lần migrate với nhánh tách của `miyano_hrm` (spec mục 5.5, 5.7). Nếu chỉ `miyano_hrm` lên, code chạy ở cả hai app: doc event chạy hai lần, `mg_lich_thang` rơi vào
   `miyano_erp`, `test_single_owner` đỏ, và hai app cùng trỏ một Scheduled Job Type
   `hop_dong_lao_dong.trang_thai_va_nhac_het_han` nên mỗi migrate xoá rồi tạo lại (mất log). Nếu chỉ `miyano_erp` lên
   thì mất luật, vì `tat_script_cu` đã tắt Server Script.
@@ -433,8 +484,9 @@ theo đề xuất**.
 
 ### N12. Ghi nhận: Task 17 (bản dịch, branding; workspace chờ bản xuất 04/12)
 
-- **Bản dịch tiếng Việt:** `miyano_hrm/translations/vi.csv` giữ 777 dòng của fork mà bản dịch khác `hrms/locale/vi.po`
-  của `hrms` 15.64 (636 dòng khác bản upstream, 141 dòng upstream chưa có chuỗi); 117 dòng trùng upstream bỏ. `vi_backup.csv`
+- **Bản dịch tiếng Việt:** `miyano_hrm/translations/vi.csv` giữ 776 dòng của fork mà bản dịch khác `hrms/locale/vi.po`
+  của `hrms` 15.64 (636 dòng khác bản upstream, 140 dòng upstream chưa có chuỗi); 117 dòng trùng upstream bỏ; BOM và dòng tiêu
+  đề bảng tính `Column1,Column2` của file fork bỏ (10/12/2026). `vi_backup.csv`
   bỏ. Người dùng tiếng Việt vẫn thấy "Bảng Công Tháng", "Công Tác", "Bảng lương MVL"... như trước.
 - **Thứ tự cài quyết định ai thắng khi cùng chuỗi mà hai app dịch khác nhau** (Frappe: app cài sau thắng): với 636
   chuỗi như vậy. Production/CI/spec cài `hrms` trước `miyano_hrm`: người dùng thấy bản của Miyano (634 chuỗi; 2 chuỗi
@@ -472,3 +524,30 @@ Q1(a): dùng PWA `/hrms` và roster gốc của `hrms` 15.64; các sửa giao di
 - **Việc không đổi:** quyền duyệt, người duyệt mặc định, mã công, ăn trưa sau duyệt, lương (server).
 - **Trạng thái:** thông báo cho người dùng trước khi cut-over; chưa có việc cho dev.
 
+### N14. Ghi nhận: job lịch và hook ghi dữ liệu mà `hrms` đổi từ 15.51 lên 15.64 (review cuối)
+
+Spec mục 2: phần upstream mang tới phải được liệt kê. Đo bằng `git -C $REF diff v15.51.0 v15.64.12 -- hrms/hooks.py` rồi
+đọc thân từng hàm mà job hoặc hook gọi. `scheduler_events` của fork giống 15.51 (chỉ thêm job miễn chấm công của Miyano);
+hook `after_install`, `after_migrate`, `setup_wizard_complete`, `after_app_install` không đổi đường dẫn. Cột "số Miyano" là
+công, lương, phép, lịch tuần.
+
+| Job / hook | 15.64 đổi gì | Đổi số Miyano? | Người dùng thấy? | Xử lý |
+|---|---|---|---|---|
+| `shift_assignment.mark_expired_shift_assignments_as_inactive` (`daily`, **mới**) | Đặt `Inactive` cho phân ca đã hết hạn | Có: lịch tuần, mẫu số lương, ngày nghỉ | Có | Dừng job (Q-FINAL-1, phương án a) |
+| `hr.utils.allocate_earned_leaves` (`daily_long`) | Sửa lỗi `date`/`datetime`: cộng dồn "First Day"/"Last Day" chạy thật; chạm `max_leaves_allowed` thì cộng phần còn lại, sổ cái khớp tổng | Có: phân bổ và số dư phép | Có | Cần quyết Q-FINAL-2 (đề xuất chấp nhận) |
+| `leave_ledger_entry.process_expired_allocation` (`daily_long`) | Phân bổ hết hạn còn bị đặt `new_leaves_allocated = total_leaves_allocated = 0`; có kiểm quyền (job chạy bằng Administrator nên qua) | Không: số dư đọc sổ cái; code Miyano không đọc hai ô này | Có: phân bổ đã hết hạn hiện 0 ngày | Ghi nhận |
+| `hr.utils.generate_leave_encashment` (`daily_long`) | Số tiền quy đổi phép lấy `leave_encashment_amount_per_day` của Salary Structure Assignment trước, rồi mới tới Salary Structure | Chỉ khi HR Settings bật quy đổi phép tự động (`auto_leave_encashment`); lương MVL không dùng | Có (số tiền quy đổi) | Kiểm trên bản sao (Task 20): có Leave Encashment nào không |
+| `shift_type.process_auto_attendance_for_all_shifts`, `update_last_sync_of_checkin` (`hourly_long`) | Kiểm quyền `write`, chạy nền khi bấm tay; ca chồng nhau khi chấm vắng; nửa ngày chỉ đổi sau khi ca kết thúc; `get_actual_shift_end` | Không: thời điểm chấm vắng có thể lệch; kết quả theo luật fork | Không | Đã xét ở Task 8 (`MiyanoShiftType`, inventory dòng `shift_type.py`) |
+| `shift_schedule_assignment.process_auto_shift_creation` (`hourly_long`) | Sửa lỗi tạo trùng phân ca ở ngày cuối | Có thể: nếu lỗi 184 lần/14 ngày trên production (spec mục 3.3) chính là lỗi này, job sẽ bắt đầu tạo Shift Assignment thật cho lịch ca đang bật | Có thể | Kiểm trên bản sao (Task 20): có Shift Schedule Assignment nào đang bật, lỗi cũ là gì, job tạo ra phân ca nào |
+| `employee_reminders.send_work_anniversary_reminders` (`daily`) | Câu chúc dùng "year"/"years" thay "year(s)" | Không | Có (câu chữ email) | Ghi nhận |
+| `job_opening.close_expired_job_openings` (`daily`) | Job Requisition ghi ngày hoàn tất bằng ngày đóng tin tuyển dụng | Không (tuyển dụng) | Có | Ghi nhận |
+| `interview.*`, `daily_work_summary_group.*`, nhắc tuần/tháng, sinh nhật | Không đổi (ngoài endpoint chỉ nhận POST) | Không | Không | — |
+| `doc_events` Employee `on_update` | Bỏ hook `update_user_permissions` (Employee của `erpnext` 15.128 tự gọi trong `on_update`) | Không | Không | Ghi nhận |
+| `doc_events` Unreconcile Payment `on_submit` (**mới**) | Bỏ đối trừ thanh toán thì tính lại số đã trả và trạng thái Expense Claim | Không (kế toán) | Có: trạng thái thanh toán đúng hơn | Ghi nhận |
+| `ShiftAssignment.on_cancel` | Huỷ phân ca thì đặt `Inactive` | Không: Miyano chỉ đọc phân ca đã gửi | Có (trạng thái) | Ghi nhận |
+| `audit_trail_doctypes`, `repost_allowed_doctypes`, `company_data_to_be_ignored` (**mới**) | Bật Audit Trail cho Expense Claim, Payroll Entry, Salary Slip, Leave Encashment, Gratuity; cho Repost Accounting Ledger Expense Claim; xoá giao dịch công ty bỏ qua Expense Claim Account | Không | Có (tuỳ chọn mới) | Ghi nhận |
+| `get_employee_field_property` (form Thăng chức / Điều chuyển gọi) | Đọc Employee có kiểm quyền | Không | Có: người không có quyền đọc Employee đó nhận lỗi quyền | Ghi nhận |
+| Nhiều endpoint ghi chỉ nhận POST (`expire_allocation`, `add_log_based_on_employee_field`, `process_auto_attendance`, ...) | GET bị từ chối | Không | Chỉ script/thiết bị gọi bằng GET | Ghi nhận; kiểm thiết bị chấm công nếu gọi `add_log_based_on_employee_field` bằng GET |
+| 3 patch upstream + `hrms/setup.py` | Quyền đọc Leave Type cho ESS, bỏ giới hạn doctype của User Type ESS (`site_config.json`), `ignore_user_permissions` trên 3 trường người duyệt | Không | Có | Đã ghi ở spec mục 3.3 |
+
+- **Trạng thái:** không cần làm gì ngoài Q-FINAL-1, Q-FINAL-2 và ba việc kiểm trên bản sao đã thêm vào Task 20.
