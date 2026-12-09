@@ -25,8 +25,8 @@ hỏi khoá kỳ), trừ:
   `damage_like_the_old_hourly_job` của fork (nửa kia `Absent`, `modify_half_day_status = 0`), sửa bằng tay đúng phần
   patch sửa trên ngày đó (`half_day_status = Present`), không gọi patch.
 
-Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
-người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
+Khác fork: tắt luật người duyệt cố định của production (`use_fixed_approver(self, None)`, Task 16): người duyệt đó là
+một User chỉ có trên production, mà đơn mới giao ToDo cho người duyệt.
 `test_short_hours_on_the_worked_half_do_not_dock_a_half_leave_day` nạp lại ca trước khi lưu ngưỡng giờ (giữ lịch tuần
 của ca; xem chú thích trong test).
 """
@@ -39,7 +39,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events
+from miyano_hrm.tests.vn_test_utils import default_company, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import work_every_day
 
 SHIFT = "VN Half Leave Other Half Shift (test)"
@@ -61,7 +61,7 @@ class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 		self.shift.save()
 
 		self.company = default_company()
-		only_own_doc_events(self, "Attendance Request")
+		use_fixed_approver(self, None)
 		# Mỗi test một nhân viên: job chấm công tự `commit`, nên trên site CI (không harness) phân ca
 		# và ngày công của test trước còn lại → test sau vướng MultipleShiftError / đọc nhầm ngày.
 		self.emp = make_employee(

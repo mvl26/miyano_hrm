@@ -10,9 +10,10 @@ Chuyển từ `hrms/hr/doctype/attendance_request/test_attendance_request_miyano
 
 - nhân viên, quản lý tự dựng (`make_employee`) thay vì nhân viên Active đầu tiên của site;
 - lớp nào tạo Yêu cầu chấm công thì khai lịch tuần mặc định T2-T6 của công ty trong savepoint (`miyano2` chưa
-  khai, `docs/cho-nguoi-dung.md` N5) và chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công
-  (`only_own_doc_events`): hook người duyệt cố định của `miyano_erp` trên `miyano2` ghi một User không có trên
-  site dev, mà từ task này đơn mới giao ToDo cho người duyệt;
+  khai, `docs/cho-nguoi-dung.md` N5) và tắt luật người duyệt cố định của production (`use_fixed_approver(self,
+  None)`, Task 16): người duyệt đó là một User chỉ có trên production, mà từ task này đơn mới giao ToDo cho người
+  duyệt. Các test của luật quản lý trực tiếp vì thế đo đúng luật của fork; luật gộp (spec mục 5.1) có lớp riêng
+  `TestDefaultApproverProductionRule`;
 - fixtures và bộ lọc fixtures đọc của `miyano_hrm` (`miyano_hrm/fixtures/`, `miyano_hrm.hooks`); mã công đọc từ
   `miyano_hrm/miyano_hrm/seed_data/attendance_code.json`;
 - thuộc tính trường nửa ngày đọc từ meta (Property Setter trong fixtures, Task 5) thay vì JSON DocType của fork;
@@ -31,7 +32,7 @@ from frappe.utils import getdate
 
 from miyano_hrm.miyano_timekeeping.attendance_request_miyano import LUNCH_QUESTION_REASONS
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events, test_employee
+from miyano_hrm.tests.vn_test_utils import default_company, test_employee, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 _FIX_DIR = frappe.get_app_path("miyano_hrm", "fixtures")
@@ -73,11 +74,11 @@ def _fixture_filter_names(dt):
 
 
 class RequestCase(PerTestRollback, FrappeTestCase):
-	"""Lịch tuần mặc định T2-T6 + chỉ hook của chính app trên Yêu cầu chấm công (rollback/cleanup dọn)."""
+	"""Lịch tuần mặc định T2-T6 + tắt luật người duyệt cố định của production (rollback/cleanup dọn)."""
 
 	def setUp(self):
 		set_company_weekdays()
-		only_own_doc_events(self, "Attendance Request")
+		use_fixed_approver(self, None)
 
 
 class TestAttendanceCodeFixturesW(PerTestRollback, FrappeTestCase):
@@ -302,6 +303,133 @@ class TestAttendanceRequestApproval(RequestCase):
 		)
 		self.assertIn(base + "set_attendance_request_code", _flatten(events.get("on_submit")))
 		self.assertIn(base + "release_lunch_answer", _flatten(events.get("before_cancel")))
+
+
+class TestDefaultApproverProductionRule(RequestCase):
+	"""Người duyệt mặc định ra đúng kết quả production (spec mục 5.1, Task 16).
+
+	Production chạy luật quản lý trực tiếp của fork (`doc_events`) rồi tới Server Script người duyệt cố định (Before
+	Save, chạy sau `doc_events`); `miyano_hrm` gộp thành MỘT hàm `set_default_approver` ở `before_insert` và `validate`.
+	Người duyệt cố định ở đây là User do test tạo (`use_fixed_approver`), không phải người duyệt thật. Bảng bảy tình
+	huống của Server Script lấy từ `miyano_erp/miyano_hr/tests/test_cham_cong_va_noi_day.py`, nơi kết quả từng được so
+	với chính script gốc chạy trong sandbox.
+	"""
+
+	FIXED = "t16_fixed_approver@approval.test"
+	MANAGER = "t16_manager@approval.test"
+
+	def setUp(self):
+		super().setUp()
+		use_fixed_approver(self, self.FIXED)
+		company = default_company()
+		self.fixed_employee = make_employee(self.FIXED, company=company)
+		self.manager = make_employee(self.MANAGER, company=company)
+		self.employee = make_employee("t16_employee@approval.test", company=company)
+		for employee in (self.employee, self.fixed_employee):
+			frappe.db.set_value("Employee", employee, "reports_to", self.manager)
+
+	def request(self, employee, day):
+		# ngày làm việc (thứ Hai-thứ Tư) của lịch tuần mặc định T2-T6
+		return frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": employee,
+				"company": frappe.db.get_value("Employee", employee, "company"),
+				"from_date": day,
+				"to_date": day,
+				"reason": "On Duty",
+			}
+		).insert(ignore_permissions=True)
+
+	def test_default_approver_matches_production_rule(self):
+		# 1. Tạo trước mốc, để trống: quản lý trực tiếp (luật fork; Server Script không đụng tới đơn cũ).
+		old = self.request(self.employee, "2098-06-02")
+		frappe.db.set_value(
+			"Attendance Request",
+			old.name,
+			{"creation": "2026-10-24 23:00:00", "custom_approver": None},
+			update_modified=False,
+		)
+		old.reload()
+		old.save(ignore_permissions=True)
+		self.assertEqual(old.custom_approver, self.MANAGER)
+
+		# 2. Tạo sau mốc, người thường: người duyệt cố định, kể cả khi đã chọn tay người khác rồi lưu lại.
+		new = self.request(self.employee, "2098-06-03")
+		self.assertEqual(new.custom_approver, self.FIXED)
+		self.assertTrue(
+			frappe.db.exists(
+				"ToDo",
+				{
+					"reference_type": "Attendance Request",
+					"reference_name": new.name,
+					"allocated_to": self.FIXED,
+				},
+			)
+		)
+		new.custom_approver = self.MANAGER
+		new.save(ignore_permissions=True)
+		self.assertEqual(new.custom_approver, self.FIXED)
+
+		# 3. Tạo sau mốc, chính người duyệt cố định: quản lý trực tiếp (không tự duyệt cho mình).
+		own = self.request(self.fixed_employee, "2098-06-04")
+		self.assertEqual(own.custom_approver, self.MANAGER)
+
+	def test_fixed_approver_cases_like_the_server_script(self):
+		"""Bảy tình huống của Server Script; kết quả cuối không đổi khi luật quản lý trực tiếp chạy trước."""
+		from miyano_hrm.miyano_timekeeping.attendance_request_miyano import set_default_approver
+
+		def doc(employee, creation=None, new=True, approver=None):
+			d = frappe.get_doc(
+				{"doctype": "Attendance Request", "employee": employee, "custom_approver": approver}
+			)
+			# Lúc lưu thật, Frappe đánh dấu chứng từ chưa có trong database bằng `__islocal`.
+			d.set("__islocal", 1 if new else 0)
+			if not new:
+				d.creation = creation
+			return d
+
+		cases = {
+			"yêu cầu mới của nhân viên thường": dict(employee=self.employee),
+			"yêu cầu mới của chính người duyệt": dict(employee=self.fixed_employee, approver="Administrator"),
+			"yêu cầu mới, đã có người duyệt khác": dict(employee=self.employee, approver="Administrator"),
+			"yêu cầu cũ trước mốc": dict(
+				employee=self.employee, new=False, creation="2026-10-24 23:00:00", approver="Administrator"
+			),
+			"yêu cầu cũ đúng mốc": dict(
+				employee=self.employee, new=False, creation="2026-10-25 05:51:06", approver="Administrator"
+			),
+			"yêu cầu cũ sau mốc": dict(employee=self.employee, new=False, creation="2026-11-01 08:00:00"),
+			"chưa chọn nhân viên": dict(employee=None),
+		}
+		results = {}
+		for case, values in cases.items():
+			d = doc(**values)
+			set_default_approver(d)
+			results[case] = d.custom_approver
+		self.assertEqual(
+			results,
+			{
+				"yêu cầu mới của nhân viên thường": self.FIXED,
+				"yêu cầu mới của chính người duyệt": "Administrator",
+				"yêu cầu mới, đã có người duyệt khác": self.FIXED,
+				"yêu cầu cũ trước mốc": "Administrator",
+				"yêu cầu cũ đúng mốc": self.FIXED,
+				"yêu cầu cũ sau mốc": self.FIXED,
+				"chưa chọn nhân viên": None,
+			},
+		)
+
+	def test_rule_constants(self):
+		"""Mốc như Server Script; hằng người duyệt thật (đọc từ mã nguồn, không in ra) không được để trống, vì để trống
+		là tắt luật của production trong im lặng."""
+		from miyano_hrm.miyano_timekeeping import attendance_request_miyano as module
+		from miyano_hrm.tests.bench_apps import module_constants
+
+		self.assertEqual(module.FIXED_APPROVER_SINCE, "2026-10-25 05:51:06")
+		real = module_constants(module.__file__)["FIXED_APPROVER"]
+		self.assertTrue(real and "@" in real, "FIXED_APPROVER phải là email User người duyệt của production")
+		self.assertNotEqual(real, self.FIXED)
 
 
 class TestAttendanceRequestCode(RequestCase):

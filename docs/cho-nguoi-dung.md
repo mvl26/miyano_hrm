@@ -148,7 +148,8 @@ theo đề xuất**.
     không đổi chủ bản ghi. Chỉ là đề nghị, chưa áp dụng.
 - **Đề xuất:** làm (b) trước khi push để CI đo được test lương; Task 16 vẫn quyết chủ theo (a), và nếu chủ về
   `miyano_hrm` thì gỡ bước CI.
-- **Trạng thái:** tạm bỏ qua (chưa push; không sửa `ci.yml`, không tạo trường).
+- **Trạng thái:** tạm bỏ qua (chưa push; không sửa `ci.yml`, không tạo trường). Task 16 (10/12) chỉ làm phần code nên
+  chưa quyết chủ; chờ bản xuất 04/12.
 
 ### Q-T15-1. Task 15: endpoint `get_add_on_details` của `hrms` 15.64 mở cho khách (`allow_guest`)
 
@@ -164,6 +165,35 @@ theo đề xuất**.
 - **Trạng thái:** đang làm theo đề xuất, endpoint bị chặn như production (production không có endpoint). Vẫn giữ
   câu hỏi để anh/chị xác nhận. Các hàm khác trong `subscription_utils` không `allow_guest`
   (`subscription_updated` chỉ POST, cần đăng nhập).
+
+### Q-T16-1. Task 16: người duyệt cố định của Yêu cầu chấm công nằm ở hằng trong code
+
+- Production có Server Script "Yêu cầu chấm công - Người duyệt mặc định ‹tên người›" (Before Save, đang bật): yêu cầu
+  mới, hoặc tạo từ 25/10/2026 05:51:06, mà nhân viên không phải chính người duyệt thì người duyệt bị ghi đè bằng MỘT
+  User cố định (email viết cứng trong script). `miyano_erp` đã chép script thành `miyano_hr/cham_cong.py`, hằng
+  `APPROVER`.
+- Task 16 gộp luật này với luật quản lý trực tiếp của fork thành MỘT hàm
+  `miyano_timekeeping/attendance_request_miyano.set_default_approver` (spec mục 5.1). Giá trị người duyệt **chuyển**
+  (không chép) từ `cham_cong.APPROVER` sang hằng `FIXED_APPROVER` cùng file; mốc là `FIXED_APPROVER_SINCE`. File của
+  `miyano_erp` đã gỡ, nên email chỉ còn ở một chỗ. Test và tài liệu không ghi email: test tự tạo User và thay hằng
+  (`vn_test_utils.use_fixed_approver`); `test_rule_constants` chỉ kiểm hằng không trống.
+- **Câu hỏi:** giữ người duyệt ở hằng trong code (đổi người là sửa code, phát hành), hay đưa ra một ô Settings?
+- **Đề xuất:** giữ hằng, như script và `miyano_erp` (spec cho phép "hằng hoặc Settings"; không thêm tính năng). Đưa ra
+  Settings là thêm một Custom Field, một patch đặt giá trị trên production và đổi cách HR đổi người duyệt.
+- **Trạng thái:** đang làm theo đề xuất. Vẫn kiểm lại trên bản sao (Q2): `custom_approver` của mọi Attendance Request
+  phải bằng kết quả hàm (Task 20).
+
+### Q-T16-2. Task 16: controller Employment Contract chưa chuyển sang `miyano_hrm`
+
+- Phạm vi Task 16 có "controller Employment Contract". Controller là lớp trần `pass` (không logic), nằm cạnh JSON
+  DocType ở `miyano_erp` (module `Miyano HR`). Frappe nạp controller theo module của JSON; nếu thêm
+  `override_doctype_class` thì `remove_orphan_doctypes` bỏ qua DocType này (`frappe/model/sync.py:157-165`), còn xoá
+  file `.py` khi JSON vẫn ở `miyano_erp` thì `migrate` xoá DocType như DocType mồ côi. Cả hai đều xấu hơn để nguyên.
+- **Câu hỏi:** chuyển controller khi nào?
+- **Đề xuất:** chuyển cùng JSON, khi bản xuất 04/12 đưa Employment Contract vào module `Miyano HRM` của `miyano_hrm`.
+  Tới lúc đó controller ở lại `miyano_erp`.
+- **Trạng thái:** đang làm theo đề xuất. Nghiệp vụ HĐLĐ đã chạy từ hook của `miyano_hrm` (`doc_events`, cron), không
+  phụ thuộc controller.
 
 ## Cần làm, ngoài repo này
 
@@ -275,6 +305,9 @@ theo đề xuất**.
   kiểm liên kết: test của app chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công
   (`vn_test_utils.only_own_doc_events`). Production có User đó nên không ảnh hưởng. Muốn thử tay trên `miyano2` thì
   tạo User người duyệt đó trên `miyano2` (dữ liệu dev) hoặc chờ Task 16 gộp luật.
+  **Từ Task 16** luật này là của chính `miyano_hrm` (`set_default_approver`), hook của `miyano_erp` đã gỡ; trên
+  `miyano2` (và CI) tạo Yêu cầu chấm công vẫn hỏng như trên vì User đó không có. Test của app thay
+  `only_own_doc_events` (đã xoá) bằng `use_fixed_approver(self, None)` (tắt luật) hoặc User do test tạo.
 - Nhánh: khoá kỳ (Task 10) và dựng lại ngày theo Yêu cầu chấm công đã duyệt (Task 11) chưa có trên nhánh tới task đó
   (DocType và module của task sau). Nhánh chưa phát hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
@@ -351,3 +384,38 @@ theo đề xuất**.
   (module `HR`) giữ `modified` của fork, nên `migrate` không tự đổi module; patch module của Task 19 phải đổi cả hai
   (bảng ánh xạ lấy từ JSON của app nên có sẵn). Hai DocType `Mvl Tax Bracket`, `Mvl Grossup Bracket` đồng bộ theo mã băm.
 - **Trạng thái:** không cần làm gì ngoài Q-T13-1, Q-T13-2; không sửa dữ liệu site.
+
+### N11. Ghi nhận: Task 16 (phần code của module `Miyano HR` sang `miyano_hrm`; phần cấu hình chờ bản xuất 04/12)
+
+- **`miyano_erp`, nhánh `feature/split-hrms-v15`** (chưa commit, controller commit): gỡ `miyano_hr/cham_cong.py`,
+  `lich_thang.py`, `hop_dong_lao_dong.py`, `public/js/miyano_hr/` (2 file), test `test_hop_dong_lao_dong.py`,
+  `test_lich_thang.py`, phần người duyệt / hook / JS của `test_cham_cong_va_noi_day.py`, `chay_goc` và `nguoi_dung` của
+  `tests/chung.py`; gỡ khỏi `hooks.py` `doctype_js` Travel Request, `doctype_list_js` Expense Claim, `doc_events`
+  Employment Contract và Attendance Request, cron `5 7 * * *`, `override_whitelisted_methods` `mg_lich_thang`; sửa
+  `docs/miyano_hr/LUU_Y_QUAN_TRONG.md`. Giữ: `setup.py` và hook cài/migrate, `du_lieu/`, DocType Employment Contract,
+  ba patch, `test_mau_in`, `test_tuy_bien_con_lai`, dòng `Miyano HR` của `modules.txt`. Test `miyano_erp` (cả app,
+  `--skip-before-tests`) trước 2625 test / 25 failures / 1087 errors, sau 2619 / 24 / 1086: không có lỗi mới, hai lỗi
+  bớt đi là hai test đã chuyển (`test_su_kien_va_api` đỏ vì hook của cả hai app, `test_lich_thang` vỡ ở `setUpClass`).
+- **`miyano2`:** `migrate` đổi Scheduled Job Type `hop_dong_lao_dong.trang_thai_va_nhac_het_han` sang method của
+  `miyano_hrm` (cùng tên, như N7). Production cũng gặp việc đổi tên này ở giai đoạn 2, vì giai đoạn 1 đã cài `miyano_erp` (bản
+  `develop`, còn `miyano_hr/cham_cong.py` và hook HR).
+- **Hai repo phải lên cùng một lần migrate:** `miyano_erp` `feature/split-hrms-v15` (phần Task 16) cùng `miyano_hrm`
+  nhánh tách. Nếu chỉ `miyano_hrm` lên, code chạy ở cả hai app: doc event chạy hai lần, `mg_lich_thang` rơi vào
+  `miyano_erp`, `test_single_owner` đỏ, và hai app cùng trỏ một Scheduled Job Type
+  `hop_dong_lao_dong.trang_thai_va_nhac_het_han` nên mỗi migrate xoá rồi tạo lại (mất log). Nếu chỉ `miyano_erp` lên
+  thì mất luật, vì `tat_script_cu` đã tắt Server Script.
+- **Controller Employment Contract** ở lại cạnh JSON trong `miyano_erp`: lớp trần không có logic, đi cùng JSON khi bản
+  xuất 04/12 về (plan Task 16). Một controller có hiệu lực, không `override_doctype_class`.
+- **HĐLĐ vẫn cần DocType "Contract Reminder Log"** (module Contract Management của `miyano_erp`, trên production là
+  DocType tạo tay): job 07:05 ghi nhật ký nhắc vào đó, như script gốc. Site có `miyano_hrm` mà không có DocType này
+  thì job lỗi. Không đổi (giữ hành vi).
+- **CI (chỉ cài `miyano_hrm`):** test HĐLĐ và lịch tháng bỏ qua có ghi lý do (site thiếu DocType Employment Contract /
+  Contract Reminder Log, trường `Department.custom_truong_bo_phan`); phần kiểm hai app của `test_single_owner`,
+  `test_disable_converted_scripts` bỏ qua khi bench không có `miyano_erp`. Hết bỏ qua khi bản xuất 04/12 đưa cấu hình
+  vào `miyano_hrm`.
+- **Bản chụp kết quả script gốc** (`miyano_hrm/miyano_hrm/tests/*_expected.json`): chụp trên `miyano2` 10/12/2026. Ngày
+  trong thư nhắc HĐLĐ theo định dạng ngày của System Settings lúc chụp (`dd-mm-yyyy`); site đổi định dạng thì test HĐLĐ
+  đỏ, phải chụp lại từ script gốc: nội dung script còn ở `miyano_erp/miyano_hr/tests/goc/server_scripts.json` tới khi gỡ
+  phần cấu hình, chạy bằng `frappe.utils.safe_exec.safe_exec` (như `chay_goc` cũ của `miyano_erp`, Task 16 đã gỡ).
+- **Chờ bản xuất 04/12:** xem plan Task 16 "Chờ bản xuất 04/12".
+- **Trạng thái:** không cần quyết ngoài Q-T16-1, Q-T16-2.

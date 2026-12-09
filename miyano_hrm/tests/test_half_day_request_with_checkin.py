@@ -18,8 +18,8 @@ nửa buổi của Yêu cầu chấm công (`test_employee_checkin_override.Test
 trưa (cần cờ ăn trưa đặt khi lưu ngày công). Task 14: 5 test giờ làm (báo cáo `employee_working_hours`,
 `working_hours.office_hours_map`) cùng helper `report_row`, `office_hours`.
 
-Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
-người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
+Khác fork: tắt luật người duyệt cố định của production (`use_fixed_approver(self, None)`, Task 16): người duyệt đó là
+một User chỉ có trên production, mà đơn mới giao ToDo cho người duyệt.
 """
 
 from datetime import datetime, timedelta
@@ -31,7 +31,7 @@ from frappe.utils import get_time, getdate
 
 from miyano_hrm.miyano_timekeeping.attendance_request_miyano import LUNCH_QUESTION_REASONS
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events
+from miyano_hrm.tests.vn_test_utils import default_company, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import work_every_day
 
 SHIFT = "VN Half Outside Shift (test)"
@@ -55,7 +55,7 @@ class TestHalfDayRequestWithCheckin(PerTestRollback, FrappeTestCase):
 		self.shift.save()
 
 		self.company = default_company()
-		only_own_doc_events(self, "Attendance Request")
+		use_fixed_approver(self, None)
 		# Mỗi test một nhân viên: job chấm công tự `commit`, nên trên site CI (không harness) phân ca
 		# và ngày công của test trước còn lại → test sau vướng MultipleShiftError / đọc nhầm ngày.
 		self.emp = make_employee(

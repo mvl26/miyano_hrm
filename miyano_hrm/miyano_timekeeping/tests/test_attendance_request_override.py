@@ -36,7 +36,7 @@ from hrms.hr.doctype.attendance_request.attendance_request import (
 from miyano_hrm import core_patches
 from miyano_hrm.overrides.attendance_request import MiyanoAttendanceRequest
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import only_own_doc_events
+from miyano_hrm.tests.vn_test_utils import use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import (
 	ALL_WEEK,
 	COMPANY_HOLIDAY,
@@ -103,7 +103,9 @@ class TestAttendanceRequestOverride(FrappeTestCase):
 class ScenarioCase(PerTestRollback, FrappeTestCase):
 	def setUp(self):
 		self.scenario = build_scenario()
-		only_own_doc_events(self, "Attendance Request")
+		# người duyệt cố định của production là một User chỉ có trên production, mà đơn mới giao ToDo cho người
+		# duyệt: tắt luật đó (Task 16)
+		use_fixed_approver(self, None)
 		self.office = self.scenario.employees["A"]  # ca hành chính T2-T6
 		self.six_day = self.scenario.employees["B"]  # ca T2-T7
 		# đúng như production: Holiday List không có dòng nghỉ tuần

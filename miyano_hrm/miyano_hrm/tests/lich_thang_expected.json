@@ -1,0 +1,2991 @@
+[
+ {
+  "viewer": "Administrator",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "leader",
+   "me": null,
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    },
+    {
+     "allocated_to": "user:ngoai",
+     "assigned_by": "user:sep",
+     "date": "2026-12-10",
+     "description": "LT ngoai 2026-12-10",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    },
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    },
+    {
+     "_assign": [],
+     "exp_end_date": "2026-12-12",
+     "exp_start_date": "2026-12-10",
+     "name": "task:LT task không ai",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task không ai"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    },
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "Administrator",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "leader",
+   "me": null,
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    },
+    {
+     "allocated_to": "user:ngoai",
+     "assigned_by": "user:sep",
+     "date": "2026-12-10",
+     "description": "LT ngoai 2026-12-10",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    },
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    },
+    {
+     "_assign": [],
+     "exp_end_date": "2026-12-12",
+     "exp_start_date": "2026-12-10",
+     "name": "task:LT task không ai",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task không ai"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    },
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "Administrator",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "leader",
+   "me": null,
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "Administrator",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "leader",
+   "me": null,
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "Administrator",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "leader",
+   "me": null,
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    },
+    {
+     "allocated_to": "user:ngoai",
+     "assigned_by": "user:sep",
+     "date": "2026-12-10",
+     "description": "LT ngoai 2026-12-10",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    },
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    },
+    {
+     "_assign": [],
+     "exp_end_date": "2026-12-12",
+     "exp_start_date": "2026-12-10",
+     "name": "task:LT task không ai",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task không ai"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    },
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    },
+    {
+     "allocated_to": "user:ngoai",
+     "assigned_by": "user:sep",
+     "date": "2026-12-10",
+     "description": "LT ngoai 2026-12-10",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    },
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    },
+    {
+     "_assign": [],
+     "exp_end_date": "2026-12-12",
+     "exp_start_date": "2026-12-10",
+     "name": "task:LT task không ai",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task không ai"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    },
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:truong",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "head",
+   "me": "truong",
+   "head_depts": [
+    "dept:kho"
+   ],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:truong",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "head",
+   "me": "truong",
+   "head_depts": [
+    "dept:kho"
+   ],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:truong",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "head",
+   "me": "truong",
+   "head_depts": [
+    "dept:kho"
+   ],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:truong",
+     "assigned_by": "user:sep",
+     "date": "2026-12-08",
+     "description": "LT truong 2026-12-08",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Closed"
+    }
+   ],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:truong",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "head",
+   "me": "truong",
+   "head_depts": [
+    "dept:kho"
+   ],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:truong",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "head",
+   "me": "truong",
+   "head_depts": [
+    "dept:kho"
+   ],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:kho1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "staff",
+   "me": "kho1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kho1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kho1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kho1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kho1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kho1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kho1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-05",
+     "description": "LT kho1 2026-12-05",
+     "priority": "Medium",
+     "ref_done": 1,
+     "reference_name": "task:LT việc đã xong",
+     "reference_type": "Task",
+     "status": "Open"
+    },
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-06",
+     "description": "LT kho1 2026-12-06",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": "task:LT việc đang mở",
+     "reference_type": "Task",
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2026-12-04",
+     "exp_start_date": "2026-12-02",
+     "name": "task:LT task kho",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task kho"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2026-11-29",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-02",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "IN",
+     "time": "2026-12-01 07:58:00"
+    },
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "log_type": "OUT",
+     "time": "2026-12-01 17:31:00"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "end_date": "2026-12-15",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-12-01",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kho1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kho1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:kd1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "staff",
+   "me": "kd1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kd1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kd1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kd1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kd1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:kd1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kd1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:kd1",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "staff",
+   "me": "kd1",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:ngoai": "LT ngoai",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kd1",
+     "assigned_by": "user:sep",
+     "date": "2026-12-07",
+     "description": "LT kd1 2026-12-07",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kd1",
+      "user:ngoai"
+     ],
+     "exp_end_date": "2026-12-03",
+     "exp_start_date": "2026-11-28",
+     "name": "task:LT task chung",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Working",
+     "subject": "LT task chung"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "from_date": "2026-12-20",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2026-12-21",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "log_type": "IN",
+     "time": "2026-12-31 23:59:59"
+    }
+   ],
+   "shift": [
+    {
+     "employee": "kd1",
+     "employee_name": "LT kd1",
+     "end_date": "2026-12-10",
+     "shift_type": "Ca ngày",
+     "start_date": "2026-11-15",
+     "status": "Active"
+    }
+   ]
+  }
+ },
+ {
+  "viewer": "user:nghi",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:nghi",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:nghi",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:nghi",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:nghi",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:ngoai",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": null
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:ngoai",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:ngoai",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "me"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:ngoai",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kho1"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:ngoai",
+  "params": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "scope": "kd1"
+  },
+  "result": {
+   "role": "staff",
+   "me": null,
+   "head_depts": [],
+   "allowed": [],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [],
+   "task": [],
+   "leave": [],
+   "chk": [],
+   "shift": []
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2026-12-01",
+   "end": null
+  },
+  "result": {
+   "loi": "Thiếu khoảng ngày"
+  }
+ },
+ {
+  "viewer": "user:sep",
+  "params": {
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "scope": "all"
+  },
+  "result": {
+   "role": "leader",
+   "me": "sep",
+   "head_depts": [],
+   "allowed": [
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Bán hàng",
+     "name": "kd1"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Không tài khoản",
+     "name": "khong_tk"
+    },
+    {
+     "department": "dept:bld",
+     "employee_name": "LT Sếp",
+     "name": "sep"
+    },
+    {
+     "department": "dept:kho",
+     "employee_name": "LT Thủ kho",
+     "name": "kho1"
+    },
+    {
+     "department": "dept:kd",
+     "employee_name": "LT Trưởng kho",
+     "name": "truong"
+    }
+   ],
+   "names": {
+    "user:kd1": "LT Bán hàng",
+    "user:kho1": "LT Thủ kho",
+    "user:sep": "LT Sếp",
+    "user:truong": "LT Trưởng kho"
+   },
+   "todo": [
+    {
+     "allocated_to": "user:kho1",
+     "assigned_by": "user:sep",
+     "date": "2027-01-05",
+     "description": "LT kho1 2027-01-05",
+     "priority": "Medium",
+     "ref_done": 0,
+     "reference_name": null,
+     "reference_type": null,
+     "status": "Open"
+    }
+   ],
+   "task": [
+    {
+     "_assign": [
+      "user:kho1"
+     ],
+     "exp_end_date": "2027-01-12",
+     "exp_start_date": "2027-01-10",
+     "name": "task:LT task tháng sau",
+     "priority": "Low",
+     "progress": 0.0,
+     "project": null,
+     "status": "Open",
+     "subject": "LT task tháng sau"
+    }
+   ],
+   "leave": [
+    {
+     "employee": "kho1",
+     "employee_name": "LT kho1",
+     "from_date": "2027-01-02",
+     "half_day": 0,
+     "leave_type": "Nghỉ phép",
+     "status": "Approved",
+     "to_date": "2027-01-03",
+     "total_leave_days": 1.0
+    }
+   ],
+   "chk": [],
+   "shift": []
+  }
+ }
+]

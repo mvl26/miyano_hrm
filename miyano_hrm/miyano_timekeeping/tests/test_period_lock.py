@@ -12,9 +12,9 @@ Chuyển từ `hrms/hr/tests/test_period_lock.py` của fork `0c2e5de` (Task 10)
 - `test_half_day_absent_job_leaves_a_locked_period_alone`: ca có mốc `last_sync_of_checkin` sau ngày công.
   `hrms` 15.64 chỉ xét ngày nửa buổi không sau mốc đó (`getdate(None)` là hôm nay), nên thiếu mốc thì ngày 2099
   bị bỏ qua vì lý do khác và test xanh mà không đo khoá kỳ. Thêm test đối chứng kỳ còn mở;
-- Yêu cầu chấm công chỉ giữ `doc_events` của chính app (`only_own_doc_events`, Task 11; Task 10 đặt
-  `flags.ignore_links`): trên `miyano2`, hook người duyệt cố định của `miyano_erp` ghi một User không có trên site
-  dev, mà từ Task 11 đơn mới giao ToDo cho người duyệt (`docs/cho-nguoi-dung.md` N7);
+- test Yêu cầu chấm công tắt luật người duyệt cố định của production (`use_fixed_approver(self, None)`, Task 16;
+  Task 10 đặt `flags.ignore_links`, Task 11 chỉ giữ hook của app): người duyệt đó là một User chỉ có trên production,
+  mà từ Task 11 đơn mới giao ToDo cho người duyệt (`docs/cho-nguoi-dung.md` N7);
 - thêm `TestLockedPeriodAutoAttendanceJob` (chạy đúng job chấm công tự động trên kỳ đã chốt) và `TestPeriodLockHooks`
   (`doc_events` khoá kỳ khai trong `miyano_hrm/hooks.py`).
 """
@@ -37,7 +37,7 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 	statuses,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import ensure_short_hours_code, only_own_doc_events, test_employee
+from miyano_hrm.tests.vn_test_utils import ensure_short_hours_code, test_employee, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 LOCK_SHIFT = "VN Lock Shift (test)"
@@ -326,8 +326,8 @@ class TestLockCoversEveryWritePath(LockCase):
 		self.assertEqual(leave.docstatus, 1)
 
 	def test_attendance_request_onto_a_day_in_a_locked_period_is_blocked(self):
-		# người duyệt cố định của `miyano_erp` không có trên `miyano2` (N7): chỉ giữ hook của app
-		only_own_doc_events(self, "Attendance Request")
+		# người duyệt cố định của production không có trên site test (N7): tắt luật đó
+		use_fixed_approver(self, None)
 		att = self.mk_attendance(10, status="Absent")
 		request = frappe.get_doc(
 			{

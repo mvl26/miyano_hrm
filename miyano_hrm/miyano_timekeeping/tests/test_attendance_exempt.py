@@ -19,8 +19,8 @@ Ba test khoá kỳ (`test_skips_locked_period`, `test_does_not_repair_locked_per
 
 Task 11 chuyển `TestAttendanceRequestWins` (2) và `TestLeaveOverridesGeneratedDay` (3) cùng Yêu cầu chấm công và
 đơn nghỉ của Miyano (`attendance_request_miyano`, `leave_attendance_code`). Khác fork:
-- `TestAttendanceRequestWins` chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`,
-  hook người duyệt cố định của `miyano_erp` trên `miyano2`), và thêm một test cho nhánh `approved_request_for` của
+- `TestAttendanceRequestWins` tắt luật người duyệt cố định của production (`use_fixed_approver(self, None)`, Task 16:
+  người duyệt đó là một User chỉ có trên production), và thêm một test cho nhánh `approved_request_for` của
   `plan_day` (ngày của đơn đã duyệt bị xoá);
 - `TestLeaveOverridesGeneratedDay` cấp 12 ngày phép thay mặc định 30 của helper (Loại nghỉ trên site có thể giới
   hạn `max_leaves_allowed`, 12 trên `miyano2`);
@@ -40,7 +40,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import only_own_doc_events, test_employee
+from miyano_hrm.tests.vn_test_utils import test_employee, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 
@@ -1078,7 +1078,7 @@ class TestAttendanceRequestWins(ExemptCase):
 
 	def setUp(self):
 		super().setUp()
-		only_own_doc_events(self, "Attendance Request")
+		use_fixed_approver(self, None)
 		self.emp = make_exempt_employee(email="req@miyano.test")
 
 	def approve_request(self, reason="Work From Home"):

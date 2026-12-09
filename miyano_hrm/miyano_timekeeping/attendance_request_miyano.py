@@ -11,6 +11,9 @@ tính đủ công.**
 - **Mã công** (``set_attendance_request_code``): sau khi submit sinh Attendance, ghi
   ``custom_attendance_code`` theo ``reason`` (WFH→W, On Duty→CT, còn lại→X) qua ``db_set`` —
   THUẦN HIỂN THỊ, không đụng status/leave_type/half_day_status → **lương bất biến**.
+- **Người duyệt mặc định** (``set_default_approver``) gộp luật quản lý trực tiếp của fork với luật người duyệt cố
+  định của Server Script trên production (Task 16, spec mục 5.1): yêu cầu tạo từ 25/10/2026 trở đi do người duyệt cố
+  định duyệt, trừ yêu cầu của chính người đó.
 
 Chuyển từ `hrms/hr/doctype/attendance_request/attendance_request_miyano.py` của fork `0c2e5de` (Task 11), chỉ đổi
 đường dẫn import: `lunch` ở `miyano_hrm.miyano_payroll.lunch`, `working_hours` và `leave_attendance_code` ở
@@ -46,10 +49,32 @@ WORK_CODE = "X"  # buổi còn lại của ngày nửa buổi
 APPROVER_BYPASS_ROLES = {"HR Manager", "HR User", "System Manager"}
 
 
-# --- duyệt bởi quản lý trực tiếp ---------------------------------------------------------------
+# --- người duyệt mặc định ----------------------------------------------------------------------
+# Người duyệt cố định: luật của Server Script "Yêu cầu chấm công - Người duyệt mặc định <tên người>" trên production
+# (Before Save, đang bật), chép thành code ở `miyano_erp/miyano_hr/cham_cong.py` rồi gộp về đây (Task 16, spec mục
+# 5.1). Giá trị viết cứng như script gốc; đổi người duyệt là sửa hằng này. Để trống thì bỏ luật này (test dùng,
+# `vn_test_utils.use_fixed_approver`).
+FIXED_APPROVER = "lan.ptt@miyano.com.vn"
+# Yêu cầu tạo từ mốc này (giờ máy chủ) trở đi, hoặc yêu cầu mới, bị ghi đè người duyệt ở MỌI lần lưu.
+FIXED_APPROVER_SINCE = "2026-10-25 05:51:06"
+
+
 def set_default_approver(doc, method=None):
-	"""``before_insert``/``validate``: điền người duyệt = quản lý trực tiếp (``reports_to`` → user)
-	nếu để trống. Không ghi đè khi đã chọn tay."""
+	"""``before_insert``/``validate``: người duyệt mặc định, đúng kết quả của production (spec mục 5.1).
+
+	Production chạy hai logic: ``doc_events`` của fork rồi Server Script (Frappe chạy Server Script sau
+	``doc_events``), nên Server Script quyết kết quả. Hàm này gộp cả hai, giữ đúng thứ tự:
+
+	1. để trống thì điền quản lý trực tiếp (``reports_to`` → ``user_id``); đã chọn tay thì giữ (fork);
+	2. yêu cầu mới, hoặc tạo từ ``FIXED_APPROVER_SINCE``, mà nhân viên không phải chính người duyệt cố định thì ghi
+	   đè bằng ``FIXED_APPROVER``, kể cả người duyệt đã chọn tay (Server Script; nó chạy ở mọi lần lưu).
+	"""
+	fill_direct_manager(doc)
+	apply_fixed_approver(doc)
+
+
+def fill_direct_manager(doc):
+	"""Điền người duyệt = quản lý trực tiếp (``reports_to`` → user) nếu để trống. Không ghi đè khi đã chọn tay."""
 	if doc.get("custom_approver") or not doc.get("employee"):
 		return
 	reports_to = frappe.db.get_value("Employee", doc.employee, "reports_to")
@@ -57,6 +82,16 @@ def set_default_approver(doc, method=None):
 		approver = frappe.db.get_value("Employee", reports_to, "user_id")
 		if approver:
 			doc.custom_approver = approver
+
+
+def apply_fixed_approver(doc):
+	"""Luật của Server Script, chép nguyên từ `miyano_erp/miyano_hr/cham_cong.py::nguoi_duyet_mac_dinh`."""
+	if not FIXED_APPROVER:
+		return
+	approver_employee = frappe.db.get_value("Employee", {"user_id": FIXED_APPROVER}, "name")
+	is_new_doc = doc.is_new() or str(doc.creation or "") >= FIXED_APPROVER_SINCE
+	if is_new_doc and doc.employee and doc.employee != approver_employee:
+		doc.custom_approver = FIXED_APPROVER
 
 
 def assign_to_approver(doc, method=None):

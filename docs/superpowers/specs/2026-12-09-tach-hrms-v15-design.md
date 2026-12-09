@@ -605,7 +605,9 @@ xong.
 4. Đổi code:
    - `apps/hrms` sang tag `v15.64.12`;
    - `apps/miyano_hrm` sang bản tách;
-   - phần `erpnext` và `miyano_erp` theo runbook của luồng kia.
+   - phần `erpnext` theo runbook của luồng kia;
+   - `miyano_erp` sang `feature/split-hrms-v15` (phần Task 16) trong cùng lần migrate với `miyano_hrm`. Lên lệch thì
+     code chạy ở cả hai app hoặc mất luật.
 5. `bench --site <site> migrate`. Lần này chạy:
    - patch `pre_model_sync` của `miyano_hrm`;
    - 3 patch upstream (mục 3.3), trong đó `remove_ess_user_type_limit` sửa `site_config.json`;
@@ -784,3 +786,5 @@ lên `v15.128.0`, giữ `hrms` `v15.64.12`. Sửa mục 4 và 5.6.
 - Mục 3.2, 3.3: bổ sung `hop_dong_lao_dong.py`, `setup.py` và hai patch của `miyano_hr`; có 3 script HĐLĐ chứ
   không phải 2.
 - Mục 5.3, 5.6, 6, 7 theo các quyết định trên.
+
+**10/12/2026, review Task 16:** mục 5.7 bước 4 ghi `miyano_erp` `feature/split-hrms-v15` phải lên cùng lần migrate với `miyano_hrm`; N11 sửa việc đổi tên Scheduled Job Type cũng xảy ra trên production; thêm Q-T16-2 (controller Employment Contract).

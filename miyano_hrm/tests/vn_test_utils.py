@@ -146,29 +146,17 @@ def selection_fixture(company: str | None = None) -> frappe._dict:
 	return fx
 
 
-# App mà `doc_events` của chúng được giữ trong `only_own_doc_events`: nền Frappe + chính app này.
-OWN_HOOK_APPS = ("frappe", "erpnext", "hrms", "miyano_hrm")
+def use_fixed_approver(case, user: str | None) -> None:
+	"""Trong test `case`, người duyệt cố định của Yêu cầu chấm công là `user`; `None` tắt luật đó. Trả lại sau test.
 
-
-def only_own_doc_events(case, *doctypes: str) -> None:
-	"""Trong test `case`, `doc_events` của các DocType này chỉ còn hook của `OWN_HOOK_APPS`; trả lại sau test.
-
-	`miyano2` còn cài `miyano_erp`. Hook người duyệt mặc định của nó trên Yêu cầu chấm công (bản chép Server
-	Script của cloud, Task 16 gộp vào `miyano_hrm`) ghi một User có trên production mà không có trên site dev.
-	Từ Task 11 đơn mới giao ToDo cho người duyệt (`attendance_request_miyano.assign_to_approver`), nên User
-	không có thật làm hỏng MỌI lần tạo đơn, không chỉ phần kiểm liên kết. Test của app đo hook của chính app;
-	site CI không có `miyano_erp` nên ở đó hàm này không đổi gì.
+	`attendance_request_miyano.set_default_approver` (Task 16) gộp luật quản lý trực tiếp của fork với luật người duyệt
+	cố định của production (Server Script, spec mục 5.1). Người duyệt cố định là một User chỉ có trên production: trên
+	site test (`miyano2`, CI) đơn mới sẽ mang một User không có thật, và `assign_to_approver` giao ToDo cho User đó làm
+	hỏng MỌI lần tạo đơn. Test không đo luật người duyệt thì tắt luật (`None`), như fork chỉ có luật quản lý trực tiếp;
+	test của luật thì đặt một User do chính test tạo (`TestDefaultApproverProductionRule`).
 	"""
 	from unittest.mock import patch
 
-	hooks = frappe.get_doc_hooks()
-	own = {
-		doctype: {
-			event: [handler for handler in handlers if handler.split(".", 1)[0] in OWN_HOOK_APPS]
-			for event, handlers in hooks.get(doctype, {}).items()
-		}
-		for doctype in doctypes
-	}
-	patcher = patch.dict(hooks, own)
+	patcher = patch("miyano_hrm.miyano_timekeeping.attendance_request_miyano.FIXED_APPROVER", user)
 	patcher.start()
 	case.addCleanup(patcher.stop)

@@ -1,0 +1,796 @@
+{
+ "kiem_tra_va_trang_thai": {
+  "chưa ký": {
+   "status": "Dự thảo",
+   "end_date": "None"
+  },
+  "đã ký, còn dài": {
+   "status": "Hiệu lực",
+   "end_date": "2027-12-31"
+  },
+  "đã ký, không có ngày kết thúc": {
+   "status": "Hiệu lực",
+   "end_date": "None"
+  },
+  "còn đúng 30 ngày": {
+   "status": "Sắp hết hạn",
+   "end_date": "2027-01-06"
+  },
+  "còn 31 ngày": {
+   "status": "Hiệu lực",
+   "end_date": "2027-01-07"
+  },
+  "nhắc trước 60 ngày, còn 45": {
+   "status": "Sắp hết hạn",
+   "end_date": "2027-01-21"
+  },
+  "hết hạn hôm qua": {
+   "status": "Hết hạn",
+   "end_date": "2026-12-06"
+  },
+  "hết hạn hôm nay": {
+   "status": "Sắp hết hạn",
+   "end_date": "2026-12-07"
+  },
+  "đã thanh lý hôm nay": {
+   "status": "Đã thanh lý",
+   "end_date": "2027-12-31"
+  },
+  "thanh lý ngày mai": {
+   "status": "Hiệu lực",
+   "end_date": "2027-12-31"
+  },
+  "không xác định thời hạn: bỏ ngày kết thúc": {
+   "status": "Hiệu lực",
+   "end_date": "None"
+  },
+  "phụ lục thiếu hợp đồng gốc": {
+   "loi": "Phụ lục / biên bản phải chọn Hợp đồng gốc."
+  },
+  "biên bản thanh lý có hợp đồng gốc": {
+   "status": "Dự thảo",
+   "end_date": "None"
+  },
+  "hợp đồng gốc là chính nó": {
+   "loi": "Hợp đồng gốc không được là chính nó."
+  },
+  "tick đã ký mà chưa có bản scan": {
+   "loi": "Phải đính kèm bản scan đã ký trước khi tick Đã ký."
+  },
+  "đã ký có bản scan": {
+   "status": "Hiệu lực",
+   "end_date": "2027-12-31"
+  },
+  "ngày kết thúc trước ngày bắt đầu": {
+   "loi": "Ngày kết thúc phải sau ngày bắt đầu."
+  }
+ },
+ "cap_nhat_ho_so_nhan_vien": {
+  "hợp đồng hiệu lực": "2027-06-30",
+  "hợp đồng sắp hết hạn": "2026-12-20",
+  "hợp đồng dự thảo": "2000-01-01",
+  "hợp đồng hết hạn": "2000-01-01",
+  "phụ lục hiệu lực": "2000-01-01",
+  "hiệu lực, không có ngày kết thúc": "None"
+ },
+ "trang_thai_va_nhac_het_han": [
+  {
+   "ngay": "2026-12-07",
+   "thu": [
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 30 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>06-01-2027</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    }
+   ],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Hiệu lực"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-08",
+   "thu": [
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 10 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>18-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    },
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 7 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 7 hết hạn 15/12></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>15-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 7 hết hạn 15/12>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 7 hết hạn 15/12>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    }
+   ],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-11",
+   "thu": [
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 10 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 8 hết hạn 21/12></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>21-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 8 hết hạn 21/12>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 8 hết hạn 21/12>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    },
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 2 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 2 hết hạn Chủ nhật 13/12></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>13-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 2 hết hạn Chủ nhật 13/12>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 2 hết hạn Chủ nhật 13/12>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    },
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) còn 7 ngày hết hạn",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>18-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    }
+   ],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-12",
+   "thu": [],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-14",
+   "thu": [],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-15",
+   "thu": [
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) hết hạn hôm nay",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 7 hết hạn 15/12></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>15-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 7 hết hạn 15/12>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 7 hết hạn 15/12>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    }
+   ],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-16",
+   "thu": [],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "ngay": "2026-12-18",
+   "thu": [
+    {
+     "subject": "[ERP] HĐLĐ HDLD Nhân viên A (Xác định thời hạn) hết hạn hôm nay",
+     "message": "<p>Hợp đồng lao động <b><HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)></b> – HDLD Nhân viên A (Xác định thời hạn)<br>Ngày hết hạn: <b>18-12-2026</b></p><p>Vui lòng chuẩn bị gia hạn, ký mới hoặc thanh lý.</p><p><a href='/app/employment-contract/<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>'>Mở hợp đồng</a></p>",
+     "reference_doctype": "Employment Contract",
+     "reference_name": "<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>",
+     "now": false,
+     "recipients": [
+      "hdld.hr1@example.com",
+      "hdld.hr2@example.com"
+     ]
+    }
+   ],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": [
+    {
+     "key": "EC::<HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2027-01-06"
+    },
+    {
+     "key": "EC::<HDLD job 2 hết hạn Chủ nhật 13/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-13"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)>::REMIND",
+     "reminder_type": "REMIND",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-18"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 7 hết hạn 15/12>::DUE",
+     "reminder_type": "DUE",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-15"
+    },
+    {
+     "key": "EC::<HDLD job 8 hết hạn 21/12>::7D",
+     "reminder_type": "7D",
+     "recipient_user": "hdld.hr2@example.com",
+     "end_date": "2026-12-21"
+    }
+   ]
+  }
+ ],
+ "trang_thai_va_nhac_het_han_ngay_nghi": [
+  {
+   "ngay": "2026-12-14",
+   "thu": [],
+   "trang_thai": [
+    {
+     "contract_title": "HDLD job 1 hết hạn 06/01 (nhắc 30 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 2 hết hạn Chủ nhật 13/12",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 3 hết hạn 18/12 (nhắc 7 ngày)",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 4 chưa ký",
+     "status": "Dự thảo"
+    },
+    {
+     "contract_title": "HDLD job 5 đã thanh lý",
+     "status": "Đã thanh lý"
+    },
+    {
+     "contract_title": "HDLD job 6 phụ lục",
+     "status": "Hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 7 hết hạn 15/12",
+     "status": "Sắp hết hạn"
+    },
+    {
+     "contract_title": "HDLD job 8 hết hạn 21/12",
+     "status": "Sắp hết hạn"
+    }
+   ],
+   "nhat_ky": []
+  }
+ ]
+}

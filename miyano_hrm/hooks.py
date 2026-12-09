@@ -61,8 +61,16 @@ doctype_js = {
 	"Shift Location": "public/js/shift_location.js",
 	# nửa ngày chỉ cho yêu cầu MỘT ngày, ngày nửa buổi tự lấy theo Từ ngày (Task 11)
 	"Attendance Request": "public/js/attendance_request.js",
+	# nút tạo Tạm ứng / Thanh toán từ Đề nghị công tác đã gửi: Client Script "Action travel request" của production,
+	# chuyển từ `miyano_erp` (Task 16)
+	"Travel Request": "public/js/travel_request.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {
+	# độ rộng cột danh sách Thanh toán: Client Script "Expense Claim List - Do rong cot" của production, chuyển từ
+	# `miyano_erp` (Task 16)
+	"Expense Claim": "public/js/expense_claim_list.js",
+}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -241,6 +249,9 @@ doc_events = {
 	# Yêu cầu chấm công (khác Đơn xin nghỉ, Task 11): ngày vẫn làm việc / tính có mặt (WFH, quên chấm công,
 	# on-duty, đi muộn/về sớm). Duyệt bởi quản lý trực tiếp + ghi mã công riêng (payroll-neutral), ăn trưa theo
 	# câu trả lời của người nộp. Xem `miyano_timekeeping/attendance_request_miyano.py`. Thứ tự như fork.
+	# `set_default_approver` là MỘT hàm gộp luật quản lý trực tiếp của fork với Server Script người duyệt cố định
+	# của production (Task 16, spec mục 5.1; bản chép ở `miyano_erp` đã gỡ): chạy đầu `validate` như fork, kết quả như
+	# Server Script (chạy sau `doc_events` trên production).
 	"Attendance Request": {
 		"before_insert": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_default_approver",
 		"validate": [
@@ -256,6 +267,13 @@ doc_events = {
 		],
 		"on_submit": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_attendance_request_code",
 		"before_cancel": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.release_lunch_answer",
+	},
+	# Hợp đồng lao động (Task 16): ba Server Script HĐLĐ của production, chuyển từ `miyano_erp` (bản chép đã gỡ ở
+	# đó). Kiểm tra và tính trạng thái khi lưu; ngày hết hạn hợp đồng trên hồ sơ nhân viên theo hợp đồng đang hiệu
+	# lực. DocType còn ở module `Miyano HR` của `miyano_erp` tới bản xuất 04/12; controller của nó không có logic.
+	"Employment Contract": {
+		"validate": "miyano_hrm.miyano_hrm.hop_dong_lao_dong.kiem_tra_va_trang_thai",
+		"on_update": "miyano_hrm.miyano_hrm.hop_dong_lao_dong.cap_nhat_ho_so_nhan_vien",
 	},
 	# Công tác (Task 12): Expense Claim tạo từ chuyến thì ghi ngược số chứng từ lên dòng người đi
 	"Expense Claim": {
@@ -333,6 +351,11 @@ scheduler_events = {
 		# (`test_attendance_exempt.TestJobOrder`).
 		"miyano_hrm.miyano_timekeeping.attendance_exempt.process_exempt_employees",
 	],
+	"cron": {
+		# Hợp đồng lao động (Task 16): cập nhật trạng thái và nhắc hết hạn, 07:05 hằng ngày (giờ máy chủ), đúng lịch
+		# của Server Script "HĐLĐ - Trạng thái và nhắc hết hạn hằng ngày" trên production.
+		"5 7 * * *": ["miyano_hrm.miyano_hrm.hop_dong_lao_dong.trang_thai_va_nhac_het_han"],
+	},
 }
 
 # Testing
@@ -363,6 +386,9 @@ override_whitelisted_methods = {
 	"hrms.payroll.doctype.salary_slip.salary_slip.enqueue_email_salary_slips": (
 		"miyano_hrm.overrides.salary_slip.enqueue_email_salary_slips"
 	),
+	# Lịch tháng dạng lưới (Task 16): khối HTML gọi `/api/method/mg_lich_thang` bằng tên trần của Server Script API
+	# trên production. Giữ đúng tên đó; chuyển từ `miyano_erp`.
+	"mg_lich_thang": "miyano_hrm.miyano_hrm.lich_thang.mg_lich_thang",
 }
 
 # each overriding function accepts a `data` argument;

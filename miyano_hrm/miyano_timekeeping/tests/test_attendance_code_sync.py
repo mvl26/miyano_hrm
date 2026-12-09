@@ -7,9 +7,8 @@ Chuyển từ `hrms/hr/tests/test_attendance_code_sync.py` của fork `0c2e5de` 
 `attendance_code_sync` đứng một mình (`expected_code` trên ngày không có phiếu Yêu cầu chấm công). Phần
 còn lại đi cùng task sở hữu thứ nó cần:
 - `TestSyncRespectsAttendanceRequestSource`: phiếu Yêu cầu chấm công và hook ghi mã của nó, chuyển ở Task 11 (lịch
-  tuần mặc định T2-T6 của công ty trong savepoint và chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công,
-  `only_own_doc_events`: `miyano2` chưa khai lịch tuần, và hook người duyệt cố định của `miyano_erp` ghi một User
-  không có trên site dev);
+  tuần mặc định T2-T6 của công ty trong savepoint vì `miyano2` chưa khai lịch tuần, và tắt luật người duyệt cố định
+  của production, `use_fixed_approver(self, None)`, vì người duyệt đó là một User chỉ có trên production);
 - `TestAttendanceCodeSync`, `TestSyncFixesWorkCredit` (`preview_sync`, `apply_sync`): quyền soát công
   (`attendance_review`, Task 9), khoá kỳ (`period_lock`, Task 10), Bảng Công Tháng (Task 10), cờ ăn trưa
   (`lunch`, Task 13); chuyển ở Task 13, lịch tuần mặc định T2-T6 của công ty trong savepoint.
@@ -20,7 +19,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.miyano_timekeeping.attendance_code_sync import apply_sync, preview_sync
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import only_own_doc_events, test_employee
+from miyano_hrm.tests.vn_test_utils import test_employee, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 
@@ -253,7 +252,7 @@ class TestSyncRespectsAttendanceRequestSource(PerTestRollback, FrappeTestCase):
 
 	def setUp(self):
 		set_company_weekdays()
-		only_own_doc_events(self, "Attendance Request")
+		use_fixed_approver(self, None)
 
 	def on_duty_day(self, date):
 		"""Dựng đúng đường thật: phiếu Yêu cầu chấm công lý do On Duty, duyệt → sinh ngày công."""

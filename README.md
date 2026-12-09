@@ -122,6 +122,16 @@ có hiệu lực cả trong `bench execute`). `ensure_mvl_defaults` tạo cấu 
 Custom Field, Payroll Settings): trên site thật nó chạy theo `migrate`; chạy tay thì phải hỏi trước. Bốn hàm của
 `payroll_gate` và `scan` chỉ đọc; `capture_payroll_baseline` ghi đúng file được truyền vào.
 
+Hợp đồng lao động (Task 16). Trước Task 16, đường dẫn là `miyano_erp.miyano_hr.hop_dong_lao_dong...`:
+
+```bash
+# Cập nhật trạng thái hợp đồng lao động và gửi email nhắc hết hạn (job tự chạy 07:05 hằng ngày)
+bench --site <site> execute miyano_hrm.miyano_hrm.hop_dong_lao_dong.trang_thai_va_nhac_het_han
+```
+
+Hàm không gọi hàm `hrms` nào đã vá. Nó ghi trạng thái hợp đồng, gửi email cho người có vai trò "HĐLĐ - Xem lương" và
+ghi nhật ký nhắc (một lần cho mỗi mốc): trên site thật phải hỏi trước.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

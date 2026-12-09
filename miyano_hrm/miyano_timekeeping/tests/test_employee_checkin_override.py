@@ -32,7 +32,7 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 from miyano_hrm.overrides.employee_checkin import MiyanoEmployeeCheckin
 from miyano_hrm.overrides.shift_location import MiyanoShiftLocation
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events, test_employee
+from miyano_hrm.tests.vn_test_utils import default_company, test_employee, use_fixed_approver
 
 SHIFT = "_Test T8 Ca Nua Ngay"
 
@@ -203,9 +203,9 @@ class TestHalfDayRequestThenCheckin(HalfDayCase):
 				"explanation": "Ra ngoài gặp khách hàng",
 			}
 		)
-		# `miyano2` có hook người duyệt cố định (Server Script cloud chép vào `miyano_erp`, Task 16) ghi một
-		# User không có trên site dev, mà đơn mới giao ToDo cho người duyệt (Task 11): chỉ giữ hook của app.
-		only_own_doc_events(self, "Attendance Request")
+		# Luật người duyệt cố định của production (Task 16) ghi một User chỉ có trên production, mà đơn mới giao
+		# ToDo cho người duyệt (Task 11): tắt luật đó.
+		use_fixed_approver(self, None)
 		request.insert()
 		request.submit()
 		return request
