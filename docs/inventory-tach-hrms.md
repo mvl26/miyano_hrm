@@ -119,23 +119,23 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | A | `docs/tasks/plan-work-schedule-integration-hardening.md` | 318 | 21 |  |  |  |
 | A | `docs/tasks/plan.md` | 29 | 21 |  |  |  |
 | A | `docs/vi_backup.csv` | 846 | 21 | không chuyển | bỏ (Task 17): bản sao lưu của `vi.csv` cũ, không có ai đọc | 10/12/2026 |
-| R | `frontend/.eslintrc.js` → `frontend/.eslintrc.cjs` | 0 | 18 |  |  |  |
-| M | `frontend/index.html` | 4 | 18 |  |  |  |
-| M | `frontend/package.json` | 2 | 18 |  |  |  |
-| M | `frontend/public/favicon.png` | nhị phân | 18 |  |  |  |
-| A | `frontend/public/logo-miyano.png` | nhị phân | 18 |  |  |  |
-| M | `frontend/src/components/AttendanceRequestItem.vue` | 2 | 18 |  |  |  |
-| M | `frontend/src/components/BaseLayout.vue` | 2 | 18 |  |  |  |
-| M | `frontend/src/components/InstallPrompt.vue` | 4 | 18 |  |  |  |
-| D | `frontend/src/components/icons/FrappeHRLogo.vue` | 29 | 18 |  |  |  |
-| D | `frontend/src/components/icons/FrappeHRLogoType.vue` | 49 | 18 |  |  |  |
-| A | `frontend/src/components/icons/MiyanoLogo.vue` | 8 | 18 |  |  |  |
-| M | `frontend/src/router/attendance.js` | 3 | 18 |  |  |  |
-| M | `frontend/src/views/Login.vue` | 10 | 18 |  |  |  |
-| M | `frontend/src/views/attendance/AttendanceRequestForm.vue` | 62 | 18 |  |  |  |
-| M | `frontend/src/views/leave/Form.vue` | 38 | 18 |  |  |  |
-| M | `frontend/vite.config.js` | 7 | 18 |  |  |  |
-| M | `frontend/yarn.lock` | 20 | 18 |  |  |  |
+| R | `frontend/.eslintrc.js` → `frontend/.eslintrc.cjs` | 0 | 18 | không chuyển | bỏ, theo Q1(a): cấu hình build của frontend fork (tên PWA, host dev, phụ thuộc); dùng bản gốc | 10/12/2026 |
+| M | `frontend/index.html` | 4 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/package.json` | 2 | 18 | không chuyển | bỏ, theo Q1(a): cấu hình build của frontend fork (tên PWA, host dev, phụ thuộc); dùng bản gốc | 10/12/2026 |
+| M | `frontend/public/favicon.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| A | `frontend/public/logo-miyano.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/src/components/AttendanceRequestItem.vue` | 2 | 18 | không chuyển | bỏ, theo Q1(a): danh sách hiện lý do tiếng Anh, không dịch (N13) | 10/12/2026 |
+| M | `frontend/src/components/BaseLayout.vue` | 2 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/src/components/InstallPrompt.vue` | 4 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| D | `frontend/src/components/icons/FrappeHRLogo.vue` | 29 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| D | `frontend/src/components/icons/FrappeHRLogoType.vue` | 49 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| A | `frontend/src/components/icons/MiyanoLogo.vue` | 8 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/src/router/attendance.js` | 3 | 18 | không chuyển | bỏ, theo Q1(a): fork chỉ thêm comment, route đã có trong PWA gốc 15.64 (N13) | 10/12/2026 |
+| M | `frontend/src/views/Login.vue` | 10 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/src/views/attendance/AttendanceRequestForm.vue` | 62 | 18 | không chuyển | bỏ, theo Q1(a): PWA gốc không tự ẩn/hiện ô nửa ngày, buổi, ăn trưa; luật nằm ở server: nửa ngày một ngày (`MiyanoAttendanceRequest.validate_half_day`), buổi Sáng/Chiều (mặc định Sáng, Q-T18-1), trả lời ăn trưa (`require_lunch_answer`); test `tests/test_pwa_server_rules.py`, `miyano_timekeeping/tests/test_attendance_request_miyano.py::TestHalfDayIsOneDayOnly`, `::TestLunchAnswerOnRequest`, `test_leave_attendance_code.py::test_half_day_requires_period`; mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/src/views/leave/Form.vue` | 38 | 18 | không chuyển | bỏ, theo Q1(a): ẩn mã công/lý do nghỉ do Custom Field `hidden=1`; buổi nghỉ nửa ngày bắt buộc ở server (`validate_half_day_period`); test `tests/test_pwa_server_rules.py`, `miyano_timekeeping/tests/test_attendance_request_miyano.py::TestHalfDayIsOneDayOnly`, `::TestLunchAnswerOnRequest`, `test_leave_attendance_code.py::test_half_day_requires_period`; mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `frontend/vite.config.js` | 7 | 18 | không chuyển | bỏ, theo Q1(a): cấu hình build của frontend fork (tên PWA, host dev, phụ thuộc); dùng bản gốc | 10/12/2026 |
+| M | `frontend/yarn.lock` | 20 | 18 | không chuyển | bỏ, theo Q1(a): cấu hình build của frontend fork (tên PWA, host dev, phụ thuộc); dùng bản gốc | 10/12/2026 |
 | M | `hrms/api/__init__.py` | 24 | 6 | `miyano_hrm/core_patches.py`, `miyano_hrm/miyano_timekeeping/work_calendar_api.py` | `get_holidays_for_calendar`: CorePatch `api_get_holidays_for_calendar` (gọi trong Python từ `get_attendance_calendar_events`); `get_holidays_for_employee`: `override_whitelisted_methods` (chỉ PWA gọi qua HTTP), chép thân 15.64 kể cả kiểm quyền. `get_attendance_for_calendar`: fork không sửa. Bỏ import `get_holiday_list_for_employee` của fork: không chuyển (chỉ dọn code chết) | 09/12/2026 |
 | A | `hrms/attendance_payroll_consistency.py` | 68 | 13 | `miyano_hrm/miyano_payroll/attendance_payroll_consistency.py` | chép, chỉ đổi đường dẫn import (AST trùng fork sau khi đổi); lệnh `bench execute ...attendance_payroll_consistency.scan` ghi ở README; test `tests/test_half_day_leave_other_half.test_consistency_scan_flags_the_broken_day_and_clears_after_the_fix` | 09/12/2026 |
 | M | `hrms/controllers/employee_boarding_controller.py` | 24 | 15 | `miyano_hrm/overrides/employee_boarding.py` (`MiyanoEmployeeOnboarding`, `MiyanoEmployeeSeparation`) | chuyển. Mixin chung hai lớp con, gắn `override_doctype_class`: `update_if_holiday` hỏi lịch tuần (`work_schedule.is_working_day`) thay vì Holiday List; `create_task_and_notify_user` lấy tên hoạt động làm mô tả khi bỏ trống (`Task.description` bắt buộc). Bỏ dòng copyright. Mã băm hàm gốc ghim; test `tests/test_employee_boarding_override.py` | 10/12/2026 |
@@ -356,41 +356,41 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | D | `hrms/public/images/frappe-hr-logo.png` | nhị phân | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
 | D | `hrms/public/images/frappe-hr-logo.svg` | 12 | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
 | A | `hrms/public/images/miyano-hr-logo.png` | nhị phân | 17 | không chuyển | bỏ, theo Q1(a): dùng giao diện PWA và branding upstream (Task 18 gom danh sách thay đổi người dùng thấy) | 10/12/2026 |
-| M | `hrms/public/manifest/apple-icon-180.png` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1125-2436.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1136-640.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1170-2532.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1179-2556.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1242-2208.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1242-2688.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1284-2778.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1290-2796.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1334-750.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1536-2048.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1620-2160.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1668-2224.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1668-2388.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-1792-828.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2048-1536.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2048-2732.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2160-1620.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2208-1242.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2224-1668.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2388-1668.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2436-1125.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2532-1170.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2556-1179.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2688-1242.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2732-2048.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2778-1284.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-2796-1290.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-640-1136.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-750-1334.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/apple-splash-828-1792.jpg` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/favicon-196.png` | nhị phân | 18 |  |  |  |
-| D | `hrms/public/manifest/frappe-hr-logo.svg` | 12 | 18 |  |  |  |
-| M | `hrms/public/manifest/manifest-icon-192.maskable.png` | nhị phân | 18 |  |  |  |
-| M | `hrms/public/manifest/manifest-icon-512.maskable.png` | nhị phân | 18 |  |  |  |
+| M | `hrms/public/manifest/apple-icon-180.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1125-2436.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1136-640.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1170-2532.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1179-2556.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1242-2208.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1242-2688.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1284-2778.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1290-2796.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1334-750.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1536-2048.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1620-2160.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1668-2224.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1668-2388.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-1792-828.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2048-1536.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2048-2732.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2160-1620.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2208-1242.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2224-1668.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2388-1668.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2436-1125.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2532-1170.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2556-1179.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2688-1242.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2732-2048.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2778-1284.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-2796-1290.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-640-1136.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-750-1334.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/apple-splash-828-1792.jpg` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/favicon-196.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| D | `hrms/public/manifest/frappe-hr-logo.svg` | 12 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/manifest-icon-192.maskable.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `hrms/public/manifest/manifest-icon-512.maskable.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
 | A | `hrms/rebuild_attendance_from_checkin.py` | 231 | 8 | `miyano_hrm/miyano_timekeeping/rebuild_attendance_from_checkin.py` | chép, đổi import; `bench execute` mới ở docstring và README; `rebuild` tự gọi `core_patches.apply()` (job chấm công dùng bản vá `employee_checkin.py`) | 09/12/2026 |
 | D | `hrms/regional/india/data/salary_components.json` | 44 | 15 | — | bỏ, theo upstream: mặc định chỉ chạy với công ty India; Miyano là công ty VN | 10/12/2026 |
 | D | `hrms/regional/india/setup.py` | 266 | 15 | — | bỏ, theo upstream: mặc định chỉ chạy với công ty India | 10/12/2026 |
@@ -460,10 +460,10 @@ Số dòng theo task: 2: 3, 5: 20, 5-17: 1, 6: 28, 6,11: 1, 6,7: 1, 7: 29, 7,11:
 | D | `license.txt` | 561 | 15 | — | bỏ, theo upstream: fork xoá giấy phép GPL của Frappe; `miyano_hrm` có `license.txt` riêng | 10/12/2026 |
 | M | `package.json` | 14 | 15 | — | bỏ, theo upstream: chỉ đổi thông tin tác giả, giấy phép, đường dẫn kho (nhãn hiệu) | 10/12/2026 |
 | M | `pyproject.toml` | 8 | 15 | — | bỏ, theo upstream: chỉ đổi tác giả, mô tả, URL (nhãn hiệu); ràng buộc phiên bản Frappe/ERPNext nằm ở `miyano_hrm/pyproject.toml` | 10/12/2026 |
-| M | `roster/public/favicon.png` | nhị phân | 18 |  |  |  |
-| M | `roster/src/components/NavBar.vue` | 6 | 18 |  |  |  |
-| D | `roster/src/icons/FrappeHRLogo.vue` | 29 | 18 |  |  |  |
-| A | `roster/src/icons/MiyanoLogo.vue` | 8 | 18 |  |  |  |
+| M | `roster/public/favicon.png` | nhị phân | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| M | `roster/src/components/NavBar.vue` | 6 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| D | `roster/src/icons/FrappeHRLogo.vue` | 29 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
+| A | `roster/src/icons/MiyanoLogo.vue` | 8 | 18 | không chuyển | bỏ, theo Q1(a): branding (tên, logo, biểu tượng PWA/roster); dùng bản gốc, danh sách thay đổi ở mục N13 `docs/cho-nguoi-dung.md` | 10/12/2026 |
 | A | `scripts/check_file_placement.py` | 209 | 21 |  |  |  |
 | A | `scripts/tests/test_check_file_placement.py` | 181 | 21 |  |  |  |
 | M | `yarn.lock` | 2618 | 15 | — | bỏ, theo upstream: khoá phụ thuộc giao diện của fork; PWA theo upstream (Q1 chọn (a)) | 10/12/2026 |

@@ -195,6 +195,18 @@ theo đề xuất**.
 - **Trạng thái:** đang làm theo đề xuất. Nghiệp vụ HĐLĐ đã chạy từ hook của `miyano_hrm` (`doc_events`, cron), không
   phụ thuộc controller.
 
+### Q-T18-1. Task 18: buổi Sáng/Chiều của đơn nửa ngày tự rơi về "Sáng" nếu nhân viên bỏ qua ô
+
+- PWA gốc không đọc `depends_on` / `mandatory_depends_on` và chỉ bắt buộc theo `reqd` tĩnh: ô "Buổi nửa ngày"
+  (`custom_half_day_session`) hiện ở mọi Yêu cầu chấm công và không bắt buộc. Server không chặn đơn thiếu buổi; nó lưu mặc
+  định "Sáng" (giống fork, vốn cũng mặc định "Sáng" nhưng bắt chọn khi tick nửa ngày). Nhân viên xin nửa ngày buổi Chiều mà bỏ
+  qua ô thì đơn ghi buổi Sáng: sai mã công hiển thị (buổi nào là mã yêu cầu, buổi nào là nửa còn lại) và sai phép xét "nửa còn
+  lại của đơn nghỉ nửa ngày". Không đổi `status`, `leave_type`, `half_day_status` nên lương không đổi.
+- **Câu hỏi:** chấp nhận (nhân viên tự chọn đúng buổi; quản lý kiểm lúc duyệt), hay bắt buộc ở server khi tick nửa ngày?
+- **Đề xuất:** chấp nhận cho tới khi thấy đơn ghi sai buổi trên thực tế. Bắt buộc ở server sẽ làm đơn của PWA gốc báo lỗi
+  nếu không chọn buổi, và đổi hành vi so với fork (không phải thêm tính năng nhưng là luật mới); chỉ làm khi được duyệt.
+- **Trạng thái:** chưa làm gì.
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`
@@ -431,10 +443,32 @@ theo đề xuất**.
   production; ai so giao diện `miyano2` với production sẽ thấy vài nhãn chung khác chữ.
 - **Bản dịch của năm ngôn ngữ khác** (`bs, de, fa, sv, tr`): fork chỉ bỏ chữ "Frappe HR" ở màn Cài đặt/Đăng nhập; dùng lại bản
   upstream (xem mục branding).
-- **Branding (theo Q1(a), thông tin cho người dùng cuối, Task 18 gom cùng danh sách PWA):** tên ứng dụng hiện "Frappe HR"
-  thay "Miyano HR" ở màn Apps và màn đăng nhập/cài đặt của `hrms`; logo hiện logo Frappe HR thay logo Miyano HR. Bản chất
-  nghiệp vụ không đổi.
+- **Branding (theo Q1(a)):** gộp vào mục N13 "Thay đổi giao diện người dùng cuối thấy (Q1 a)" cùng danh sách PWA.
 - **Workspace chờ bản xuất 04/12:** 13 workspace HR/Payroll vẫn ở `miyano_workspace` của `miyano_erp` tới khi bản xuất về;
   chưa đối chiếu với phần fork sửa (inventory mục 5.8.1) và `test_workspace_links` chưa chạy. Không đổi gì người dùng
   thấy ở nhánh này.
 - **Trạng thái:** không cần làm gì.
+
+### N13. Thay đổi giao diện người dùng cuối thấy (Q1 a)
+
+Q1(a): dùng PWA `/hrms` và roster gốc của `hrms` 15.64; các sửa giao diện của fork không chuyển. Luật nghiệp vụ vẫn do server giữ
+(test `miyano_hrm/tests/test_pwa_server_rules.py` và test Task 11). Điều người dùng thấy và phải làm tay:
+
+- **Tên, logo (gộp từ N12):** PWA và roster hiện "Frappe HR" và logo Frappe thay "Miyano HR" (tiêu đề trang, tên cài đặt PWA,
+  màn đăng nhập, thanh roster, favicon); màn Apps và màn Cài đặt/Đăng nhập của `hrms` cũng vậy. Câu "Cài đặt Miyano HR",
+  "Đăng nhập Miyano HR" trở về bản dịch upstream.
+- **Yêu cầu chấm công, ô ăn trưa:** PWA gốc không biết ô "Có ăn trưa?" chỉ dành cho lý do Quên chấm công / Đi muộn-về sớm: ô hiện
+  ở mọi lý do và không có dấu `*`. Với hai lý do đó phải tự chọn Có/Không, bỏ trống thì server báo "Thiếu thông tin ăn trưa".
+  Chọn lý do khác thì bỏ trống (server xoá câu trả lời còn sót).
+- **Yêu cầu chấm công, nửa ngày:** ô "Nửa ngày" hiện cả khi Từ ngày khác Đến ngày; tick nửa ngày cho đơn nhiều ngày thì server báo
+  "Không thể chọn nửa ngày". Ô "Ngày nửa buổi" của PWA gốc hiện ra khi tick nửa ngày; giá trị nhập bị server thay bằng Từ ngày.
+  Buổi Sáng/Chiều phải tự chọn ở ô "Buổi nửa ngày" (mặc định Sáng, không bắt buộc, xem Q-T18-1); không còn tự bật/tắt theo
+  Từ ngày / Đến ngày như bản fork.
+- **Đơn xin nghỉ, nửa ngày:** ô "Buổi nghỉ" (Sáng/Chiều) hiện ở mọi đơn nhưng không có dấu `*`; tick nửa ngày mà bỏ trống thì
+  server báo "Nghỉ nửa ngày phải chọn buổi nghỉ: Sáng hay Chiều.". Ô mã công và ô lý do nghỉ cũ vẫn ẩn (Custom Field ẩn).
+- **Danh sách Yêu cầu chấm công:** cột lý do hiện giá trị tiếng Anh ("Missed Punch", "Late Or Early Leave"...) thay vì bản dịch
+  tiếng Việt, vì PWA gốc không dịch lý do. Route `/attendance-requests` của fork thực ra có sẵn trong PWA gốc (fork chỉ thêm
+  comment), nên không mất màn nào.
+- **Việc không đổi:** quyền duyệt, người duyệt mặc định, mã công, ăn trưa sau duyệt, lương (server).
+- **Trạng thái:** thông báo cho người dùng trước khi cut-over; chưa có việc cho dev.
+
