@@ -137,6 +137,8 @@ after_migrate = [
 	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
 	# `sync_jobs` đã chạy trước `after_migrate`; cờ dừng được `sync_jobs` giữ ở các lần sau (Q-FINAL-1)
 	"miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs",
+	# Bản vá lõi không áp được trên `hrms` đang cài thì ghi Error Log và in cảnh báo; không chặn migrate
+	"miyano_hrm.core_patches.check_after_migrate",
 ]
 
 # Uninstallation

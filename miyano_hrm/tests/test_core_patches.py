@@ -6,17 +6,27 @@ Test đỏ ở `test_registered_patches_match_upstream_hash` sau khi nâng `hrms
 
 Test đỏ ở `test_job_entry_points_are_patched_in_place` nghĩa là `hrms` (hoặc app) nay xếp hàng một hàm đã vá
 làm job RQ: đặt `in_place=True` cho bản vá đó (lý do ở docstring của `core_patches`).
+
+`TestCheckAfterMigrate` (review cuối): bản vá lệch mã băm trên site phải lộ ra sau `migrate` (Error Log + dòng cảnh báo),
+không chỉ ở stderr của tiến trình web/worker, và không được làm hỏng `migrate`.
 """
 
 import ast
+import contextlib
+import dataclasses
 import importlib
+import io
 import os
 import sys
+from unittest import mock
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm import core_patches
+from miyano_hrm.tests.isolation import PerTestRollback
+
+CHECK = "miyano_hrm.core_patches.check_after_migrate"
 
 
 def current(patch):
@@ -210,3 +220,65 @@ class TestCorePatches(FrappeTestCase):
 	def test_hooks_apply_patches_for_requests_jobs_and_tests(self):
 		for hook in ("before_request", "before_job", "before_tests"):
 			self.assertIn("miyano_hrm.core_patches.apply", frappe.get_hooks(hook, app_name="miyano_hrm"))
+
+
+class TestCheckAfterMigrate(PerTestRollback, FrappeTestCase):
+	def setUp(self):
+		# Error Log là bảng MyISAM: rollback của test không xoá được, phải tự dọn bản ghi test sinh ra
+		existing = {log.name for log in self.error_logs()}
+		self.addCleanup(self.delete_new_error_logs, existing)
+
+	def delete_new_error_logs(self, existing):
+		for log in self.error_logs():
+			if log.name not in existing:
+				frappe.db.delete("Error Log", {"name": log.name})
+
+	def error_logs(self):
+		return frappe.get_all(
+			"Error Log", filters={"method": core_patches.CHECK_ERROR_TITLE}, fields=["name", "error"]
+		)
+
+	def run_check(self):
+		out = io.StringIO()
+		with contextlib.redirect_stdout(out):
+			problems = core_patches.check_after_migrate()
+		return problems, out.getvalue()
+
+	def test_wired_to_after_migrate(self):
+		self.assertIn(CHECK, frappe.get_hooks("after_migrate", app_name="miyano_hrm"))
+
+	def test_clean_site_logs_nothing(self):
+		before = len(self.error_logs())
+		problems, printed = self.run_check()
+		self.assertEqual(problems, {})
+		self.assertEqual(printed, "")
+		self.assertEqual(len(self.error_logs()), before)
+
+	def test_hash_mismatch_writes_error_log_and_prints_without_raising(self):
+		target = core_patches.PATCHES[0]
+		drifted = dataclasses.replace(target, sha256="0" * 64)
+		before = len(self.error_logs())
+		with mock.patch.object(core_patches, "PATCHES", (drifted, *core_patches.PATCHES[1:])):
+			problems, printed = self.run_check()  # không raise
+		self.assertEqual(list(problems), [target.key])
+		self.assertIn("đã đổi", problems[target.key])
+		logs = self.error_logs()
+		self.assertEqual(len(logs), before + 1)
+		self.assertTrue(any(target.key in (log.error or "") for log in logs))
+		self.assertIn(target.key, printed)
+		self.assertIn("miyano_hrm", printed)
+
+	def test_missing_anchor_and_missing_function_are_reported(self):
+		target = core_patches.PATCHES[0]
+		no_anchor = dataclasses.replace(target, key="_test_no_anchor", edits=(("không có đoạn này", "x"),))
+		no_function = dataclasses.replace(target, key="_test_no_function", attr="ham_khong_ton_tai")
+		with mock.patch.object(core_patches, "PATCHES", (no_anchor, no_function)):
+			problems, _printed = self.run_check()
+		self.assertEqual(sorted(problems), ["_test_no_anchor", "_test_no_function"])
+
+	def test_failure_recorded_by_apply_in_this_process_is_reported(self):
+		# chạy như job (`before_job` đã gọi `apply()`): bản vá hỏng trong tiến trình này cũng phải lộ ra
+		with mock.patch.dict(core_patches.FAILED, {"_test_failed_in_process": "lỗi khi vá: ValueError()"}):
+			problems, printed = self.run_check()
+		self.assertEqual(problems, {"_test_failed_in_process": "lỗi khi vá: ValueError()"})
+		self.assertIn("_test_failed_in_process", printed)

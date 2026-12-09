@@ -31,6 +31,11 @@ hơn 30 nhân viên). Bản vá tại chỗ còn thay ``__code__`` của chính 
 không có closure), nên mọi tham chiếu lấy trước ``apply()`` cũng chạy mã đã vá. Mã băm vẫn đo trên mã nguồn
 gốc trong tệp. Gỡ bản vá (test) bằng ``restore()``, đừng chỉ gán lại tên: mã của hàm gốc cũng phải trả lại.
 ``test_job_entry_points_are_patched_in_place`` dò các chỗ ``enqueue`` trong ``hrms`` và app để nhắc cờ này.
+
+**Bản vá không áp được phải lộ ra sau ``migrate``.** ``apply()`` chỉ chạy trong request và job, lỗi của nó chỉ ghi
+``FAILED`` và stderr của tiến trình web/worker. Hook ``after_migrate`` ``check_after_migrate()`` kiểm lại mọi bản vá
+trên mã đang cài (mã băm, đoạn neo, hàm còn không): có bản vá hỏng thì ghi một Error Log (tiêu đề
+``CHECK_ERROR_TITLE``) và in một dòng cảnh báo to, nhưng KHÔNG raise, để không làm hỏng ``migrate`` của production.
 """
 
 import ast
@@ -730,3 +735,56 @@ def _compile(original, module, source: str):
 def _fail(patch: CorePatch, message: str):
 	FAILED[patch.key] = message
 	print(f"miyano_hrm.core_patches: KHÔNG vá {patch.key}: {message}", file=sys.stderr)
+
+
+CHECK_ERROR_TITLE = "miyano_hrm: bản vá lõi không áp được trên hrms đang cài"
+
+
+def patch_problem(patch: CorePatch) -> str | None:
+	"""Lý do ``patch`` không áp được trên mã đang cài, hoặc ``None`` nếu áp được. Không vá gì."""
+	try:
+		_module, owner, name = _resolve(patch)
+		current = getattr(owner, name)
+		# tiến trình này đã vá rồi thì đo trên hàm gốc
+		original = getattr(current, "_miyano_original", current)
+		actual = source_hash(original)
+		if actual != patch.sha256:
+			return f"hàm gốc {patch.module}.{patch.attr} đã đổi (sha256 {actual}), bản vá chưa được xem lại"
+		patched_source(inspect.getsource(original), patch.edits)
+	except Exception as e:
+		return f"không kiểm được {patch.module}.{patch.attr}: {e!r}"
+	return None
+
+
+def check_after_migrate() -> dict[str, str]:
+	"""Hook ``after_migrate``: ``{key: lý do}`` của mọi bản vá không áp được; rỗng là sạch.
+
+	Kiểm mọi bản vá trên mã đang cài, cộng các bản vá mà ``apply()`` của chính tiến trình này đã ghi ``FAILED`` (khi
+	gọi trong job, ``before_job`` đã chạy ``apply()``; runbook Task 20 xếp hàng hàm này làm job để kiểm worker). Có bản
+	vá hỏng thì ghi MỘT Error Log và in cảnh báo. Không raise (quyết định của review cuối: drift vẫn có thể xảy ra,
+	nhưng phải nhìn thấy; chặn ``migrate`` của production thì hại hơn)."""
+	problems = {}
+	for patch in PATCHES:
+		problem = patch_problem(patch)
+		if problem:
+			problems[patch.key] = problem
+	for key, message in FAILED.items():
+		problems.setdefault(key, message)
+	if not problems:
+		return problems
+
+	lines = [f"- {key}: {message}" for key, message in problems.items()]
+	message = (
+		f"{len(problems)} bản vá lõi của miyano_hrm KHÔNG áp được: phần hành vi Miyano tương ứng đang chạy theo "
+		"hrms gốc. Đọc lại hàm gốc, sửa đoạn neo và mã băm trong miyano_hrm/core_patches.py.\n"
+		+ "\n".join(lines)
+	)
+	try:
+		import frappe
+
+		frappe.log_error(title=CHECK_ERROR_TITLE, message=message)
+	except Exception as e:
+		print(f"miyano_hrm.core_patches: không ghi được Error Log: {e!r}", file=sys.stderr)
+	banner = "!" * 100
+	print(f"{banner}\n{CHECK_ERROR_TITLE}\n{message}\n{banner}")
+	return problems
