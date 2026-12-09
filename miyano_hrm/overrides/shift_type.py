@@ -23,9 +23,9 @@ ghép từng phần:
 
 Khoá kỳ (`period_lock`, Task 10) ở ba chỗ như fork: `get_dates_for_attendance` (không chấm vắng ngày của kỳ
 đã chốt), `should_mark_attendance` (lượt chấm của kỳ đã chốt không sinh ngày công), `mark_absent_for_half_day_dates`
-(không ép nửa còn lại `Absent`); import tại chỗ như fork. Phần fork gọi module của task sau chưa có ở đây, đi cùng
-task đó (ghi ở plan, có chú thích đúng chỗ chèn): dựng lại ngày theo Yêu cầu chấm công đã duyệt
-(`reapply_attendance_request`) ở Task 11.
+(không ép nửa còn lại `Absent`); import tại chỗ như fork. Dựng lại ngày theo Yêu cầu chấm công đã duyệt
+(`attendance_request_miyano.reapply_attendance_request`, Task 11) ở đầu vòng chấm vắng, trước nhánh miễn chấm công,
+như fork.
 
 `process_exempt_employees` (`hourly_long` của `miyano_hrm`) và `process_auto_attendance_for_all_shifts`
 (`hourly_long` của `hrms`) là hai Scheduled Job Type; Frappe xáo thứ tự rồi đẩy từng job vào hàng đợi `long`,
@@ -73,6 +73,8 @@ class MiyanoShiftType(ShiftType):
 		# trống" thì những ngày đó không đường nào sửa. (Fork gọi ngay trước hàm này trong vòng xử lý.)
 		ensure_exempt_days(employee, *self.get_start_and_end_dates(employee))
 
+		from miyano_hrm.miyano_timekeeping.attendance_request_miyano import reapply_attendance_request
+
 		start_time = get_time(self.start_time)
 		dates = self.get_dates_for_attendance(employee)
 
@@ -81,8 +83,11 @@ class MiyanoShiftType(ShiftType):
 			shift_details = get_employee_shift(employee, timestamp, True)
 
 			if shift_details and shift_details.shift_type.name == self.name:
-				# Task 11: có Yêu cầu chấm công đã duyệt phủ ngày này thì dựng lại ngày công theo đơn rồi thôi —
-				# `if reapply_attendance_request(employee, date): continue`.
+				# Có Yêu cầu chấm công đã duyệt phủ ngày này thì dựng lại ngày công theo đơn (WFH / on-duty / quên
+				# chấm) rồi thôi — chấm vắng đè lên đơn đã duyệt là sai. Đơn chỉ ghi Attendance đúng một lần lúc
+				# submit, nên mỗi lần dựng lại dữ liệu phải hỏi lại nó.
+				if reapply_attendance_request(employee, date):
+					continue
 
 				# Người MIỄN CHẤM CÔNG: không quẹt thẻ là bình thường, không phải vắng. Phải chặn ở ĐÂY chứ
 				# không chỉ ở lượt quét riêng (`process_exempt_employees`): hai job chạy không theo thứ tự nào,

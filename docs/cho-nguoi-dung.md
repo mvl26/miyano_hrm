@@ -57,6 +57,23 @@ theo đề xuất**.
 - **Trạng thái:** đang làm theo đề xuất (`miyano_timekeeping/monthly_attendance_sheet_hours.py`, test
   `TestDateRangeMode`). Chế độ xem theo tháng không đổi so với fork.
 
+### Q-T11-1. Task 11: Yêu cầu chấm công xét ca khi tìm ngày công và khi chặn đơn trùng (15.64)
+
+- `hrms` 15.64 tự điền ô Ca của Yêu cầu chấm công, rồi dùng ca đó ở hai chỗ mà production (fork, 15.51) không xét ca:
+  - **tìm ngày công của ngày đó**: chỉ nhận ngày công không có ca hoặc cùng ca với đơn. Ngày công thuộc ca khác thì đơn
+    không thấy: form không cảnh báo ghi đè, và lúc duyệt đơn tạo ngày công thứ hai cho cùng ngày hoặc báo lỗi trùng ca
+    (không duyệt được). Ví dụ: người miễn chấm công có ngày tự sinh theo ca mặc định, trong khi phân ca của ngày đó là
+    ca khác;
+  - **chặn đơn trùng ngày**: chỉ chặn đơn cùng ca. Đơn cũ không ghi ca (15.51 không tự điền ca, nên phần lớn đơn trên
+    production như vậy) hoặc khác ca không còn chặn đơn mới, nên hai đơn đã duyệt có thể cùng phủ một ngày.
+- Code của Miyano (miễn chấm công, Bảng Công Tháng, dựng lại ngày theo đơn) coi mỗi người mỗi ngày một ngày công.
+- **Câu hỏi:** giữ hành vi production (một ngày công một ngày, không xét ca; đơn trùng ngày bị chặn dù khác ca) hay theo
+  15.64 (xét ca, cho người làm nhiều ca trong ngày gửi đơn riêng cho từng ca)?
+- **Đề xuất:** giữ hành vi production. Khi có ngày công cùng ca (hoặc không ca) thì vẫn ưu tiên nó như 15.64; không có
+  thì nhận ngày công bất kỳ của ngày đó. Đơn trùng ngày bị chặn không xét ca.
+- **Trạng thái:** đang làm theo đề xuất (`MiyanoAttendanceRequest.get_attendance_doc`, `validate_request_overlap`; test
+  `TestOneAttendancePerDayRegardlessOfShift`).
+
 ## Cần làm, ngoài repo này
 
 ### N1. Task 1: nâng `erpnext` bench2 lên 15.128.0 làm gãy một bản vá của `miyano_erp`
@@ -161,7 +178,11 @@ theo đề xuất**.
   job đó, ngay ở lần migrate đầu. Không ảnh hưởng nghiệp vụ, không cần làm gì; Task 20 kiểm lại trên bản sao.
 - **`miyano2`:** hook người duyệt cố định của Yêu cầu chấm công (`miyano_erp`, Task 16 gộp) ghi người duyệt là một User
   có trên production nhưng không có trên `miyano2`, nên tạo Yêu cầu chấm công trên `miyano2` vấp kiểm liên kết. Test của
-  Task 8 đặt `flags.ignore_links` cho đúng bản ghi đó.
+  Task 8 đặt `flags.ignore_links` cho đúng bản ghi đó. **Từ Task 11** đơn mới còn giao ToDo cho người duyệt
+  (`assign_to_approver` của fork), nên trên `miyano2` tạo Yêu cầu chấm công (Desk, PWA, test) hỏng hẳn, không chỉ phần
+  kiểm liên kết: test của app chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công
+  (`vn_test_utils.only_own_doc_events`). Production có User đó nên không ảnh hưởng. Muốn thử tay trên `miyano2` thì
+  tạo User người duyệt đó trên `miyano2` (dữ liệu dev) hoặc chờ Task 16 gộp luật.
 - Nhánh: khoá kỳ (Task 10) và dựng lại ngày theo Yêu cầu chấm công đã duyệt (Task 11) chưa có trên nhánh tới task đó
   (DocType và module của task sau). Nhánh chưa phát hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì; không sửa dữ liệu site.
@@ -174,10 +195,34 @@ theo đề xuất**.
 - Từ Task 10 đã chạy trên nhánh: DocType Bảng Công Tháng và mẫu in; nút "Chốt công tháng" (báo cáo, trang Soát công);
   khoá kỳ (Attendance, Yêu cầu chấm công, đơn nghỉ, sửa mã ở trang Soát công, job chấm công tự động, người miễn chấm
   công); `recompute_lunch_flags`; nút "Đồng bộ mã công → Áp dụng" của báo cáo (`apply_sync`) cho ngày không có Yêu cầu
-  chấm công (ngày có phiếu: Task 11).
+  chấm công (ngày có phiếu: chạy từ Task 11).
 - Trên nhánh, tới Task 13: nút "Tính lương" của Bảng Công Tháng đã chốt (`create_salary_slips`) lỗi vì
   `miyano_payroll/probation_split.py` chưa có; cờ ăn trưa chưa tự đặt khi lưu ngày công (`set_lunch_flag`), nên cột
   "Số buổi ăn trưa" của báo cáo và cột "Ăn trưa" của Bảng Công Tháng đếm cờ đang có trong DB. Tới Task 17: tên DocType
   hiện tiếng Anh "Monthly Attendance Sheet" (bản dịch "Bảng Công Tháng" nằm trong `vi.csv` của fork). Nhánh chưa phát
   hành nên không ảnh hưởng production.
 - **Trạng thái:** không cần làm gì.
+
+### N9. Ghi nhận: Task 11 (Yêu cầu chấm công và nghỉ phép trên `hrms` 15.64; phép năm theo thâm niên)
+
+- **Yêu cầu chấm công: phần 15.64 thêm mà người dùng sẽ thấy** (đi cùng việc nâng `hrms`, không do Miyano; `miyano_hrm`
+  giữ nguyên):
+  - ô Ca (`shift`) tự điền theo phân ca / ca mặc định của nhân viên trong khoảng ngày của đơn; nhân viên có hai ca
+    cùng hiệu lực thì đơn báo "There are multiple shifts assigned..." và phải chọn ca; chọn ca không được phân thì báo
+    "Invalid Shift" (hoặc chỉ cảnh báo nếu nhân viên không có ca nào);
+  - ngày công chưa có ca nhận ca của đơn khi đơn đổi trạng thái hoặc nửa còn lại của nó;
+  - thông báo "không có ngày công nào để tạo" hiện thành bảng (ngày, lý do, hành động).
+  Ngày không phải đi làm (lịch tuần + ngày lễ) được bỏ qua ở cả ba chỗ, kể cả chỗ dò ca mới của 15.64, như fork.
+- **Giữ luật fork thay vì luật 15.64 (production đang chạy như vậy):**
+  - ngày có đơn nghỉ nửa ngày chỉ nhận Yêu cầu chấm công nửa ngày cho buổi CÒN LẠI; 15.64 tự cho qua mọi đơn nửa ngày
+    trên ngày có một đơn nghỉ nửa ngày, không xét buổi;
+  - nửa còn lại của ngày nửa buổi suy từ lượt chấm (fork) thay vì luôn `Present` (15.64);
+  - đơn tìm ngày công của ngày đó và đơn trùng ngày bị chặn **không xét ca** (15.64 chỉ xét cùng ca): xem Q-T11-1.
+- **`assign_annual_leave` (phép năm theo thâm niên, chạy tay mỗi năm):** cấp bằng Leave Policy "VN Phép năm N ngày".
+  Nếu Loại nghỉ "Nghỉ phép năm" trên site có `max_leaves_allowed` (trên `miyano2` là 12), Leave Policy bậc 13 ngày trở lên
+  bị `hrms` từ chối và người đủ 5 năm thâm niên nhận trạng thái `error` (có Error Log). Đây là hành vi của fork, không đổi
+  khi tách; seed của app để 0 (không giới hạn). Kiểm kê cloud không có giá trị này của production.
+  - **Đề xuất:** HR kiểm `max_leaves_allowed` của "Nghỉ phép năm" trên production trước lần chạy hằng năm (`dry_run`
+    không phát hiện được, vì nó không tạo Leave Policy).
+- **Trạng thái:** không cần quyết; không sửa dữ liệu site.
+

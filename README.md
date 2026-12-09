@@ -77,6 +77,20 @@ bench --site <site> execute miyano_hrm.miyano_payroll.lunch.backfill_lunch_flags
 
 Hàm không gọi hàm `hrms` nào đã vá. `'dry_run': 0` ghi dữ liệu ngày công: trên site thật phải hỏi trước.
 
+Quyền phép năm theo Điều 113/114 BLLĐ 2019: 12 ngày + 1 ngày mỗi đủ 5 năm thâm niên, cộng dồn hằng tháng (Task 11).
+Ở fork, đường dẫn là `hrms.setup_vn_leave...`:
+
+```bash
+# Kỳ nghỉ (Leave Period) cả năm của công ty, rồi cấp phép năm cho mọi nhân viên Active (chạy thử: 'dry_run': True)
+bench --site <site> execute miyano_hrm.miyano_timekeeping.setup_vn_leave.create_leave_period \
+  --kwargs "{'year': 2027, 'company': '<Công ty>'}"
+bench --site <site> execute miyano_hrm.miyano_timekeeping.setup_vn_leave.assign_annual_leave \
+  --kwargs "{'year': 2027, 'company': '<Công ty>'}"
+```
+
+Hai hàm không gọi hàm `hrms` nào đã vá. Cả hai tạo dữ liệu nhân sự (Leave Period, Leave Policy, Leave Policy
+Assignment, Leave Allocation), mỗi năm chạy một lần: trên site thật phải hỏi trước.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

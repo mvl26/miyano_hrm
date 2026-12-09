@@ -144,3 +144,31 @@ def selection_fixture(company: str | None = None) -> frappe._dict:
 			f"sel_{key}@selection.test", company=company, first_name=full_name, department=dept
 		)
 	return fx
+
+
+# App mà `doc_events` của chúng được giữ trong `only_own_doc_events`: nền Frappe + chính app này.
+OWN_HOOK_APPS = ("frappe", "erpnext", "hrms", "miyano_hrm")
+
+
+def only_own_doc_events(case, *doctypes: str) -> None:
+	"""Trong test `case`, `doc_events` của các DocType này chỉ còn hook của `OWN_HOOK_APPS`; trả lại sau test.
+
+	`miyano2` còn cài `miyano_erp`. Hook người duyệt mặc định của nó trên Yêu cầu chấm công (bản chép Server
+	Script của cloud, Task 16 gộp vào `miyano_hrm`) ghi một User có trên production mà không có trên site dev.
+	Từ Task 11 đơn mới giao ToDo cho người duyệt (`attendance_request_miyano.assign_to_approver`), nên User
+	không có thật làm hỏng MỌI lần tạo đơn, không chỉ phần kiểm liên kết. Test của app đo hook của chính app;
+	site CI không có `miyano_erp` nên ở đó hàm này không đổi gì.
+	"""
+	from unittest.mock import patch
+
+	hooks = frappe.get_doc_hooks()
+	own = {
+		doctype: {
+			event: [handler for handler in handlers if handler.split(".", 1)[0] in OWN_HOOK_APPS]
+			for event, handlers in hooks.get(doctype, {}).items()
+		}
+		for doctype in doctypes
+	}
+	patcher = patch.dict(hooks, own)
+	patcher.start()
+	case.addCleanup(patcher.stop)

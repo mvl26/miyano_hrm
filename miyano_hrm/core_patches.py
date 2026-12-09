@@ -375,8 +375,8 @@ PATCHES: tuple[CorePatch, ...] = (
 		reason="Báo cáo tìm người đi làm vào ngày KHÔNG phải đi làm: nghỉ tuần theo ca lẫn ngày lễ (fork 0c2e5de).",
 	),
 	# --- Task 8: chấm công tự động, hàm cấp module của `employee_checkin.py` (lớp ở `overrides/`) ---
-	# Task 11 nối thêm đoạn thứ hai của fork vào `mark_attendance_and_link_log`: sau `frappe.db.set_value` của
-	# nhánh gộp nửa ngày, ngày có `attendance_request` thì `set_attendance_request_code` dựng lại mã buổi.
+	# Đoạn thứ hai của `mark_attendance_and_link_log` (Task 11): sau `frappe.db.set_value` của nhánh gộp nửa ngày,
+	# ngày có `attendance_request` thì `set_attendance_request_code` dựng lại mã buổi, số công, ăn trưa, giờ làm.
 	CorePatch(
 		key="employee_checkin_mark_attendance_and_link_log",
 		module="hrms.hr.doctype.employee_checkin.employee_checkin",
@@ -397,8 +397,33 @@ PATCHES: tuple[CorePatch, ...] = (
 					attendance_status = "Present"
 				frappe.db.set_value(""",
 			),
+			(
+				"""\
+						"modify_half_day_status": 0,
+					},
+				)
+			else:""",
+				"""\
+						"modify_half_day_status": 0,
+					},
+				)
+				if attendance.attendance_request:
+					# Miyano (fork 0c2e5de): nửa kia vừa đổi → mã buổi, số công, ăn trưa, giờ làm phải dựng lại
+					# theo Yêu cầu chấm công của ngày đó (Task 11).
+					from miyano_hrm.miyano_timekeeping.attendance_request_miyano import (
+						set_attendance_request_code,
+					)
+
+					set_attendance_request_code(
+						frappe.get_doc("Attendance Request", attendance.attendance_request)
+					)
+			else:""",
+			),
 		),
-		reason="Lượt chấm thiếu giờ ở nửa đi làm của ngày nghỉ nửa buổi không lật nửa đó thành Absent (fork 0c2e5de).",
+		reason=(
+			"Lượt chấm thiếu giờ ở nửa đi làm của ngày nghỉ nửa buổi không lật nửa đó thành Absent; lượt chấm gộp vào "
+			"ngày của Yêu cầu chấm công thì dựng lại mã công theo đơn (fork 0c2e5de)."
+		),
 		also_bound_in=("hrms.hr.doctype.shift_type.shift_type",),
 	),
 	CorePatch(

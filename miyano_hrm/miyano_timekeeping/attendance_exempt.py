@@ -12,10 +12,9 @@ Ngày tự sinh ghi bằng MÃ CÔNG (`X`) — `status` / `leave_type` / `custom
 Xem `docs/spec/attendance-exempt-employees.md` của fork.
 
 Chuyển từ `hrms/hr/attendance_exempt.py` của fork `0c2e5de` (Task 8), đổi import. `plan_day` hỏi khoá kỳ
-(`period_lock.is_period_locked`, lý do `locked`) từ Task 10, cùng DocType Bảng Công Tháng. Hai chỗ gọi module của
-task sau chưa có ở đây, đi cùng task đó (ghi ở "Nhận từ Task 8" của plan), có chú thích đúng chỗ chèn:
-- `plan_day` hỏi Yêu cầu chấm công đã duyệt (`approved_request_for`, lý do `request`) và `ensure_full_day`
-  dựng lại ngày theo đơn (`reapply_attendance_request`): Task 11.
+(`period_lock.is_period_locked`, lý do `locked`) từ Task 10, cùng DocType Bảng Công Tháng; hỏi Yêu cầu chấm công
+đã duyệt (`attendance_request_miyano.approved_request_for`, lý do `request`) và `ensure_full_day` dựng lại ngày theo
+đơn (`reapply_attendance_request`) từ Task 11. Import tại chỗ như fork.
 
 Lượt quét `process_exempt_employees` (`hourly_long`) và job chấm công tự động của `hrms` là hai Scheduled Job
 Type độc lập; Frappe không chạy chúng theo thứ tự khai. Kết quả không phụ thuộc thứ tự (xem
@@ -151,6 +150,7 @@ def plan_day(employee: str, date) -> frappe._dict:
 	Nguồn luật DUY NHẤT cho cả xem trước lẫn lúc ghi, nên hai bên không thể hứa một đằng làm một nẻo.
 	`action` ∈ create / repair / attach / skip; `reason` giải thích vì sao bỏ qua (xem spec §3.6).
 	"""
+	from miyano_hrm.miyano_timekeeping.attendance_request_miyano import approved_request_for
 	from miyano_hrm.miyano_timekeeping.period_lock import is_period_locked
 
 	date = getdate(date)
@@ -188,8 +188,9 @@ def plan_day(employee: str, date) -> frappe._dict:
 		out.action = "repair"
 		return out
 
-	# Task 11: đơn đã duyệt dựng lại ngày công theo đơn, đơn thắng —
-	# `if approved_request_for(employee, date): out.reason = "request"`.
+	if approved_request_for(employee, date):
+		out.reason = "request"  # đơn đã duyệt dựng lại ngày công theo đơn — đơn thắng
+		return out
 	out.action = "create"
 	return out
 
@@ -199,6 +200,8 @@ def ensure_full_day(employee: str, date) -> str | None:
 
 	Trả tên Attendance nếu có tạo/sửa/ghi giờ, None nếu không cần đụng.
 	"""
+	from miyano_hrm.miyano_timekeeping.attendance_request_miyano import reapply_attendance_request
+
 	date = getdate(date)
 	plan = plan_day(employee, date)
 	if plan.action == "skip":
@@ -210,8 +213,8 @@ def ensure_full_day(employee: str, date) -> str | None:
 			return row.name if attached else None
 		return repair_day(row)
 
-	# Task 11: `if reapply_attendance_request(employee, date): return None` — đơn vừa dựng lại ngày công
-	# (`plan_day` chỉ đọc nên không làm được việc này).
+	if reapply_attendance_request(employee, date):
+		return None  # đơn vừa dựng lại ngày công (plan_day chỉ đọc nên không làm được việc này)
 	return create_full_day(employee, date)
 
 

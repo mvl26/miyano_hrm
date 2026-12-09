@@ -12,14 +12,24 @@ Tình huống (2026-10-30): sáng nghỉ không lương, chiều làm remote. Ha
 Luật: đơn nghỉ giữ nguyên (mã 1/2K / 1/2P, payroll theo loại nghỉ), nửa kia Present; phần làm theo
 đơn tính đủ nửa giờ ca. Đơn trùng ĐÚNG buổi đã nghỉ vẫn bị chặn.
 
-Chuyển từ `hrms/tests/test_half_day_leave_other_half.py` của fork `0c2e5de`. Task 7 chuyển hai test chỉ
-cần cầu nối mã công của Attendance (mục 5 của fork: bản ghi Attendance nhập TAY trên ngày có đơn nghỉ
-nửa ngày đã duyệt). `setUp` rút gọn cho đúng hai test này: không dựng ca chấm công tự động, không hỏi
-khoá kỳ, ngày cố định 2099-06-17 (thứ Tư) thay vì hôm nay vì không còn cửa sổ xử lý của
-`setup_shift_type`. Phần còn lại cần job chấm công tự động (Task 8), khoá kỳ (Task 10), Yêu cầu chấm công
-và đơn nghỉ của Miyano (Task 11), bước soát công (Task 9), patch sửa dữ liệu và đối soát công-lương
-(Task 13); chuyển ở Task 11 (danh sách ở plan, mục "Nhận từ Task 7").
+Chuyển từ `hrms/tests/test_half_day_leave_other_half.py` của fork `0c2e5de`. Task 7 chuyển hai test bản ghi nhập
+tay (mục 5); Task 11 chuyển phần còn lại cùng `setUp` của fork (ca `setup_shift_type` neo vào hôm nay, phân ca,
+hỏi khoá kỳ), trừ:
+
+- ba test của patch `repair_half_day_leave_other_half_absent` (`test_patch_repairs_the_other_half_and_lets_the_punches_merge`,
+  `test_patch_leaves_locked_periods_alone`, `test_patch_does_not_reopen_a_day_whose_punches_are_already_merged`)
+  cùng helper `damage_like_the_old_hourly_job`: patch đã chạy trên production (`patches.txt` của `2d5fbaa`), nên
+  không chuyển (spec mục 5.3); site mới không có dữ liệu hỏng để sửa;
+- `test_consistency_scan_flags_the_broken_day_and_clears_after_the_patch`: cần `attendance_payroll_consistency`
+  (Task 13), và dựng dữ liệu hỏng bằng chính patch ấy.
+
+Khác fork: chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`): trên `miyano2`, hook
+người duyệt cố định của `miyano_erp` ghi một User không có trên site dev, mà đơn mới giao ToDo cho người duyệt.
+`test_short_hours_on_the_worked_half_do_not_dock_a_half_leave_day` nạp lại ca trước khi lưu ngưỡng giờ (giữ lịch tuần
+của ca; xem chú thích trong test).
 """
+
+from datetime import timedelta
 
 import frappe
 from erpnext.setup.doctype.employee.test_employee import make_employee
@@ -27,20 +37,46 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events
 from miyano_hrm.tests.work_calendar_fixture import work_every_day
 
+SHIFT = "VN Half Leave Other Half Shift (test)"
 ANNUAL, UNPAID = "Nghỉ phép năm", "Nghỉ không lương"
 
 
 class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 	def setUp(self):
-		self.date = getdate("2099-06-17")
+		from hrms.hr.doctype.shift_type.test_shift_type import setup_shift_type
+
+		from miyano_hrm.miyano_timekeeping.period_lock import locking_sheet
+
+		self.date = getdate()  # cửa sổ xử lý của setup_shift_type neo vào hôm nay
+		self.shift = setup_shift_type(shift_type=SHIFT, start_time="08:00:00", end_time="17:30:00")
+		self.shift.custom_split_half_day = 1
+		self.shift.custom_lunch_start = timedelta(hours=12)
+		self.shift.custom_lunch_end = timedelta(hours=13, minutes=30)
+		self.shift.custom_min_work_hours = 8
+		self.shift.save()
+
 		self.company = default_company()
+		only_own_doc_events(self, "Attendance Request")
+		# Mỗi test một nhân viên: job chấm công tự `commit`, nên trên site CI (không harness) phân ca
+		# và ngày công của test trước còn lại → test sau vướng MultipleShiftError / đọc nhầm ngày.
 		self.emp = make_employee(
 			f"vn_half_leave_other_{frappe.generate_hash(length=8)}@codes.com", company=self.company
 		)
-		work_every_day(self.emp)
+		if locking_sheet(self.emp, self.date):
+			self.skipTest(f"kỳ chứa {self.date} đã chốt — auto-attendance không chấm nữa")
+		work_every_day(self.emp, shift=self.shift.name)
+		frappe.get_doc(
+			{
+				"doctype": "Shift Assignment",
+				"shift_type": self.shift.name,
+				"company": self.company,
+				"employee": self.emp,
+				"start_date": self.date,
+			}
+		).submit()
 		frappe.get_doc(
 			{
 				"doctype": "Leave Allocation",
@@ -74,6 +110,29 @@ class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 		la.insert()
 		la.submit()
 		return la
+
+	def request(self, reason="Remote Work", session="Chiều"):
+		ar = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.emp,
+				"company": self.company,
+				"from_date": self.date,
+				"to_date": self.date,
+				"half_day": 1,
+				"half_day_date": self.date,
+				"custom_half_day_session": session,
+				"reason": reason,
+				"explanation": "Làm remote buổi còn lại",
+			}
+		)
+		ar.insert()
+		ar.submit()
+		return ar
+
+	def hourly_job(self):
+		self.shift.reload()
+		self.shift.process_auto_attendance()
 
 	def day(self):
 		return frappe.db.get_value(
@@ -114,7 +173,141 @@ class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 		)
 		return 1 - lwp - absent - 0.5 * half_absent
 
+	# --- 1. job hằng giờ không trừ oan nửa còn lại ----------------------------------------------
+	def test_hourly_job_keeps_the_other_half_of_annual_leave_paid(self):
+		self.leave(ANNUAL)
+		self.hourly_job()
+		day = self.day()
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(day.custom_attendance_code, "1/2P")
+		self.assertEqual(self.payable_days(), 1.0, "nửa phép có lương + nửa kia coi như đi làm")
+
+	def test_hourly_job_docks_unpaid_half_leave_only_once(self):
+		self.leave(UNPAID)
+		self.hourly_job()
+		self.assertEqual(self.day().half_day_status, "Present")
+		self.assertEqual(self.payable_days(), 0.5, "chỉ trừ nửa không lương, không trừ thêm nửa kia")
+
+	def test_punches_synced_after_the_hourly_job_still_merge_into_the_leave_day(self):
+		"""Job hằng giờ chạy TRƯỚC khi lượt chấm buổi chiều về (máy chấm công đồng bộ trễ). Bản cũ ép
+		nửa kia Absent + tắt `modify_half_day_status` → lượt chấm về sau đâm vào bản ghi đã có, bị
+		`skip_auto_attendance`; ngày vẫn ghi 1/2P đủ công nhưng phiếu lương trừ 0,5 (2026-11-03)."""
+		from datetime import datetime, time
+
+		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
+
+		self.leave(ANNUAL, "Sáng")
+		self.hourly_job()
+		logs = [
+			make_checkin(self.emp, datetime.combine(self.date, time(13, 30))).name,
+			make_checkin(self.emp, datetime.combine(self.date, time(17, 35))).name,
+		]
+		self.hourly_job()
+
+		day = self.day()
+		for log in logs:
+			skip, attendance = frappe.db.get_value(
+				"Employee Checkin", log, ["skip_auto_attendance", "attendance"]
+			)
+			self.assertEqual(skip, 0, "lượt chấm nửa kia không được bị bỏ qua")
+			self.assertEqual(attendance, day.name)
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(day.custom_attendance_code, "1/2P")
+		self.assertEqual(day.custom_work_credit, 1.0)
+		self.assertEqual(self.payable_days(), 1.0, "phiếu lương phải khớp số công của bảng công")
+
+	# --- 2. đơn nghỉ trước, Yêu cầu chấm công cho buổi còn lại sau ------------------------------
+	def test_remote_afternoon_after_unpaid_morning_is_accepted(self):
+		self.leave(UNPAID, "Sáng")
+		ar = self.request("Remote Work", "Chiều")
+		day = self.day()
+		self.assertEqual(day.attendance_request, ar.name)
+		self.assertEqual(day.leave_type, UNPAID, "đơn nghỉ giữ nguyên")
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(day.custom_attendance_code, "1/2K")
+		self.assertEqual(day.custom_work_credit, 0.5)
+		self.assertEqual(self.payable_days(), 0.5)
+
+	def test_remote_half_counts_half_a_shift_of_hours(self):
+		self.leave(UNPAID, "Sáng")
+		self.request("Remote Work", "Chiều")
+		self.assertEqual(self.day().working_hours, 4.0)
+		self.assertEqual(self.day().custom_lunch, 0)
+
+	def test_on_duty_afternoon_after_annual_leave_morning_is_a_full_paid_day(self):
+		self.leave(ANNUAL, "Sáng")
+		self.request("On Duty", "Chiều")
+		day = self.day()
+		self.assertEqual(day.custom_attendance_code, "1/2P")
+		self.assertEqual(day.custom_work_credit, 1.0)
+		self.assertEqual(self.payable_days(), 1.0)
+
+	def test_hourly_job_after_request_keeps_the_day(self):
+		self.leave(UNPAID, "Sáng")
+		self.request("Remote Work", "Chiều")
+		self.hourly_job()
+		self.assertEqual(self.day().half_day_status, "Present")
+		self.assertEqual(self.payable_days(), 0.5)
+		self.assertEqual(self.day().working_hours, 4.0)
+
+	def test_request_on_the_same_half_as_the_leave_is_still_rejected(self):
+		self.leave(UNPAID, "Sáng")
+		with self.assertRaises(frappe.ValidationError):
+			self.request("Remote Work", "Sáng")
+
+	def test_cancelling_the_request_keeps_the_leave_day(self):
+		self.leave(UNPAID, "Sáng")
+		self.request("Remote Work", "Chiều").cancel()
+		day = self.day()
+		self.assertIsNotNone(day, "huỷ đơn chấm công không được huỷ luôn ngày nghỉ")
+		self.assertEqual(day.leave_type, UNPAID)
+		self.assertIsNone(day.attendance_request)
+		self.assertEqual(day.working_hours, 0.0)
+		self.assertEqual(self.payable_days(), 0.5)
+
+	# --- 3. thứ tự ngược: Yêu cầu chấm công trước, đơn nghỉ sau ---------------------------------
+	def test_request_first_then_unpaid_leave(self):
+		self.request("Remote Work", "Chiều")
+		self.leave(UNPAID, "Sáng")
+		day = self.day()
+		self.assertEqual(day.custom_attendance_code, "1/2K")
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(self.payable_days(), 0.5)
+		self.assertEqual(day.working_hours, 4.0)
+
+	def test_cancelling_the_earlier_request_keeps_the_later_leave_day(self):
+		ar = self.request("Remote Work", "Chiều")
+		self.leave(UNPAID, "Sáng")
+		ar.reload()
+		ar.cancel()
+		day = self.day()
+		self.assertIsNotNone(day)
+		self.assertEqual(day.leave_type, UNPAID)
+		self.assertEqual(self.payable_days(), 0.5)
+
 	# --- 5. mã công là chuẩn: Công trên bản ghi = số ngày phiếu lương trả (HR chốt 2026-11-03) ------
+	def test_review_correction_to_a_half_leave_code_pays_what_the_code_says(self):
+		from miyano_hrm.miyano_timekeeping.attendance_review import apply_correction
+
+		short = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": self.date,
+				"company": self.company,
+				"custom_attendance_code": "1/2X",
+			}
+		)
+		short.insert()
+		short.submit()
+		self.assertEqual(self.day().half_day_status, "Absent", "tiền đề: 1/2X trừ nửa kia")
+
+		apply_correction(short.name, "1/2P", "nửa ngày nghỉ phép, quên làm đơn")
+		day = self.day()
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(self.payable_days(), day.custom_work_credit)
+		self.assertEqual(self.payable_days(), 1.0)
+
 	def test_half_leave_code_entered_by_hand_over_an_absent_half_pays_in_full(self):
 		self.leave(ANNUAL, "Sáng")
 		frappe.get_doc("Attendance", self.day().name).cancel()
@@ -132,6 +325,32 @@ class TestHalfDayLeaveOtherHalf(PerTestRollback, FrappeTestCase):
 		hand.submit()
 		day = self.day()
 		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(self.payable_days(), day.custom_work_credit)
+		self.assertEqual(self.payable_days(), 1.0)
+
+	def test_short_hours_on_the_worked_half_do_not_dock_a_half_leave_day(self):
+		"""16/10/2026: chiều nghỉ phép, sáng chấm 09:10:48 → 13:23:58 (2,8h sau khi trừ
+		nghỉ trưa). Giờ làm dưới ngưỡng VẮNG của ca (ngưỡng cho CẢ ngày) → lượt gộp ghi nửa kia
+		Absent → phiếu lương 0,5 trong khi Công 1. Đi muộn / thiếu giờ để bước soát công bắt, không
+		được lặng lẽ trừ nửa ngày lương."""
+		from datetime import datetime, time
+
+		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
+
+		# nạp lại trước khi lưu: `work_every_day` ghi lịch tuần thẳng vào bảng con, bản trong bộ nhớ chưa có nên
+		# `save()` sẽ xoá lịch tuần của ca (khác fork: CI của fork rơi về lịch mặc định công ty khai ở `before_tests`)
+		self.shift.reload()
+		self.shift.working_hours_threshold_for_absent = 4
+		self.shift.save()
+		self.leave(ANNUAL, "Chiều")
+		make_checkin(self.emp, datetime.combine(self.date, time(9, 10, 48)))
+		make_checkin(self.emp, datetime.combine(self.date, time(12, 0)))
+		self.hourly_job()
+
+		day = self.day()
+		self.assertGreater(day.working_hours, 0, "lượt chấm đã gộp vào ngày nghỉ")
+		self.assertEqual(day.half_day_status, "Present")
+		self.assertEqual(day.custom_attendance_code, "1/2P")
 		self.assertEqual(self.payable_days(), day.custom_work_credit)
 		self.assertEqual(self.payable_days(), 1.0)
 

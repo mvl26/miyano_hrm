@@ -17,9 +17,18 @@ Chuyển từ `hrms/hr/tests/test_attendance_exempt.py` của fork `0c2e5de` (Ta
 Ba test khoá kỳ (`test_skips_locked_period`, `test_does_not_repair_locked_period`,
 `test_locked_period_plans_skip_locked`) chuyển ở Task 10 cùng `period_lock` (cần DocType Bảng Công Tháng).
 
+Task 11 chuyển `TestAttendanceRequestWins` (2) và `TestLeaveOverridesGeneratedDay` (3) cùng Yêu cầu chấm công và
+đơn nghỉ của Miyano (`attendance_request_miyano`, `leave_attendance_code`). Khác fork:
+- `TestAttendanceRequestWins` chỉ giữ `doc_events` của chính app trên Yêu cầu chấm công (`only_own_doc_events`,
+  hook người duyệt cố định của `miyano_erp` trên `miyano2`), và thêm một test cho nhánh `approved_request_for` của
+  `plan_day` (ngày của đơn đã duyệt bị xoá);
+- `TestLeaveOverridesGeneratedDay` cấp 12 ngày phép thay mặc định 30 của helper (Loại nghỉ trên site có thể giới
+  hạn `max_leaves_allowed`, 12 trên `miyano2`);
+- `test_other_half_not_flipped_absent_after_manual_v` đặt `last_sync_of_checkin` cho ca (15.64 chỉ xét ngày nửa
+  buổi không sau mốc đó, thiếu mốc thì ngày 2099 bị bỏ qua vì lý do khác và test xanh mà không đo nhánh của
+  fork); tiền đề "người không có cờ vẫn bị ép `Absent`" ở `TestExemptOtherHalf`.
+
 Chờ task sau (cần module của task đó, chuyển cùng nó):
-- `TestAttendanceRequestWins` (2), `TestLeaveOverridesGeneratedDay` (3): Yêu cầu chấm công và đơn nghỉ
-  của Miyano (`attendance_request_miyano`, `leave_attendance_code`) → Task 11;
 - `TestBusinessTripOverridesGeneratedDay` (2): Công tác → Task 12.
 
 Test chỉ ĐỌC custom field, không bao giờ insert Custom Field trong test (DDL → implicit commit).
@@ -32,7 +41,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import test_employee
+from miyano_hrm.tests.vn_test_utils import only_own_doc_events, test_employee
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 
@@ -900,11 +909,186 @@ class TestPreviewMonth(ExemptCase):
 		self.assertEqual(res["summary"]["repair"], 0)
 
 
+class TestLeaveOverridesGeneratedDay(ExemptCase):
+	"""E7 — đơn nghỉ luôn thắng ngày X tự sinh; nửa ngày phép chỉ trừ 0,5."""
+
+	def setUp(self):
+		super().setUp()
+		self.emp = make_exempt_employee(email="leave@miyano.test")
+
+	def apply_leave(self, half_day=False):
+		from hrms.hr.doctype.leave_application.test_leave_application import make_allocation_record
+
+		# BẮT BUỘC truyền from_date/to_date: mặc định của helper là 2013-01-01..2019-12-31, không
+		# phủ mốc 2099 → đơn nghỉ vỡ vì "không đủ phép" chứ không phải vì code của mình.
+		make_allocation_record(
+			employee=self.emp,
+			leave_type="Nghỉ phép năm",
+			from_date="2099-01-01",
+			to_date="2099-12-31",
+			# mặc định của helper là 30 ngày; Loại nghỉ trên site có thể giới hạn số phép cấp mỗi năm
+			# (`max_leaves_allowed`, 12 trên `miyano2`) → cấp đúng định mức năm
+			leaves=12,
+		)
+		leave = frappe.get_doc(
+			{
+				"doctype": "Leave Application",
+				"employee": self.emp,
+				"leave_type": "Nghỉ phép năm",
+				"from_date": ANCHOR,
+				"to_date": ANCHOR,
+				"half_day": 1 if half_day else 0,
+				"half_day_date": ANCHOR if half_day else None,
+				# quy ước Miyano "gộp một quỹ phép năm": đơn rút quỹ bắt buộc chọn Loại nghỉ, nghỉ
+				# nửa ngày bắt buộc chọn buổi (`leave_attendance_code.validate_half_day_period`)
+				"custom_leave_reason": "Nghỉ phép năm",
+				"custom_half_day_period": "Sáng" if half_day else None,
+				"status": "Approved",
+				"company": frappe.db.get_value("Employee", self.emp, "company"),
+			}
+		)
+		leave.insert()
+		leave.submit()
+		return leave
+
+	def attendance(self):
+		return frappe.db.get_value(
+			"Attendance",
+			{"employee": self.emp, "attendance_date": ANCHOR, "docstatus": ["<", 2]},
+			["status", "leave_type", "half_day_status", "custom_attendance_code"],
+			as_dict=True,
+		)
+
+	def test_full_day_leave_replaces_generated_day(self):
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		ensure_full_day(self.emp, ANCHOR)
+		self.apply_leave()
+		att = self.attendance()
+		self.assertEqual(att.status, "On Leave")
+		self.assertEqual(att.leave_type, "Nghỉ phép năm")
+		self.assertEqual(att.custom_attendance_code, "P")
+
+	def test_half_day_leave_keeps_other_half_present(self):
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		ensure_full_day(self.emp, ANCHOR)
+		self.apply_leave(half_day=True)
+		att = self.attendance()
+		self.assertEqual(att.status, "Half Day")
+		self.assertEqual(att.half_day_status, "Present", "nửa còn lại của người miễn chấm công LÀ công")
+		self.assertEqual(att.custom_attendance_code, "1/2P")
+
+	def test_other_half_not_flipped_absent_after_manual_v(self):
+		"""Kịch bản duy nhất chạm nhánh `mark_absent_for_half_day_dates`: ngày đang là V (HR chấm
+		tay) rồi xin nghỉ nửa ngày → upstream bật `modify_half_day_status` và sau đó ép nửa còn lại
+		thành Absent vì "thiếu lượt chấm". Với người miễn chấm công, nửa đó LÀ công."""
+		att = frappe.get_doc(
+			{
+				"doctype": "Attendance",
+				"employee": self.emp,
+				"attendance_date": ANCHOR,
+				"custom_attendance_code": "V",
+			}
+		)
+		att.insert()
+		att.submit()
+		self.apply_leave(half_day=True)
+		self.assertEqual(
+			frappe.db.get_value("Attendance", att.name, "modify_half_day_status"),
+			1,
+			"kịch bản không dựng đúng: upstream chưa bật cờ modify_half_day_status",
+		)
+
+		shift = frappe.get_doc("Shift Type", exempt_test_shift())
+		# 15.64 chỉ ép nửa còn lại cho ngày không sau `last_sync_of_checkin` của ca
+		shift.db_set("last_sync_of_checkin", "2099-06-20 23:00:00")
+		assign_shift(self.emp, shift.name, "2099-06-01", "2099-06-30")
+		shift.mark_absent_for_half_day_dates(self.emp)
+
+		self.assertEqual(
+			frappe.db.get_value("Attendance", att.name, "half_day_status"),
+			"Present",
+			"nửa còn lại của người miễn chấm công bị ép thành Absent → trừ oan 0,5 công",
+		)
+
+
+class TestAttendanceRequestWins(ExemptCase):
+	"""E10 — Yêu cầu chấm công đã duyệt thắng ngày X tự sinh (bảng luật §3.7 của spec).
+
+	Nhánh `reapply_attendance_request` trong `ensure_full_day` trước đây không có test nào."""
+
+	def setUp(self):
+		super().setUp()
+		only_own_doc_events(self, "Attendance Request")
+		self.emp = make_exempt_employee(email="req@miyano.test")
+
+	def approve_request(self, reason="Work From Home"):
+		req = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.emp,
+				"from_date": ANCHOR,
+				"to_date": ANCHOR,
+				"reason": reason,
+				"company": frappe.db.get_value("Employee", self.emp, "company"),
+			}
+		)
+		req.insert()
+		req.submit()
+		return req
+
+	def attendance(self):
+		return frappe.db.get_value(
+			"Attendance",
+			{"employee": self.emp, "attendance_date": ANCHOR, "docstatus": ["<", 2]},
+			["name", "status", "custom_attendance_code", "attendance_request"],
+			as_dict=True,
+		)
+
+	def test_request_code_wins_when_day_generated_after(self):
+		"""Đơn duyệt TRƯỚC, lượt quét chạy SAU: không được đè mã của đơn, không đẻ bản ghi thứ hai."""
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		req = self.approve_request()
+		self.assertIsNone(ensure_full_day(self.emp, ANCHOR), "đã có đơn duyệt thì không sinh thêm")
+		att = self.attendance()
+		self.assertEqual(att.custom_attendance_code, "W", "mã WFH của đơn bị mất")
+		self.assertEqual(att.attendance_request, req.name)
+		self.assertEqual(frappe.db.count("Attendance", {"employee": self.emp, "attendance_date": ANCHOR}), 1)
+
+	def test_request_overwrites_generated_day(self):
+		"""Ngày đã tự sinh X rồi mới có đơn duyệt: đơn phải ghi đè được."""
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day
+
+		ensure_full_day(self.emp, ANCHOR)
+		self.approve_request(reason="On Duty")
+		att = self.attendance()
+		self.assertEqual(att.custom_attendance_code, "CT", "đơn on-duty phải ghi đè ngày X tự sinh")
+		self.assertEqual(frappe.db.count("Attendance", {"employee": self.emp, "attendance_date": ANCHOR}), 1)
+
+	def test_a_wiped_request_day_is_left_to_the_request(self):
+		"""Ngày của đơn đã duyệt bị xoá (dựng lại dữ liệu): lượt quét KHÔNG sinh X đè lên. `plan_day` hỏi
+		`approved_request_for` (lý do `request`); dựng lại ngày theo đơn là việc của job chấm công
+		(`reapply_attendance_request`), không phải của lượt quét."""
+		from miyano_hrm.miyano_timekeeping.attendance_exempt import ensure_full_day, plan_day
+
+		self.approve_request()
+		name = self.attendance().name
+		frappe.get_doc("Attendance", name).cancel()
+		frappe.delete_doc("Attendance", name, force=1, ignore_permissions=True)
+
+		plan = plan_day(self.emp, ANCHOR)
+		self.assertEqual((plan.action, plan.reason), ("skip", "request"))
+		self.assertIsNone(ensure_full_day(self.emp, ANCHOR))
+		self.assertIsNone(self.attendance(), "lượt quét sinh ngày X đè lên đơn đã duyệt")
+
+
 class TestExemptOtherHalf(ExemptCase):
 	"""Nhánh fork trong `mark_absent_for_half_day_dates`: nửa còn lại của người miễn chấm công là CÔNG.
 
-	Ở fork, kịch bản duy nhất chạm nhánh này đi qua đơn nghỉ nửa ngày (`TestLeaveOverridesGeneratedDay`,
-	Task 11), nơi nhánh "có loại nghỉ" bỏ qua trước. Ở đây dựng ngày nửa buổi KHÔNG có loại nghỉ để chính
+	Ở fork, kịch bản duy nhất chạm nhánh này đi qua đơn nghỉ nửa ngày (`TestLeaveOverridesGeneratedDay`
+	ở trên), nơi nhánh "có loại nghỉ" bỏ qua trước. Ở đây dựng ngày nửa buổi KHÔNG có loại nghỉ để chính
 	nhánh miễn chấm công quyết định."""
 
 	def half_day(self, employee):

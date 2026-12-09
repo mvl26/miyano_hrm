@@ -32,7 +32,7 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 from miyano_hrm.overrides.employee_checkin import MiyanoEmployeeCheckin
 from miyano_hrm.overrides.shift_location import MiyanoShiftLocation
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import default_company, only_own_doc_events, test_employee
 
 SHIFT = "_Test T8 Ca Nua Ngay"
 
@@ -185,8 +185,9 @@ class TestHalfDayRequestThenCheckin(HalfDayCase):
 	có lượt chấm. Lượt chấm chiều về sau phải GỘP vào đúng ngày đó; không thì nó đâm vào bản ghi có sẵn, bị
 	bỏ qua, và buổi chiều đã làm mãi là nửa vắng không lương.
 
-	Mã công của ngày (`set_attendance_request_code`) đi cùng Yêu cầu chấm công của Miyano ở Task 11; ở đây
-	chỉ kiểm phần chấm công: ngày được gộp, nửa kia thành Present, giờ vào/ra ghi lại."""
+	Mã công của ngày (`set_attendance_request_code`, đoạn thứ hai của `CorePatch`
+	`employee_checkin_mark_attendance_and_link_log`, Task 11) kiểm ở `miyano_hrm/tests/test_half_day_request_with_checkin.py`;
+	ở đây chỉ kiểm phần chấm công: ngày được gộp, nửa kia thành Present, giờ vào/ra ghi lại."""
 
 	def half_day_request(self):
 		request = frappe.get_doc(
@@ -203,8 +204,8 @@ class TestHalfDayRequestThenCheckin(HalfDayCase):
 			}
 		)
 		# `miyano2` có hook người duyệt cố định (Server Script cloud chép vào `miyano_erp`, Task 16) ghi một
-		# User không có trên site dev; liên kết đó không phải thứ test này kiểm.
-		request.flags.ignore_links = True
+		# User không có trên site dev, mà đơn mới giao ToDo cho người duyệt (Task 11): chỉ giữ hook của app.
+		only_own_doc_events(self, "Attendance Request")
 		request.insert()
 		request.submit()
 		return request

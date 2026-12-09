@@ -59,6 +59,8 @@ doctype_js = {
 	# toạ độ, đổi bán kính/toạ độ thì vẽ lại vòng tròn
 	"Employee Checkin": "public/js/employee_checkin.js",
 	"Shift Location": "public/js/shift_location.js",
+	# nửa ngày chỉ cho yêu cầu MỘT ngày, ngày nửa buổi tự lấy theo Từ ngày (Task 11)
+	"Attendance Request": "public/js/attendance_request.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -184,6 +186,11 @@ override_doctype_class = {
 	"Employee Checkin": "miyano_hrm.overrides.employee_checkin.MiyanoEmployeeCheckin",
 	# điểm có bán kính chấm công vẽ thành vòng tròn geofence (Task 8)
 	"Shift Location": "miyano_hrm.overrides.shift_location.MiyanoShiftLocation",
+	# nửa ngày một ngày, ngày không phải đi làm theo lịch tuần (cả `get_shifts_by_date` mới ở 15.64), nửa còn lại
+	# theo lượt chấm, buổi còn lại của ngày nghỉ nửa ngày, luôn gắn ngày công về đơn (Task 11)
+	"Attendance Request": "miyano_hrm.overrides.attendance_request.MiyanoAttendanceRequest",
+	# đơn nghỉ không sinh ngày công cho ngày nghỉ tuần; ngày tự sinh của người miễn chấm công không chặn đơn (Task 11)
+	"Leave Application": "miyano_hrm.overrides.leave_application.MiyanoLeaveApplication",
 }
 
 # Document Events
@@ -206,12 +213,24 @@ doc_events = {
 		"on_update_after_submit": "miyano_hrm.miyano_timekeeping.period_lock.guard_period_not_locked",
 		"before_cancel": "miyano_hrm.miyano_timekeeping.period_lock.guard_period_not_locked",
 	},
+	# Yêu cầu chấm công (khác Đơn xin nghỉ, Task 11): ngày vẫn làm việc / tính có mặt (WFH, quên chấm công,
+	# on-duty, đi muộn/về sớm). Duyệt bởi quản lý trực tiếp + ghi mã công riêng (payroll-neutral), ăn trưa theo
+	# câu trả lời của người nộp. Xem `miyano_timekeeping/attendance_request_miyano.py`. Thứ tự như fork.
 	"Attendance Request": {
-		# Khoá kỳ (Task 10): ngày đã có bản ghi thì upstream sửa status bằng `db_set`, hook của Attendance không
-		# thấy. Fork chạy `attendance_request_miyano.guard_submit` (Task 11) TRƯỚC hàm này.
+		"before_insert": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_default_approver",
+		"validate": [
+			"miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_default_approver",
+			"miyano_hrm.miyano_timekeeping.attendance_request_miyano.require_lunch_answer",
+		],
+		"after_insert": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.assign_to_approver",
+		# Quyền duyệt TRƯỚC, rồi khoá kỳ (Task 10): ngày đã có bản ghi thì upstream sửa status bằng `db_set`, hook
+		# của Attendance không thấy.
 		"before_submit": [
+			"miyano_hrm.miyano_timekeeping.attendance_request_miyano.guard_submit",
 			"miyano_hrm.miyano_timekeeping.period_lock.guard_attendance_request",
 		],
+		"on_submit": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.set_attendance_request_code",
+		"before_cancel": "miyano_hrm.miyano_timekeeping.attendance_request_miyano.release_lunch_answer",
 	},
 	# Gắn mã công cho Loại nghỉ ngay tại form Loại nghỉ (Task 7). Nguồn sự thật vẫn là
 	# `Attendance Code.leave_type` (một loại nghỉ ứng nhiều mã: P và 1/2P); ô trên Leave Type chỉ là
@@ -222,10 +241,18 @@ doc_events = {
 			"miyano_hrm.miyano_timekeeping.leave_type_code.warn_if_unmapped",
 		],
 	},
+	# Mã công là neo (Task 11): chặn loại nghỉ chưa có mã, bắt chọn buổi khi nghỉ nửa ngày. Cả hai ở
+	# `before_validate` để nổ TRƯỚC chốt số dư phép của upstream (xem docstring của module). Sau duyệt thì ghi mã
+	# lên Attendance (thuần hiển thị).
 	"Leave Application": {
+		"before_validate": [
+			"miyano_hrm.miyano_timekeeping.leave_attendance_code.validate_leave_type_has_code",
+			"miyano_hrm.miyano_timekeeping.leave_attendance_code.validate_half_day_period",
+		],
 		# Khoá kỳ (Task 10): đơn nghỉ ghi lên ngày công có sẵn bằng `db_set`, hook của Attendance không thấy.
 		"before_submit": "miyano_hrm.miyano_timekeeping.period_lock.guard_leave_application",
 		"before_cancel": "miyano_hrm.miyano_timekeeping.period_lock.guard_leave_application",
+		"on_submit": "miyano_hrm.miyano_timekeeping.leave_attendance_code.set_leave_attendance_code",
 	},
 }
 
