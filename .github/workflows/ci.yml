@@ -103,6 +103,11 @@ jobs:
           bench --site test_site install-app erpnext
           bench --site test_site install-app hrms
           bench --site test_site install-app miyano_hrm
+          # Q-T13-2 (b), chốt 10/12/2026: hai trường Employee mà Custom Field của Salary Slip `fetch_from`. Trên
+          # production chúng thuộc fork erpnext, trên bench2 do miyano_erp tạo; site CI chỉ có erpnext gốc nên tạo
+          # ở đây, chỉ cho CI. Kiểu, nhãn, lựa chọn theo `miyano_erp/miyano_core/du_lieu/tuy_bien.json`;
+          # `ma_chinh_sach_bhxh` đứng sau `so_nguoi_phu_thuoc` vì site CI không có `luong_dong_bhxh`.
+          bench --site test_site execute frappe.custom.doctype.custom_field.custom_field.create_custom_fields --kwargs '{"custom_fields": {"Employee": [{"fieldname": "so_nguoi_phu_thuoc", "fieldtype": "Int", "label": "Số người phụ thuộc", "insert_after": "salary_mode"}, {"fieldname": "ma_chinh_sach_bhxh", "fieldtype": "Select", "label": "Mã chính sách BHXH", "options": "vn-standard-gross\nvn-net-to-gross", "insert_after": "so_nguoi_phu_thuoc"}]}}'
           bench build
         env:
           CI: 'Yes'

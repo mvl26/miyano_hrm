@@ -145,13 +145,13 @@ theo đề xuất**.
     Employee trên `test_site` theo đúng kiểu, nhãn, lựa chọn ở trên (lấy từ `tuy_bien.json`, bản chuyển từ JSON fork
     `erpnext` mà production đang chạy), ví dụ `bench --site test_site execute
     frappe.custom.doctype.custom_field.custom_field.create_custom_fields --kwargs "{...}"`. Bước này không vào app,
-    không đổi chủ bản ghi. Chỉ là đề nghị, chưa áp dụng.
+    không đổi chủ bản ghi.
 - **Đề xuất:** làm (b) trước khi push để CI đo được test lương; Task 16 vẫn quyết chủ theo (a), và nếu chủ về
   `miyano_hrm` thì gỡ bước CI.
-- **Trạng thái:** tạm bỏ qua (chưa push; không tạo trường). Task 16 (10/12) chỉ làm phần code nên chưa quyết chủ; chờ bản
-  xuất 04/12. Review cuối (10/12) có sửa `ci.yml`, nhưng không vì mục này: CI chạy khi push nhánh tách và chạy
-  `before_tests` của `hrms` trước `run-tests` (dữ liệu nền như CI của fork). CI vẫn có thể đỏ ở test lương cho tới khi
-  quyết mục này.
+- **Trạng thái:** **đã chốt (b)** ngày 10/12/2026. Lượt CI đầu tiên trên `b2aa283` đỏ, 40 trong 82 lỗi là `Unknown
+  column 'so_nguoi_phu_thuoc'`. `ci.yml` có bước tạo hai trường ngay sau `install-app miyano_hrm`; trên site CI,
+  `ma_chinh_sach_bhxh` đứng sau `so_nguoi_phu_thuoc` vì không có `luong_dong_bhxh`. Chủ lâu dài vẫn quyết ở Task 16
+  theo (a): chủ về `miyano_hrm` thì gỡ bước này.
 
 ### Q-T15-1. Task 15: endpoint `get_add_on_details` của `hrms` 15.64 mở cho khách (`allow_guest`)
 
