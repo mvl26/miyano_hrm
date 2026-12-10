@@ -46,6 +46,12 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
 - Vì vậy `patches.txt` của `develop` đã có patch tách. `install-app` đánh dấu mọi patch có sẵn là đã chạy, nên khi cài
   mới trên production phải chạy tay hai patch tách. Hệ quả và cách làm: `docs/cho-nguoi-dung.md` mục N15. Không phát
   hành `develop` lên production trước runbook Task 20.
+- Cùng ngày, `feature/split-hrms-v15` của `miyano_erp` cũng đã merge vào `develop` của repo đó (`75259ce`, chưa push).
+  Bench2 chạy `miyano_erp` `develop`. `miyano_hrm` đang checkout `feature/split-hrms-v15`, hiện trùng `develop`
+  (`e802183`). Hai repo phải lên production cùng một lần (N15).
+- Thay đổi 10/12 (spec mục 5.9) phải vào `develop` của cả hai repo cùng lúc: commit `miyano_hrm`, rồi fast-forward
+  `develop` (phải hỏi người dùng). Không push `develop` của `miyano_erp` một mình. Nhánh tách của `miyano_erp` đã cũ,
+  không dùng để phát hành (N17).
 
 ## Bench, site và những chỗ không được ghi
 
@@ -73,7 +79,7 @@ ký tự, py310; JS dùng prettier và eslint.
 | Fork `mvl26/hrms` | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (remote `fork`) |
 | `/home/miyano/frappe-bench/apps/hrms` (working tree của fork) | Chỉ đọc. Nó đang ở nhánh khác, **không phải nguồn**. Nguồn là commit `0c2e5de` |
 | `$B2/apps/hrms` | Phải giữ **đúng tag `v15.64.12`, không sửa file nào**. `git -C /home/miyano/frappe-bench2/apps/hrms status --porcelain` phải rỗng |
-| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó |
+| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó. Ngày 10/12/2026 người dùng cho gỡ nốt phần `hrms` khỏi `develop` của repo đó (spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, workspace HR, report "khoản tạm ứng" |
 
 **Hai giới hạn của `miyano2`** (site dev duy nhất, dùng cho mọi việc từ 09/12/2026):
 - Thứ tự cài là `frappe, erpnext, miyano_erp, miyano_hrm, hrms`, khác spec mục 5.2: `miyano_erp` và `miyano_hrm`
@@ -103,8 +109,8 @@ ký tự, py310; JS dùng prettier và eslint.
 **Cổng phải chờ người dùng:**
 - Q1 (giao diện PWA): **đã chốt (a)** ngày 09/12/2026, dùng giao diện PWA gốc của `hrms`. Task 18 làm theo (a).
 - Q2 (bản sao lưu production và hai bench riêng): chặn Task 4 Step 5, Task 19 Step 5, Task 20.
-- Task 16, 17 cần bản xuất cấu hình của luồng 04/12 đã có trên `develop`. Việc merge `develop` vào nhánh tách
-  là thao tác git, nên phải hỏi.
+- Phần `miyano_erp` của Task 16, 17 đã làm theo spec mục 5.9 ngày 10/12/2026, không còn chờ bản xuất 04/12. Luồng
+  04/12 phải loại các bản ghi đã chuyển sang đây (N17).
 - Đổi logic cầu nối chấm công ↔ lương, chạy patch đổi dữ liệu, sửa Leave Type có sẵn: phải được người dùng
   duyệt.
 
@@ -125,7 +131,7 @@ trên phiếu lương.
 
 **Mỗi bản ghi cấu hình chỉ có một chủ** (spec mục 5.1):
 - `miyano_hrm` **không tạo** Custom DocPerm, Workflow hay Custom Role. RBAC trong `miyano_erp/access` là chủ.
-- Workspace HR thuộc fixtures của luồng 04/12.
+- Workspace HR do `miyano_hrm` gieo bằng `hr_workspaces` (không qua fixtures, spec mục 5.9, `docs/cho-nguoi-dung.md` N17).
 - Custom Field và Property Setter của fork nằm trong fixtures của fork. Cái tạo tay trên cloud nằm trong
   `custom/*.json` của luồng 04/12. Một bản ghi không được có ở cả hai chỗ.
 

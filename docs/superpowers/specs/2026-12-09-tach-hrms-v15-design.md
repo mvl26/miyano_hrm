@@ -327,6 +327,9 @@ không nạp được và `remove_orphan_doctypes` xoá bản ghi DocType Expens
 
 ### 5.1 Ranh giới hai app (hướng A)
 
+> **Sửa 10/12/2026:** phần "chờ bản xuất 04/12" của mục này (cấu hình `tuy_bien.json`, workspace HR) đã làm từ
+> file của `miyano_erp`, xem mục 5.9.
+
 **Quy tắc:**
 
 - Mọi thứ trong fork mà khác bản gốc thì chuyển sang `miyano_hrm`.
@@ -622,8 +625,9 @@ xong.
    - `apps/hrms` sang tag `v15.64.12`;
    - `apps/miyano_hrm` sang bản tách;
    - phần `erpnext` theo runbook của luồng kia;
-   - `miyano_erp` sang `feature/split-hrms-v15` (phần Task 16) trong cùng lần migrate với `miyano_hrm`. Lên lệch thì
-     code chạy ở cả hai app hoặc mất luật.
+   - `miyano_erp` sang `develop` tại commit chứa thay đổi 10/12 (mục 5.9) trong cùng lần migrate với `miyano_hrm`.
+     Lên lệch thì code chạy ở cả hai app hoặc mất luật. Nhánh `feature/split-hrms-v15` của `miyano_erp` đã cũ (còn
+     module `miyano_hr`), không dùng.
 5. `bench --site <site> migrate`. Lần này chạy:
    - patch `pre_model_sync` của `miyano_hrm`;
    - 3 patch upstream (mục 3.3), trong đó `remove_ess_user_type_limit` sửa `site_config.json`;
@@ -634,6 +638,9 @@ xong.
    - log migrate không có cảnh báo bản vá lõi không áp được (`core_patches.check_after_migrate`, có Error Log đi kèm);
    - Scheduled Job Type `shift_assignment.mark_expired_shift_assignments_as_inactive` có `stopped = 1` (mục 7, Q-FINAL-1);
    - `find_hrms_paths()` ra rỗng;
+   - không còn hook nào trỏ `miyano_erp.miyano_hr.` (`frappe.get_hooks` của `doc_events`, `scheduler_events`,
+     `override_whitelisted_methods`, `doctype_js`, `doctype_list_js`); còn thì `miyano_erp` chưa sang nhánh tách, các
+     hook nhân sự chạy ở cả hai app (N15);
    - số bản ghi khớp;
    - chụp số liệu và so như mục 5.6;
    - `site_config.json` chỉ khác ở khoá mà patch upstream đổi.
@@ -671,6 +678,70 @@ ghi 52 = 19 + 32 + 1 nhưng không ghi cách đếm; phần khác nhau nằm ở
   từng thấy hàm này. Không xử lý thì Yêu cầu chấm công bắc qua cuối tuần sẽ tạo công cho thứ Bảy, Chủ nhật.
   Phải xử lý ở Task 11.
 
+### 5.9 Chuyển nốt phần `hrms` còn lại của `miyano_erp` (10/12/2026)
+
+Ngày 10/12/2026 người dùng yêu cầu: phần nào của `miyano_erp` phụ thuộc `hrms` thì chuyển hết sang `miyano_hrm`,
+gỡ khỏi `miyano_erp`, làm ngay. Nguồn là file đang có trong `miyano_erp`, không chờ bản xuất 04/12. Mục này thay
+các chỗ "chờ bản xuất 04/12" ở mục 5.1, Task 16 và Task 17. Plan:
+`docs/superpowers/plans/2026-12-10-chuyen-phan-hrms-con-lai.md`.
+
+**Chuyển sang `miyano_hrm`:**
+
+| Phần | Nguồn trong `miyano_erp` | Số bản ghi |
+|---|---|---|
+| DocType Employment Contract (JSON, controller) | `miyano_hr/doctype/employment_contract/` | 1, kèm 13 dòng dữ liệu trên `miyano2` |
+| Role "HĐLĐ - Xem lương" | `miyano_hr/setup.py` | 1 |
+| Cấu hình nhân sự | `miyano_hr/du_lieu/tuy_bien.json` | 11 Custom Field (bỏ `Attendance Request-custom_approver`: fixtures của `miyano_hrm` đã là chủ), 25 Property Setter, 7 List View Settings, 8 mẫu in và 3 mẫu in mặc định, khối HTML "Lịch tháng dạng lưới" |
+| Tuỳ biến Employee (Q3; giải Q-T13-2 theo (a)) | `miyano_core/du_lieu/tuy_bien.json` | 4 Custom Field `so_nguoi_phu_thuoc`, `luong_dong_bhxh`, `ma_chinh_sach_bhxh`, `tax_id`; 2 Property Setter `autoname`, `marital_status.options` |
+| Workspace HR/Payroll (Q5) | `miyano_workspace/du_lieu/workspaces.json` | 11 workspace: HR, Employee Lifecycle, Expense Claims, Leaves, Performance, Recruitment, Shift & Attendance, Payroll, Salary Payout, Tax & Benefits, Tổng quan |
+| Khối HTML đọc DocType `hrms` hoặc chỉ workspace HR dùng | `miyano_workspace/du_lieu/custom_html_blocks.json` | 6: Attendance, Biểu đồ chấm công của tôi, Chi phí (Tạm ứng + hoàn ứng), Chưa chấm công hôm nay + nghỉ hôm nay + công tác tuần + sinh nhật tháng, Phần dưới module nhân sự, Phần dưới module chi phí |
+| Report "khoản tạm ứng" (Custom Report trên Employee Advance) | `miyano_reports/du_lieu/reports.json` | 1 |
+
+Các patch `chuyen_doctype_tuy_bien`, `tat_script_cu`, `gieo_lan_dau`, cả thư mục `miyano_hr/` và dòng `Miyano HR`
+của `modules.txt` bị gỡ khỏi `miyano_erp`.
+
+**Ở lại `miyano_erp`, do Claude quyết định:**
+
+- RBAC `access/`, như mục 5.1.
+- `vietnam_accounting/report/quyet_toan_tncn`: báo cáo kế toán trên GL Entry. Nó chỉ đọc Salary Slip khi có
+  `hrms`, có kiểm trước khi đọc.
+- Report "Lịch hết hạn và thanh toán hợp đồng" của `contract_management`: đọc Employment Contract khi DocType có.
+- `vietnam_accounting` ghi 3 tài khoản HR/lương trên Company khi có `hrms`.
+- Workspace "Home" (module Setup) và "Calendar" (không module, link nhiều phân hệ). Chúng dùng 5 khối HTML mà
+  `miyano_hrm` làm chủ: Home dùng 4 khối chấm công, Calendar dùng "Lịch tháng dạng lưới".
+  - Thiếu `miyano_hrm` thì `Workspace.get_custom_blocks` (có `@handle_not_exist`) trả `[]` khi một khối không tồn tại.
+    Trang vẫn mở, biểu đồ, lối tắt, thẻ vẫn hiện, nhưng người không phải Administrator mất **mọi** khối HTML trên
+    workspace đó, không chỉ 5 khối thiếu. Administrator bỏ qua kiểm quyền.
+  - Không sửa code `miyano_erp` để lọc khối thiếu: production luôn có `miyano_hrm`, còn lọc trong `_ghi` làm Home mất
+    khối vĩnh viễn khi cài theo thứ tự của `miyano2`.
+- Chỉ link tới Employee hoặc Department của `erpnext`, không phụ thuộc `hrms`: Daily Uniform 5S Check (Miyano
+  Office), hai trường của Contract, Supply Notification Department, Phan He ERP, precision `Employee.ctc` trong
+  `lam_tron.json`.
+
+**Cách:**
+
+- **Gieo như `miyano_erp` đang gieo:** chỉ tạo cái còn thiếu, giữ chỉnh sửa của người dùng. Workspace còn đúng
+  bản gốc của app thì thay bằng bản site chính.
+  - Workspace không đi qua `fixtures`. Đây là đổi cơ chế so với Q5: Q5 chỉ định chủ là `miyano_hrm`, còn "qua
+    fixtures" là vì lúc đó giả định có bản xuất 04/12.
+  - Lý do: giữ đúng hành vi đang có. Fixtures nhập lại theo `modified` của file, nên bản `hrms` mới hơn sẽ thắng.
+- **Module.** Employment Contract và mọi bản ghi đang mang module `Miyano HR` đổi sang `Miyano HRM`; Module Def
+  `Miyano HR` bị xoá. Trên `miyano2` có 1 DocType, 11 Custom Field, 21 Property Setter và 1 mẫu in như vậy.
+  - 6 bản ghi Employee chuyển từ `Miyano Core` cũng đổi sang `Miyano HRM`, nếu đang mang `Miyano Core`.
+  - Lý do: `uninstall-app` xoá Custom Field theo module, nên bản ghi phải mang module của app chủ.
+- **Không dùng patch.** `before_install` và `before_migrate` của `miyano_hrm` làm các việc dưới, chạy lại an toàn.
+  Lý do: `install-app` đánh dấu mọi patch là đã chạy (N15).
+  - Đảm bảo role.
+  - Employment Contract còn là DocType tạo tay (production: `custom = 1`, module `HR`) thì bỏ `custom`.
+  - Đặt module `Miyano HRM`.
+  - Đổi module như trên, trước khi `migrate` đồng bộ JSON. Như vậy `remove_orphan_doctypes` tìm được controller ở
+    `miyano_hrm`.
+- **Script cũ.** `after_install` của `miyano_hrm` gọi thêm `disable_converted_scripts`. Nó thay `tat_script_cu`
+  mà `after_install` của `miyano_erp` từng gọi.
+- **CI.** Bước CI tạo hai trường Employee (Q-T13-2 (b)) bị gỡ, vì `miyano_hrm` tự tạo.
+- **Phát hành.** Hai repo vẫn lên production cùng một lần (N15). Nếu luồng 04/12 còn xuất cấu hình, bản xuất
+  phải loại mọi bản ghi ở bảng trên.
+
 ## 6. Quyết định
 
 **Người dùng đã chốt (09/12/2026):**
@@ -695,8 +766,13 @@ production sớm bằng nhánh phát hành riêng.
 - **Q5: workspace HR vào `miyano_hrm`**, qua fixtures của luồng 04/12. `miyano_workspace` bỏ workspace HR
   (mục 5.1).
 
+**Người dùng chốt thêm (10/12/2026):** phần nào của `miyano_erp` phụ thuộc `hrms` thì chuyển hết sang `miyano_hrm`
+ngay, lấy từ file đang có, theo đề xuất của Claude (mục 5.9).
+
 **Claude quyết định (người dùng có thể sửa):**
 
+- Phần ở lại `miyano_erp`, module `Miyano HRM` cho Employment Contract, workspace gieo bằng code thay vì fixtures
+  (mục 5.9).
 - Ngoại lệ ranh giới ở mục 5.1, gồm cả việc RBAC là chủ duy nhất của Custom DocPerm, Workflow và role.
 - Module ở mục 5.2. Thứ tự cài `miyano_hrm` trước `miyano_erp`, theo kế hoạch 04/12.
 - Giữ cơ chế `fixtures`, không dùng `custom/*.json`, cho các bản ghi của fork, để giữ đúng hành vi "đồng bộ
@@ -761,6 +837,8 @@ Kết quả dùng làm đối chiếu cho ca "như production" của E2E, không
 
 ## 8. Lịch sử sửa
 
+**10/12/2026, chuyển nốt phần `hrms` của `miyano_erp`:** thêm mục 5.9, ghi chú ở mục 5.1, quyết định ở mục 6.
+
 **09/12/2026, Task 3 (kiểm kê fork, `docs/inventory-tach-hrms.md`):**
 
 - Mục 3.1: đo lại số file. Chỉ khác copyright là 403 file chứ không phải khoảng 317; sửa thật là 134 file (20
@@ -823,3 +901,8 @@ lên `v15.128.0`, giữ `hrms` `v15.64.12`. Sửa mục 4 và 5.6.
   cho nhân viên đang làm trong tháng và áp bản vá lõi trước khi tính.
 - Mục 5.7: thêm kiểm sau migrate (bản vá lõi, job phân ca hết hạn đã dừng).
 - Mục 7: Q-FINAL-1, Q-FINAL-2; liệt kê thay đổi job lịch và hook của 15.64 (N14 của `docs/cho-nguoi-dung.md`).
+
+**10/12/2026, sửa theo review cuối chuyển phần `hrms` còn lại (mục 5.9):** sửa mục 5.7 bước 4 (bản `miyano_erp` để
+phát hành là `develop`, không phải nhánh tách đã cũ); sửa câu Home/Calendar khi thiếu `miyano_hrm`; thêm bước kiểm sau
+migrate vào runbook Task 20 (plan 09/12); N15, N17 bổ sung rủi ro và quyết định (bản dịch, gieo một lần, không gỡ app,
+hai repo lên cùng nhau).

@@ -6,16 +6,18 @@
 
 Đã kiểm ở đây (10/12/2026):
 
-- Custom Field, Property Setter của `miyano_hrm` có đúng một chủ trong app: fixtures, `custom/*.json` hoặc code tạo
-  trường (`setup_mvl`);
-- `miyano_hrm` không ghi quyền, Workflow, Custom Role; workspace chỉ được khai qua fixtures;
+- Custom Field, Property Setter của `miyano_hrm` có đúng một chủ trong app: fixtures, `custom/*.json`,
+  `seed_data/hr_customizations.json` hoặc code tạo trường (`setup_mvl`);
+- `miyano_hrm` không ghi quyền, Workflow, Custom Role; workspace do `hr_workspaces` gieo từ file dữ liệu,
+  không qua fixtures;
 - không DocType nào có JSON ở `miyano_hrm` và một app khác;
 - 7 script đã viết lại thành code không nằm trong fixtures của app nào;
 - không hook nào của hai app cùng làm một việc trên cùng DocType / endpoint / job.
 
-Chờ bản xuất cấu hình 04/12 (ghi ở plan Task 16, không viết test bỏ qua): `miyano_erp` không còn Custom Field, Property
-Setter nào trên DocType nhân sự (`miyano_hr/du_lieu/tuy_bien.json` còn, có cả `Attendance Request-custom_approver`);
-Employment Contract chỉ có JSON ở `miyano_hrm`; `miyano_workspace` không còn workspace HR (Task 17).
+Cấu hình nhân sự và tuỳ biến Employee đã chuyển hết sang `miyano_hrm` (`seed_data/hr_customizations.json`,
+spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, không còn Custom Field Employee ở `miyano_core`
+(`test_erp_has_no_hr_module`); `Attendance Request-custom_approver` chỉ ở fixtures. 11 workspace HR, 6 khối
+HTML và report "khoản tạm ứng" cũng đã chuyển (`test_workspaces_blocks_reports_have_one_owner`).
 """
 
 import glob
@@ -28,6 +30,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm import hooks
+from miyano_hrm.miyano_hrm import hr_customizations, hr_reports, hr_workspaces
 from miyano_hrm.patches.v1_0.disable_converted_scripts import CONVERTED_SCRIPTS
 from miyano_hrm.tests.bench_apps import (
 	OTHER_APP,
@@ -97,6 +100,16 @@ def custom_json_names() -> tuple[set[str], set[str]]:
 	return fields, setters
 
 
+def hr_customizations_names() -> tuple[set[str], set[str]]:
+	"""Custom Field, Property Setter mà `seed_data/hr_customizations.json` tạo (tên theo quy tắc của Frappe)."""
+	data = hr_customizations.load_data()
+	fields = {f"{dt}-{df['fieldname']}" for dt, rows in data["custom_fields"].items() for df in rows}
+	setters = {
+		f"{ps['doc_type']}-{ps['field_name'] or 'main'}-{ps['property']}" for ps in data["property_setters"]
+	}
+	return fields, setters
+
+
 def code_created_custom_fields() -> set[str]:
 	"""Custom Field mà `setup_mvl.ensure_custom_fields` tạo, đọc bằng cách chạy hàm với `create_custom_fields` giả.
 
@@ -140,22 +153,38 @@ def hook_paths(value):
 class TestSingleOwner(PerTestRollback, FrappeTestCase):
 	# ------------------------------------------------------------------ Custom Field / Property Setter
 	def test_no_field_or_setter_has_two_owners(self):
-		"""Trong `miyano_hrm`: một Custom Field / Property Setter chỉ ở một trong fixtures, `custom/*.json`, code."""
+		"""Trong `miyano_hrm`: một Custom Field / Property Setter chỉ ở một trong fixtures, `custom/*.json`, file gieo
+		`hr_customizations.json`, code."""
 		fixture_cf = {r["name"] for r in fixture_records(APP_DIR) if r.get("doctype") == "Custom Field"}
 		fixture_ps = {r["name"] for r in fixture_records(APP_DIR) if r.get("doctype") == "Property Setter"}
 		filters = {e["dt"]: set(e["filters"]["name"][1]) for e in hooks.fixtures if isinstance(e, dict)}
 		self.assertEqual(filters["Custom Field"], fixture_cf, "bộ lọc fixtures và file fixtures phải khớp")
 		self.assertEqual(filters["Property Setter"], fixture_ps, "bộ lọc fixtures và file fixtures phải khớp")
 		custom_cf, custom_ps = custom_json_names()
+		seed_cf, seed_ps = hr_customizations_names()
+		self.assertIn("Employee-ma_chinh_sach_bhxh", seed_cf)
 		code_cf = code_created_custom_fields()
 		self.assertTrue(code_cf, "không đọc được Custom Field nào `setup_mvl` tạo")
 		self.assertIn("Salary Slip-custom_lunch_days", code_cf)
 
 		for kind, owners in (
-			("Custom Field", {"fixtures": fixture_cf, "custom/*.json": custom_cf, "code": code_cf}),
+			(
+				"Custom Field",
+				{
+					"fixtures": fixture_cf,
+					"custom/*.json": custom_cf,
+					"hr_customizations.json": seed_cf,
+					"code": code_cf,
+				},
+			),
 			(
 				"Property Setter",
-				{"fixtures": fixture_ps, "custom/*.json": custom_ps, "code": CODE_CREATED_PROPERTY_SETTERS},
+				{
+					"fixtures": fixture_ps,
+					"custom/*.json": custom_ps,
+					"hr_customizations.json": seed_ps,
+					"code": CODE_CREATED_PROPERTY_SETTERS,
+				},
 			),
 		):
 			seen = {}
@@ -185,12 +214,42 @@ class TestSingleOwner(PerTestRollback, FrappeTestCase):
 			frappe.get_attr(path)()
 		self.assertEqual({doctype: frappe.db.count(doctype) for doctype in PERMISSION_DOCTYPES}, before)
 
-	# ------------------------------------------------------------------ workspace
-	def test_app_defines_workspaces_only_in_fixtures(self):
-		"""Workspace HR thuộc fixtures của `miyano_hrm` (Q5): app không có JSON workspace trong module, không tạo
-		workspace bằng code. Phần `miyano_workspace` của `miyano_erp` chờ Task 17."""
+	# ------------------------------------------------------------------ workspace, khối HTML, report
+	def test_workspaces_blocks_reports_have_one_owner(self):
+		"""Workspace HR, khối HTML, report "khoản tạm ứng" do `hr_workspaces` / `hr_reports` gieo từ
+		`seed_data/` (spec mục 5.9): app không có JSON workspace trong module, fixtures không có Workspace, và
+		khi có `miyano_erp` thì tên của hai bên không trùng."""
 		self.assertEqual(glob.glob(os.path.join(APP_DIR, "*", "workspace", "*", "*.json")), [])
-		self.assertEqual(files_creating(("Workspace",)), {})
+		fixture_doctypes = {e["dt"] if isinstance(e, dict) else e for e in hooks.fixtures}
+		self.assertNotIn("Workspace", fixture_doctypes)
+		self.assertNotIn("Workspace", {r.get("doctype") for r in fixture_records(APP_DIR)})
+		workspaces = {w["name"] for w in hr_workspaces.load_data()["workspaces"]}
+		blocks = {b["name"] for b in hr_workspaces.load_data()["custom_html_blocks"]}
+		blocks.add(hr_customizations.load_data()["custom_html_block"]["name"])
+		reports = {r["name"] for r in hr_reports.load_data()}
+		self.assertEqual((len(workspaces), len(reports)), (11, 1))
+		self.assertEqual(files_creating(("Workspace",)), {"miyano_hrm/hr_workspaces.py": ["Workspace"]})
+		self.assertEqual(len(blocks), 7)
+		# Hai hook gieo có trong hooks, báo cáo trước workspace như `miyano_erp`
+		for name in ("after_install", "after_migrate"):
+			paths = getattr(hooks, name)
+			self.assertLess(
+				paths.index(f"miyano_hrm.miyano_hrm.hr_reports.{name}"),
+				paths.index(f"miyano_hrm.miyano_hrm.hr_workspaces.{name}"),
+			)
+
+		skip_unless_on_bench(self)
+		erp_data = os.path.join(app_package_dir(OTHER_APP), "miyano_workspace", "du_lieu")
+		with open(os.path.join(erp_data, "workspaces.json"), encoding="utf-8") as f:
+			erp_workspaces = {w["name"] for w in json.load(f)}
+		with open(os.path.join(erp_data, "custom_html_blocks.json"), encoding="utf-8") as f:
+			erp_blocks = {b["name"] for b in json.load(f)}
+		reports_file = os.path.join(app_package_dir(OTHER_APP), "miyano_reports", "du_lieu", "reports.json")
+		with open(reports_file, encoding="utf-8") as f:
+			erp_reports = {r["name"] for r in json.load(f)}
+		self.assertEqual(workspaces & erp_workspaces, set())
+		self.assertEqual(blocks & erp_blocks, set())
+		self.assertEqual(reports & erp_reports, set())
 
 	# ------------------------------------------------------------------ DocType JSON
 	def test_no_doctype_json_shared_with_standard_apps(self):
@@ -264,7 +323,7 @@ class TestSingleOwner(PerTestRollback, FrappeTestCase):
 			job_functions(hooks) & job_functions(other), set(), "scheduler_events: cùng job ở hai app"
 		)
 
-		# Phần `miyano_hr` còn ở `miyano_erp` chỉ là gieo cấu hình (`setup`), chờ bản xuất 04/12.
+		# `miyano_erp` không còn hook nào của `miyano_hr` (kể cả `setup`: đã sang `hr_customizations`).
 		left = {
 			path
 			for name, value in vars(other).items()
@@ -272,7 +331,21 @@ class TestSingleOwner(PerTestRollback, FrappeTestCase):
 			for path in hook_paths(value)
 			if "miyano_erp.miyano_hr." in path or "js/miyano_hr/" in path
 		}
-		self.assertEqual({p for p in left if not p.startswith("miyano_erp.miyano_hr.setup.")}, set())
+		self.assertEqual(left, set())
+
+	def test_erp_has_no_hr_module(self):
+		"""`miyano_erp` không còn phần nhân sự: module, thư mục, hook, trường Employee của `miyano_core`."""
+		skip_unless_on_bench(self)
+		erp_dir = app_package_dir(OTHER_APP)
+		with open(os.path.join(erp_dir, "modules.txt"), encoding="utf-8") as f:
+			self.assertNotIn("Miyano HR", [line.strip() for line in f])
+		self.assertFalse(os.path.exists(os.path.join(erp_dir, "miyano_hr")))
+		with open(os.path.join(erp_dir, "hooks.py"), encoding="utf-8") as f:
+			self.assertNotIn("miyano_erp.miyano_hr.", f.read())
+		with open(os.path.join(erp_dir, "miyano_core", "du_lieu", "tuy_bien.json"), encoding="utf-8") as f:
+			core = json.load(f)
+		self.assertNotIn("Employee", core["custom_fields"])
+		self.assertEqual([ps for ps in core["property_setters"] if ps["doc_type"] == "Employee"], [])
 
 	def test_cross_repo_checks_find_the_other_app(self):
 		"""Bench2 có `miyano_erp`: các test hai app ở trên không được lặng lẽ bỏ qua ở đó."""

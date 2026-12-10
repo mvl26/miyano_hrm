@@ -16,6 +16,9 @@ theo đề xuất**.
   `miyano_erp`" của `docs/inventory-tach-hrms.md`.
 - **Trạng thái:** tạm bỏ qua. Việc gỡ cấu hình khỏi `miyano_erp` vốn đang chờ bản xuất 04/12. Task 16 chỉ làm phần
   code.
+- **Cập nhật 10/12/2026:** giải. `miyano_hrm` gieo 25 Property Setter của `tuy_bien.json` ở `hr_customizations` (spec
+  mục 5.9), trong đó 21 vốn mang module `Miyano HR` trên `miyano2`: tạo nếu thiếu, giữ bản đã có (N17). Site mới có đủ;
+  production giữ nguyên.
 
 ### Q-T5-1. Task 5: quyền trên Leave Allocation, fork khác ma trận RBAC
 
@@ -152,6 +155,10 @@ theo đề xuất**.
   column 'so_nguoi_phu_thuoc'`. `ci.yml` có bước tạo hai trường ngay sau `install-app miyano_hrm`; trên site CI,
   `ma_chinh_sach_bhxh` đứng sau `so_nguoi_phu_thuoc` vì không có `luong_dong_bhxh`. Chủ lâu dài vẫn quyết ở Task 16
   theo (a): chủ về `miyano_hrm` thì gỡ bước này.
+- **Cập nhật 10/12/2026:** giải theo (a). Hai trường chuyển sang `miyano_hrm` (`hr_customizations`, N17) nên bước CI
+  tạo hai trường đã gỡ khỏi `.github/workflows/ci.yml`; site chỉ cài `miyano_hrm` có đủ hai trường sau `install-app`, và
+  `test_hr_customizations.test_employee_fields_for_payroll` kiểm trường và hook cài/migrate (chạy trên `miyano2`; lượt CI
+  mới chưa chạy).
 
 ### Q-T15-1. Task 15: endpoint `get_add_on_details` của `hrms` 15.64 mở cho khách (`allow_guest`)
 
@@ -196,6 +203,8 @@ theo đề xuất**.
   Tới lúc đó controller ở lại `miyano_erp`.
 - **Trạng thái:** đang làm theo đề xuất. Nghiệp vụ HĐLĐ đã chạy từ hook của `miyano_hrm` (`doc_events`, cron), không
   phụ thuộc controller.
+- **Cập nhật 10/12/2026:** giải. JSON và controller đã sang `miyano_hrm`, module `Miyano HRM` (N17), không chờ bản xuất
+  04/12.
 
 ### Q-T18-1. Task 18: buổi Sáng/Chiều của đơn nửa ngày tự rơi về "Sáng" nếu nhân viên bỏ qua ô
 
@@ -459,8 +468,9 @@ theo đề xuất**.
 - **`miyano2`:** `migrate` đổi Scheduled Job Type `hop_dong_lao_dong.trang_thai_va_nhac_het_han` sang method của
   `miyano_hrm` (cùng tên, như N7). Production cũng gặp việc đổi tên này ở giai đoạn 2, vì giai đoạn 1 đã cài `miyano_erp` (bản
   `develop`, còn `miyano_hr/cham_cong.py` và hook HR).
-- **Hai repo phải lên cùng một lần migrate:** `miyano_erp` `feature/split-hrms-v15` (phần Task 16) cùng `miyano_hrm`
-  nhánh tách. **Ràng buộc nhánh** (review cuối, như của `miyano_hrm`): nhánh `feature/split-hrms-v15` của `miyano_erp`
+- **Hai repo phải lên cùng một lần migrate:** `miyano_erp` bản `develop` tại commit chứa thay đổi 10/12 (N17; nhánh
+  `feature/split-hrms-v15` của `miyano_erp` đã cũ, không dùng để phát hành) cùng `miyano_hrm`
+  nhánh tách. **Ràng buộc nhánh** (review cuối, như của `miyano_hrm`; đã bị thay thế ngày 10/12, xem N15): nhánh `feature/split-hrms-v15` của `miyano_erp`
   **không được merge vào `develop` của `miyano_erp`** (nhánh luồng 04/12 phát hành lên cloud) cho tới giai đoạn 2; nó chỉ
   lên production trong cùng lần migrate với nhánh tách của `miyano_hrm` (spec mục 5.5, 5.7). Nếu chỉ `miyano_hrm` lên, code chạy ở cả hai app: doc event chạy hai lần, `mg_lich_thang` rơi vào
   `miyano_erp`, `test_single_owner` đỏ, và hai app cùng trỏ một Scheduled Job Type
@@ -552,6 +562,24 @@ công, lương, phép, lịch tuần.
 
 - **Trạng thái:** không cần làm gì ngoài Q-FINAL-1, Q-FINAL-2 và ba việc kiểm trên bản sao đã thêm vào Task 20.
 
+### N16. Ghi nhận: dữ liệu nhập tay trên `miyano2` ngày 10/12/2026 làm 140 test đỏ (không do code)
+
+- Lần chạy đủ cuối cùng còn xanh (1405 test) kết thúc 05:17. Từ 11:18 tới 11:39 cùng ngày, có người thao tác tay trên
+  `miyano2` bằng Administrator:
+  - chốt 2 Bảng Công Tháng của công ty `Miyano2` (BCT-2026-00001 tháng 10, BCT-2026-00002 tháng 11);
+  - sửa Payroll Settings: `payroll_based_on` Leave → Attendance, `lunch_rate_per_day` 35.000 → 50.000;
+  - tạo 4 Payroll Entry, 32 Salary Slip, 656 Attendance, 17 Salary Structure Assignment, 9 Additional Salary,
+    11 đơn nghỉ, 7 Yêu cầu chấm công.
+- Lần chạy đủ lúc 12:30 (sau khi merge nhánh tách vào `develop` của `miyano_erp`): 1405 test, 10 failure, 130 error.
+  - 130 error: test sửa Work Calendar Settings của công ty mặc định đụng kỳ đã chốt ("Ngày … thuộc kỳ đã chốt công").
+  - 10 failure: số lương lệch do giá ăn trưa 50.000 (test lấy mặc định 35.000) và các test quét dữ liệu thật trên site
+    (`test_flex_shift_payroll_gate`, `test_attendance_exempt` tháng đã qua).
+  - Không traceback nào đi qua `miyano_erp`. Merge không gây ra các lỗi này.
+- **Câu hỏi:** giữ dữ liệu này trên `miyano2` hay đưa site về trạng thái trước?
+- **Đề xuất:** (a) nếu dữ liệu chỉ để thử: huỷ 2 Bảng Công Tháng, trả Payroll Settings về giá trị cũ; hoặc (b) giữ dữ liệu
+  và sửa các test liên quan để tự dựng công ty/thiết lập riêng trong savepoint, không đọc thiết lập thật của site.
+- **Trạng thái:** tạm bỏ qua. Không sửa dữ liệu site để né lỗi, theo chỉ dẫn.
+
 ### N15. Ghi nhận: nhánh tách đã vào `develop` ngày 10/12/2026, trước giai đoạn 1 (trái spec mục 5.5)
 
 - Người dùng chọn merge ngay dù CI đỏ. `develop` được fast-forward `62c77e0..b2aa283`, không có commit merge.
@@ -561,10 +589,121 @@ công, lương, phép, lịch tuần.
     tách không tự chạy. Phải chạy tay ngay sau `install-app`:
     `bench --site <site> execute miyano_hrm.patches.v1_0.move_miyano_modules.execute` và
     `bench --site <site> execute miyano_hrm.patches.v1_0.disable_converted_scripts.execute`.
+    Từ 10/12/2026 bước thứ hai không còn bắt buộc: `after_install` (`hr_customizations.after_install`) đã gọi
+    `disable_converted_scripts.execute()`. Chạy lại vô hại. Bước thứ nhất (`move_miyano_modules`) vẫn phải chạy tay.
     Nếu `miyano_hrm` đã có sẵn trên production trước khi bản này lên, `migrate` chạy hai patch như bình thường.
   - `develop` giờ chứa code chuyển từ module `Miyano HR` của `miyano_erp`. Nhánh tách của `miyano_erp`, nơi gỡ phần code
     đó, chưa push và chưa merge. Nếu production nhận `develop` của `miyano_hrm` mà `miyano_erp` vẫn là bản cũ, các hook
     chấm công, lịch tháng, hợp đồng lao động sẽ chạy hai lần. Hai repo phải lên cùng một lần `migrate`.
   - Code trên `develop` nhắm `hrms` gốc `v15.64.12`. Production còn chạy fork `mvl26/hrms`, nên phần Miyano sẽ chạy hai
     lần cùng fork, cho tới khi đổi sang `hrms` gốc (giai đoạn 2, spec mục 5.7).
+- **Đo trên `miyano2` ngày 10/12/2026:** `miyano_erp` của bench2 đang ở `develop` (`16564d7`), chưa sang nhánh tách, nên
+  `miyano2` đang ở đúng trạng thái lệch này. `frappe.get_hooks` cho thấy hook của cả hai app. Hậu quả thật của từng chỗ:
+
+  | Chỗ | Chạy mấy lần | Hậu quả |
+  |---|---|---|
+  | Employment Contract `validate` (`kiem_tra_va_trang_thai`) | 2 | Cùng một hàm, chỉ kiểm và đặt `status`. Kết quả như chạy 1 lần |
+  | Employment Contract `on_update` (`cap_nhat_ho_so_nhan_vien`) | 2 | Ghi `contract_end_date` của Employee hai lần, cùng giá trị, `update_modified=False`. Thừa một câu `UPDATE` |
+  | Attendance Request `validate` (người duyệt) | 2 | `miyano_erp` áp luật người duyệt cố định, `miyano_hrm` áp luật quản lý trực tiếp rồi lại luật cố định. Giá trị cuối như nhau theo cả hai thứ tự cài |
+  | Cron `5 7 * * *` nhắc hết hạn HĐLĐ | 1 | Hai hàm cùng tên ngắn `hop_dong_lao_dong.trang_thai_va_nhac_het_han`, nên chỉ có **một** Scheduled Job Type. Không gửi trùng email. Nhưng mỗi lần `migrate`, `sync_jobs` xoá rồi tạo lại bản ghi đó (trỏ sang app được đồng bộ sau), nên mất lịch sử Scheduled Job Log |
+  | API `mg_lich_thang` | 1 | `override_whitelisted_methods` lấy bản của app nạp sau. Hai bản cùng code |
+  | `doctype_js` Travel Request, `doctype_list_js` Expense Claim | 2 | Hai file JS giống hệt nhau được nạp cả hai. Nút trên form không nhân đôi (Frappe bỏ nút trùng nhãn), nhưng `refresh` gọi thêm 2 truy vấn. JS danh sách chỉ chèn CSS một lần |
+  Không chỗ nào làm sai số liệu hay gửi trùng email; tốn thêm truy vấn và mất lịch sử job khi migrate. Test
+  `test_single_owner.test_doc_events_not_duplicated` bắt được tình trạng này (đỏ trên `miyano2` lúc này).
+  **Cập nhật bảng ngày 10/12/2026 (N17):** sau khi `develop` của `miyano_erp` gỡ hook (bảng đo lúc còn chạy đôi), mọi dòng
+  trên còn một lần. Có thêm hai dòng về chủ bản ghi, cũng đã về một chủ:
+
+  | Chỗ | Chủ trước | Chủ nay |
+  |---|---|---|
+  | DocType Employment Contract, module `Miyano HR` | `miyano_erp` | `miyano_hrm`, module `Miyano HRM` |
+  | Custom Field, Property Setter, mẫu in, List View Settings, workspace, report "khoản tạm ứng" nhân sự | `miyano_erp` (`tuy_bien.json`, `du_lieu/`) | `miyano_hrm` (`hr_customizations`, `hr_workspaces`, `hr_reports`) |
+- **Xử lý:** `miyano_erp` phải chạy bản `develop` tại commit chứa thay đổi 10/12 (N17) cùng `miyano_hrm` ở mọi nơi có
+  code tách: bench2, bench tập dượt, production. Nhánh `feature/split-hrms-v15` của `miyano_erp` đã cũ (còn module
+  `miyano_hr`), không dùng. Runbook (spec mục 5.7 bước 7, plan Task 20 Step 4) thêm bước kiểm: sau `migrate` không còn
+  hook nào trỏ `miyano_erp.miyano_hr.`.
+- **Đã làm ngày 10/12/2026, theo chọn của người dùng:** merge `feature/split-hrms-v15` vào `develop` của `miyano_erp`
+  (commit `75259ce`, chưa push). Bench2 chạy `develop` đó. Sau `migrate`, `frappe.get_hooks` trên `miyano2` không còn hook
+  nào trỏ `miyano_erp.miyano_hr.`; Employment Contract, Attendance Request, cron và `mg_lich_thang` mỗi cái chỉ còn bản
+  của `miyano_hrm`. DocType Employment Contract lúc đó vẫn ở `miyano_erp` (module `Miyano HR`); đã chuyển sang `miyano_hrm` ngày 10/12/2026 (N17).
+- **Rủi ro mới, do `develop` của cả hai repo giờ đều mang phần tách:** `develop` của `miyano_erp` không còn luật HĐLĐ,
+  người duyệt, lịch tháng; luật đó chỉ còn ở `miyano_hrm`, còn Server Script tương ứng trên cloud sẽ bị patch
+  `disable_converted_scripts` tắt. Vì vậy không phát hành `develop` của `miyano_erp` lên production riêng lẻ, hay khi `hrms`
+  còn là fork: hai repo lên cùng một lần, theo runbook Task 20.
 - **Trạng thái:** không phát hành `develop` của `miyano_hrm` lên production cho tới khi chạy đúng runbook Task 20.
+
+### N17. Ghi nhận: chuyển nốt phần `hrms` còn lại của `miyano_erp` sang `miyano_hrm` (10/12/2026, spec mục 5.9)
+
+- **Bối cảnh:** người dùng yêu cầu phần nào của `miyano_erp` phụ thuộc `hrms` thì chuyển hết sang `miyano_hrm`, gỡ khỏi
+  `miyano_erp`, làm ngay, không chờ bản xuất 04/12. Plan: `docs/superpowers/plans/2026-12-10-chuyen-phan-hrms-con-lai.md`.
+- **Đã chuyển sang `miyano_hrm`:**
+  - DocType Employment Contract (JSON, controller) và role "HĐLĐ - Xem lương";
+  - cấu hình nhân sự của `miyano_hr/du_lieu/tuy_bien.json` (trừ `Attendance Request-custom_approver`, đã là của fixtures
+    `miyano_hrm`): Custom Field, Property Setter, List View Settings, mẫu in, mẫu in mặc định, khối HTML "Lịch tháng dạng
+    lưới";
+  - 4 Custom Field và 2 Property Setter của Employee, trước ở `miyano_core` (giải Q-T13-2 theo (a));
+  - 11 workspace HR/Payroll/Tổng quan và 6 khối HTML của chúng;
+  - Report "khoản tạm ứng".
+  - Ở `miyano_erp` gỡ cả thư mục `miyano_hr/`, dòng `Miyano HR` của `modules.txt`, ba patch (`chuyen_doctype_tuy_bien`,
+    `tat_script_cu`, `gieo_lan_dau`), các hook nhân sự trong `hooks.py`, 6 bản ghi Employee của `miyano_core`, 11
+    workspace, 6 khối HTML và report trong `du_lieu/`.
+- **Ở lại `miyano_erp`, Claude quyết định** (đều chỉ đọc `hrms` khi có, hoặc chỉ link tới Employee/Department của
+  `erpnext`): RBAC `access/`; báo cáo `quyet_toan_tncn`; Report "Lịch hết hạn và thanh toán hợp đồng"; 3 tài khoản HR
+  trên Company của `vietnam_accounting`; workspace "Home" và "Calendar"; precision `Employee.ctc`; các link Employee,
+  Department của Daily Uniform 5S Check, Supply Notification, Phan He ERP. Lý do: chuyển chúng làm `miyano_erp` không
+  chạy được khi thiếu `hrms`, mà `hrms` không phải là chủ của chúng. Quét ngày 10/12/2026 không thấy chỗ nào khác.
+- **Claude quyết định: workspace gieo bằng code, không qua fixtures.** Đổi cơ chế so với Q5: Q5 chỉ định chủ là
+  `miyano_hrm` và "qua fixtures" vì lúc đó giả định có bản xuất 04/12. Gieo như `miyano_erp` đang gieo: tạo cái còn
+  thiếu, giữ chỉnh sửa của người dùng; workspace còn đúng bản gốc của app thì thay bằng bản site chính. Fixtures nhập
+  lại theo `modified` của file, nên bản `hrms` mới hơn sẽ thắng.
+- **Claude quyết định: đổi module `Miyano HR` thành `Miyano HRM` bằng `before_install`/`before_migrate`, không bằng patch.**
+  `install-app` đánh dấu mọi patch là đã chạy (N15), nên patch không chạy trên site cài mới. Chạy lại an toàn.
+  - Site đã có `miyano_erp` (`miyano2`; production nếu giai đoạn 1 đã cài): mọi bản ghi mang module `Miyano HR` đổi sang
+    `Miyano HRM`, rồi xoá Module Def `Miyano HR`. DocType Employment Contract được giữ, không thành "mồ côi".
+  - Production chưa có `miyano_erp`: Employment Contract là DocType tạo tay (`custom = 1`, module `HR`). Bước này bỏ
+    `custom`, đặt module `Miyano HRM`, nên nó thành DocType chuẩn của `miyano_hrm`.
+  - 6 bản ghi Employee đổi từ `Miyano Core` sang `Miyano HRM`, vì `uninstall-app` xoá Custom Field theo module.
+- **Home và Calendar khi thiếu `miyano_hrm`:** hai workspace này ở lại `miyano_erp` nhưng dùng 5 khối HTML do `miyano_hrm`
+  gieo (Home 4 khối chấm công, Calendar "Lịch tháng dạng lưới"). Site có `miyano_erp` mà không có `miyano_hrm` (CI của
+  `miyano_erp`) thì:
+  - `Workspace.get_custom_blocks` có `@handle_not_exist` (`frappe/desk/desktop.py`): một khối thiếu làm hàm trả `[]`;
+  - trang vẫn mở, biểu đồ, lối tắt, thẻ vẫn hiện, nhưng người không phải Administrator mất **mọi** khối HTML trên
+    workspace đó, không chỉ 5 khối thiếu. Administrator bỏ qua kiểm quyền;
+  - Claude quyết định không sửa code `miyano_erp` để lọc khối thiếu: production luôn có `miyano_hrm`, còn lọc trong `_ghi`
+    làm Home mất khối vĩnh viễn khi cài theo thứ tự của `miyano2`;
+  - `test_workspace.py` của `miyano_erp` có hằng `KHOI_CUA_MIYANO_HRM`, bỏ 5 khối này khỏi kiểm tồn tại khi
+    `miyano_hrm` chưa cài.
+- **Số đã chuyển:** Custom Field 11 + 4 của Employee; Property Setter 25 + 2 của Employee; 11 workspace; 6 khối HTML;
+  1 report.
+- **Bản dịch:** `miyano_erp/translations/vi.csv` (nhãn của `hrms`) ở lại `miyano_erp`. Đó là chuỗi hiển thị, và
+  `miyano_erp` cài sau nên bản dịch của nó đang thắng. Chuyển đi có thể đổi chữ người dùng thấy, nên Claude giữ nguyên.
+- **Gieo một lần:** `seed_initial_data` (khối "Lịch tháng dạng lưới", mẫu in "HĐLĐ Miyano") chỉ chạy trong `after_install`.
+  Site đã cài `miyano_hrm` từ trước không được `migrate` gieo hai bản ghi này. `miyano_erp` từng phủ đường nâng cấp bằng
+  patch `gieo_lan_dau`. Production đã có sẵn cả hai bản ghi. Chỉ ghi lại, không sửa code.
+- **Không gỡ app để quay lui:** Employment Contract nay là DocType chuẩn của `miyano_hrm`, nên
+  `uninstall-app miyano_hrm` xoá bảng `tabEmployment Contract`. Quay lui là khôi phục bản sao lưu DB.
+- **Phải lên cùng nhau:**
+  - thay đổi `miyano_erp` nằm trên `develop`; thay đổi `miyano_hrm` chưa commit, sẽ nằm trên `feature/split-hrms-v15`;
+  - đề xuất: commit `miyano_hrm` trên `feature/split-hrms-v15` rồi fast-forward `develop`, cùng lúc với commit
+    `miyano_erp` `develop`. Cả hai cần người dùng cho phép;
+  - nếu `develop` của `miyano_erp` đi cùng `develop` của `miyano_hrm` cũ, không app nào mang `employment_contract.json`:
+    trên `miyano2`, `remove_orphan_doctypes` xoá bản ghi DocType Employment Contract (bảng còn); trên production đã cài
+    `miyano_erp` cũ, module vẫn là `Miyano HR` nhưng DocType không nạp được; cấu hình HR không còn app nào gieo;
+  - nhánh `feature/split-hrms-v15` của `miyano_erp` (`879554c`) đã cũ: còn `employment_contract.json`,
+    `du_lieu/tuy_bien.json`, bốn hook `miyano_hr.setup.*` và `Miyano HR` trong `modules.txt`. Phát hành nó cùng
+    `miyano_hrm` mới thì JSON DocType nằm ở hai app, module lật qua lại mỗi lần migrate, và Module Def cũ không xoá được.
+    Bản `miyano_erp` để phát hành là `develop` tại commit chứa thay đổi này.
+- **Rủi ro: đường `install-app` chưa chạy ở đâu.** Gồm `before_install` mới và chuỗi `after_install` mở rộng. Lý do:
+  không được tạo site mới, CI chưa chạy vì chưa push. CI sẽ là lần chạy đầu.
+- **Việc báo luồng 04/12:** nếu còn xuất cấu hình từ cloud thì danh sách loại phải bỏ mọi bản ghi đã chuyển ở trên (cả các
+  Property Setter "code / hệ thống" mà `tuy_bien.json` có), nếu không một bản ghi có hai chủ (spec mục 5.1,
+  `test_single_owner`). Kiểm kê cloud ghi Employment Contract là DocType tạo tay: bản xuất không được cố ghi đè DocType
+  chuẩn bằng `custom = 1`.
+- **Q-T13-2 giải theo (a):** hai trường `so_nguoi_phu_thuoc`, `ma_chinh_sach_bhxh` có ở `miyano_hrm`, bước tạo chúng trong
+  `.github/workflows/ci.yml` đã gỡ.
+- **Trên `miyano2`:** sau `migrate`, Module Def `Miyano HR` không còn; 15 Custom Field mang `Miyano HRM`; Employment
+  Contract giữ 13 dòng.
+- **Việc phải làm khi go-live:** `miyano_hrm` và `miyano_erp` lên production cùng một lần `migrate` (N15). Bước kiểm sau
+  migrate (Employment Contract còn nguyên số dòng, không còn Module Def `Miyano HR`, không còn hook cũ) đã ghi ở plan
+  09/12, Task 20 Step 4.
+- **Trạng thái:** làm xong trên `miyano2`, chưa commit ở cả hai repo, chờ người dùng cho phép commit (mỗi repo một
+  commit).

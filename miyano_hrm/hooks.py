@@ -115,7 +115,10 @@ jinja = {
 # Installation
 # ------------
 
-# before_install = "miyano_hrm.install.before_install"
+# Không dùng patch cho việc chuyển Employment Contract và module `Miyano HR` (spec mục 5.9): `install-app` đánh dấu
+# mọi patch là đã chạy, và việc đổi module phải xong trước khi `migrate` đồng bộ JSON. Hàm chạy lại an toàn
+before_install = ["miyano_hrm.miyano_hrm.hr_module_move.before_install"]
+before_migrate = ["miyano_hrm.miyano_hrm.hr_module_move.before_migrate"]
 # Cấu hình nền chạy lại an toàn: kiểm fixtures; các task sau nối thêm phần của mình (spec mục 5.3)
 after_install = [
 	# `install-app` chạy `after_install` TRƯỚC `sync_fixtures`; tham số lương MVL nằm trên Custom Field của
@@ -131,12 +134,22 @@ after_install = [
 	# Dừng job `daily` mới của `hrms` 15.64 đặt Inactive cho phân ca hết hạn: lịch tuần của Miyano chỉ đọc phân ca
 	# Active nên ca của tháng trước sẽ rơi khỏi mẫu số lương (Q-FINAL-1). Job đã có hay chưa đều dừng được
 	"miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs",
+	# Cấu hình nhân sự và tuỳ biến Employee chuyển từ `miyano_erp` (spec mục 5.9); chạy sau fixtures
+	"miyano_hrm.miyano_hrm.hr_customizations.after_install",
+	# Report "khoản tạm ứng" rồi workspace HR và khối HTML (Task 3, spec mục 5.9): báo cáo trước workspace
+	"miyano_hrm.miyano_hrm.hr_reports.after_install",
+	"miyano_hrm.miyano_hrm.hr_workspaces.after_install",
 ]
 after_migrate = [
 	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",
 	"miyano_hrm.miyano_payroll.setup_mvl.ensure_mvl_defaults",
 	# `sync_jobs` đã chạy trước `after_migrate`; cờ dừng được `sync_jobs` giữ ở các lần sau (Q-FINAL-1)
 	"miyano_hrm.miyano_hrm.upstream_jobs.stop_upstream_jobs",
+	# Cấu hình nhân sự: tạo cái còn thiếu, gieo mẫu in và danh sách, đổi module của bản ghi từ `miyano_core`
+	"miyano_hrm.miyano_hrm.hr_customizations.after_migrate",
+	# Report "khoản tạm ứng", workspace HR, khối HTML: chỉ tạo cái còn thiếu, thay bản còn nguyên gốc của hrms
+	"miyano_hrm.miyano_hrm.hr_reports.after_migrate",
+	"miyano_hrm.miyano_hrm.hr_workspaces.after_migrate",
 	# Bản vá lõi không áp được trên `hrms` đang cài thì ghi Error Log và in cảnh báo; không chặn migrate
 	"miyano_hrm.core_patches.check_after_migrate",
 ]
