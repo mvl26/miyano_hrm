@@ -551,3 +551,20 @@ công, lương, phép, lịch tuần.
 | 3 patch upstream + `hrms/setup.py` | Quyền đọc Leave Type cho ESS, bỏ giới hạn doctype của User Type ESS (`site_config.json`), `ignore_user_permissions` trên 3 trường người duyệt | Không | Có | Đã ghi ở spec mục 3.3 |
 
 - **Trạng thái:** không cần làm gì ngoài Q-FINAL-1, Q-FINAL-2 và ba việc kiểm trên bản sao đã thêm vào Task 20.
+
+### N15. Ghi nhận: nhánh tách đã vào `develop` ngày 10/12/2026, trước giai đoạn 1 (trái spec mục 5.5)
+
+- Người dùng chọn merge ngay dù CI đỏ. `develop` được fast-forward `62c77e0..b2aa283`, không có commit merge.
+  `patches.txt` của `develop` giờ có hai patch tách: `move_miyano_modules`, `disable_converted_scripts`.
+- **Hệ quả lúc go-live**, nếu `miyano_hrm` được cài mới trên production từ `develop`:
+  - `install-app` đánh dấu mọi patch có sẵn là đã chạy (`frappe.installer.set_all_patches_as_completed`), nên hai patch
+    tách không tự chạy. Phải chạy tay ngay sau `install-app`:
+    `bench --site <site> execute miyano_hrm.patches.v1_0.move_miyano_modules.execute` và
+    `bench --site <site> execute miyano_hrm.patches.v1_0.disable_converted_scripts.execute`.
+    Nếu `miyano_hrm` đã có sẵn trên production trước khi bản này lên, `migrate` chạy hai patch như bình thường.
+  - `develop` giờ chứa code chuyển từ module `Miyano HR` của `miyano_erp`. Nhánh tách của `miyano_erp`, nơi gỡ phần code
+    đó, chưa push và chưa merge. Nếu production nhận `develop` của `miyano_hrm` mà `miyano_erp` vẫn là bản cũ, các hook
+    chấm công, lịch tháng, hợp đồng lao động sẽ chạy hai lần. Hai repo phải lên cùng một lần `migrate`.
+  - Code trên `develop` nhắm `hrms` gốc `v15.64.12`. Production còn chạy fork `mvl26/hrms`, nên phần Miyano sẽ chạy hai
+    lần cùng fork, cho tới khi đổi sang `hrms` gốc (giai đoạn 2, spec mục 5.7).
+- **Trạng thái:** không phát hành `develop` của `miyano_hrm` lên production cho tới khi chạy đúng runbook Task 20.

@@ -40,10 +40,12 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
 **Nhánh:**
 - `develop` là nhánh chính. Luồng chuyển cấu hình cloud 04/12 phát hành `miyano_hrm` lên production từ nhánh
   này.
-- Việc tách làm trên `feature/split-hrms-v15`. Nhánh này **không merge vào `develop`** cho tới khi
-  `miyano_hrm` đã cài trên production (spec mục 5.5).
-- `patches.txt` của `develop` không được có patch tách. Lý do: `install-app` đánh dấu mọi patch có sẵn là đã
-  chạy.
+- Việc tách làm trên `feature/split-hrms-v15`. Spec mục 5.5 định không merge vào `develop` trước khi
+  `miyano_hrm` cài trên production, nhưng **ngày 10/12/2026 người dùng đã cho fast-forward `develop` lên `b2aa283`**
+  (CI còn đỏ).
+- Vì vậy `patches.txt` của `develop` đã có patch tách. `install-app` đánh dấu mọi patch có sẵn là đã chạy, nên khi cài
+  mới trên production phải chạy tay hai patch tách. Hệ quả và cách làm: `docs/cho-nguoi-dung.md` mục N15. Không phát
+  hành `develop` lên production trước runbook Task 20.
 
 ## Bench, site và những chỗ không được ghi
 
