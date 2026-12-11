@@ -73,28 +73,31 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
   `version-15` (bản vá cho v15, không chép thẳng bản v16). Việc đó phải hỏi người dùng.
 - `version-15` chưa có CI khi push: `ci.yml` của nhánh đó chỉ chạy khi push `develop`, `feature/split-hrms-v15` và
   khi có pull request.
-- Nhánh `thu/v16` (cùng commit `d9b9536`) chỉ dùng lúc nâng bench2 lên v16. Không làm việc trên nhánh đó.
-
 ## Bench, site và những chỗ không được ghi
 
-Mọi lệnh `bench` chạy ở **bench2**: `/home/miyano/frappe-bench2`.
+Mọi lệnh `bench` chạy ở `/home/miyano/frappe-bench`, site **`miyano2`**. Bench `frappe-bench2` đã xoá ngày
+11/12/2026; site `miyano2` của nó dời nguyên sang `frappe-bench`, `miyano_hrm` ở đó checkout `fix/loi-v16`.
 
-Từ ngày 10/12/2026 bench2 chạy **v16**:
+Bench chạy **v16** từ ngày 10/12/2026:
 - `frappe` 16.65.0, `erpnext` 16.63.0, `hrms` 16.60.3. Cả ba ở nhánh `version-16`.
-- Python 3.14.3, MariaDB 11.8 (dùng chung cả máy), Node 24.
+- Python 3.14.3, MariaDB 11.8, Node 24.
 - Cách nâng và các lỗi đã gặp: `miyano_erp/docs/nang-v16-may-local.md`.
 
 Hệ quả:
-- Trên bench2 chỉ kiểm được code v16 (`develop`, `fix/loi-v16`). `version-15` chỉ kiểm được ở CI.
-- Redis của bench2 (cổng 13001, 11001) chỉ chạy khi có `bench start`. Redis ở cổng 13000, 11000 là của
-  `frappe-bench`: không dùng. Trước `migrate` hay `run-tests` phải có `bench start`, hoặc tự chạy hai redis
-  `redis-server config/redis_cache.conf` và `redis-server config/redis_queue.conf` từ thư mục bench2, xong thì tắt.
-- Desk v16 nằm ở `/desk`. PDF in bằng Chromium (`chromium_path` trong `common_site_config.json`).
+- Trên máy chỉ kiểm được code v16 (`develop`, `fix/loi-v16`). `version-15` chỉ kiểm được ở CI.
+- Bench chạy kiểu production: supervisor giữ redis (cổng 13000, 11000), gunicorn (cổng 8000), worker, scheduler.
+  Không `bench start`; `migrate`, `run-tests` chạy được ngay. Sửa Python xong thì cần `sudo supervisorctl restart
+  all` (sudo có mật khẩu: nhờ người dùng chạy); chưa restart thì web và job nền vẫn chạy code cũ.
+- Site mặc định của bench là `miyano` (có dữ liệu): luôn ghi `--site miyano2`.
+- Hai site dùng chung code trong `apps/`: đổi nhánh là đổi code của cả site `miyano`. Migrate chỉ chạy cho site ghi
+  trong `--site`.
+- Desk v16 nằm ở `/desk`. PDF in bằng Chromium. Nginx cổng 80 chỉ phục vụ site `miyano`: muốn mở `miyano2` trên
+  trình duyệt thì thêm `127.0.0.1 miyano2` vào `/etc/hosts`, rồi vào `http://miyano2:8000`.
 - `apps/erpnext/islands/yarn.lock` đang bị sửa từ lúc nâng. Đó không phải việc của repo này: không commit, không
   restore nếu người dùng không bảo.
 
 ```bash
-cd /home/miyano/frappe-bench2
+cd /home/miyano/frappe-bench
 bench --site miyano2 migrate                                    # site dev: kiểm cài và migrate
 bench --site miyano2 run-tests --app miyano_hrm                 # test (chỉ chạy trên site này)
 bench --site miyano2 run-tests --app miyano_hrm --module <module.test>
@@ -106,14 +109,13 @@ ký tự, py310; JS dùng prettier và eslint.
 
 | Site / chỗ | Được làm gì |
 |---|---|
-| `miyano2` (bench2, v16) | Site local dành riêng để viết custom app: `migrate`, `install-app`, `console`, `run-tests` (`allow_tests` đã bật). Không tạo site test riêng. Cài sạch trên site trắng do CI làm |
+| `miyano2` (`frappe-bench`, v16) | Site local dành riêng để viết custom app: `migrate`, `install-app`, `console`, `run-tests` (`allow_tests` đã bật). Không tạo site test riêng. Cài sạch trên site trắng do CI làm |
 | `miyano-before` (bench riêng `$BB`), `miyano-after` (bench riêng `$BR`) | Bản sao DB production, chỉ dùng ở Task 4, 19, 20 sau khi người dùng đưa bản sao lưu (Q2). Luôn tắt scheduler và đặt `mute_emails` |
-| `/home/miyano/frappe-bench` và site `miyano` | **Không ghi, không chạy gì.** Đó là site có dữ liệu thật. Bench này chạy chế độ production (supervisor, nginx cổng 80), đã lên v16 ngày 10/12/2026 và cài `miyano_hrm` `develop` |
+| Site `miyano` (cùng bench) | **Không ghi, không migrate** khi người dùng chưa bảo. Đó là site có dữ liệu thật, nginx cổng 80 phục vụ nó. Ngày 11/12/2026 người dùng cho migrate site này lên `fix/loi-v16` khi dời bench2 sang |
 | Production (cloud, `/home/mvl/frappe-bench`, user `mvl`) | **Không đụng tới**. Đang chạy v15 (`hrms` `v15.64.12`), phát hành từ nhánh `version-15` |
 | Fork `mvl26/hrms` | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (đã có commit `0c2e5de`) hoặc worktree `/home/miyano/frappe-ref/hrms-fork` (đầu fork trước khi nâng `frappe-bench`). Remote `fork` của bản clone trỏ vào `frappe-bench/apps/hrms`, nay đã là `hrms` gốc: không fetch từ đó nữa |
-| `/home/miyano/frappe-bench/apps/hrms` | Nay là `hrms` gốc v16, **không còn là fork**, không phải nguồn |
-| `$B2/apps/hrms` | Phải giữ **nhánh `version-16` ở 16.60.3 (`5853ecb`), không sửa file nào**. `git -C /home/miyano/frappe-bench2/apps/hrms status --porcelain` phải rỗng. Nâng `hrms` làm lệch mã băm của bản vá lõi: phải hỏi người dùng |
-| `$B2/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó. Ngày 10/12/2026 người dùng cho gỡ nốt phần `hrms` khỏi `develop` của repo đó (spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, workspace HR, report "khoản tạm ứng" |
+| `/home/miyano/frappe-bench/apps/hrms` | Nay là `hrms` gốc v16, **không còn là fork**, không phải nguồn. Phải giữ **nhánh `version-16` ở 16.60.3 (`5853ecb`), không sửa file nào**. `git -C /home/miyano/frappe-bench/apps/hrms status --porcelain` phải rỗng. Nâng `hrms` làm lệch mã băm của bản vá lõi: phải hỏi người dùng |
+| `/home/miyano/frappe-bench/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó. Ngày 10/12/2026 người dùng cho gỡ nốt phần `hrms` khỏi `develop` của repo đó (spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, workspace HR, report "khoản tạm ứng" |
 
 **Hai giới hạn của `miyano2`** (site dev duy nhất, dùng cho mọi việc từ 09/12/2026):
 - Thứ tự cài là `frappe, erpnext, miyano_erp, miyano_hrm, hrms`, khác spec mục 5.2: `miyano_erp` và `miyano_hrm`
