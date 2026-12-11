@@ -201,9 +201,15 @@ def normalize(result, scenario):
 		out = [{k: key(v) for k, v in row.items() if k not in drop} for row in result[name]]
 		return sorted(out, key=lambda r: json.dumps(r, sort_keys=True)) if sort else out
 
-	tasks = rows("task", sort=True)
+	tasks = rows("task")
 	for row in tasks:
 		row["_assign"] = [key(u) for u in json.loads(row["_assign"] or "[]")]
+		# erpnext v16 đổi `exp_start_date`, `exp_end_date` của Task từ Date sang Datetime; bản chụp script gốc là
+		# Date. Lưới lịch chỉ đọc 10 ký tự đầu (`parse` của khối HTML), nên so phần ngày.
+		for field in ("exp_start_date", "exp_end_date"):
+			if row.get(field) and str(row[field]).endswith(" 00:00:00"):
+				row[field] = str(row[field])[:10]
+	tasks.sort(key=lambda r: json.dumps(r, sort_keys=True))
 	return {
 		"role": result["role"],
 		"me": key(result["me"]),

@@ -249,5 +249,6 @@ class TestEmailHooks(FrappeTestCase):
 	def test_bulk_email_is_post_only_like_upstream(self):
 		self.assertIn(module.enqueue_email_salary_slips, frappe.whitelisted)
 		self.assertEqual(
-			frappe.allowed_http_methods_for_whitelisted_func[module.enqueue_email_salary_slips], ["POST"]
+			list(frappe.allowed_http_methods_for_whitelisted_func[module.enqueue_email_salary_slips]),
+			["POST"],
 		)

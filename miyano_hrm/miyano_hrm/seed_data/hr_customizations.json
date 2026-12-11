@@ -436,13 +436,6 @@
    "value": "1"
   },
   {
-   "doc_type": "Employee Checkin",
-   "field_name": "verification_image",
-   "property": "in_list_view",
-   "property_type": "Check",
-   "value": "1"
-  },
-  {
    "doc_type": "Expense Claim",
    "field_name": "employee_name",
    "property": "in_list_view",

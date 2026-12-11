@@ -92,7 +92,7 @@ class TestCalendarEndpoints(WorkCalendarIntegrationBase):
 
 
 class TestMarkAttendanceSuggestions(WorkCalendarIntegrationBase):
-	"""Hộp thoại *Mark Attendance* và template upload không được gợi ý ngày nghỉ."""
+	"""Hộp thoại *Mark Attendance* không được gợi ý ngày nghỉ (hrms v16 bỏ template Upload Attendance)."""
 
 	def test_unmarked_days_excludes_rest_days(self):
 		"""Không sửa thì hộp thoại CHỦ ĐỘNG gợi ý T7/CN -> HR rất dễ chấm nhầm một ngày công."""
@@ -106,22 +106,6 @@ class TestMarkAttendanceSuggestions(WorkCalendarIntegrationBase):
 		_, make_up = BRIDGE_SAME_MONTH
 		days = [getdate(d) for d in unmarked_days(self.employee, "2027-08-01", "2027-08-31")]
 		self.assertIn(getdate(make_up), days)
-
-	def test_upload_template_marks_rest_days_as_holiday(self):
-		from hrms.hr.doctype.upload_attendance.upload_attendance import get_holidays_for_employees
-
-		got = get_holidays_for_employees([self.employee], MONTH_START, MONTH_END)
-		self.assertIn(getdate(SATURDAY), got[self.employee])
-		self.assertNotIn(getdate(TUESDAY), got[self.employee])
-
-	def test_upload_template_keys_by_employee_not_by_holiday_list(self):
-		"""Hai người dùng chung một Holiday List vẫn có thể nghỉ khác ngày, vì lịch tuần từ CA."""
-		from hrms.hr.doctype.upload_attendance.upload_attendance import get_holidays_for_employees
-
-		office, six_day = self.scenario.employees["A"], self.scenario.employees["B"]
-		got = get_holidays_for_employees([office, six_day], MONTH_START, MONTH_END)
-		self.assertIn(getdate(SATURDAY), got[office])
-		self.assertNotIn(getdate(SATURDAY), got[six_day], "ca 6 ngày vẫn đi làm thứ Bảy")
 
 
 class TestWorkingOnOffDaysReport(WorkCalendarIntegrationBase):

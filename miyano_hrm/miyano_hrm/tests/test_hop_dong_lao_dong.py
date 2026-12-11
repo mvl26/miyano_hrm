@@ -309,4 +309,6 @@ class TestHopDongLaoDong(FrappeTestCase):
 		self.assertNotIn("Employment Contract", frappe.get_hooks("override_doctype_class"))
 		controller = type(frappe.new_doc("Employment Contract"))
 		self.assertEqual(controller.__bases__, (Document,))
-		self.assertEqual({k for k in vars(controller) if not k.startswith("__")}, set())
+		# frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document khi nạp meta: không phải logic.
+		own = {k for k in vars(controller) if not k.startswith("__")} - {"_computed_ct_props_updated"}
+		self.assertEqual(own, set())

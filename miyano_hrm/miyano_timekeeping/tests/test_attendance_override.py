@@ -3,7 +3,7 @@
 
 - Hook `override_doctype_class` trỏ đúng lớp, và Attendance dựng ra là lớp của Miyano.
 - Những phương thức gốc mà lớp con dựa vào (gọi `super()` rồi nối thêm, hoặc dựa vào thứ tự chạy) được
-  ghim mã băm trên `hrms` v15.64.12. Nâng `hrms` làm đổi chúng thì test đỏ: đọc lại phương thức gốc và
+  ghim mã băm trên `hrms` 16.60.3 (nhánh fix/loi-v16, không đổi so với v15.64.12). Nâng `hrms` làm đổi chúng thì test đỏ: đọc lại phương thức gốc và
   lớp con, đừng chỉ cập nhật mã băm.
 - `reset_skipped_checkins` khi huỷ / xoá ngày công. Ở fork hai hành vi này được test qua
   `ShiftType.process_auto_attendance` trong `test_shift_type.py` (test upstream bị sửa); Task 8 viết lại test đó
@@ -24,7 +24,7 @@ from miyano_hrm.tests.vn_test_utils import test_employee
 
 OVERRIDE = "miyano_hrm.overrides.attendance.MiyanoAttendance"
 
-# Phương thức của `hrms` v15.64.12 mà lớp con dựa vào, kèm sha256 mã nguồn:
+# Phương thức của `hrms` 16.60.3 (giống v15.64.12) mà lớp con dựa vào, kèm sha256 mã nguồn:
 # - `validate`: lớp con gọi `super().validate()` rồi chạy ba bước sau `check_leave_record`, đúng như fork
 #   chèn ba dòng vào CUỐI `validate`. Gốc thêm bước sau `check_leave_record` thì thứ tự lệch fork;
 # - `check_leave_record`: cầu nối dựa vào việc nó ép `half_day_status = "Absent"` khi không có đơn nghỉ và
@@ -63,7 +63,12 @@ class TestAttendanceOverride(FrappeTestCase):
 
 	def test_no_helper_name_starts_with_an_underscore(self):
 		"""CLAUDE.md: phương thức Document bắt đầu bằng `_` là bẫy; helper của lớp con không dùng tên đó."""
-		own = [n for n in vars(MiyanoAttendance) if n.startswith("_") and not n.startswith("__")]
+		# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+		own = [
+			n
+			for n, v in vars(MiyanoAttendance).items()
+			if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+		]
 		self.assertEqual(own, [])
 
 

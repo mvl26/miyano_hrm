@@ -131,7 +131,10 @@ class TestHalfDayRequestWithCheckin(PerTestRollback, FrappeTestCase):
 		ss.employee = self.emp
 		ss.start_date = ss.end_date = self.date
 		lwp, absent = ss.calculate_lwp_ppl_and_absent_days_based_on_attendance(
-			holidays=[], daily_wages_fraction_for_half_day=0.5, consider_marked_attendance_on_holidays=False
+			holidays=[],
+			half_day_holidays=[],
+			daily_wages_fraction_for_half_day=0.5,
+			consider_marked_attendance_on_holidays=False,
 		)
 		half_absent = frappe.db.count(
 			"Attendance",

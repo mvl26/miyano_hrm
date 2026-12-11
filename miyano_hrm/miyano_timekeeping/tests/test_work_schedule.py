@@ -14,7 +14,7 @@ from datetime import date
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import getdate
+from frappe.utils import add_days, getdate, today
 
 from miyano_hrm.miyano_timekeeping.work_schedule import (
 	WorkScheduleNotConfigured,
@@ -33,7 +33,7 @@ from miyano_hrm.miyano_timekeeping.work_schedule import (
 	weekday_set,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 
 MON_TO_FRI = frozenset({0, 1, 2, 3, 4})
 MON_TO_FRI_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
@@ -91,7 +91,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		self.employee = test_employee("work_schedule@codes.com")
 		self.shift = self.make_shift("_Test Lich Tuan")
 		frappe.db.set_value("Employee", self.employee, "default_shift", self.shift)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", None)
+		assign_holiday_list(self.employee, None)
 		frappe.clear_cache(doctype="Employee")
 
 	def make_shift(self, name: str) -> str:
@@ -192,7 +192,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		hl = self.make_holiday_list(
 			"_Test VN 2026", "2026-01-01", "2026-12-31", [("2026-07-17", "Nghỉ lễ công ty")]
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		self.assertTrue(is_scheduled_day(self.employee, "2026-07-17"))  # thứ Sáu
 		self.assertTrue(is_public_holiday(self.employee, "2026-07-17"))
 		self.assertFalse(is_working_day(self.employee, "2026-07-17"))  # lễ thì không phải đi làm
@@ -203,7 +203,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		hl = self.make_holiday_list(
 			"_Test VN 2026", "2026-01-01", "2026-12-31", [("2026-07-26", "Lễ nhập nhầm vào CN")]
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		self.assertFalse(is_public_holiday(self.employee, "2026-07-26"))
 
 	def test_holiday_list_resolved_by_date_not_by_employee_link(self):
@@ -213,9 +213,31 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 			f"VN {self.company} 2026", "2026-01-01", "2026-12-31", [("2026-07-17", "Lễ công ty")]
 		)
 		newer = self.make_holiday_list(f"VN {self.company} 2027", "2027-01-01", "2027-12-31")
-		frappe.db.set_value("Employee", self.employee, "holiday_list", newer)
+		assign_holiday_list(self.employee, newer)
 		self.assertEqual(holiday_list_for(self.employee, "2026-07-17"), older)
 		self.assertTrue(is_public_holiday(self.employee, "2026-07-17"))
+
+	def test_holiday_list_resolved_on_the_asked_date_by_assignment(self):
+		"""hrms v16 tìm Holiday List qua Holiday List Assignment theo ngày `as_on`, xét assignment của
+		nhân viên trước rồi tới của công ty. Hỏi một ngày năm 2099 phải ra list nhân viên được gắn cho năm
+		đó, dù hôm nay công ty đang có list khác."""
+		self.set_shift_days(MON_TO_FRI_NAMES)
+		company_list = self.make_holiday_list(
+			"_Test Cong Ty Hom Nay", add_days(today(), -30), add_days(today(), 30)
+		)
+		frappe.get_doc(
+			{
+				"doctype": "Holiday List Assignment",
+				"applicable_for": "Company",
+				"assigned_to": self.company,
+				"holiday_list": company_list,
+				"from_date": add_days(today(), -1),
+			}
+		).insert(ignore_permissions=True).submit()
+		future = self.make_holiday_list("_Test VN 2099", "2099-01-01", "2099-12-31", [("2099-07-17", "Lễ")])
+		assign_holiday_list(self.employee, future)
+		self.assertEqual(holiday_list_for(self.employee, "2099-07-17"), future)
+		self.assertTrue(is_public_holiday(self.employee, "2099-07-17"))  # thứ Sáu
 
 	# --- API theo khoảng + bulk ----------------------------------------------
 
@@ -225,7 +247,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		hl = self.make_holiday_list(
 			"_Test VN 2026", "2026-01-01", "2026-12-31", [("2026-07-17", "Nghỉ lễ công ty")]
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		got = scheduled_days_between(self.employee, "2026-07-01", "2026-07-31")
 		self.assertEqual(len(got), 23)
 		self.assertIn(getdate("2026-07-17"), got)
@@ -254,7 +276,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		hl = self.make_holiday_list(
 			"_Test VN 2026", "2026-01-01", "2026-12-31", [("2026-07-17", "Nghỉ lễ công ty")]
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		got = non_working_days_between(self.employee, "2026-07-01", "2026-07-31")
 		self.assertEqual(len(got), 31 - 22)  # 8 ngày cuối tuần + 1 ngày lễ
 		self.assertIn(getdate("2026-07-25"), got)
@@ -268,7 +290,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 			"2026-12-31",
 			[("2026-07-17", "Lễ đúng ngày làm việc"), ("2026-07-26", "Lễ nhập nhầm vào CN")],
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		got = public_holidays_between(self.employee, "2026-07-01", "2026-07-31")
 		self.assertEqual(got, {getdate("2026-07-17")})
 
@@ -278,7 +300,7 @@ class TestWorkScheduleResolution(PerTestRollback, FrappeTestCase):
 		hl = self.make_holiday_list(
 			"_Test VN 2026", "2026-01-01", "2026-12-31", [("2026-07-17", "Nghỉ lễ công ty")]
 		)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl)
+		assign_holiday_list(self.employee, hl)
 		bulk = scheduled_days_map([self.employee], "2026-07-01", "2026-07-31")[self.employee]
 		for d in dates_in_range("2026-07-01", "2026-07-31"):
 			if is_public_holiday(self.employee, d):

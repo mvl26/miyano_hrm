@@ -2,6 +2,7 @@
  {
   "name": "khoản tạm ứng",
   "report_type": "Custom Report",
+  "reference_report": "Employee Advance Summary",
   "ref_doctype": "Employee Advance",
   "module": "HR",
   "add_total_row": 0,

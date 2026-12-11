@@ -77,13 +77,16 @@ class MiyanoEmployeeCheckin(EmployeeCheckin):
 		Cờ được tính MỘT LẦN lúc dấu chấm được lưu. Dấu về muộn hơn mà giờ lại sớm hơn (máy chấm
 		đồng bộ lệch thứ tự) sẽ đổi mốc trượt của cả ngày nhưng không tính lại cờ của các dấu đã
 		lưu — chấp nhận được vì cờ chỉ để ghi nhận, bước tính OT phải tự đọc lại cả ngày."""
-		earliest = frappe.db.get_value(
+		# v16 chặn hàm SQL dạng chuỗi ("min(time)") trong get_value: lấy dòng sớm nhất theo thứ tự.
+		earliest = frappe.get_all(
 			"Employee Checkin",
-			{
+			filters={
 				"employee": self.employee,
 				"time": ["between", [f"{when.date()} 00:00:00", f"{when.date()} 23:59:59"]],
 				"name": ["!=", self.name or ""],
 			},
-			"min(time)",
+			order_by="time asc",
+			limit=1,
+			pluck="time",
 		)
-		return min(get_datetime(earliest), when) if earliest else when
+		return min(get_datetime(earliest[0]), when) if earliest else when

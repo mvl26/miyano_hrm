@@ -447,16 +447,18 @@ def lunch_days_map(employees, start_date, end_date) -> dict:
 	if not employees:
 		return {}
 	if frappe.get_meta("Attendance").has_field("custom_lunch"):
-		rows = frappe.get_all(
-			"Attendance",
-			filters={
-				"employee": ["in", list(employees)],
-				"attendance_date": ["between", [start_date, end_date]],
-				"docstatus": 1,
-			},
-			fields=["employee", "sum(custom_lunch) as lunch"],
-			group_by="employee",
-		)
+		# v16 chặn hàm SQL dạng chuỗi ("sum(custom_lunch) as lunch") trong `fields`: dùng query builder.
+		from frappe.query_builder.functions import Sum
+
+		attendance = frappe.qb.DocType("Attendance")
+		rows = (
+			frappe.qb.from_(attendance)
+			.select(attendance.employee, Sum(attendance.custom_lunch).as_("lunch"))
+			.where(attendance.employee.isin(list(employees)))
+			.where(attendance.attendance_date[start_date:end_date])
+			.where(attendance.docstatus == 1)
+			.groupby(attendance.employee)
+		).run(as_dict=True)
 		return {r.employee: cint(r.lunch) for r in rows}
 	return {e: count_lunch_days(e, start_date, end_date) for e in employees}
 

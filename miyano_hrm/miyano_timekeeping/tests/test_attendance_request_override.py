@@ -52,7 +52,7 @@ FRIDAY, SATURDAY, SUNDAY, MONDAY = (
 )
 TUESDAY, THURSDAY = getdate("2027-06-15"), getdate("2027-06-17")
 
-# sha256 trên `hrms` v15.64.12 của phương thức gốc mà lớp con chép thân rồi sửa (hoặc thay hẳn). Nâng `hrms` mà
+# sha256 trên `hrms` 16.60.3 (giống v15.64.12) của phương thức gốc mà lớp con chép thân rồi sửa (hoặc thay hẳn). Nâng `hrms` mà
 # một phương thức đổi thì test đỏ: đọc lại bản gốc, chép phần mới sang lớp con, rồi cập nhật mã băm.
 UPSTREAM_METHODS = {
 	"validate": "0c48266705d3be476a74225081f65824c957c8e160f7828563acff4c16455634",
@@ -92,7 +92,12 @@ class TestAttendanceRequestOverride(FrappeTestCase):
 
 	def test_no_helper_name_starts_with_an_underscore(self):
 		"""CLAUDE.md: phương thức Document bắt đầu bằng `_` là bẫy; lớp con không định nghĩa tên như vậy."""
-		own = [n for n in vars(MiyanoAttendanceRequest) if n.startswith("_") and not n.startswith("__")]
+		# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+		own = [
+			n
+			for n, v in vars(MiyanoAttendanceRequest).items()
+			if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+		]
 		self.assertEqual(own, [])
 
 	def test_the_warnings_the_form_asks_for_are_still_whitelisted(self):

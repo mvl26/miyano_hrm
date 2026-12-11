@@ -36,10 +36,11 @@ THURSDAY, FRIDAY, SATURDAY, SUNDAY, MONDAY = (
 	getdate(d) for d in ("2027-06-10", "2027-06-11", "2027-06-12", "2027-06-13", "2027-06-14")
 )
 
-# sha256 trên `hrms` v15.64.12 của phương thức gốc mà lớp con chép thân rồi sửa.
+# sha256 trên `hrms` 16.60.3 (nhánh fix/loi-v16) của phương thức gốc mà lớp con chép thân rồi sửa. v16 chỉ đổi cách viết
+# bộ lọc của `validate_attendance` (dict → list), không đổi điều kiện: lớp con giữ nguyên.
 UPSTREAM_METHODS = {
 	"update_attendance": "3d405821d7c7d4583adbeadc95e8568cb095b6822e18740cca2ad48837e48fa9",
-	"validate_attendance": "53d46c9ab3ac8268de8ad847809839cc06eab2dddc9b4614be21691966afe222",
+	"validate_attendance": "5d8ace93c0925a2a1e8104d6aa722f11b3bc2a7723bfb6f786a0181bdbbf2fa6",
 	# không chép, nhưng `update_attendance` của lớp con gọi nó
 	"create_or_update_attendance": "a83cd157ce9e6c11f4a0870930bd40051069dcebb3ce259e48ab8c727abe7949",
 }
@@ -67,7 +68,12 @@ class TestLeaveApplicationOverride(FrappeTestCase):
 			self.assertEqual(core_patches.source_hash(vars(CompensatoryLeaveRequest)[name]), sha, name)
 
 	def test_no_helper_name_starts_with_an_underscore(self):
-		own = [n for n in vars(MiyanoLeaveApplication) if n.startswith("_") and not n.startswith("__")]
+		# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+		own = [
+			n
+			for n, v in vars(MiyanoLeaveApplication).items()
+			if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+		]
 		self.assertEqual(own, [])
 
 	def test_hooks_wired_in_the_fork_order(self):

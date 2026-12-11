@@ -161,7 +161,9 @@ def classifier_delta(year: int, month: int, shift: str, company: str | None = No
 			)
 			continue
 
-		threshold_status = shift_doc.get_attendance(logs)[0]
+		threshold_status = shift_doc.get_attendance(
+			logs, *upstream_thresholds(shift_doc, record.employee, record.attendance_date)
+		)[0]
 		actual = {field: record.get(field) for field in PAYROLL_ATTENDANCE_FIELDS}
 		# upstream auto-attendance never assigns a leave type, and leaves half_day_status unset
 		threshold = {"status": threshold_status, "half_day_status": None, "leave_type": None}
@@ -337,3 +339,13 @@ def simulate_payroll_mode_delta(
 	for bad in failed:
 		print(f"  !! {bad['employee']}: {bad['error']}")
 	return report
+
+
+def upstream_thresholds(shift_doc, employee, attendance_date) -> tuple[float, float]:
+	"""(ngưỡng vắng, ngưỡng nửa ngày) như `ShiftType._process` của hrms v16 tính rồi truyền vào `get_attendance`:
+	ngưỡng của ca, chia đôi khi ngày đó là ngày lễ nửa buổi."""
+	absent = flt(shift_doc.working_hours_threshold_for_absent)
+	half_day = flt(shift_doc.working_hours_threshold_for_half_day)
+	if shift_doc.is_half_holiday(employee, attendance_date):
+		return absent / 2, half_day / 2
+	return absent, half_day

@@ -17,7 +17,7 @@ from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import flt, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 
 FIELDS = ("total_working_days", "payment_days", "absent_days", "leave_without_pay")
 
@@ -59,7 +59,7 @@ class TestWorkingDaysInvariance(PerTestRollback, FrappeTestCase):
 		frappe.db.set_value("Employee", self.employee, "default_shift", self.shift)
 		frappe.db.set_value("Employee", self.employee, "date_of_joining", "2020-01-01")
 		frappe.db.set_value("Employee", self.employee, "relieving_date", None)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", self.make_holiday_list())
+		assign_holiday_list(self.employee, self.make_holiday_list())
 		frappe.clear_cache(doctype="Employee")
 
 	def make_holiday_list(self) -> str:

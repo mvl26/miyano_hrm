@@ -6,7 +6,7 @@ Trang Soát công và báo cáo Bảng chấm công có khai vai trò, nhưng va
 thẳng `/api/method/...` là đi vòng qua. Ba hàm dưới đây đọc bằng `frappe.get_all` (bỏ qua phân
 quyền) hoặc ghi bằng `set_value`, nên không tự gác thì không còn gì gác.
 
-Không dùng `frappe.only_for`: nó trả về ngay khi `frappe.flags.in_test`, tức không test nào kiểm
+Không dùng `frappe.only_for`: nó trả về ngay khi `frappe.in_test`, tức không test nào kiểm
 được chốt đó có thật hay không.
 
 Chuyển từ `hrms/tests/test_timekeeping_api_permissions.py` của fork `0c2e5de` (Task 9), đổi đường dẫn import.

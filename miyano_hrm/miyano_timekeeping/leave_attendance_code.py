@@ -48,7 +48,7 @@ def leave_code_gate_is_active() -> bool:
 	Cờ, chứ không phải bỏ hẳn chốt trong test: ``test_leave_type_code_gate.py`` bật cờ lên để vẫn
 	kiểm được chính chốt này. Hành vi trên site thật KHÔNG đổi một ly.
 	"""
-	return not frappe.flags.in_test or bool(frappe.flags.get(ENFORCE_LEAVE_CODE_FLAG))
+	return not frappe.in_test or bool(frappe.flags.get(ENFORCE_LEAVE_CODE_FLAG))
 
 
 def code_for_leave_type(leave_type, status="On Leave"):

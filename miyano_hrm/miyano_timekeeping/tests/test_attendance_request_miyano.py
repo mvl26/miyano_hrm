@@ -228,26 +228,26 @@ class TestAttendanceRequestApproval(RequestCase):
 
 		_, mgr_user, _ = self._mgr_emp()
 		other = self._no_role_user()
-		frappe.flags.in_test = False
+		frappe.in_test = False
 		frappe.set_user(other)
 		try:
 			with self.assertRaises(frappe.ValidationError):
 				guard_submit(frappe._dict(custom_approver=mgr_user))
 		finally:
 			frappe.set_user("Administrator")
-			frappe.flags.in_test = True
+			frappe.in_test = True
 
 	def test_guard_allows_approver_outside_tests(self):
 		from miyano_hrm.miyano_timekeeping.attendance_request_miyano import guard_submit
 
 		_, mgr_user, _ = self._mgr_emp()
-		frappe.flags.in_test = False
+		frappe.in_test = False
 		frappe.set_user(mgr_user)
 		try:
 			self.assertIsNone(guard_submit(frappe._dict(custom_approver=mgr_user)))
 		finally:
 			frappe.set_user("Administrator")
-			frappe.flags.in_test = True
+			frappe.in_test = True
 
 	def test_guard_skips_during_tests(self):
 		# tha khi in_test → không phá test upstream của Attendance Request.
@@ -623,7 +623,10 @@ class TestAttendanceRequestPayrollInvariance(RequestCase):
 		ss.start_date = "2098-11-01"
 		ss.end_date = "2098-11-30"  # actual_end_date suy từ end_date
 		lwp, absent = ss.calculate_lwp_ppl_and_absent_days_based_on_attendance(
-			holidays=[], daily_wages_fraction_for_half_day=0.5, consider_marked_attendance_on_holidays=False
+			holidays=[],
+			half_day_holidays=[],
+			daily_wages_fraction_for_half_day=0.5,
+			consider_marked_attendance_on_holidays=False,
 		)
 		self.assertEqual(absent, 1)  # chỉ ngày Absent
 		self.assertEqual(lwp, 0)  # WFH/On Duty/muộn-sớm không tạo LWP

@@ -144,16 +144,20 @@ def checkin_filters(start, end):
 def summarise(start, end, employees):
 	linked = frappe.db.count("Employee Checkin", {**checkin_filters(start, end), "attendance": ["is", "set"]})
 	total = frappe.db.count("Employee Checkin", checkin_filters(start, end))
-	statuses = frappe.get_all(
-		"Attendance",
-		filters={
-			"attendance_date": ["between", [start, end]],
-			"employee": ["in", employees],
-			"docstatus": ["<", 2],
-		},
-		fields=["status", "count(name) as c"],
-		group_by="status",
-	)
+	# v16 chặn hàm SQL dạng chuỗi ("count(name) as c") trong `fields`: dùng query builder.
+	from frappe.query_builder.functions import Count
+
+	statuses = []
+	if employees:
+		attendance = frappe.qb.DocType("Attendance")
+		statuses = (
+			frappe.qb.from_(attendance)
+			.select(attendance.status, Count(attendance.name).as_("c"))
+			.where(attendance.attendance_date[start:end])
+			.where(attendance.employee.isin(list(employees)))
+			.where(attendance.docstatus < 2)
+			.groupby(attendance.status)
+		).run(as_dict=True)
 	return {
 		"checkin_linked": f"{linked}/{total}",
 		"attendance": {s.status: s.c for s in statuses},

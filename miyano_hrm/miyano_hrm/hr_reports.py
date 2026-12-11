@@ -64,3 +64,17 @@ def seed_reports() -> list[str]:
 		doc.insert(ignore_permissions=True, set_name=r["name"])
 		created.append(r["name"])
 	return created
+
+
+def fill_reference_report() -> list[str]:
+	"""Điền `reference_report` của file gieo cho report đã có trên site mà còn trống (HRM-08). Trả về tên report vừa
+	sửa. Report đã có giá trị (kể cả do người dùng đặt) thì giữ nguyên."""
+	fixed = []
+	for r in load_data():
+		ref = r.get("reference_report")
+		if not ref or not frappe.db.exists("Report", r["name"]) or not frappe.db.exists("Report", ref):
+			continue
+		if not frappe.db.get_value("Report", r["name"], "reference_report"):
+			frappe.db.set_value("Report", r["name"], "reference_report", ref)
+			fixed.append(r["name"])
+	return fixed

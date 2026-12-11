@@ -29,7 +29,7 @@ from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_atte
 	get_sheet_rows,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 MON_TO_FRI = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
@@ -104,7 +104,7 @@ class TestHolidaySeparationE2E(PerTestRollback, FrappeTestCase):
 			doc.weekly_off = weekday
 			doc.get_weekly_off_dates()
 		doc.save(ignore_permissions=True)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", doc.name)
+		assign_holiday_list(self.employee, doc.name)
 		frappe.clear_cache(doctype="Employee")
 		return doc.name
 

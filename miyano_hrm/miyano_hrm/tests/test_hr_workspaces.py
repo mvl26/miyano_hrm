@@ -149,13 +149,17 @@ class TestHrWorkspaces(FrappeTestCase):
 		self.assertEqual(content[0]["data"]["text"], "Đã chỉnh")
 
 	def test_workspace_still_the_app_original_is_replaced(self):
-		"""Như site vừa cài hrms: database mang đúng nội dung file JSON của hrms."""
+		"""Như site vừa cài hrms: database mang đúng nội dung file JSON của hrms.
+
+		hrms v16 chuyển workspace Leaves từ module HR sang module Leaves (`hrms/leaves/workspace/`)."""
 		name = "Leaves"
-		original = hr_workspaces.app_original(name, "HR")
+		original = hr_workspaces.app_original(name, "Leaves")
 		self.assertTrue(original)
+		self.assertEqual(original["module"], "Leaves")
 		mine = next(w for w in self.workspaces if w["name"] == name)
 		self.assertNotEqual(hr_workspaces.fingerprint(original), hr_workspaces.fingerprint(mine))
 		doc = frappe.get_doc("Workspace", name)
+		doc.module = original["module"]
 		doc.content = original["content"]
 		for table in hr_workspaces.CHILD_TABLES:
 			doc.set(table, [{k: v for k, v in r.items() if k != "name"} for r in original.get(table) or []])

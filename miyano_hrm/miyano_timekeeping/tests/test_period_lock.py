@@ -37,7 +37,12 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 	statuses,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import ensure_short_hours_code, test_employee, use_fixed_approver
+from miyano_hrm.tests.vn_test_utils import (
+	assign_holiday_list,
+	ensure_short_hours_code,
+	test_employee,
+	use_fixed_approver,
+)
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 LOCK_SHIFT = "VN Lock Shift (test)"
@@ -432,7 +437,7 @@ class TestLockedPeriodAutoAttendanceJob(LockCase):
 		super().setUp()
 		self.emp = test_employee(f"t10_lock_{frappe.generate_hash(length=6)}@codes.com")
 		self.company = frappe.db.get_value("Employee", self.emp, "company")
-		frappe.db.set_value("Employee", self.emp, "holiday_list", holiday_list_2099())
+		assign_holiday_list(self.emp, holiday_list_2099())
 		frappe.clear_cache(doctype="Employee")
 		# đồng bộ lượt chấm tới hết thứ Năm sau: job xét lượt chấm thứ Tư và chấm vắng 11/6 → 16/6
 		self.shift = auto_shift(self.SHIFT, last_sync_of_checkin=f"{add_days(WEDNESDAY, 1)} 23:00:00")

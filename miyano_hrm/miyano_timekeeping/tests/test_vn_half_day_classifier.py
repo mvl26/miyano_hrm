@@ -15,7 +15,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import ensure_short_hours_code, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, ensure_short_hours_code, test_employee
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 SHIFT_FIELDS = (
@@ -249,7 +249,7 @@ class TestHolidayFollowsTheShiftSetting(PerTestRollback, FrappeTestCase):
 		holiday_list = frappe.db.get_value(
 			"Company", frappe.db.get_value("Employee", cls.emp, "company"), "default_holiday_list"
 		)
-		frappe.db.set_value("Employee", cls.emp, "holiday_list", holiday_list)
+		assign_holiday_list(cls.emp, holiday_list)
 		cls.holiday = frappe.db.get_value(
 			"Holiday",
 			{"parent": holiday_list},

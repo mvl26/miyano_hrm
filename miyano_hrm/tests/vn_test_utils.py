@@ -102,6 +102,32 @@ def test_employee(email: str = "vn_fixture@codes.com") -> str:
 	return make_employee(email, company=default_company())
 
 
+def assign_holiday_list(employee: str, holiday_list: str | None) -> None:
+	"""Gắn Holiday List cho nhân viên theo cách hrms v16 đọc.
+
+	hrms v16 (hook `employee_holiday_list`) chỉ phân giải Holiday List qua Holiday List Assignment đã
+	submit, không đọc `Employee.holiday_list` nữa. Test cũ chỉ ghi trường đó thì mọi chỗ tra lịch
+	(`work_schedule.holiday_list_for`, hrms) không thấy list. Helper vẫn ghi trường để code đọc thẳng
+	trường đó thấy cùng giá trị, rồi thay mọi assignment của nhân viên bằng một assignment bắt đầu từ
+	ngày đầu của list. ``None`` thì chỉ gỡ. Gọi trong test có rollback."""
+	frappe.db.set_value("Employee", employee, "holiday_list", holiday_list)
+	for name in frappe.get_all(
+		"Holiday List Assignment", filters={"assigned_to": employee, "docstatus": 1}, pluck="name"
+	):
+		frappe.get_doc("Holiday List Assignment", name).cancel()
+	if holiday_list:
+		frappe.get_doc(
+			{
+				"doctype": "Holiday List Assignment",
+				"applicable_for": "Employee",
+				"assigned_to": employee,
+				"holiday_list": holiday_list,
+				"from_date": frappe.db.get_value("Holiday List", holiday_list, "from_date"),
+			}
+		).insert(ignore_permissions=True).submit()
+	frappe.clear_cache(doctype="Employee")
+
+
 def test_department(name: str, company: str | None = None) -> str:
 	"""Phòng ban test (tạo nếu chưa có) — trả `name` đầy đủ, vd ``"ZZ Phòng A (test) - M"``."""
 	company = company or default_company()

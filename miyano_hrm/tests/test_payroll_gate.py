@@ -188,6 +188,22 @@ class TestClassifierDelta(PerTestRollback, FrappeTestCase):
 			frappe.db.set_value("Employee Checkin", checkin.name, "attendance", attendance.name)
 		return attendance
 
+	def test_upstream_thresholds_are_the_ones_hrms_v16_hands_to_get_attendance(self):
+		"""hrms v16 `ShiftType._process` tính hai ngưỡng (chia đôi ngày lễ nửa buổi) rồi truyền vào `get_attendance`;
+		cổng phải tính y như vậy, nếu không luật ngưỡng bị phát lại với ngưỡng khác."""
+		from unittest.mock import patch
+
+		from miyano_hrm.miyano_payroll.payroll_gate import upstream_thresholds
+
+		shift = frappe.get_doc("Shift Type", self.shift)
+		shift.working_hours_threshold_for_absent = 4
+		shift.working_hours_threshold_for_half_day = 6
+		with patch.object(type(shift), "is_half_holiday", return_value=False):
+			self.assertEqual(upstream_thresholds(shift, self.employee, "2099-04-01"), (4.0, 6.0))
+		with patch.object(type(shift), "is_half_holiday", return_value=True) as half:
+			self.assertEqual(upstream_thresholds(shift, self.employee, "2099-04-01"), (2.0, 3.0))
+			half.assert_called_once_with(self.employee, "2099-04-01")
+
 	def test_a_full_day_matches_the_upstream_threshold_rule(self):
 		"""08:00-17:30 is Present under both rules → nothing for payroll to notice."""
 		self.make_day("2099-04-01", "08:00:00", "17:30:00")

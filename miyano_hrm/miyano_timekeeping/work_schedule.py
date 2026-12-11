@@ -136,12 +136,14 @@ def employee_weekdays(employee: str, date) -> frozenset[int]:
 def holiday_list_for(employee: str, date) -> str | None:
 	"""Holiday List phủ ĐÚNG ngày được hỏi.
 
-	`get_holiday_list_for_employee` của ERPNext mù ngày tháng — trả về đúng một list bất kể hỏi về
+	`get_holiday_list_for_employee` của ERPNext v15 mù ngày tháng — trả về đúng một list bất kể hỏi về
 	ngày nào. Với mô hình mỗi năm một list, đứng ở 2027 mà xem lại tháng 12/2026 sẽ tra nhầm lịch
-	2027 và mất sạch ký hiệu NL.
+	2027 và mất sạch ký hiệu NL. hrms v16 thay hàm đó (hook `employee_holiday_list`) bằng bản đọc
+	Holiday List Assignment theo ngày `as_on`, nhưng vẫn có thể ra list không phủ ngày hỏi (ngày trước
+	assignment đầu tiên, hay năm chưa ai gắn assignment).
 
-	Ưu tiên list mà ERPNext phân giải NẾU nó phủ ngày đó (tôn trọng link chỉ định trên Employee /
-	Department), rồi mới tới list của năm đó theo quy ước đặt tên của generator. Cố ý KHÔNG quét
+	Ưu tiên list mà hrms phân giải NẾU nó phủ ngày đó (tôn trọng assignment của nhân viên / công ty),
+	rồi mới tới list của năm đó theo quy ước đặt tên của generator. Cố ý KHÔNG quét
 	"list nào phủ ngày này" một cách tuỳ ý: site đang có `Salary Slip Test Holiday List` phủ trùng
 	y hệt khoảng của lịch thật, quét bừa là bốc trúng danh sách rác của test.
 	"""
@@ -150,7 +152,9 @@ def holiday_list_for(employee: str, date) -> str | None:
 	from miyano_hrm.miyano_timekeeping.setup_vn_holiday import vn_holiday_list_name
 
 	date = getdate(date)
-	resolved = get_holiday_list_for_employee(employee, raise_exception=False)
+	# hrms v16 tìm list qua Holiday List Assignment, theo ngày `as_on` (mặc định là hôm nay): truyền đúng
+	# ngày được hỏi, nếu không một ngày năm khác có thể bốc list công ty đang dùng hôm nay.
+	resolved = get_holiday_list_for_employee(employee, raise_exception=False, as_on=date)
 	if resolved and holiday_list_covers(resolved, date):
 		return resolved
 

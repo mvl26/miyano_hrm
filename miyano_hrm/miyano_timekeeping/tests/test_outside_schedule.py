@@ -13,10 +13,10 @@ Cờ do `MiyanoEmployeeCheckin.set_outside_schedule_flag` (`miyano_hrm/overrides
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import getdate
+from frappe.utils import get_datetime, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 
 MON_TO_FRI = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
@@ -51,7 +51,7 @@ class TestCheckinOutsideSchedule(PerTestRollback, FrappeTestCase):
 				}
 			).insert(ignore_permissions=True)
 		frappe.db.set_value("Employee", self.employee, "default_shift", self.shift)
-		frappe.db.set_value("Employee", self.employee, "holiday_list", self.make_holiday_list())
+		assign_holiday_list(self.employee, self.make_holiday_list())
 		frappe.clear_cache(doctype="Employee")
 
 	def make_holiday_list(self) -> str:
@@ -238,6 +238,25 @@ class TestOutsideScheduleFollowsTheFlexShift(PerTestRollback, FrappeTestCase):
 		log = self.checkin(f"{WORKING_DAY} 04:30:00")
 		self.assertEqual(log.custom_outside_schedule, 1)
 		self.assertEqual(log.custom_outside_reason, "Ngoài giờ")
+
+	def test_first_punch_of_day_is_the_earliest_saved_checkin(self):
+		"""Mốc trượt là dấu sớm nhất của ngày, dù dấu đó lưu sau (máy chấm đồng bộ lệch thứ tự).
+
+		v16 chặn hàm SQL dạng chuỗi ("min(time)") trong `get_value` (HRM-02): mọi lần lưu Employee Checkin
+		đều lỗi."""
+		self.checkin(f"{WORKING_DAY} 09:00:00")
+		self.checkin(f"{WORKING_DAY} 08:30:00")
+		pending = frappe.new_doc("Employee Checkin")
+		pending.employee = self.employee
+
+		self.assertEqual(
+			pending.first_punch_of_day(get_datetime(f"{WORKING_DAY} 17:30:00")),
+			get_datetime(f"{WORKING_DAY} 08:30:00"),
+		)
+		self.assertEqual(
+			pending.first_punch_of_day(get_datetime(f"{WORKING_DAY} 07:00:00")),
+			get_datetime(f"{WORKING_DAY} 07:00:00"),
+		)
 
 	def test_a_zero_band_turns_sliding_off(self):
 		frappe.db.set_value("Shift Type", self.shift, "custom_flex_band_minutes", 0)

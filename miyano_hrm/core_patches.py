@@ -5,9 +5,9 @@
 Chỉ dùng khi cấu hình (bậc 1) và hook (bậc 2) không làm được. Mỗi bản vá CHÈN đúng các dòng cần
 thiết vào mã nguồn hàm gốc:
 
-1. lấy mã nguồn hàm gốc (``inspect.getsource``) và so sha256 với mã băm đã xem lại trên `hrms`
-   v15.64.12. Khác mã băm (nâng `hrms`, ai đó sửa lõi) thì KHÔNG vá và ghi lỗi: người nâng cấp
-   phải đọc lại hàm gốc, sửa đoạn neo rồi cập nhật mã băm;
+1. lấy mã nguồn hàm gốc (``inspect.getsource``) và so sha256 với mã băm đã xem lại trên `hrms` của nhánh
+   (`develop`: v15.64.12; `fix/loi-v16`: 16.60.3). Khác mã băm (nâng `hrms`, ai đó sửa lõi) thì KHÔNG vá
+   và ghi lỗi: người nâng cấp phải đọc lại hàm gốc, sửa đoạn neo rồi cập nhật mã băm;
 2. thay từng đoạn neo, mỗi đoạn phải có đúng một lần trong hàm, bằng đoạn mới;
 3. biên dịch lại trong không gian tên của module gốc (cùng import, cùng hằng) rồi gắn đè lên
    module hoặc lớp, và lên các module đã import thẳng tên hàm (``also_bound_in``).
@@ -52,7 +52,7 @@ class CorePatch:
 	key: str
 	module: str
 	attr: str  # "ham" hoặc "Lop.phuong_thuc"
-	sha256: str  # mã nguồn hàm gốc, hrms v15.64.12
+	sha256: str  # mã nguồn hàm gốc, hrms 16.60.3 (nhánh fix/loi-v16)
 	edits: tuple[tuple[str, str], ...]  # (đoạn neo, đoạn thay), đoạn neo có đúng một lần
 	reason: str
 	also_bound_in: tuple[str, ...] = field(default_factory=tuple)
@@ -65,18 +65,15 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="api_get_holidays_for_calendar",
 		module="hrms.api",
 		attr="get_holidays_for_calendar",
-		sha256="f1827ee43a00c8a13c8bc6aa6d442f36bc8d927e38f0dc0a275c8aed12be6df2",
+		sha256="b102d87ef0fff09f0f47b7e357c50448fad645d4cb866c130c8acba8f1d2599d",
 		edits=(
 			(
 				"""\
-	if holiday_list := get_holiday_list_for_employee(employee, raise_exception=False):
-		return frappe.get_all(
-			"Holiday",
-			filters={"parent": holiday_list, "holiday_date": ["between", [from_date, to_date]]},
-			pluck="holiday_date",
-		)
+	from hrms.utils.holiday_list import get_holiday_dates_between_range
 
-	return []""",
+	return get_holiday_dates_between_range(
+		employee, from_date, to_date, raise_exception_for_holiday_list=False
+	)""",
 				"""\
 	# Miyano (fork 0c2e5de): Holiday List chỉ còn ngày lễ, nghỉ tuần đến từ lịch của ca
 	from miyano_hrm.miyano_timekeeping.work_schedule import non_working_days_between
@@ -140,33 +137,20 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="leave_application_get_holidays",
 		module="hrms.hr.doctype.leave_application.leave_application",
 		attr="get_holidays",
-		sha256="3e81554cce6a9e6c57663e5107ec1f2cc5221474fcc8d2ff524943db1866d2f2",
+		sha256="22ccfc2343bce50655f8c36724d879a43d6cefaa4f0a7e899067917c65106262",
 		edits=(
 			(
-				'''\
-	"""get holidays between two dates for the given employee"""
-	if not holiday_list:
-		holiday_list = get_holiday_list_for_employee(employee)
-
-	holidays = frappe.db.sql(
-		"""select count(distinct holiday_date) from `tabHoliday` h1, `tabHoliday List` h2
-		where h1.parent = h2.name and h1.holiday_date between %s and %s
-		and h2.name = %s""",
-		(from_date, to_date, holiday_list),
-	)[0][0]
-
-	return holidays''',
-				'''\
-	"""Số ngày KHÔNG phải đi làm giữa hai mốc — ngoài lịch tuần CỘNG ngày lễ.
-
-	Miyano (fork 0c2e5de): con số này bị trừ khỏi số ngày phép của đơn nên phải gồm cả ngày nghỉ
-	tuần. Holiday List chỉ còn ngày lễ, đếm dòng Holiday thì đơn nghỉ từ thứ Sáu tới thứ Hai ăn 4
-	ngày phép thay vì 2. `holiday_list` giữ cho tương thích chỗ gọi; lịch được phân giải THEO NGÀY
-	trong `work_schedule` (mỗi năm một Holiday List).
-	"""
+				"""\
+	holidays = get_holiday_dates_between_range(employee, from_date, to_date)
+	return len(holidays)""",
+				"""\
+	# Miyano (fork 0c2e5de): số ngày KHÔNG phải đi làm giữa hai mốc, ngoài lịch tuần CỘNG ngày lễ. Con số này bị
+	# trừ khỏi số ngày phép của đơn nên phải gồm cả ngày nghỉ tuần. Holiday List chỉ còn ngày lễ, đếm dòng Holiday
+	# thì đơn nghỉ từ thứ Sáu tới thứ Hai ăn 4 ngày phép thay vì 2. Lịch được phân giải THEO NGÀY trong
+	# `work_schedule` (mỗi năm một Holiday List). Bước kiểm quyền của v16 ở trên giữ nguyên.
 	from miyano_hrm.miyano_timekeeping.work_schedule import non_working_days_between
 
-	return len(non_working_days_between(employee, from_date, to_date))''',
+	return len(non_working_days_between(employee, from_date, to_date))""",
 			),
 		),
 		reason="Số ngày trừ khỏi đơn nghỉ gồm cả ngày nghỉ tuần: đơn T6→T2 tính 2 ngày, không phải 4 (fork 0c2e5de).",
@@ -175,20 +159,13 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="leave_application_add_holidays",
 		module="hrms.hr.doctype.leave_application.leave_application",
 		attr="add_holidays",
-		sha256="e7920230e6b9fb554eb4781a4d447e6e2c34b49e5b664703ce150c330a74d7da",
+		sha256="d09dc14b0acbe6db23f7989064a3ee16f0d3dcc1bb37b2c478fe19a6ab9ba993",
 		edits=(
 			(
-				'''\
-	applicable_holiday_list = get_holiday_list_for_employee(employee, company)
-	if not applicable_holiday_list:
-		return
+				"""\
+	from hrms.hr.utils import get_holidays_for_employee
 
-	for holiday in frappe.db.sql(
-		"""select name, holiday_date, description
-		from `tabHoliday` where parent=%s and holiday_date between %s and %s""",
-		(applicable_holiday_list, start, end),
-		as_dict=True,
-	):
+	for holiday in get_holidays_for_employee(employee, start, end, raise_exception=False):
 		events.append(
 			{
 				"doctype": "Holiday",
@@ -198,7 +175,7 @@ PATCHES: tuple[CorePatch, ...] = (
 				"name": holiday.name,
 				"allDay": 1,
 			}
-		)''',
+		)""",
 				"""\
 	# Miyano (fork 0c2e5de): ngày KHÔNG phải đi làm = nghỉ tuần CỘNG ngày lễ. Không thấy cuối tuần
 	# trên lịch thì người xin nghỉ dễ chọn nhầm khoảng. Ngày lễ vẫn gọi tên riêng vì có lương.
@@ -225,64 +202,6 @@ PATCHES: tuple[CorePatch, ...] = (
 		reason="Calendar của Đơn nghỉ phủ cả ngày nghỉ tuần, gọi tên riêng ngày lễ (fork 0c2e5de).",
 	),
 	CorePatch(
-		key="upload_attendance_get_data",
-		module="hrms.hr.doctype.upload_attendance.upload_attendance",
-		attr="get_data",
-		sha256="92469b1b082ee5c7ce897d5d50a625e2aa2bc2186c2d27b45d38420ef246b15e",
-		edits=(
-			(
-				"""\
-			employee_holiday_list = get_holiday_list_for_employee(employee.name)
-
-""",
-				"",
-			),
-			(
-				"""\
-			if date in holidays[employee_holiday_list]:
-""",
-				"""\
-			# Miyano (fork 0c2e5de): khoá theo NHÂN VIÊN, lịch tuần đến từ ca nên hai người cùng
-			# Holiday List vẫn có thể nghỉ khác ngày
-			if getdate(date) in holidays.get(employee.name, ()):
-""",
-			),
-		),
-		reason="Template upload đánh dấu ngày nghỉ theo TỪNG nhân viên (lịch tuần theo ca), không theo Holiday List (fork 0c2e5de).",
-	),
-	CorePatch(
-		key="upload_attendance_get_holidays_for_employees",
-		module="hrms.hr.doctype.upload_attendance.upload_attendance",
-		attr="get_holidays_for_employees",
-		sha256="e29ff033c82a68258fc00dcdf279451bd50bbe39c9eab838fa37ee76603e5675",
-		edits=(
-			(
-				"""\
-	holidays = {}
-	for employee in employees:
-		holiday_list = get_holiday_list_for_employee(employee)
-		holiday = get_holiday_dates_for_employee(employee, getdate(from_date), getdate(to_date))
-		if holiday_list not in holidays:
-			holidays[holiday_list] = holiday
-
-	return holidays""",
-				'''\
-	"""{nhân viên: ngày KHÔNG phải đi làm} — để template Excel đánh dấu sẵn ngày nghỉ.
-
-	Miyano (fork 0c2e5de): khoá theo NHÂN VIÊN chứ không theo Holiday List như trước: lịch tuần đến
-	từ ca, nên hai người dùng chung một Holiday List vẫn có thể có ngày nghỉ khác nhau.
-	"""
-	from miyano_hrm.miyano_timekeeping.work_schedule import non_working_days_between
-
-	return {
-		employee: non_working_days_between(employee, getdate(from_date), getdate(to_date))
-		for employee in employees
-	}''',
-			),
-		),
-		reason="{nhân viên: ngày KHÔNG phải đi làm} cho template upload (fork 0c2e5de).",
-	),
-	CorePatch(
 		key="employees_working_on_a_holiday_get_columns",
 		module="hrms.hr.report.employees_working_on_a_holiday.employees_working_on_a_holiday",
 		attr="get_columns",
@@ -303,65 +222,49 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="employees_working_on_a_holiday_get_data",
 		module="hrms.hr.report.employees_working_on_a_holiday.employees_working_on_a_holiday",
 		attr="get_data",
-		sha256="a9a6ff790ce8fe2c5e2f5db7f315f4bbe4a3219eaabbcf324c98b2f12609dd77",
+		sha256="27f6decc793eb579250f4e21267f3fe406b419d36a95d8fca12780ab353749ee",
 		edits=(
 			(
 				"""\
+	employees = frappe.get_list("Employee", filters=employee_filters, fields=["name", "company"])
+	holiday_list_ranges = get_holiday_list_ranges_for_employees(
+		{employee.name: employee.company for employee in employees}, filters.from_date, filters.to_date
+	)
+	holiday_map = {
+		(employee, getdate(holiday.holiday_date)): holiday
+		for employee, holidays in get_holidays_in_ranges_map(holiday_list_ranges).items()
+		for holiday in holidays
+		if not filters.holiday_list or holiday.parent == filters.holiday_list
+	}
+	if not holiday_map:
+		return []
+
 	Attendance = frappe.qb.DocType("Attendance")
-	Holiday = frappe.qb.DocType("Holiday")
+	attendance = (
+		frappe.qb.from_(Attendance)
+		.select(Attendance.employee, Attendance.employee_name, Attendance.attendance_date, Attendance.status)
+		.where(Attendance.employee.isin(list({employee for employee, _ in holiday_map})))
+		.where(Attendance.attendance_date[filters.from_date : filters.to_date])
+		.where(Attendance.status.notin(["Absent", "On Leave"]))
+		.where(Attendance.docstatus == 1)
+		.orderby(Attendance.employee)
+		.orderby(Attendance.attendance_date)
+	).run(as_dict=True)
 
-	data = []
-
-	employee_filters = {"company": filters.company}
-	if filters.department:
-		employee_filters["department"] = filters.department
-
-	for employee in frappe.get_list("Employee", filters=employee_filters, pluck="name"):
-		holiday_list = get_holiday_list_for_employee(employee, raise_exception=False)
-		if not holiday_list or (filters.holiday_list and filters.holiday_list != holiday_list):
-			continue
-
-		working_days = (
-			frappe.qb.from_(Attendance)
-			.inner_join(Holiday)
-			.on(Attendance.attendance_date == Holiday.holiday_date)
-			.select(
-				Attendance.employee,
-				Attendance.employee_name,
-				Attendance.attendance_date,
-				Attendance.status,
-				Holiday.description,
-			)
-			.where(
-				(Attendance.employee == employee)
-				& (Attendance.attendance_date[filters.from_date : filters.to_date])
-				& (Attendance.status.notin(["Absent", "On Leave"]))
-				& (Attendance.docstatus == 1)
-				& (Holiday.parent == holiday_list)
-			)
-			.run(as_list=True)
-		)
-		data.extend(working_days)
-
-	return data""",
-				'''\
-	"""Ai đã đi làm vào ngày KHÔNG phải đi làm — nghỉ cuối tuần lẫn ngày lễ.
-
-	Miyano (fork 0c2e5de): bản gốc nối Attendance với dòng `Holiday`. Holiday List chỉ còn ngày lễ,
-	nối như vậy là chỉ còn thấy người đi làm NGÀY LỄ, mà công dụng chính của báo cáo là trả lời
-	"ai đang đi làm cuối tuần". Hỏi `work_schedule` và gọi tên rõ từng loại ngày. Bộ lọc
-	`holiday_list` không còn tác dụng, như ở fork.
-	"""
-	from frappe.utils import getdate
-
+	return [
+		[row.employee, row.employee_name, row.attendance_date, row.status, holiday.description]
+		for row in attendance
+		if (holiday := holiday_map.get((row.employee, getdate(row.attendance_date))))
+	]""",
+				"""\
+	# Miyano (fork 0c2e5de): ai đã đi làm vào ngày KHÔNG phải đi làm, nghỉ cuối tuần lẫn ngày lễ. Bản gốc nối
+	# Attendance với dòng `Holiday`. Holiday List chỉ còn ngày lễ, nối như vậy là chỉ còn thấy người đi làm NGÀY LỄ,
+	# mà công dụng chính của báo cáo là trả lời "ai đang đi làm cuối tuần". Hỏi `work_schedule` và gọi tên rõ từng
+	# loại ngày. Bộ lọc `holiday_list` không còn tác dụng, như ở fork. Thứ tự dòng như v16: theo nhân viên, rồi ngày.
 	from miyano_hrm.miyano_timekeeping.work_schedule import non_working_days_between, public_holidays_between
 
-	employee_filters = {"company": filters.company}
-	if filters.department:
-		employee_filters["department"] = filters.department
-
 	data = []
-	for employee in frappe.get_list("Employee", filters=employee_filters, pluck="name"):
+	for employee in frappe.get_list("Employee", filters=employee_filters, pluck="name", order_by="name asc"):
 		off_days = non_working_days_between(employee, filters.from_date, filters.to_date)
 		if not off_days:
 			continue
@@ -376,6 +279,7 @@ PATCHES: tuple[CorePatch, ...] = (
 				["docstatus", "=", 1],
 			],
 			fields=["employee", "employee_name", "attendance_date", "status"],
+			order_by="attendance_date asc",
 		)
 		for r in rows:
 			day = getdate(r.attendance_date)
@@ -384,7 +288,7 @@ PATCHES: tuple[CorePatch, ...] = (
 			kind = _("Nghỉ lễ") if day in holidays else _("Nghỉ cuối tuần")
 			data.append([r.employee, r.employee_name, r.attendance_date, r.status, kind])
 
-	return data''',
+	return data""",
 			),
 		),
 		reason="Báo cáo tìm người đi làm vào ngày KHÔNG phải đi làm: nghỉ tuần theo ca lẫn ngày lễ (fork 0c2e5de).",
@@ -396,43 +300,37 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="employee_checkin_mark_attendance_and_link_log",
 		module="hrms.hr.doctype.employee_checkin.employee_checkin",
 		attr="mark_attendance_and_link_log",
-		sha256="9df2024fb1cf760350036021879c19d64205fc67540428961523249786021bb7",
+		sha256="8ff6b6599e1763798817fe4299a5624f3907b8ea39a11e5c7636253ba75ff188",
 		edits=(
 			(
 				"""\
-			if attendance := get_existing_half_day_attendance(employee, attendance_date):
-				frappe.db.set_value(""",
+		attendance = create_or_update_attendance(""",
 				"""\
-			if attendance := get_existing_half_day_attendance(employee, attendance_date):
-				if attendance.leave_type and attendance_status == "Absent":
-					# Miyano (fork 0c2e5de): nửa còn lại của ngày nghỉ theo đơn. Ngưỡng VẮNG của ca đặt cho
-					# CẢ ngày (nửa buổi tối đa ~4h), nên chấm muộn / về sớm ở nửa này không được lật thành
-					# Absent — phiếu lương sẽ trừ 0,5 trong khi mã 1/2P vẫn ghi đủ công (HR chốt 2026-11-03:
-					# mã công là chuẩn). Thiếu giờ để bước soát công bắt.
-					attendance_status = "Present"
-				frappe.db.set_value(""",
+		# Miyano (fork 0c2e5de): v16 dời nhánh gộp nửa ngày sang `create_or_update_attendance`; luật Miyano đặt ở đây để
+		# trạng thái đổi trước cả bước ghi lẫn bước ghi chú "marked Absent" bên dưới, như v15.
+		half_day = get_existing_half_day_attendance(employee, attendance_date)
+		if half_day and half_day.leave_type and attendance_status == "Absent":
+			# Nửa còn lại của ngày nghỉ theo đơn. Ngưỡng VẮNG của ca đặt cho CẢ ngày (nửa buổi tối đa ~4h), nên
+			# chấm muộn / về sớm ở nửa này không được lật thành Absent: phiếu lương sẽ trừ 0,5 trong khi mã 1/2P
+			# vẫn ghi đủ công (HR chốt 2026-11-03: mã công là chuẩn). Thiếu giờ để bước soát công bắt.
+			attendance_status = "Present"
+
+		attendance = create_or_update_attendance(""",
 			),
 			(
 				"""\
-						"modify_half_day_status": 0,
-					},
-				)
-			else:""",
+		update_attendance_in_checkins(log_names, attendance.name)""",
 				"""\
-						"modify_half_day_status": 0,
-					},
-				)
-				if attendance.attendance_request:
-					# Miyano (fork 0c2e5de): nửa kia vừa đổi → mã buổi, số công, ăn trưa, giờ làm phải dựng lại
-					# theo Yêu cầu chấm công của ngày đó (Task 11).
-					from miyano_hrm.miyano_timekeeping.attendance_request_miyano import (
-						set_attendance_request_code,
-					)
+		if half_day and half_day.attendance_request:
+			# Miyano (fork 0c2e5de): nửa kia vừa đổi → mã buổi, số công, ăn trưa, giờ làm phải dựng lại
+			# theo Yêu cầu chấm công của ngày đó (Task 11).
+			from miyano_hrm.miyano_timekeeping.attendance_request_miyano import (
+				set_attendance_request_code,
+			)
 
-					set_attendance_request_code(
-						frappe.get_doc("Attendance Request", attendance.attendance_request)
-					)
-			else:""",
+			set_attendance_request_code(frappe.get_doc("Attendance Request", half_day.attendance_request))
+
+		update_attendance_in_checkins(log_names, attendance.name)""",
 			),
 		),
 		reason=(
@@ -570,32 +468,20 @@ PATCHES: tuple[CorePatch, ...] = (
 		key="payroll_entry_create_salary_slips_for_employees",
 		module="hrms.payroll.doctype.payroll_entry.payroll_entry",
 		attr="create_salary_slips_for_employees",
-		sha256="cca74946d7b6deb2b710d0bf28bd0e7d9e56e9104147c46f7f882a1b5104a442",
+		sha256="0a0e39a261d1bf7e49e9d5f611c444f201251a514da4f097dadcd4ea34d3eadb",
 		edits=(
 			(
 				"""\
-		for emp in employees:
-			args.update({"doctype": "Salary Slip", "employee": emp})
-			frappe.get_doc(args).insert()
+			frappe.get_doc(slip_args).insert()
 """,
 				"""\
-		from miyano_hrm.miyano_payroll.probation_split import segments
+			from miyano_hrm.miyano_payroll.probation_split import segments
 
-		for emp in employees:
 			# Miyano (fork 0c2e5de): tháng chuyển thử việc → chính thức giữa kỳ lập 2 phiếu thật, mỗi đoạn một
-			# phiếu (`miyano_payroll/probation_split.py`). Dựng dict riêng cho từng phiếu — `args` là ngày kỳ
-			# dùng chung cho mọi nhân viên sau, không được ghi đè.
-			periods = segments(emp, args.start_date, args.end_date) or [(args.start_date, args.end_date)]
-			for start_date, end_date in periods:
-				frappe.get_doc(
-					{
-						**args,
-						"doctype": "Salary Slip",
-						"employee": emp,
-						"start_date": start_date,
-						"end_date": end_date,
-					}
-				).insert()
+			# phiếu (`miyano_payroll/probation_split.py`). Mỗi phiếu một dict riêng, `slip_args` giữ ngày kỳ.
+			start, end = slip_args["start_date"], slip_args["end_date"]
+			for start_date, end_date in segments(emp, start, end) or [(start, end)]:
+				frappe.get_doc({**slip_args, "start_date": start_date, "end_date": end_date}).insert()
 """,
 			),
 		),

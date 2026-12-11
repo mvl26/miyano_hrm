@@ -26,7 +26,8 @@ FRIDAY, SATURDAY, SUNDAY, MONDAY = "2027-06-11", "2027-06-12", "2027-06-13", "20
 TUESDAY = "2027-06-15"
 JUNE = ("2027-06-01", "2027-06-30")
 
-# sha256 của mã nguồn hàm `hrms` v15.64.12 mà `override_whitelisted_methods` của app thay thế. Override
+# sha256 của mã nguồn hàm `hrms` 16.60.3 (nhánh fix/loi-v16) mà `override_whitelisted_methods` của app thay thế. v16 đổi
+# `get_unmarked_days`: thêm chú thích kiểu và đọc Holiday List theo khoảng ngày; override đọc lịch tuần nên không gộp. Override
 # chép cả thân hàm gốc (kể cả kiểm quyền) cộng phần sửa của fork; nâng `hrms` mà hàm gốc đổi thì test
 # đỏ: đọc lại hàm gốc, chép phần mới sang override, rồi cập nhật mã băm.
 OVERRIDDEN_UPSTREAM = {
@@ -36,7 +37,7 @@ OVERRIDDEN_UPSTREAM = {
 	),
 	"hrms.hr.doctype.attendance.attendance.get_unmarked_days": (
 		"miyano_hrm.miyano_timekeeping.work_calendar_api.get_unmarked_days",
-		"a3112a2ec5585e904ccfd61ae6e8447ae0524cb3cdfd5636af48a938186c48d0",
+		"aee2bdbe0e08b94c0707369154489b0d8df73a84c00f748da57ddce005a1decb",
 	),
 }
 
@@ -170,24 +171,6 @@ class TestUnmarkedDaysEndpoint(HolidayReadersBase):
 		self.assertEqual(len(days), 30)
 
 
-class TestUploadAttendanceTemplate(HolidayReadersBase):
-	"""`upload_attendance.get_data` (CorePatch): template Excel đánh dấu sẵn ngày nghỉ của TỪNG người."""
-
-	def rows(self):
-		from hrms.hr.doctype.upload_attendance.upload_attendance import get_data
-
-		data = get_data(frappe._dict(from_date=JUNE[0], to_date=JUNE[1]))
-		return {(r[1], getdate(r[3])): r[4] for r in data}
-
-	def test_template_marks_rest_days_per_employee(self):
-		rows = self.rows()
-		office, six_day = self.scenario.employees["A"], self.scenario.employees["B"]
-		self.assertEqual(rows[(office, getdate(SATURDAY))], "Holiday")
-		self.assertEqual(rows[(office, getdate(COMPANY_HOLIDAY))], "Holiday")
-		self.assertEqual(rows[(office, getdate(TUESDAY))], "")
-		self.assertEqual(rows[(six_day, getdate(SATURDAY))], "", "ca 6 ngày đi làm thứ Bảy")
-
-
 class TestEmployeesWorkingOnAHoliday(HolidayReadersBase):
 	"""Report chuẩn `Employees working on a holiday` (CorePatch `get_columns`, `get_data`).
 
@@ -262,15 +245,12 @@ class TestEmployeesWorkingOnAHoliday(HolidayReadersBase):
 
 # Bản vá `CorePatch` của Task 6: mỗi hàm "fork đã vá" ở mục Holiday List của inventory mà còn được gọi
 # trong Python. Mã băm và việc áp được kiểm chung ở `test_core_patches`; hành vi ở các test bên trên.
+# hrms v16 bỏ Upload Attendance nên hai bản vá của nó (`upload_attendance_*`) cũng bỏ (HRM-05).
 TASK6_CORE_PATCHES = {
 	"api_get_holidays_for_calendar": "hrms.api.get_holidays_for_calendar",
 	"attendance_add_holidays": "hrms.hr.doctype.attendance.attendance.add_holidays",
 	"leave_application_get_holidays": "hrms.hr.doctype.leave_application.leave_application.get_holidays",
 	"leave_application_add_holidays": "hrms.hr.doctype.leave_application.leave_application.add_holidays",
-	"upload_attendance_get_data": "hrms.hr.doctype.upload_attendance.upload_attendance.get_data",
-	"upload_attendance_get_holidays_for_employees": (
-		"hrms.hr.doctype.upload_attendance.upload_attendance.get_holidays_for_employees"
-	),
 	"employees_working_on_a_holiday_get_columns": (
 		"hrms.hr.report.employees_working_on_a_holiday.employees_working_on_a_holiday.get_columns"
 	),

@@ -10,10 +10,11 @@ Hành vi Miyano mà các test upstream bị fork sửa khẳng định (`test_sh
 - huỷ / xoá ngày công đang chặn thì lượt chấm bị bỏ qua được chấm lại ở lượt sau (nhận từ Task 7);
 - nửa còn lại của ngày nghỉ nửa buổi không bị ép `Absent` khi thiếu lượt chấm.
 
-Phương thức gốc mà lớp con chép hoặc dựa vào thứ tự gọi được ghim mã băm trên `hrms` v15.64.12.
+Phương thức gốc mà lớp con chép hoặc dựa vào thứ tự gọi được ghim mã băm trên `hrms` 16.60.3 (nhánh fix/loi-v16).
 """
 
 import calendar
+from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -37,12 +38,15 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 )
 from miyano_hrm.overrides.shift_type import MiyanoShiftType
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 
 OVERRIDE = "miyano_hrm.overrides.shift_type.MiyanoShiftType"
 SHIFT = "_Test T8 Ca Tu Dong"
 
-# Phương thức của `hrms` v15.64.12 mà lớp con dựa vào, kèm sha256 mã nguồn. Đổi thì đọc lại lớp con, đừng
+# Phương thức của `hrms` 16.60.3 mà lớp con dựa vào, kèm sha256 mã nguồn. v16 đổi so với 15.64: `_process` tính hai
+# ngưỡng giờ (chia đôi ngày lễ nửa buổi) rồi truyền vào `get_attendance`; `get_dates_for_attendance`,
+# `should_mark_attendance`, `get_holiday_list` chọn Holiday List theo ngày. Lớp con không đọc Holiday List (lịch tuần,
+# spec mục 5.8) nên không gộp phần chọn Holiday List; `get_attendance` nhận thêm tham số. Đổi thì đọc lại lớp con, đừng
 # chỉ cập nhật mã băm:
 # - `_process`: lớp con không chép, mà dựa vào thứ tự gọi trong nó: `should_mark_attendance` →
 #   `get_attendance` → `mark_attendance_and_link_log` cho từng nhóm lượt chấm; rồi với từng nhân viên
@@ -56,14 +60,14 @@ SHIFT = "_Test T8 Ca Tu Dong"
 # - `get_holiday_list`: fork xoá vì hết người gọi; lớp con không gọi nữa;
 # - `get_start_and_end_dates`: lớp con dùng nó để lấy khoảng ngày cho người miễn chấm công, như fork.
 UPSTREAM_METHODS = {
-	"_process": "d9576d3343c0bee787a75da9abde6afb0395731f4d9ea991c52381c47f7852ee",
-	"get_attendance": "ba29131b5173dc71f7351224fcb488cb57d7e7aa918b7cd270babaaa868fe0de",
+	"_process": "0a8967f442554fd6528df7016dd100f0d3a2b559c9fd501b0036d5ed45a88e9d",
+	"get_attendance": "780e12c5d5abe94ff75f765ede143f00a275a371dbfdaca512a6c87a426bfb4f",
 	"mark_absent_for_dates_with_no_attendance": "67a8e54aafc68f21a830be8ea216e0fb4695a5ad5cbe28412756de44fa44c9e8",
-	"get_dates_for_attendance": "cdb3e4753a780cf7157af1a389ffc1e1317c3d6cce80884ff520ee4ac1f570d1",
+	"get_dates_for_attendance": "0d8bfaef331792d988688d8085f2a88506d12a95df8badfa7dc4734f185a562a",
 	"get_assigned_employees": "10068a155c4a88927f403e077f4faa434c37971037f213ef13f37e6bfe8490f7",
-	"should_mark_attendance": "af0d15b8114d08d8e0a48521613c1b3c7d36c6a4e088828c87ca182aa773ac69",
+	"should_mark_attendance": "8c2fd6457b324a115b698526d8aa6656e21fa3e13404176fc3f64389b3328426",
 	"mark_absent_for_half_day_dates": "262b984285b7a1aad3baec69c4497be8fef385d40112e1ec7232b1bf50176dc5",
-	"get_holiday_list": "83415961eeb46870a46468f6a444149a14678b93e7fe09f22645ebd021fde44d",
+	"get_holiday_list": "90a7b62b684e2dc67c00446f48170f5f8df6b7138fbc7db8eff86a81dff628ea",
 	"get_start_and_end_dates": "5a9f6a335aff8e72c8d25d59541e1487606b4dba094eaeec6acee103202ab782",
 }
 
@@ -81,9 +85,27 @@ class TestShiftTypeOverride(FrappeTestCase):
 		for name, sha in UPSTREAM_METHODS.items():
 			self.assertEqual(core_patches.source_hash(vars(ShiftType)[name]), sha, name)
 
+	def test_get_attendance_takes_the_thresholds_v16_passes_and_hands_them_down(self):
+		"""hrms v16 `_process` gọi `get_attendance(logs, ngưỡng vắng, ngưỡng nửa ngày)` (HRM-04). Lớp con phải nhận đủ
+		và chuyển nguyên xuống gốc, rồi mới áp luật miễn chấm công."""
+		logs = [frappe._dict(employee="_T-EMP", shift_start=getdate("2099-06-01"))]
+		absent = ("Absent", 1.0, False, False, None, None)
+		shift = frappe.get_doc({"doctype": "Shift Type"})
+		with patch.object(ShiftType, "get_attendance", return_value=absent) as upstream:
+			with patch("miyano_hrm.overrides.shift_type.is_exempt_working_day", return_value=False):
+				self.assertEqual(shift.get_attendance(logs, 6.0, 3.0), absent)
+			upstream.assert_called_once_with(logs, 6.0, 3.0)
+			with patch("miyano_hrm.overrides.shift_type.is_exempt_working_day", return_value=True):
+				self.assertEqual(shift.get_attendance(logs, 6.0, 3.0), ("Present", *absent[1:]))
+
 	def test_no_helper_name_starts_with_an_underscore(self):
 		"""CLAUDE.md: phương thức Document bắt đầu bằng `_` là bẫy; lớp con không định nghĩa tên như vậy."""
-		own = [n for n in vars(MiyanoShiftType) if n.startswith("_") and not n.startswith("__")]
+		# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+		own = [
+			n
+			for n, v in vars(MiyanoShiftType).items()
+			if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+		]
 		self.assertEqual(own, [])
 
 
@@ -94,7 +116,7 @@ class AutoAttendanceCase(PerTestRollback, FrappeTestCase):
 
 	def setUp(self):
 		self.emp = test_employee(f"t8_auto_{frappe.generate_hash(length=6)}@codes.com")
-		frappe.db.set_value("Employee", self.emp, "holiday_list", holiday_list_2099(self.holidays))
+		assign_holiday_list(self.emp, holiday_list_2099(self.holidays))
 		frappe.clear_cache(doctype="Employee")
 		self.shift = auto_shift(SHIFT)
 		assign_shift(self.emp, SHIFT, "2099-06-01", "2099-06-30")

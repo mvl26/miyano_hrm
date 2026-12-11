@@ -44,7 +44,7 @@ TIMEKEEPING_ROLES = frozenset({"HR Manager", "HR User", "System Manager"})
 def require_timekeeping_role():
 	"""Chặn tài khoản không thuộc Nhân sự ở các cửa API đọc/ghi công của CẢ công ty.
 
-	Không dùng `frappe.only_for`: nó trả về ngay khi `frappe.flags.in_test`, nên không test nào
+	Không dùng `frappe.only_for`: nó trả về ngay khi `frappe.in_test`, nên không test nào
 	kiểm được chốt này. Không dùng `frappe.has_permission("Attendance")`: vai trò Employee có quyền
 	đọc Attendance (của chính mình), còn các hàm ở đây đọc bằng `frappe.get_all` — bỏ qua phân
 	quyền theo bản ghi — nên chốt mức doctype để lọt cả công ty."""

@@ -163,3 +163,110 @@ def seed_workspaces() -> dict:
 			write(row, frappe.get_doc("Workspace", name))
 			replaced.append(name)
 	return {"workspaces_created": created, "workspaces_replaced": replaced}
+
+
+# --- Sửa cho v16 (nhánh fix/loi-v16, `docs/loi-v16-miyano-hrm.md` HRM-09, HRM-10) ---
+
+# Khối HTML tìm Employee theo `user_id`, không thấy thì thử `{ user: user }`. Employee không có trường `user`: v15 trả
+# rỗng, v16 báo "Field not permitted in query: user" (gặp với tài khoản không gắn hồ sơ nhân viên). Bỏ nhánh thử đó.
+USER_FIELD_FALLBACKS = (
+	# "Biểu đồ chấm công của tôi", `getEmployeeFromUser`
+	'    emp = await frappe.db.get_value("Employee", { user: user }, ["name", "employee_name"]);\n'
+	"    if (emp && emp.message && emp.message.name) return emp.message;\n",
+	# "Phần dưới module nhân sự", `handleCheckAfterPhoto` (khối này xuống dòng kiểu CRLF)
+	"    if (!emp.message?.name) {\r\n"
+	'      emp = await frappe.db.get_value("Employee", { user: user }, ["name", "employee_name"]);\r\n'
+	"    }\r\n",
+)
+LINK_TARGETS = ("DocType", "Report", "Page")
+
+
+def strip_user_fallback(script: str) -> str:
+	"""Mã khối HTML đã bỏ nhánh tìm Employee theo `{ user: user }`; không có nhánh đó thì trả nguyên."""
+	for snippet in USER_FIELD_FALLBACKS:
+		script = script.replace(snippet, "")
+	return script
+
+
+def target_exists(link_type, name) -> bool:
+	if link_type in LINK_TARGETS:
+		return bool(frappe.db.exists(link_type, name))
+	return True
+
+
+def drop_dead_links(ws) -> list[str]:
+	"""Bỏ dòng link trỏ tới DocType / Report / Page không có trên site (v16 đã bỏ). Trả về các link đã bỏ.
+
+	`ws` là dict của file gieo hoặc Document Workspace. Thẻ (Card Break) chứa link bị bỏ giảm `link_count` đúng số
+	dòng bỏ; thẻ không còn link nào thì bỏ cả thẻ lẫn khối `card` cùng tên trong `content`. Thẻ vốn rỗng giữ nguyên.
+	"""
+	removed, kept, cards = [], [], []
+	card = None
+	for row in ws.get("links") or []:
+		if row.get("type") == "Card Break":
+			card = {"row": row, "kept": 0, "removed": 0}
+			cards.append(card)
+			kept.append(row)
+		elif row.get("link_to") and not target_exists(row.get("link_type"), row.get("link_to")):
+			removed.append(f"{row.get('link_type')} {row.get('link_to')}")
+			if card:
+				card["removed"] += 1
+		else:
+			kept.append(row)
+			if card:
+				card["kept"] += 1
+	if not removed:
+		return removed
+
+	emptied = set()
+	for c in cards:
+		if not c["removed"]:
+			continue
+		if c["kept"]:
+			c["row"].update({"link_count": max(int(c["row"].get("link_count") or 0) - c["removed"], 0)})
+		else:
+			emptied.add(c["row"].get("label"))
+			kept = [r for r in kept if r is not c["row"]]
+
+	content = json.loads(ws.get("content") or "[]")
+	content = [b for b in content if not (b.get("type") == "card" and b["data"].get("card_name") in emptied)]
+	content = json.dumps(content, separators=(",", ":"), ensure_ascii=False)
+	if isinstance(ws, dict):
+		ws["links"], ws["content"] = kept, content
+	else:
+		ws.set("links", kept)
+		ws.content = content
+	return removed
+
+
+def clean_site() -> dict:
+	"""Áp hai sửa trên lên workspace và khối HTML của file gieo đang có trên site. Chạy lại không đổi gì thêm.
+
+	Bước gieo chỉ tạo cái còn thiếu, nên sửa file gieo không tới được bản ghi đã có (patch
+	`patches/v16/clean_hr_workspaces`). Workspace người dùng đã chỉnh cũng chỉ mất link chết."""
+	data = load_data()
+	result = {"workspaces": {}, "custom_html_blocks": []}
+	previous = frappe.flags.in_migrate
+	frappe.flags.in_migrate = True  # như `seed`: không ghi file JSON vào thư mục app ở chế độ developer
+	try:
+		for row in data["workspaces"]:
+			if not frappe.db.exists("Workspace", row["name"]):
+				continue
+			doc = frappe.get_doc("Workspace", row["name"])
+			removed = drop_dead_links(doc)
+			if removed:
+				doc.flags.ignore_validate = True
+				doc.flags.ignore_links = True
+				doc.flags.ignore_mandatory = True
+				doc.save(ignore_permissions=True)
+				result["workspaces"][row["name"]] = removed
+		for row in data["custom_html_blocks"]:
+			script = frappe.db.get_value("Custom HTML Block", row["name"], "script")
+			if script and strip_user_fallback(script) != script:
+				frappe.db.set_value("Custom HTML Block", row["name"], "script", strip_user_fallback(script))
+				result["custom_html_blocks"].append(row["name"])
+	finally:
+		frappe.flags.in_migrate = previous
+	if result["workspaces"] or result["custom_html_blocks"]:
+		frappe.clear_cache()
+	return result

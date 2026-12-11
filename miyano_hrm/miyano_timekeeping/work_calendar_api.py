@@ -9,10 +9,13 @@ Hai endpoint dưới đây chỉ được gọi qua HTTP (`/api/method/...`), kh
   (`attendance_list.js`).
 
 Mỗi hàm chép NGUYÊN thân hàm của `hrms` v15.64.12, kể cả kiểm quyền, rồi áp đúng phần fork `0c2e5de`
-sửa. Mã băm của hàm gốc được chụp trong
+sửa. hrms 16.60.3 thêm chú thích kiểu cho tham số của `get_unmarked_days` (frappe v16 kiểm kiểu tham số của
+endpoint theo chú thích): đã chép sang. Phần đọc Holiday List v16 đổi thì không chép, vì endpoint đọc lịch tuần. Mã băm của hàm gốc được chụp trong
 `miyano_hrm/miyano_timekeeping/tests/test_holiday_list_readers.py::OVERRIDDEN_UPSTREAM`: nâng `hrms` mà
 hàm gốc đổi thì test đỏ, phải chép phần mới sang đây.
 """
+
+from datetime import date
 
 import frappe
 from frappe.query_builder import Order
@@ -50,7 +53,9 @@ def get_holidays_for_employee(employee: str) -> list[dict]:
 
 
 @frappe.whitelist()
-def get_unmarked_days(employee, from_date, to_date, exclude_holidays=0):
+def get_unmarked_days(
+	employee: str, from_date: str | date, to_date: str | date, exclude_holidays: str | int = 0
+) -> list:
 	"""Ngày chưa chấm công của nhân viên, cho hộp thoại *Mark Attendance*.
 
 	Fork `0c2e5de`: `exclude_holidays` loại ngày KHÔNG phải đi làm (nghỉ tuần + lễ) chứ không phải

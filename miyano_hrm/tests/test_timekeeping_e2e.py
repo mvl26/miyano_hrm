@@ -32,7 +32,12 @@ from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import get_time, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, ensure_short_hours_code, test_employee
+from miyano_hrm.tests.vn_test_utils import (
+	assign_holiday_list,
+	default_company,
+	ensure_short_hours_code,
+	test_employee,
+)
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays, work_every_day
 
 
@@ -232,6 +237,7 @@ class TestBangCongMonthEndToEnd(ShortHoursCodeMixin, PerTestRollback, FrappeTest
 		frappe.db.set_value(
 			"Employee", emp, {"holiday_list": hl.name, "relieving_date": "2099-06-20", "status": "Left"}
 		)
+		assign_holiday_list(emp, hl.name)
 		rows = get_sheet_rows({"month": 6, "year": 2099})
 		row = next(r for r in rows if r["employee"] == emp)
 		self.assertEqual(row["days"][7], "-", "weekly-off rest day")

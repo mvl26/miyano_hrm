@@ -32,20 +32,26 @@ from miyano_hrm.miyano_timekeeping.tests.auto_attendance_utils import (
 from miyano_hrm.overrides.employee_checkin import MiyanoEmployeeCheckin
 from miyano_hrm.overrides.shift_location import MiyanoShiftLocation
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee, use_fixed_approver
+from miyano_hrm.tests.vn_test_utils import (
+	assign_holiday_list,
+	default_company,
+	test_employee,
+	use_fixed_approver,
+)
 
 SHIFT = "_Test T8 Ca Nua Ngay"
 
-# sha256 trên `hrms` v15.64.12 của phương thức gốc mà lớp con gọi `super()` rồi nối thêm:
+# sha256 trên `hrms` 16.60.3 (giống v15.64.12) của phương thức gốc mà lớp con gọi `super()` rồi nối thêm:
 # - `EmployeeCheckin.validate`: fork chèn `set_outside_schedule_flag()` ở CUỐI;
 # - `ShiftLocation.set_geolocation`: gọi `set_geolocation_from_coordinates` của `hr/utils.py`; lớp con vẽ
-#   vòng tròn SAU hàm đó, cùng hai điều kiện thoát sớm của nó, nên mã băm của hàm đó cũng được ghim.
+#   vòng tròn SAU hàm đó, cùng hai điều kiện thoát sớm của nó, nên mã băm của hàm đó cũng được ghim. hrms v16 chỉ
+#   thêm chú thích kiểu `doc: Document` cho hàm đó, logic không đổi.
 UPSTREAM = {
 	(EmployeeCheckin, "validate"): "46ffeabd0ec81901ddfd3ecddb4047dfa44be9e2ff28f7083087c75a4fc038ac",
 	(ShiftLocation, "validate"): "da8d44e10c1795dd60806ebb696cb056180240796f334c66e8b7d634ba85da2f",
 	(ShiftLocation, "set_geolocation"): "d4182f499053e6223deb1dd5f163f6cb1938c9d8302bcb33eb58d552388e5af5",
 }
-SET_GEOLOCATION_FROM_COORDINATES = "a6295ff9ebfb5ee9d01a9e6c747f5dc76062deae3a8b694406a07d773ec79fc6"
+SET_GEOLOCATION_FROM_COORDINATES = "4ad99dd4fb8a8fcad9f5d54ad44c60b1e5ffda1e5bb0ff3ba25fa69f0a3ed82a"
 
 
 def set_geolocation_tracking(value: int):
@@ -77,7 +83,12 @@ class TestCheckinOverrides(FrappeTestCase):
 
 	def test_no_helper_name_starts_with_an_underscore(self):
 		for cls in (MiyanoEmployeeCheckin, MiyanoShiftLocation):
-			own = [n for n in vars(cls) if n.startswith("_") and not n.startswith("__")]
+			# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+			own = [
+				n
+				for n, v in vars(cls).items()
+				if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+			]
 			self.assertEqual(own, [], cls.__name__)
 
 	def test_checkin_core_patches_are_applied_where_auto_attendance_calls_them(self):
@@ -103,7 +114,7 @@ class HalfDayCase(PerTestRollback, FrappeTestCase):
 	def setUp(self):
 		self.company = default_company()
 		self.emp = test_employee(f"t8_half_{frappe.generate_hash(length=6)}@codes.com")
-		frappe.db.set_value("Employee", self.emp, "holiday_list", holiday_list_2099())
+		assign_holiday_list(self.emp, holiday_list_2099())
 		frappe.clear_cache(doctype="Employee")
 		self.shift = auto_shift(
 			SHIFT,
@@ -169,6 +180,18 @@ class TestHalfDayLeaveWithShortCheckins(HalfDayCase):
 		self.assertEqual(d.modify_half_day_status, 0, "lượt chấm đã gộp vào ngày nghỉ nửa buổi")
 		self.assertEqual(d.working_hours, 1)
 		self.assertEqual(get_datetime(d.in_time), get_datetime(in_log.time))
+		# hrms v16 ghi chú "marked Absent" ở `mark_attendance_and_link_log` theo trạng thái truyền vào; bản vá phải
+		# đổi trạng thái trước bước đó, như v15 (HRM-05)
+		self.assertFalse(
+			frappe.db.exists(
+				"Comment",
+				{
+					"reference_doctype": "Attendance",
+					"reference_name": d.name,
+					"content": ["like", "%marked Absent for not meeting%"],
+				},
+			)
+		)
 
 	def test_short_hours_without_a_leave_are_still_absent(self):
 		"""Bất biến: ngày thường thiếu giờ vẫn là Absent theo ngưỡng của ca."""

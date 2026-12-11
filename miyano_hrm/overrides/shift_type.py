@@ -52,13 +52,16 @@ from miyano_hrm.miyano_timekeeping.work_schedule import is_working_day, non_work
 
 
 class MiyanoShiftType(ShiftType):
-	def get_attendance(self, logs):
+	def get_attendance(self, logs, *args, **kwargs):
 		"""Gốc, rồi luật miễn chấm công: ngưỡng giờ của ca không áp cho người miễn chấm công.
 
 		Fork đặt bước này trong vòng xử lý (`_process` ở 15.64), ngay sau `get_attendance`. `_process` nhóm
 		lượt chấm theo `(employee, shift_start)` và lấy ngày công là `shift_start.date()`, nên nhân viên và
-		ngày ở đây lấy đúng từ lượt chấm đầu của nhóm."""
-		result = super().get_attendance(logs)
+		ngày ở đây lấy đúng từ lượt chấm đầu của nhóm.
+
+		hrms v16 truyền thêm hai ngưỡng giờ (vắng, nửa ngày) mà `_process` đã tính, chia đôi khi là ngày lễ nửa
+		buổi. Nhận rồi chuyển nguyên xuống gốc."""
+		result = super().get_attendance(logs, *args, **kwargs)
 		if is_exempt_working_day(logs[0].employee, getdate(logs[0].shift_start)):
 			# ngưỡng giờ của ca không áp cho người miễn chấm công
 			return ("Present", *result[1:])

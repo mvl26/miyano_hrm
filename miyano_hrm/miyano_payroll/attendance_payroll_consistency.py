@@ -43,7 +43,10 @@ def payroll_days(att) -> float:
 	ss.employee = att.employee
 	ss.start_date = ss.end_date = att.attendance_date  # actual_* suy từ hai ô này + ngày vào/nghỉ việc
 	lwp, absent = ss.calculate_lwp_ppl_and_absent_days_based_on_attendance(
-		holidays=[], daily_wages_fraction_for_half_day=0.5, consider_marked_attendance_on_holidays=False
+		holidays=[],
+		half_day_holidays=[],  # hrms v16: ngày lễ nửa buổi; một ngày công lẻ thì không có
+		daily_wages_fraction_for_half_day=0.5,
+		consider_marked_attendance_on_holidays=False,
 	)
 	half_absent = ss.get_half_absent_days(consider_marked_attendance_on_holidays=False, holidays=[])
 	return 1 - flt(lwp) - flt(absent) - 0.5 * flt(half_absent)

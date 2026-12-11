@@ -22,7 +22,7 @@ from erpnext.setup.doctype.employee.test_employee import make_employee
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays, work_every_day
 
 # Test tự dựng công ty, phòng ban, nhân viên và ngày công, không cần bộ bản ghi `_Test ...` của runner cho
@@ -297,6 +297,7 @@ class TestMonthlyAttendanceSheet(PerTestRollback, FrappeTestCase):
 		).insert()
 		emp = make_employee("mas_nghi_le@codes.com", company=self.company)
 		frappe.db.set_value("Employee", emp, {"holiday_list": hl.name, "relieving_date": None})
+		assign_holiday_list(emp, hl.name)
 
 		sheet = self._sheet(month=str(M), year=Y)
 		sheet.insert()

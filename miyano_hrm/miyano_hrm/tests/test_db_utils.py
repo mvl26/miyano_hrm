@@ -18,6 +18,6 @@ class TestCommitUnlessTest(FrappeTestCase):
 
 	def test_commits_outside_tests(self):
 		# `frappe.flags` là dict: `patch.dict` trả lại đúng giá trị cũ, `patch.object` thì xoá mất khoá
-		with patch.object(frappe.local.db, "commit") as commit, patch.dict(frappe.flags, {"in_test": False}):
+		with patch.object(frappe.local.db, "commit") as commit, patch.object(frappe, "in_test", False):
 			self.assertTrue(commit_unless_test())
 		commit.assert_called_once()

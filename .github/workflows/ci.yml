@@ -7,6 +7,8 @@ on:
       - develop
       # nhánh tách fork hrms: chạy CI mỗi lần push (spec mục 5.6, plan Task 21)
       - feature/split-hrms-v15
+      # nhánh sửa lỗi v16 (docs/loi-v16-miyano-hrm.md): CI này dựng bench v16
+      - fix/loi-v16
   pull_request:
 
 concurrency:
@@ -31,7 +33,7 @@ jobs:
         ports:
           - 11000:6379
       mariadb:
-        image: mariadb:10.6
+        image: mariadb:11.8
         env:
           MYSQL_ROOT_PASSWORD: root
         ports:
@@ -50,12 +52,12 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.12'
+          python-version: '3.14'
 
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24
           check-latest: true
 
       - name: Cache pip
@@ -82,24 +84,28 @@ jobs:
       - name: Install MariaDB Client
         run: |
           sudo apt-get install mariadb-client
-          # MariaDB 10.6 server has no TLS, but newer clients require it by default
+          # Client mới đòi TLS mặc định; giữ skip-ssl cho chắc dù MariaDB 11.8 đã có TLS
           printf "[client]\nskip-ssl\n" > ~/.my.cnf
 
       - name: Setup
         run: |
           pip install frappe-bench
-          bench init --frappe-branch v15.129.0 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
+          bench init --frappe-branch v16.65.0 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
 
       - name: Install
         working-directory: /home/runner/frappe-bench
         run: |
-          bench get-app erpnext --branch v15.128.0
-          bench get-app hrms https://github.com/frappe/hrms --branch v15.64.12
+          # `payments`: frappe v16 nạp test record theo mọi trường Link, tới DocType "Payment Gateway" của app này.
+          # CI của erpnext / hrms v16 cũng cài nó. Production không có app này; chỉ CI cần.
+          bench get-app payments https://github.com/frappe/payments --branch version-16
+          bench get-app erpnext --branch v16.63.0
+          bench get-app hrms https://github.com/frappe/hrms --branch v16.60.3
           bench get-app miyano_hrm $GITHUB_WORKSPACE
           bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
+          bench --site test_site install-app payments
           bench --site test_site install-app erpnext
           bench --site test_site install-app hrms
           bench --site test_site install-app miyano_hrm

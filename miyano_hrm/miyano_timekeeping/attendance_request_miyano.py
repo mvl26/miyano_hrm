@@ -140,10 +140,10 @@ def is_authorized_approver(doc) -> bool:
 def guard_submit(doc, method=None):
 	"""``before_submit``: chỉ người duyệt (quản lý trực tiếp) hoặc Nhân sự mới được duyệt.
 
-	Tha khi ``frappe.flags.in_test`` — 10 test upstream của Attendance Request tạo+submit phiếu; chặn
+	Tha khi ``frappe.in_test`` — 10 test upstream của Attendance Request tạo+submit phiếu; chặn
 	cứng sẽ phá chúng (CLAUDE.md: không fork hành vi upstream đã test). Logic quyền vẫn kiểm được qua
 	``is_authorized_approver`` và test toggling flags."""
-	if frappe.flags.in_test:
+	if frappe.in_test:
 		return
 	if not is_authorized_approver(doc):
 		frappe.throw(

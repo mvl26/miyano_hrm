@@ -20,7 +20,7 @@ from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_atte
 	get_day_kinds,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays, work_every_day
 
 
@@ -214,6 +214,7 @@ class TestBangChamCongThang(PerTestRollback, FrappeTestCase):
 		frappe.db.set_value(
 			"Employee", emp, {"holiday_list": hl.name, "relieving_date": None, "status": "Active"}
 		)
+		assign_holiday_list(emp, hl.name)
 
 		row = self._row(emp)
 		self.assertEqual(row["day_1"], "-")  # weekly off → rest-day dash
@@ -265,6 +266,7 @@ class TestBangChamCongThang(PerTestRollback, FrappeTestCase):
 		frappe.db.set_value(
 			"Employee", emp, {"holiday_list": hl.name, "relieving_date": None, "status": "Active"}
 		)
+		assign_holiday_list(emp, hl.name)
 		rows = get_sheet_rows({"month": self.month, "year": self.year})
 		row = next(r for r in rows if r["employee"] == emp)
 		self.assertEqual(row["days"][5], "NL")
@@ -779,6 +781,7 @@ class TestHolidayCountsAsPaid(PerTestRollback, FrappeTestCase):
 		frappe.db.set_value(
 			"Employee", emp, {"holiday_list": hl.name, "relieving_date": None, "status": "Active"}
 		)
+		assign_holiday_list(emp, hl.name)
 		return emp
 
 	def totals(self, employee):
@@ -889,7 +892,7 @@ class TestDayKindsFromWorkSchedule(PerTestRollback, FrappeTestCase):
 		set_company_weekdays(MON_TO_FRI)
 		self.company = default_company()
 		self.employee = test_employee("day_kinds@codes.com")
-		frappe.db.set_value("Employee", self.employee, "holiday_list", None)
+		assign_holiday_list(self.employee, None)
 		frappe.clear_cache(doctype="Employee")
 
 	def kinds(self, start="2026-07-01", end="2026-07-31"):
@@ -934,7 +937,7 @@ class TestDayKindsFromWorkSchedule(PerTestRollback, FrappeTestCase):
 				+ [{"holiday_date": public_holiday, "description": "Lễ", "weekly_off": 0}],
 			}
 		).insert()
-		frappe.db.set_value("Employee", self.employee, "holiday_list", hl.name)
+		assign_holiday_list(self.employee, hl.name)
 		frappe.clear_cache(doctype="Employee")
 
 		old = {getdate(r.holiday_date): ("rest" if r.weekly_off else "holiday") for r in hl.holidays}

@@ -21,7 +21,7 @@ import frappe
 from frappe.utils import getdate
 
 from miyano_hrm.miyano_timekeeping.setup_vn_holiday import create_vn_holiday_list
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company
 
 # Số ngày T2-T6 của từng tháng 2027 — mốc đối chiếu cho mẫu số lương.
 SCHEDULED_DAYS_2027 = [21, 20, 23, 22, 21, 22, 22, 22, 22, 21, 22, 23]
@@ -181,6 +181,7 @@ def build_scenario(year: int = 2027) -> frappe._dict:
 			},
 			update_modified=False,
 		)
+		assign_holiday_list(employee, holiday_list)
 	frappe.clear_cache(doctype="Employee")
 
 	return frappe._dict(

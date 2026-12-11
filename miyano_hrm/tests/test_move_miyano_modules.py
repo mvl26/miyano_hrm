@@ -13,6 +13,7 @@ Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_h
 import json
 import os
 import subprocess
+from unittest.mock import patch as mock_patch
 
 import frappe
 from frappe.modules.import_file import import_file_by_path
@@ -151,7 +152,11 @@ class TestMoveMiyanoModules(PerTestRollback, FrappeTestCase):
 		frappe.db.set_value(
 			"DocType", REIMPORT_DOCTYPE, {"module": "HR", "migration_hash": "stale"}, update_modified=False
 		)
-		imported = import_file_by_path(path, force=False)
+		# Nạp lại DocType thì frappe đồng bộ bảng. Site nâng từ v15 còn cột Check `int(1)`, frappe v16 muốn
+		# `tinyint(4)` nên phát ALTER TABLE, mà DDL trong test là implicit commit. Thứ cần chứng minh là module,
+		# không phải cột, nên bỏ bước đồng bộ bảng.
+		with mock_patch.object(frappe.db, "updatedb"):
+			imported = import_file_by_path(path, force=False)
 		self.assertTrue(imported)
 		self.assertEqual(frappe.db.get_value("DocType", REIMPORT_DOCTYPE, "module"), "Miyano Timekeeping")
 

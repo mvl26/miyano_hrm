@@ -19,7 +19,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 ANNUAL_LEAVE = "Nghỉ phép năm"
@@ -452,7 +452,7 @@ class TestUnlockedLeaveFlows(PerTestRollback, FrappeTestCase):
 				"to_date": "2026-12-31",
 			}
 		).insert(ignore_permissions=True)
-		frappe.db.set_value("Employee", emp, "holiday_list", hl.name)
+		assign_holiday_list(emp, hl.name)
 
 		leave_date = "2026-07-08"  # thứ Tư, quá khứ so với hôm nay -> Attendance được sinh ngay
 		la = frappe.get_doc(

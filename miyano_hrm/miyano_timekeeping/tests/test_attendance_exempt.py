@@ -40,7 +40,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, getdate
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import test_employee, use_fixed_approver
+from miyano_hrm.tests.vn_test_utils import assign_holiday_list, test_employee, use_fixed_approver
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 
@@ -238,7 +238,7 @@ class TestEnsureFullDay(ExemptCase):
 				"holidays": [{"holiday_date": ANCHOR, "description": "Ngày nghỉ test"}],
 			}
 		).insert()
-		frappe.db.set_value("Employee", self.emp, "holiday_list", hl.name)
+		assign_holiday_list(self.emp, hl.name)
 		self.assertIsNone(ensure_full_day(self.emp, ANCHOR))
 		self.assertIsNone(self.attendance_on(ANCHOR))
 
@@ -611,7 +611,7 @@ class TestHolidayIsNotAWorkingDay(ExemptCase):
 				"holidays": [{"holiday_date": ANCHOR, "description": "Lễ test"}],
 			}
 		).insert()
-		frappe.db.set_value("Employee", self.emp, "holiday_list", hl.name)
+		assign_holiday_list(self.emp, hl.name)
 
 	def test_exempt_rule_does_not_apply_on_a_holiday(self):
 		from miyano_hrm.miyano_timekeeping.attendance_exempt import is_exempt, is_exempt_working_day

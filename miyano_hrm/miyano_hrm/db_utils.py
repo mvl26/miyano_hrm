@@ -14,7 +14,7 @@ def commit_unless_test() -> bool:
 	`bench execute` (chạy dài, ghi từng phần để không mất việc đã làm), nên chặn theo cờ test
 	thay vì bỏ hẳn.
 	"""
-	if frappe.flags.in_test:
+	if frappe.in_test:
 		return False
 	frappe.db.commit()  # nosemgrep
 	return True

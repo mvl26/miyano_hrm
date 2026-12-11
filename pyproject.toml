@@ -4,16 +4,22 @@ authors = [
     { name = "miyano", email = "info@miyano.com.vn"}
 ]
 description = "Custom app tách riêng các tùy biến HRMS của Miyano"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=15.0.0" # Installed and managed by bench.
+    # "frappe~=16.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
+
+# Nhánh fix/loi-v16 chỉ chạy trên v16: bản vá lõi khớp mã băm của hrms 16.60.3 (CLAUDE.md, "Nhánh fix/loi-v16")
+[tool.bench.frappe-dependencies]
+frappe = ">=16.60.0,<17.0.0"
+erpnext = ">=16.50.0,<17.0.0"
+hrms = ">=16.60.0,<17.0.0"
 
 # These dependencies are only installed when developer mode is enabled
 [tool.bench.dev-dependencies]

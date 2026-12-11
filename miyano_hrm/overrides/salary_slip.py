@@ -8,14 +8,18 @@ Chuyển phần fork `0c2e5de` sửa trong `hrms/payroll/doctype/salary_slip/sal
 Mã băm các phương thức gốc mà lớp con chép thân hoặc dựa vào được ghim ở
 `miyano_payroll/tests/test_salary_slip_override.UPSTREAM_METHODS`.
 
+hrms v16 (nhánh `fix/loi-v16`, 16.60.3) đổi các phương thức đếm ngày: thêm ngày lễ nửa buổi (`half_day_holidays`,
+tính nửa ngày), `lwp_days_corrected`, và nghỉ hưởng một phần lương (PPL) đọc hệ số là PHẦN ĐƯỢC TRẢ. Ba Leave Type
+PPL của Miyano có hệ số 0 nên số ngày không lương như v15. Hai phương thức chép thân đã theo bản v16.
+
 - `get_holidays_for_employee`: ngày KHÔNG phải đi làm = ngoài lịch tuần CỘNG ngày lễ (lịch tuần tách khỏi Holiday
   List, spec mục 5.8), nhớ theo phiếu thay vì cache redis;
-- `get_rest_days_for_employee` (mới) và `get_working_days_details` (thân 15.64 chép, hai chỗ `holidays` →
+- `get_rest_days_for_employee` (mới) và `get_working_days_details` (thân 16.60.3 chép, hai chỗ ngày nghỉ →
   `rest_days`): bản ghi nghỉ/vắng chỉ được bỏ qua trên ngày NGHỈ TUẦN, ngày lễ vẫn trừ;
 - `set_salary_structure_assignment` (thân 15.64 chép): lỗi thiếu bản phân bổ nêu tên nhân viên và cách lập
   phiếu tháng tách thử việc / chính thức;
-- `add_additional_salary_components` (thân 15.64 chép, gộp phần 15.64 thêm: bỏ khoản bằng 0 của component
-  `remove_if_zero_valued`): phiếu đoạn thử việc không nhận khoản định kỳ;
+- `add_additional_salary_components` (thân 16.60.3 chép, gồm phần 15.64 thêm: bỏ khoản bằng 0 của component
+  `remove_if_zero_valued`, và phần v16 thêm: ghi Employee Benefit Ledger): phiếu đoạn thử việc không nhận khoản định kỳ;
 - email: chọn người nhận trong request, render và gửi trong job nền sau commit, phiếu nằm trong thân email
   (không PDF, trừ khi bật mã hoá). Gộp phần 15.64 thêm: `send_after` theo ngày hạch toán.
 
@@ -32,9 +36,11 @@ from frappe.utils import add_days, cint, date_diff, flt, formatdate, getdate
 from frappe.utils.background_jobs import enqueue
 from hrms.payroll.doctype.additional_salary.additional_salary import get_additional_salaries
 from hrms.payroll.doctype.salary_slip.salary_slip import (
+	HALF_DAY_HOLIDAY_FRACTION,
 	SalarySlip,
 	generate_password_for_pdf,
 	get_salary_component_data,
+	verify_lwp_days_corrected,
 )
 from hrms.utils import get_employee_email
 
@@ -42,7 +48,12 @@ from miyano_hrm.miyano_payroll.probation_split import missing_assignment_hint, s
 
 
 class MiyanoSalarySlip(SalarySlip):
-	def get_working_days_details(self, lwp=None, for_preview=0):
+	def get_working_days_details(self, lwp=None, for_preview=0, lwp_days_corrected=None):
+		"""Thân hrms 16.60.3 chép, hai chỗ Miyano dùng `rest_days` (ngày nghỉ TUẦN) thay cho ngày nghỉ của gốc.
+
+		v16 thêm ngày lễ nửa buổi (`half_day_holidays`, chỉ tính nửa ngày) và `lwp_days_corrected` (ngày không lương
+		đã chỉnh, cộng lại vào ngày công). Giữ nguyên hai phần đó như gốc: dữ liệu production chưa có ngày lễ nửa buổi
+		nên số trên phiếu không đổi so với v15."""
 		payroll_settings = frappe.get_cached_value(
 			"Payroll Settings",
 			None,
@@ -70,12 +81,20 @@ class MiyanoSalarySlip(SalarySlip):
 			return
 
 		holidays = self.get_holidays_for_employee(self.start_date, self.end_date)
+		# holidays marked as half day are half a working day, so they are only excluded by half
+		# when holidays are included in total working days, they are counted in full like any other holiday
+		half_day_holidays = (
+			[]
+			if cint(payroll_settings.include_holidays_in_total_working_days)
+			else self.get_half_day_holidays_for_employee(self.start_date, self.end_date)
+		)
+		full_day_holidays = [date for date in holidays if date not in half_day_holidays]
 		working_days_list = [add_days(getdate(self.start_date), days=day) for day in range(0, working_days)]
 
 		if not cint(payroll_settings.include_holidays_in_total_working_days):
-			working_days_list = [i for i in working_days_list if i not in holidays]
+			working_days_list = [i for i in working_days_list if i not in full_day_holidays]
 
-			working_days -= len(holidays)
+			working_days -= len(full_day_holidays) + HALF_DAY_HOLIDAY_FRACTION * len(half_day_holidays)
 			if working_days < 0:
 				frappe.throw(_("There are more holidays than working days this month."))
 
@@ -88,12 +107,15 @@ class MiyanoSalarySlip(SalarySlip):
 
 		if payroll_settings.payroll_based_on == "Attendance":
 			actual_lwp, absent = self.calculate_lwp_ppl_and_absent_days_based_on_attendance(
-				rest_days, daily_wages_fraction_for_half_day, consider_marked_attendance_on_holidays
+				rest_days,
+				half_day_holidays,
+				daily_wages_fraction_for_half_day,
+				consider_marked_attendance_on_holidays,
 			)
 			self.absent_days = absent
 		else:
 			actual_lwp = self.calculate_lwp_or_ppl_based_on_leave_application(
-				holidays, working_days_list, daily_wages_fraction_for_half_day
+				full_day_holidays, half_day_holidays, working_days_list, daily_wages_fraction_for_half_day
 			)
 
 		if not lwp:
@@ -121,7 +143,9 @@ class MiyanoSalarySlip(SalarySlip):
 			if payroll_settings.payroll_based_on == "Attendance":
 				if consider_unmarked_attendance_as == "Absent":
 					unmarked_days = self.get_unmarked_days(
-						payroll_settings.include_holidays_in_total_working_days, holidays
+						payroll_settings.include_holidays_in_total_working_days,
+						full_day_holidays,
+						half_day_holidays,
 					)
 					self.absent_days += unmarked_days  # will be treated as absent
 					self.payment_days -= unmarked_days
@@ -133,6 +157,10 @@ class MiyanoSalarySlip(SalarySlip):
 				self.payment_days -= half_absent_days * daily_wages_fraction_for_half_day
 		else:
 			self.payment_days = 0
+
+		if lwp_days_corrected and lwp_days_corrected > 0:
+			if verify_lwp_days_corrected(self.employee, self.start_date, self.end_date, lwp_days_corrected):
+				self.payment_days += lwp_days_corrected
 
 	def get_holidays_for_employee(self, start_date, end_date):
 		"""Ngày KHÔNG phải đi làm trong khoảng — ngoài lịch tuần CỘNG ngày lễ.
@@ -231,6 +259,35 @@ class MiyanoSalarySlip(SalarySlip):
 				remove_if_zero_valued=remove_if_zero_valued,
 			)
 
+			# hrms v16: khoản trả theo Employee Benefit Claim hoặc component tích luỹ ghi vào Employee Benefit Ledger
+			if (
+				component_type == "earnings"
+				and hasattr(self, "benefit_ledger_components")
+				and flt(additional_salary.amount)
+			):
+				if (
+					additional_salary.ref_doctype == "Employee Benefit Claim"
+					and component_data.is_flexible_benefit
+				) or component_data.accrual_component:
+					# track benefit claim or accrual component payout to record in Employee Benefit Ledger
+					if additional_salary.ref_doctype == "Employee Benefit Claim":
+						remarks = f"Payout against Employee Benefit Claim {additional_salary.ref_docname}"
+						flexible_benefit = 1
+					else:
+						remarks = "Accrual Component payout via Additional Salary"
+						flexible_benefit = 0
+
+					self.benefit_ledger_components.append(
+						{
+							"salary_component": additional_salary.component,
+							"amount": additional_salary.amount,
+							"is_accrual": 0,
+							"transaction_type": "Payout",
+							"flexible_benefit": flexible_benefit,
+							"remarks": remarks,
+						}
+					)
+
 	def email_salary_slip(self):
 		# Miyano 2026-12-04: request chỉ chọn người nhận rồi xếp hàng — PDF render trong job nền, và
 		# job chỉ được đẩy SAU commit. Trước đây PDF chiếm 80-90% thời gian Submit (0,5-2 s/phiếu, đo
@@ -247,7 +304,7 @@ class MiyanoSalarySlip(SalarySlip):
 			deliver_salary_slip_email,
 			queue="short",
 			timeout=300,
-			now=frappe.flags.in_test,
+			now=frappe.in_test,
 			enqueue_after_commit=True,
 			salary_slip=self.name,
 			receiver=receiver,

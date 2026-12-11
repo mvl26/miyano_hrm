@@ -3,7 +3,7 @@
 thay phần fork `0c2e5de` sửa trong lõi lương của `hrms` (Task 13).
 
 - Hook `override_doctype_class` trỏ đúng lớp, và bản ghi dựng ra là lớp của Miyano.
-- Những phương thức gốc mà lớp con chép thân hoặc dựa vào được ghim mã băm trên `hrms` v15.64.12. Upstream 15.51
+- Những phương thức gốc mà lớp con chép thân hoặc dựa vào được ghim mã băm trên `hrms` 16.60.3 (nhánh fix/loi-v16). Upstream 15.51
   (gốc của fork) → 15.64 KHÔNG đổi các phương thức đếm ngày của phiếu, nên `payment_days`, `absent_days`,
   `leave_without_pay` của lớp con ra đúng số của fork. Nâng `hrms` làm đổi chúng thì test đỏ: đọc lại phương thức
   gốc và lớp con, đừng chỉ cập nhật mã băm.
@@ -46,29 +46,32 @@ OVERRIDES = {
 	),
 }
 
-# Phương thức của `SalarySlip` (`hrms` v15.64.12) mà `MiyanoSalarySlip` chép thân hoặc dựa vào, kèm sha256:
+# Phương thức của `SalarySlip` (`hrms` 16.60.3) mà `MiyanoSalarySlip` chép thân hoặc dựa vào, kèm sha256. v16 đổi so với
+# 15.64: ngày lễ nửa buổi (`half_day_holidays`) trong các phương thức đếm ngày, `lwp_days_corrected`, PPL đọc hệ số là
+# phần được trả, Employee Benefit Ledger trong `add_additional_salary_components`, `get_holidays_for_employee` đọc
+# Holiday List theo khoảng ngày (lớp con thay hẳn bằng lịch tuần). Hai thân chép đã theo v16 (xem docstring lớp con).
 # - chép thân 15.64 rồi sửa đúng chỗ fork sửa: `get_working_days_details` (hai chỗ `holidays` → `rest_days`),
 #   `set_salary_structure_assignment` (lỗi thiếu bản phân bổ), `add_additional_salary_components` (bỏ khoản định
 #   kỳ trên phiếu đoạn thử việc; giữ phần 15.64 thêm), `email_salary_slip` (thay hẳn);
 # - viết lại theo fork: `get_holidays_for_employee`;
 # - không sửa nhưng là đường đếm ngày mà số trên phiếu phụ thuộc (giống hệt 15.51, gốc của fork).
 UPSTREAM_SALARY_SLIP_METHODS = {
-	"get_working_days_details": "f57a4e08ad2527effc67ff1c514014d307c8c63dd3c946163880b892fc448baa",
-	"get_holidays_for_employee": "4e636032fa4f09f169d0dc820e9a0e62a6760ab7fd10f70343980ff510778434",
+	"get_working_days_details": "e4db2781399c1074f11b3925379a70c02f877c48bcd8ce82e7a54e5d7113bb39",
+	"get_holidays_for_employee": "1914c96fca877a88d7789eab79def1a8d491deb8ffb880acebf34d8bb5a11b12",
 	"set_salary_structure_assignment": "1ca5c730066bf5bda116212221f3d9607e41cb17f04476514df826138fb52180",
-	"add_additional_salary_components": "33ed3085634a2dbfe5a2c4978a6ba443d506758ba27f38d92a087a2c143d0058",
+	"add_additional_salary_components": "39e5112b8e64e6547ef53794409fa2527c1cdb7349101a3a4613285ec19378b8",
 	"email_salary_slip": "45d854c5bd6511f5c225e23bde9479eb6d785a5a2ac9ae435b28b29f142adc64",
 	"calculate_lwp_ppl_and_absent_days_based_on_attendance": (
-		"62b18644d56170211a2701bf79d6a8bbdda781e3a4837b1337feab9ffc76f32e"
+		"adc767c4e29b2871d704c20745bc89b4bbf2a5890060ce3c08a28aa7ed0e8b4b"
 	),
 	"calculate_lwp_or_ppl_based_on_leave_application": (
-		"b3875ff99447f96b5d11bbf8615516603bbe969bdb4e1a09d9d2ecd912ac7658"
+		"204277eb0b68f342c6dbf87b66598afe642ecc1dc6d45c5cf8c5e520a1c86fca"
 	),
 	"get_half_absent_days": "f488f208e51d44ae1aef45ab2bbc178da480eb44f810b227639e5dde9780a655",
-	"get_unmarked_days": "8cce15550ff3c12bc10b39373bf3c1a82ca5ececd11085f5d02ee6708be84ff4",
-	"get_payment_days": "04a0cdee5d64158afd2e9993232a1ec989e2b89386eea239cea2c986616050a4",
-	"_get_days_outside_period": "7495049f58cf93ea6ca88bfc615157e13ce99ccef1fb26697808b39ec35111e0",
-	"_get_marked_attendance_days": "3f0d02c97c024442f0f1d37e6d014246427c3a658fa5393058693f55f94845aa",
+	"get_unmarked_days": "43d54fd4660dd780239bf2bf5ca30b20ebbd89c7dc3fc94914512e0c1aa39de4",
+	"get_payment_days": "a01e6c91407659b2a8c841a3a224cdfa30dfdb92cfc18e1275509ed3abd4f0d3",
+	"_get_days_outside_period": "5b0257fa4377e78bff9426c2ca46ec03d796a4317f929953ed0022e2d87bd090",
+	"_get_marked_attendance_days": "20f3c0a007a074899767db261f0832d782c47887b0612e653d5fd1c938fecec2",
 	"_get_number_of_holidays": "dc040dd243676aa2fd033e95089374eade9171e322787fad65ba3906b3300f60",
 }
 # Gốc chưa có; lớp con định nghĩa mới. Gốc thêm vào thì phải đọc lại lớp con.
@@ -109,7 +112,12 @@ class TestPayrollOverrides(FrappeTestCase):
 	def test_no_helper_name_starts_with_an_underscore(self):
 		"""CLAUDE.md: phương thức Document bắt đầu bằng `_` là bẫy; lớp con không thêm tên như vậy."""
 		for _path, own, _base in OVERRIDES.values():
-			own_names = [n for n in vars(own) if n.startswith("_") and not n.startswith("__")]
+			# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+			own_names = [
+				n
+				for n, v in vars(own).items()
+				if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+			]
 			self.assertEqual(own_names, [], own.__name__)
 
 
@@ -232,6 +240,32 @@ class TestUnpaidLeaveAcrossWeekends(RestDayBase):
 		self.assertEqual(got.leave_without_pay, 8)
 		self.assertEqual(got.total_working_days, self.SCHEDULED)
 		self.assertEqual(got.payment_days, self.SCHEDULED - 8)
+
+	@change_settings(
+		"Payroll Settings", {"payroll_based_on": "Leave", "include_holidays_in_total_working_days": 0}
+	)
+	def test_corrected_unpaid_days_are_paid_back_only_when_payroll_correction_agrees(self):
+		"""hrms v16: `get_working_days_details(lwp_days_corrected=...)` cộng lại số ngày không lương đã chỉnh bằng
+		Payroll Correction. Thân chép phải nhận tham số này và giữ đúng cách gốc kiểm."""
+		self.unpaid_leave("2027-06-09", "2027-06-11")  # 3 ngày T4-T6
+
+		def payment_days(corrected, verified):
+			slip = frappe.new_doc("Salary Slip")
+			slip.employee = self.employee
+			slip.company = self.scenario.company
+			slip.start_date, slip.end_date = self.START, self.END
+			with patch(
+				"miyano_hrm.overrides.salary_slip.verify_lwp_days_corrected", return_value=verified
+			) as verify:
+				slip.get_working_days_details(lwp_days_corrected=corrected)
+			if corrected:
+				verify.assert_called_once_with(self.employee, self.START, self.END, corrected)
+			return flt(slip.payment_days)
+
+		base = payment_days(None, True)  # trước hook đặt lại mẫu số, chỉ so chênh lệch
+		self.assertGreater(base, 0)
+		self.assertEqual(payment_days(2, True), base + 2)
+		self.assertEqual(payment_days(2, False), base)
 
 
 class TestIncomeTaxDeductionsPanColumn(PerTestRollback, FrappeTestCase):

@@ -23,10 +23,11 @@ THURSDAY, FRIDAY, SATURDAY, SUNDAY, MONDAY = (
 	getdate(d) for d in ("2027-06-10", "2027-06-11", "2027-06-12", "2027-06-13", "2027-06-14")
 )
 
-# sha256 trên `hrms` v15.64.12 của phương thức gốc mà lớp con ghi đè hoặc bọc.
+# sha256 trên `hrms` 16.60.3 (nhánh fix/loi-v16) của phương thức gốc mà lớp con ghi đè hoặc bọc. v16 viết lại truy vấn
+# vai trò của `create_task_and_notify_user` bằng query builder; lớp con gọi `super()` nên không phải gộp.
 UPSTREAM_METHODS = {
 	"update_if_holiday": "28e71b5b055aa92ea52e7f05d0c23be33abda48836eb6c259b3aadedd34ddc35",
-	"create_task_and_notify_user": "729721e9d95c90765aaaf47184bad02f40f1a9c8b933fb5328c779ac86edf8b2",
+	"create_task_and_notify_user": "4edfaf090f39e2c57e5c43361baa4071af7f05659721ed13b992404b8b446301",
 }
 
 OVERRIDES = {
@@ -50,7 +51,12 @@ class TestBoardingHooks(FrappeTestCase):
 
 	def test_no_helper_name_starts_with_an_underscore(self):
 		for cls in (MiyanoEmployeeOnboarding, MiyanoEmployeeSeparation):
-			own = [n for n in vars(cls) if n.startswith("_") and not n.startswith("__")]
+			# chỉ xét phương thức: frappe v16 tự gắn cờ `_computed_ct_props_updated` lên lớp Document
+			own = [
+				n
+				for n, v in vars(cls).items()
+				if n.startswith("_") and not n.startswith("__") and (callable(v) or isinstance(v, property))
+			]
 			self.assertEqual(own, [])
 
 
