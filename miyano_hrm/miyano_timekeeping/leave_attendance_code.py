@@ -117,10 +117,9 @@ def validate_leave_type_has_code(doc, method=None):
 			continue
 		frappe.throw(
 			frappe._(
-				"Loại nghỉ {0} chưa có mã công cho trạng thái {1}. Tạo một Mã Công với "
-				"Trạng thái = {1} và Loại nghỉ = {0}, rồi lưu lại đơn này."
+				"Leave type {0} has no attendance code for status {1}. Create an Attendance Code with Status = {1} and Leave Type = {0}, then save this application again."
 			).format(frappe.bold(leave_type), frappe.bold(status)),
-			title=frappe._("Thiếu mã công"),
+			title=frappe._("Attendance Code Missing"),
 		)
 
 
@@ -132,7 +131,7 @@ def validate_half_day_period(doc, method=None):
 	khai báo (trước 2026-08-24 chỉ bắt với quỹ phép năm), nay khớp lại — nếu không, đường ghi qua
 	API vẫn lọt bản ghi nửa ngày không rõ nửa nào."""
 	if cint(doc.get("half_day")) and not doc.get("custom_half_day_period"):
-		frappe.throw(frappe._("Nghỉ nửa ngày phải chọn buổi nghỉ: Sáng hay Chiều."))
+		frappe.throw(frappe._("A half-day leave must specify the session: Morning or Afternoon."))
 
 
 def set_leave_attendance_code(doc, method=None):

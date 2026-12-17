@@ -40,7 +40,7 @@ class WorkCalendarSettings(Document):
 		for row in self.calendar_days:
 			if row.holiday_date and row.year and getdate(row.holiday_date).year != int(row.year):
 				frappe.throw(
-					_("Dòng {0}: ngày {1} không thuộc năm {2}.").format(
+					_("Row {0}: date {1} is not in year {2}.").format(
 						row.idx, frappe.utils.formatdate(row.holiday_date), row.year
 					)
 				)
@@ -54,7 +54,7 @@ class WorkCalendarSettings(Document):
 			day = getdate(row.holiday_date)
 			if day in seen:
 				frappe.throw(
-					_("Ngày {0} khai hai lần (dòng {1} và {2}).").format(
+					_("Date {0} is declared twice (rows {1} and {2}).").format(
 						frappe.utils.formatdate(day), seen[day], row.idx
 					)
 				)
@@ -93,9 +93,9 @@ class WorkCalendarSettings(Document):
 			)
 			if sheet:
 				frappe.throw(
-					_("Ngày {0} thuộc kỳ đã chốt công ({1}). Huỷ chốt kỳ trước khi sửa lịch.").format(
-						frappe.utils.formatdate(day), sheet
-					)
+					_(
+						"Date {0} is in a finalized attendance period ({1}). Cancel the finalized period before changing the calendar."
+					).format(frappe.utils.formatdate(day), sheet)
 				)
 
 	def get_calendar_days(self, year: int, day_type: str) -> dict[str, str]:
@@ -160,11 +160,11 @@ def generate_holiday_list(year: int | str | None = None, company: str | None = N
 	year = int(year or settings.generate_for_year or frappe.utils.now_datetime().year)
 	company = company or settings.company
 	if not company:
-		frappe.throw(_("Hãy chọn Công ty trong Cấu hình lịch làm việc trước."))
+		frappe.throw(_("Select the Company in Work Calendar Settings first."))
 
 	# import tại chỗ: generator là module cấp app, tránh vòng import khi doctype được nạp sớm
 	from miyano_hrm.miyano_timekeeping.setup_vn_holiday import create_vn_holiday_list
 
 	name = create_vn_holiday_list(year, company, extra_holidays=settings.get_public_holidays(year))
-	frappe.msgprint(_("Đã sinh / cập nhật {0}.").format(name), alert=True)
+	frappe.msgprint(_("Generated / updated {0}.").format(name), alert=True)
 	return name

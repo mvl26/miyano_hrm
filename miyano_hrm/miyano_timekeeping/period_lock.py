@@ -74,11 +74,13 @@ def is_period_locked(employee: str, date) -> bool:
 
 def throw_period_locked(date, sheet: str):
 	frappe.throw(
-		_("Kỳ chấm công của ngày {0} đã chốt tại {1}. Muốn sửa thì phải huỷ bảng chốt đó trước.").format(
+		_(
+			"The attendance period of {0} was finalized in {1}. To change it, cancel that finalized sheet first."
+		).format(
 			frappe.bold(frappe.utils.formatdate(date)),
 			get_link_to_form("Monthly Attendance Sheet", sheet),
 		),
-		title=_("Kỳ đã chốt"),
+		title=_("Period Finalized"),
 	)
 
 

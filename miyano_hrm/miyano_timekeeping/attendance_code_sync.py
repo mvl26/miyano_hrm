@@ -104,7 +104,7 @@ def preview_sync(filters: str | dict | None = None) -> dict:
 		filters = json.loads(filters)
 	filters = frappe._dict(filters or {})
 	if not (filters.get("month") and filters.get("year")):
-		frappe.throw(_("Phải chọn tháng và năm."))
+		frappe.throw(_("Month and year are required."))
 
 	start, end = period_bounds(filters.month, filters.year)
 	att_filters = {"attendance_date": ["between", [start, end]], "docstatus": ["<", 2]}
@@ -169,7 +169,7 @@ def apply_sync(rows: str | list, reason: str | None = None) -> dict:
 	if isinstance(rows, str):
 		rows = json.loads(rows)
 	if not reason or not reason.strip():
-		frappe.throw(_("Phải nhập lý do đồng bộ."))
+		frappe.throw(_("A reason for the sync is required."))
 	reason = reason.strip()
 
 	from miyano_hrm.miyano_payroll.lunch import refresh_lunch_flag
@@ -187,13 +187,13 @@ def apply_sync(rows: str | list, reason: str | None = None) -> dict:
 
 		sheet = locking_sheet(doc.employee, doc.attendance_date)
 		if sheet:
-			skipped.append({"attendance": name, "reason": _("Kỳ đã chốt tại {0}").format(sheet)})
+			skipped.append({"attendance": name, "reason": _("Period finalized in {0}").format(sheet)})
 			continue
 
 		want = expected_code(doc)
 		credit = expected_credit(want) if want else 0.0
 		if not want or (want == doc.custom_attendance_code and flt(doc.get("custom_work_credit")) == credit):
-			skipped.append({"attendance": name, "reason": _("Mã đã đúng hoặc không suy được")})
+			skipped.append({"attendance": name, "reason": _("Code already correct or cannot be derived")})
 			continue
 
 		before = payroll_snapshot(doc)

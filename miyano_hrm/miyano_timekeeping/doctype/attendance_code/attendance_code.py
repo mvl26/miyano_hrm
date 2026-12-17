@@ -45,8 +45,7 @@ class AttendanceCode(Document):
 		if clash:
 			frappe.throw(
 				_(
-					"Mã công {0} đã ứng với loại nghỉ {1} ở trạng thái {2}. Một cặp (trạng thái, "
-					"loại nghỉ) chỉ được có đúng một mã — sửa hoặc gỡ mã kia trước."
+					"Attendance code {0} is already mapped to leave type {1} with status {2}. A (status, leave type) pair can have only one code: edit or unlink the other code first."
 				).format(frappe.bold(clash), frappe.bold(self.leave_type), frappe.bold(self.maps_to_status)),
-				title=_("Trùng mã cho một loại nghỉ"),
+				title=_("Duplicate Code for a Leave Type"),
 			)

@@ -23,13 +23,13 @@ Task 9 tới đường dẫn import dưới đây; nơi gọi hai hàm này (bá
 """
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import escape_html, flt
 
 from miyano_hrm.miyano_timekeeping.attendance_category import CATEGORIES
 
 # Hai ký hiệu suy từ lịch chứ không phải Attendance Code, nhưng vẫn hiện trong lưới nên phải chú thích
-CALENDAR_MARKERS = [("-", "Ngày nghỉ / ngoài thời gian làm việc"), ("NL", "Nghỉ lễ hưởng lương")]
+CALENDAR_MARKERS = [("-", N_("Day off / outside employment period")), ("NL", N_("Paid public holiday"))]
 
 # đi làm trước → nghỉ có lương → không lương → vắng: đọc từ trái sang là đi từ "trả đủ" tới "không
 # trả". Nguồn duy nhất là `attendance_category.CATEGORIES` — chú thích KHÔNG giữ bản chép riêng,
@@ -46,7 +46,10 @@ def legend_pairs() -> list[tuple[str, str]]:
 		is_half = 0 < flt(c.work_fraction) < 1  # mã cả ngày trước, nửa ngày ngay sau
 		return (rank, is_half, c.name != "X", c.name)  # X là ký hiệu gốc của bảng công → đứng đầu
 
-	return [(c.name, c.code_name or c.name) for c in sorted(codes, key=key)] + CALENDAR_MARKERS
+	# tên mã công là dữ liệu tiếng Việt: hiện qua _() (bản tiếng Anh / tiếng Nhật ở en.csv / ja.po)
+	return [(c.name, _(c.code_name or c.name)) for c in sorted(codes, key=key)] + [
+		(code, _(label)) for code, label in CALENDAR_MARKERS
+	]
 
 
 def legend_styles() -> str:
@@ -112,7 +115,7 @@ def legend_html() -> str:
 	return (
 		f"{legend_styles()}"
 		f'<div class="vn-legend">'
-		f'<span class="vn-legend-title">{escape_html(_("Chú thích"))}</span>'
+		f'<span class="vn-legend-title">{escape_html(_("Legend"))}</span>'
 		f"{''.join(items)}"
 		f"</div>"
 	)

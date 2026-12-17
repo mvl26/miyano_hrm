@@ -30,7 +30,7 @@ class TestEmployeeIdentityFixtures(PerTestRollback, FrappeTestCase):
 		cccd = rows[CCCD]
 		self.assertEqual(cccd["dt"], "Employee")
 		self.assertEqual(cccd["fieldtype"], "Data")
-		self.assertEqual(cccd["label"], "Số CCCD")
+		self.assertEqual(cccd["label"], "Citizen ID No.")
 		self.assertEqual(cccd["insert_after"], "marital_status")
 		self.assertEqual(cccd["unique"], 0)
 		self.assertEqual(cccd["reqd"], 0)
@@ -38,7 +38,7 @@ class TestEmployeeIdentityFixtures(PerTestRollback, FrappeTestCase):
 		bhxh = rows[BHXH]
 		self.assertEqual(bhxh["dt"], "Employee")
 		self.assertEqual(bhxh["fieldtype"], "Data")
-		self.assertEqual(bhxh["label"], "Số sổ BHXH")
+		self.assertEqual(bhxh["label"], "Social Insurance Book No.")
 		self.assertEqual(bhxh["insert_after"], "custom_citizen_id")
 
 	def test_hooks_filter_includes_identity_fields(self):

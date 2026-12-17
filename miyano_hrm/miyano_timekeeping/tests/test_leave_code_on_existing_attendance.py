@@ -150,7 +150,7 @@ class TestLeaveCodeOnExistingAttendance(PerTestRollback, FrappeTestCase):
 		date = f"{self.year}-03-14"
 		self._alloc(lt.name)
 		self._absent_attendance(date)
-		with self.assertRaisesRegex(frappe.ValidationError, "mã công"):
+		with self.assertRaisesRegex(frappe.ValidationError, "attendance code"):
 			self._approve_leave(lt.name, date)
 
 		# ngày công không bị đụng tới: vẫn là bản ghi Vắng như trước khi có ai nộp đơn

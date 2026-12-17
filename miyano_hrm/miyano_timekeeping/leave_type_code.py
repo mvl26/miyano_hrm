@@ -67,9 +67,11 @@ def sync_code_to_leave_type(doc, method=None):
 	if status not in LEAVE_STATUSES:
 		frappe.throw(
 			_(
-				"Mã công {0} không phải mã nghỉ (nó ứng với trạng thái {1}). Chọn mã có trạng thái {2}."
-			).format(frappe.bold(code), frappe.bold(status or "?"), " hoặc ".join(LEAVE_STATUSES)),
-			title=_("Mã công không hợp lệ"),
+				"Attendance code {0} is not a leave code (it is mapped to status {1}). Choose a code with status {2}."
+			).format(
+				frappe.bold(code), frappe.bold(status or "?"), (" " + _("or") + " ").join(LEAVE_STATUSES)
+			),
+			title=_("Invalid Attendance Code"),
 		)
 
 	# Mã đang thuộc một loại nghỉ KHÁC thì đây là ĐỔI CHỦ, không phải gắn mới. Trước 2026-08-24
@@ -80,10 +82,9 @@ def sync_code_to_leave_type(doc, method=None):
 	if owner and owner != leave_type:
 		frappe.throw(
 			_(
-				"Mã công {0} đang ứng với loại nghỉ {1}. Chọn một mã khác, hoặc gỡ liên kết ở "
-				"Mã Công {0} trước nếu thật sự muốn chuyển mã sang {2}."
+				"Attendance code {0} is mapped to leave type {1}. Choose another code, or unlink it in Attendance Code {0} first if you really want to move the code to {2}."
 			).format(frappe.bold(code), frappe.bold(owner), frappe.bold(leave_type)),
-			title=_("Mã công đã có chủ"),
+			title=_("Attendance Code Already Assigned"),
 		)
 
 	# Gỡ các mã cùng maps_to_status đang trỏ tới loại nghỉ này nhưng không phải mã vừa chọn:
@@ -106,10 +107,8 @@ def warn_if_unmapped(doc, method=None):
 	if doc.get("name") and not full_day_code_for(doc.get("name")):
 		frappe.msgprint(
 			_(
-				"Loại nghỉ {0} chưa có mã công nào. Ngày nghỉ theo loại này sẽ ra <b>0 công</b> và "
-				"để trống trên bảng chấm công, còn đơn nghỉ theo loại này sẽ bị chặn. Chọn "
-				'"Mã công cả ngày" ở trên, hoặc tạo một Mã Công có Loại nghỉ = {0}.'
+				'Leave type {0} has no attendance code. Leave days of this type will give <b>0 workdays</b> and be blank on the attendance sheet, and leave applications of this type will be blocked. Choose "Full-day Attendance Code" above, or create an Attendance Code with Leave Type = {0}.'
 			).format(frappe.bold(doc.get("name"))),
-			title=_("Chưa gắn mã công"),
+			title=_("No Attendance Code Linked"),
 			indicator="red",
 		)

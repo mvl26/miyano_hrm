@@ -77,8 +77,8 @@ class TestBangChamCongThang(PerTestRollback, FrappeTestCase):
 
 		columns, data, _msg = execute({"month": self.month, "year": self.year})
 		labels = {c["fieldname"]: c["label"] for c in columns}
-		self.assertEqual(labels["tong_cong"], "Tổng công")
-		self.assertEqual(labels["cat_0"], "Phép năm")
+		self.assertEqual(labels["tong_cong"], "Total Paid Days")
+		self.assertEqual(labels["cat_0"], "Annual Leave")
 
 		row = next(r for r in data if r["employee"] == self.emp)
 		self.assertEqual(row["day_5"], "X")
@@ -115,15 +115,15 @@ class TestBangChamCongThang(PerTestRollback, FrappeTestCase):
 		self.assertEqual(
 			summary,
 			[
-				"Tổng công",
-				"Phép năm",
-				"Ốm / chăm con ốm",
-				"Thai sản",
-				"TNLĐ",
-				# KH tách khỏi "Nghỉ riêng" 2026-08-04 (HR chốt); R1/R2 vẫn ở "Nghỉ riêng"
-				"Nghỉ kết hôn",
-				"Nghỉ riêng",
-				"Không lương",
+				"Total Paid Days",
+				"Annual Leave",
+				"Sick / Child Sick Care",
+				"Maternity",
+				"Work Accident",
+				# KH tách khỏi "Nghỉ riêng" (Personal Leave) 2026-08-04 (HR chốt); R1/R2 vẫn ở "Nghỉ riêng"
+				"Marriage Leave",
+				"Personal Leave",
+				"Unpaid",
 			],
 		)
 
@@ -158,8 +158,8 @@ class TestBangChamCongThang(PerTestRollback, FrappeTestCase):
 		# Tổng công (được trả lương) = 1/2X 0.5 + 1/2P 1.0 (làm+phép) + 1/2K 0.5 (làm) = 2.0
 		self.assertEqual(row["tong_cong"], 2.0)
 		# Phép năm leave-half of 1/2P = 0.5 ; Không lương leave-half of 1/2K = 0.5
-		self.assertEqual(row[labels["Phép năm"]], 0.5)
-		self.assertEqual(row[labels["Không lương"]], 0.5)
+		self.assertEqual(row[labels["Annual Leave"]], 0.5)
+		self.assertEqual(row[labels["Unpaid"]], 0.5)
 		# 1/2X nửa kia là nghỉ không lý do → Vắng (không còn cột; kiểm qua totals)
 		srow = next(
 			r for r in get_sheet_rows({"month": self.month, "year": self.year}) if r["employee"] == self.emp
@@ -480,15 +480,15 @@ class TestWeekdayHeaders(PerTestRollback, FrappeTestCase):
 		return {c["fieldname"]: c["label"] for c in columns}
 
 	def test_day_labels_carry_the_weekday(self):
-		# 2026-08-01 là thứ Bảy → 1 T7, 2 CN, 3 T2
+		# 2026-08-01 là thứ Bảy → 1 Sat, 2 Sun, 3 Mon (vi: 1 T7, 2 CN, 3 T2)
 		labels = self.labels(8, 2026)
-		self.assertEqual(labels["day_1"], "1 T7")
-		self.assertEqual(labels["day_2"], "2 CN")
-		self.assertEqual(labels["day_3"], "3 T2")
+		self.assertEqual(labels["day_1"], "1 Sat")
+		self.assertEqual(labels["day_2"], "2 Sun")
+		self.assertEqual(labels["day_3"], "3 Mon")
 
 	def test_weekday_follows_the_month_being_shown(self):
 		"""Thứ phải suy từ đúng tháng đang xem, không phải hằng số chép cứng."""
-		self.assertEqual(self.labels(9, 2026)["day_1"], "1 T3")  # 2026-09-01 là thứ Ba
+		self.assertEqual(self.labels(9, 2026)["day_1"], "1 Tue")  # 2026-09-01 là thứ Ba
 
 	def test_every_day_of_the_month_is_labelled(self):
 		from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report import (
@@ -714,7 +714,7 @@ class TestAvgOfficeHours(PerTestRollback, FrappeTestCase):
 		columns, data, _msg = execute({"month": self.month, "year": self.year})
 
 		labels = {c["fieldname"]: c["label"] for c in columns}
-		self.assertEqual(labels["avg_office_hours"], "TB giờ/ngày")
+		self.assertEqual(labels["avg_office_hours"], "Avg Hours/Day")
 		row = next(r for r in data if r["employee"] == self.emp)
 		# Trên bảng đọc thành thời lượng (8h00), không phải giờ thập phân
 		self.assertEqual(row["avg_office_hours"], "8h00")
@@ -865,8 +865,8 @@ class TestMarriageLeaveHasItsOwnColumn(PerTestRollback, FrappeTestCase):
 	def test_the_report_shows_both_columns(self):
 		columns, _data, _msg = execute({"month": self.month, "year": self.year})
 		labels = [c["label"] for c in columns if c["fieldname"].startswith("cat_")]
-		self.assertIn("Nghỉ kết hôn", labels)
-		self.assertIn("Nghỉ riêng", labels)
+		self.assertIn("Marriage Leave", labels)
+		self.assertIn("Personal Leave", labels)
 
 	def test_sick_leave_is_not_paid_by_the_company(self):
 		"""Chốt lại 2026-08-04: ốm/chăm con ốm do BHXH trả → KHÔNG vào Tổng công."""

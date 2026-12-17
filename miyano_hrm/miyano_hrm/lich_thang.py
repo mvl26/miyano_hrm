@@ -14,6 +14,7 @@ gieo tới bản xuất 04/12.
 import json
 
 import frappe
+from frappe import _
 
 LEADER_DEPT = "Ban lãnh đạo - M"
 
@@ -23,7 +24,7 @@ def mg_lich_thang(start=None, end=None, scope=None):
 	"""Vẫn gọi được bằng tên cũ `mg_lich_thang` nhờ `override_whitelisted_methods`."""
 	scope = scope or "all"
 	if not start or not end:
-		frappe.throw("Thiếu khoảng ngày")
+		frappe.throw(_("The date range is missing"))
 
 	user = frappe.session.user
 	me = frappe.db.get_value(

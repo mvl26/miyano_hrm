@@ -7,11 +7,10 @@ Application period cannot be across two allocation records,Thời gian đăng k�
 Application period cannot be outside leave allocation period,Thời gian đăng ký không được nằm ngoài thời gian phân bổ nghỉ phép
 Apply Now,Đăng ký ngay
 Approval Status must be 'Approved' or 'Rejected',Trạng thái phê duyệt phải là “Approved” hoặc “Rejected”
-As per your assigned Salary Structure you cannot apply for benefits,"Theo cấu trúc lương được gán, bạn không thể đăng ký phúc lợi"
-Assign,Gán
-Assign Salary Structure,Gán cấu trúc lương
-Assign to Employees,Gán cho nhân viên
-Assigning Structures...,Đang gán cấu trúc...
+Assign,Phân công
+Assign Salary Structure,Phân bổ cấu trúc lương
+Assign to Employees,Phân bổ cho nhân viên
+Assigning Structures...,Đang phân bổ cấu trúc...
 Attendance From Date and Attendance To Date is mandatory,Bắt buộc phải có ngày bắt đầu và ngày kết thúc chấm công
 Attendance for employee {0} is already marked for this day,Chấm công cho nhân viên {0} đã được ghi nhận trong ngày này
 Attendance not submitted for {0} as it is a Holiday.,Chấm công cho {0} chưa được nộp vì đây là ngày nghỉ lễ
@@ -35,8 +34,8 @@ Employee {0} already submited an apllication {1} for the payroll period {2},Nhâ
 Employee {0} has no maximum benefit amount,Nhân viên {0} không có mức phúc lợi tối đa
 Employee {0} is on Leave on {1},Nhân viên {0} đang nghỉ phép vào ngày {1}
 End time cannot be before start time,Giờ kết thúc không được trước giờ bắt đầu
-Expense Claim for Vehicle Log {0},Yêu cầu chi phí cho nhật ký xe {0}
-Expense Claim {0} already exists for the Vehicle Log,Yêu cầu chi phí {0} đã tồn tại cho nhật ký xe
+Expense Claim for Vehicle Log {0},Đề nghị thanh toán cho nhật ký xe {0}
+Expense Claim {0} already exists for the Vehicle Log,Đề nghị thanh toán {0} đã tồn tại cho nhật ký xe
 Fill the form and save it,Vui lòng điền biểu mẫu và lưu lại
 Filter Employees By (Optional),Lọc nhân viên theo (Tùy chọn)
 Fiscal Year {0} not found,Không tìm thấy năm tài chính {0}
@@ -77,7 +76,7 @@ Net Pay,Lương thực nhận
 Net Pay cannot be less than 0,Lương thực nhận không được nhỏ hơn 0
 Net Salary Amount,Số tiền lương thực nhận
 Net pay cannot be negative,Lương thực nhận không được âm
-No Salary Structure assigned for Employee {0} on given date {1},Không có cấu trúc lương được gán cho nhân viên {0} tại ngày {1}
+No Salary Structure assigned for Employee {0} on given date {1},Không có cấu trúc lương được phân bổ cho nhân viên {0} tại ngày {1}
 No Staffing Plans found for this Designation,Không tìm thấy kế hoạch nhân sự cho chức danh này
 No active or default Salary Structure found for employee {0} for the given dates,Không tìm thấy cấu trúc lương đang hoạt động hoặc mặc định cho nhân viên {0} trong các ngày đã chọn
 No more updates,Không còn cập nhật nào
@@ -101,14 +100,13 @@ Please set the Company,Vui lòng thiết lập Công ty
 Please set the Date Of Joining for employee {0},Vui lòng thiết lập Ngày vào làm cho nhân viên {0}
 Please share your feedback to the training by clicking on 'Training Feedback' and then 'New',Vui lòng chia sẻ phản hồi về khóa đào tạo bằng cách nhấp vào “Training Feedback” rồi chọn “New”
 Preview Salary Slip,Xem trước Phiếu lương
-Property,Tài sản
+Property,Thuộc tính
 Property already added,Tài sản đã được thêm
 Replies,Phản hồi
 Role,Vai trò
 Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2},Dòng {0}# Số tiền phân bổ {1} không được lớn hơn số tiền chưa quyết toán {2}
 Row {0}# Paid Amount cannot be greater than requested advance amount,Dòng {0}# Số tiền đã trả không được lớn hơn số tiền tạm ứng đã yêu cầu
 Salary Slip ID,Mã Phiếu lương
-Salary Structure Assignment for Employee already exists,Phân công Cấu trúc lương cho Nhân viên đã tồn tại
 Salary Structure Missing,Thiếu Cấu trúc lương
 Salary Structure not found for employee {0} and date {1},Không tìm thấy Cấu trúc lương cho nhân viên {0} tại ngày {1}
 Salary Structure should have flexible benefit component(s) to dispense benefit amount,Cấu trúc lương phải có thành phần phúc lợi linh hoạt để chi trả phúc lợi
@@ -118,11 +116,10 @@ Select Property,Chọn Tài sản
 Select an employee to get the employee advance.,Chọn một nhân viên để lấy tạm ứng của nhân viên
 Show Employee,Hiển thị Nhân viên
 Show Salary Slip,Hiển thị Phiếu lương
-"Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}",Bỏ qua phân công Cấu trúc lương cho các nhân viên sau vì bản ghi phân công đã tồn tại {0}
+"Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}",Bỏ qua phân bổ cấu trúc lương cho các nhân viên sau vì đã có bản ghi phân bổ cấu trúc lương {0}
 "Start and end dates not in a valid Payroll Period, cannot calculate {0}","Ngày bắt đầu và kết thúc không thuộc kỳ bảng lương hợp lệ, không thể tính {0}"
 "Start and end dates not in a valid Payroll Period, cannot calculate {0}.","Ngày bắt đầu và kết thúc không thuộc kỳ bảng lương hợp lệ, không thể tính {0}"
 Stock Options,Quyền chọn cổ phiếu
-Structures have been assigned successfully,Cấu trúc đã được gán thành công
 Submit Proof,Nộp minh chứng
 Submit Salary Slip,Nộp Phiếu lương
 Submit this to create the Employee record,Nộp để tạo hồ sơ Nhân viên
@@ -191,11 +188,11 @@ No additional expenses has been added,Chưa có chi phí bổ sung nào được
 {0} already exists for employee {1} and period {2},{0} đã tồn tại cho nhân viên {1} và kỳ {2}
 Leaves Allocated,Đã phân bổ nghỉ phép
 Leave Without Pay does not match with approved {} records,Nghỉ không lương không khớp với các bản ghi đã phê duyệt {}
-Income Tax Slab not set in Salary Structure Assignment: {0},Chưa thiết lập Bậc thuế TNCN trong Phân công Cấu trúc lương {0}
+Income Tax Slab not set in Salary Structure Assignment: {0},Chưa thiết lập Bậc thuế TNCN trong Phân bổ cấu trúc lương {0}
 Income Tax Slab: {0} is disabled,Bậc thuế TNCN {0} đang bị vô hiệu hóa
 Income Tax Slab must be effective on or before Payroll Period Start Date: {0},Bậc thuế TNCN phải có hiệu lực vào hoặc trước Ngày bắt đầu Kỳ bảng lương {0}
 No leave record found for employee {0} on {1},Không tìm thấy bản ghi nghỉ phép cho nhân viên {0} vào ngày {1}
-Row {0}: {1} is required in the expenses table to book an expense claim.,Dòng {0}: Bắt buộc phải có {1} trong bảng chi phí để hạch toán yêu cầu chi phí
+Row {0}: {1} is required in the expenses table to book an expense claim.,Dòng {0}: Bắt buộc phải có {1} trong bảng chi phí để hạch toán đề nghị thanh toán
 Set the default account for the {0} {1},Thiết lập tài khoản mặc định cho {0} {1}
 (Half Day),(Nửa ngày)
 Repay From Salary can be selected only for term loans,Chỉ có thể chọn Khấu trừ từ lương cho các khoản vay có kỳ hạn
@@ -292,12 +289,12 @@ Total Amount Reimbursed,Tổng số tiền đã hoàn trả
 Vehicle Log,Nhật ký xe
 Employees Email Id,Email nhân viên
 More Details,Thêm chi tiết
-Expense Claim Account,Tài khoản yêu cầu chi phí
-Expense Claim Advance,Tạm ứng chi phí
-Expense Claim Detail,Chi tiết yêu cầu chi phí
-Expense Claim Type,Loại yêu cầu chi phí
+Expense Claim Account,Tài khoản đề nghị thanh toán
+Expense Claim Advance,Tạm ứng đề nghị thanh toán
+Expense Claim Detail,Chi tiết đề nghị thanh toán
+Expense Claim Type,Loại đề nghị thanh toán
 HR Settings,Cài đặt HR
-Expense Approver Mandatory In Expense Claim,Bắt buộc người phê duyệt trong yêu cầu chi phí
+Expense Approver Mandatory In Expense Claim,Bắt buộc người phê duyệt trong đề nghị thanh toán
 Payroll Settings,Cài đặt bảng lương
 Max working hours against Timesheet,Số giờ làm việc tối đa theo bảng chấm công
 Include holidays in Total no. of Working Days,Bao gồm ngày lễ trong tổng số ngày làm việc
@@ -399,14 +396,13 @@ Create Separate Payment Entry Against Benefit Claim,Tạo bút toán thanh toán
 Component,Thành phần
 Tax on additional salary,Thuế trên lương bổ sung
 Salary Slip Timesheet,Phiếu lương theo bảng chấm công
-Salary Component for timesheet based payroll.,Thành phần lương cho bảng lương dựa trên chấm công
+Salary Component for timesheet based payroll.,Thành phần lương cho bảng lương dựa trên bảng chấm công
 Leave Encashment Amount Per Day,Số tiền quy đổi nghỉ phép theo ngày
 Max Benefits (Amount),Mức phúc lợi tối đa (số tiền)
 Salary breakup based on Earning and Deduction.,Cơ cấu lương dựa trên thu nhập và khấu trừ
-Salary Structure Assignment,Phân công cấu trúc lương
 Shift Assignment,Phân công ca làm việc
 Shift Request,Yêu cầu ca làm việc
-Mark attendance based on 'Employee Checkin' for Employees assigned to this shift.,Đánh dấu chấm công dựa trên “Checkin Nhân viên” cho các nhân viên được gán ca này
+Mark attendance based on 'Employee Checkin' for Employees assigned to this shift.,Đánh dấu chấm công dựa trên “Checkin Nhân viên” cho các nhân viên được phân công ca này
 Determine Check-in and Check-out,Xác định check-in và check-out
 Alternating entries as IN and OUT during the same shift,Luân phiên các bản ghi IN và OUT trong cùng một ca
 Strictly based on Log Type in Employee Checkin,Dựa nghiêm ngặt vào Loại nhật ký trong Checkin Nhân viên
@@ -483,7 +479,7 @@ June,Tháng Sáu
 July,Tháng Bảy
 Daily Work Summary Replies,Phản hồi báo cáo công việc hằng ngày
 Employee Advance Summary,Tổng hợp tạm ứng nhân viên
-Unpaid Expense Claim,Yêu cầu hoàn chi phí chưa thanh toán
+Unpaid Expense Claim,Đề nghị thanh toán chưa chi
 "If checked, the full amount will be deducted from taxable income before calculating income tax without any declaration or proof submission.","Nếu chọn, toàn bộ số tiền sẽ được khấu trừ khỏi thu nhập chịu thuế trước khi tính thuế thu nhập mà không cần khai báo hay nộp minh chứng."
 Out Time,Giờ ra
 Is Recurring,Là định kỳ
@@ -591,3 +587,723 @@ Confirmation Date,Ngày chính thức
 Scheduled Confirmation Date,Ngày dự kiến chính thức
 Include Non-Working Days,Gồm cả ngày nghỉ (cuối tuần + lễ)
 Mark Auto Attendance on Non-Working Days,Chấm công tự động cả ngày ngoài lịch
+No longer used since 2026-08-24: the leave type is chosen in the Leave Type field (leave_type) and the attendance code is derived from it. Field kept for old data.,"Không còn dùng từ 2026-08-24: loại nghỉ chọn ở ô Loại nghỉ (leave_type), mã công suy từ đó. Giữ field vì dữ liệu cũ."
+Leave Type,Loại nghỉ,Leave Application
+Which half of the day the half-day leave covers (the attendance sheet splits morning/afternoon).,Nghỉ nửa ngày là buổi nào (bảng công tách sáng/chiều).
+Leave Session,Buổi nghỉ
+Minimum Working Hours for a Full Day,Số giờ làm tối thiểu để đủ công
+"The weekdays this shift works. Leave blank to use the default calendar in Work Calendar Settings. This is the DENOMINATOR of the salary slip: changing it changes pay. Make-up working days are declared in Work Calendar Settings, not here.","Những thứ trong tuần ca này đi làm. Bỏ trống = dùng lịch mặc định ở Cấu hình lịch làm việc. Đây là MẪU SỐ của phiếu lương — sửa là đổi lương, và ngày làm bù thì khai ở Cấu hình lịch làm việc chứ không sửa ở đây."
+Working Days of the Week,Ngày làm việc trong tuần
+"The punch falls outside the work schedule (a day off, or outside the shift hours). For RECORD ONLY: attendance generation does not read this flag, so it cannot change attendance codes or pay.","Dấu chấm rơi ngoài lịch làm việc (ngày nghỉ, hoặc ngoài khung giờ ca). Thuần GHI NHẬN: đường sinh công không đọc cờ này, nên nó không thể làm lệch mã công hay lương."
+Outside Work Schedule,Ngoài lịch làm việc
+Day Off = outside the weekly schedule or a public holiday. Outside Hours = a working day but outside the shift hours.,Ngày nghỉ = ngoài lịch tuần hoặc ngày lễ. Ngoài giờ = ngày làm việc nhưng ngoài khung ca.
+Outside Schedule Reason,Lý do ngoài lịch
+Citizen ID No.,Số CCCD
+Social Insurance Book No.,Số sổ BHXH
+No card punching needed: every working day automatically gets a full workday (code X). Leave and business trips are still recorded as usual.,Không cần quẹt thẻ: mỗi ngày làm việc tự sinh đủ công (mã X). Nghỉ phép và công tác vẫn ghi bình thường.
+Exempt from Check-in (Full Workday),Miễn chấm công (full công)
+"Count lunch for the workdays (code X) the system AUTO-GENERATES for check-in-exempt employees. If unticked, auto-generated days do not count lunch (there is no check-in/out to prove presence); to count lunch for a specific day, choose ""Yes"" in that day's Lunch field.","Tính ăn trưa cho những ngày công (mã X) hệ thống TỰ SINH cho người miễn chấm công. Bỏ trống thì ngày tự sinh không được tính ăn (không có dấu vào/ra để chứng minh có mặt) — khi đó muốn tính cho ngày nào thì chọn ""Có"" ở ô Ăn trưa của ngày đó."
+Auto Lunch,Tự chấm ăn trưa
+Leave blank to start from the joining date.,Bỏ trống = tính từ ngày vào làm.
+Exempt from Check-in From,Miễn chấm công từ ngày
+Attendance Code,Mã công,Attendance
+The direct manager who approves attendance requests (filled automatically from the leave approver / reports-to).,Quản lý trực tiếp duyệt yêu cầu chấm công (tự điền từ người duyệt nghỉ / cấp trên).
+Approver,Người duyệt,Attendance Request
+Morning Code,Mã sáng
+Afternoon Code,Mã chiều
+"Workdays THE COMPANY PAYS for this day (matches the Total Paid Days column of the monthly attendance report): worked time + leave paid by the company. Leave paid by social insurance (sickness, child sickness, maternity) and unpaid leave / absence = 0. Display only: payroll reads Status / Leave Type.","Số công DOANH NGHIỆP TRẢ cho ngày này (khớp cột Tổng công của bảng chấm công tháng): đi làm + nghỉ có lương công ty trả. Nghỉ do BHXH chi trả (ốm, chăm con ốm, thai sản) và nghỉ không lương / vắng = 0. Chỉ để hiển thị — lương đọc Trạng thái / Loại nghỉ."
+Work Credit,Công
+"Final result, read-only: the period's lunch count is the sum of this flag. To adjust it manually, use the ""Lunch"" field right below.","Kết quả cuối, chỉ đọc — số buổi ăn trưa của kỳ là tổng cờ này. Muốn chỉnh tay thì dùng ô ""Ăn trưa"" ngay bên dưới."
+Lunch (Result),Ăn trưa (kết quả)
+Auto = derived from attendance + check-in/out (a workday with missing punches still counts lunch; business trips / work from home do not). Choosing Yes/No is a manual decision that the system will not recalculate.,"Tự động = suy từ chấm công + dấu vào/ra (ngày công không đủ dấu chấm vẫn được tính ăn; công tác/làm tại nhà thì không). Chọn Có/Không là quyết định tay, hệ thống không tính đè lại."
+Lunch,Ăn trưa
+The meal still earns the lunch allowance (the salary slip pays in full) but is NOT paid into the canteen fund: the employee keeps that meal's money. For a day the canteen is closed for the whole company: filter Attendance by date → select all → Edit this field.,Buổi ăn vẫn tính phụ cấp ăn trưa (phiếu lương trả đủ) nhưng KHÔNG nộp quỹ canteen — nhân viên giữ lại tiền buổi đó. Ngày canteen nghỉ cả công ty: lọc Attendance theo ngày → chọn hết → Edit ô này.
+Lunch Money Kept,Giữ lại tiền ăn
+Generated because the employee is exempt from check-in. A Business Trip may overwrite this day as CT.,Máy sinh vì nhân viên được miễn chấm công. Công Tác được phép ghi đè ngày này thành CT.
+Auto-generated Workday (Check-in Exempt),Công tự sinh (miễn chấm công)
+The attendance code shown on the attendance sheet for leave days of this type. Saving the Leave Type links this code to it. Half-day codes are managed separately in Attendance Code.,Mã công hiện trên bảng chấm công cho ngày nghỉ theo loại này. Lưu Loại nghỉ sẽ gắn mã này về đúng loại nghỉ. Mã nửa ngày quản riêng ở Mã Công.
+Full-day Attendance Code,Mã công cả ngày
+"(No longer used, replaced by 'Leave Type'.) The attendance code is derived from the Leave Type.",(Không dùng nữa — thay bằng 'Loại nghỉ'). Mã công được suy từ Loại nghỉ.
+Attendance Code (Old),Mã chấm công (cũ)
+Which half of the day is requested: decides whether the attendance code goes to the morning or the afternoon.,Nửa ngày nào được yêu cầu — quyết định mã công rơi vào buổi sáng hay buổi chiều.
+Session,Buổi
+Image,Hình ảnh
+Number of Dependents,Số người phụ thuộc
+Social Insurance Policy Code,Mã chính sách BHXH
+Miyano Salary (VN),Lương Miyano (VN)
+"Did you have lunch at the company that half day? A missed punch / late arrival / early leave means the punches cannot tell, so you must choose. Once the request is approved, the answer is written to the ""Lunch"" field of the workday.","Buổi đó bạn có ăn trưa ở công ty không. Quên chấm công / đi muộn-về sớm thì dấu chấm công không cho biết được, nên phải chọn. Đơn được duyệt thì câu trả lời ghi vào ô ""Ăn trưa"" của ngày công."
+Had Lunch?,Có ăn trưa?
+Deductions & Allowances,Giảm trừ & phụ cấp
+Personal family deduction per month.,Giảm trừ gia cảnh bản thân/tháng.
+Personal Deduction,Giảm trừ bản thân
+Deduction per dependent per month.,Giảm trừ mỗi người phụ thuộc/tháng.
+Dependent Deduction,Giảm trừ người phụ thuộc
+Lunch allowance per workday (exempt from PIT).,Phụ cấp ăn trưa/ngày công (miễn thuế TNCN).
+Lunch Allowance per Day,Phụ cấp ăn trưa/ngày
+Salary coefficient during probation (85%).,Hệ số lương thời gian thử việc (85%).
+Probation Salary Coefficient,Hệ số lương thử việc
+Compulsory Insurance,Bảo hiểm bắt buộc
+Rate paid by the company (21.5%).,"Tỷ lệ công ty đóng (21,5%)."
+Insurance - Company (%),BH - Công ty (%)
+Split Morning/Afternoon Workday (VN),Tách công sáng/chiều (VN)
+Rate paid by the employee (10.5%).,"Tỷ lệ người lao động đóng (10,5%)."
+Insurance - Employee (%),BH - NLĐ (%)
+"Trade union fee borne by the company, calculated on the Social Insurance Salary, Official type only (2%). Not deducted from the employee's pay.","Kinh phí công đoàn công ty chịu, tính trên Lương đóng BHXH, chỉ loại Chính thức (2%). Không trừ vào lương người lao động."
+Trade Union Fee - Company (%),KPCĐ - Công ty (%)
+Progressive PIT Table,Biểu thuế TNCN lũy tiến từng phần
+Tax Brackets,Bậc thuế
+NET → Taxable Income Conversion Table,Biểu quy đổi NET → thu nhập tính thuế
+Conversion Brackets,Bậc quy đổi
+Business Trip,Công tác,Expense Claim
+Lunch Break Start,Bắt đầu nghỉ trưa
+Lunch Break End,Kết thúc nghỉ trưa
+Flexible Hours (Shift Slides with Check-in Time),Giờ làm linh hoạt (ca trượt theo giờ vào)
+Maximum Slide (Minutes),Biên trượt tối đa (phút)
+"Whether a day off (Sat/Sun/holiday) on which the employee punched counts as a workday.
+
+• OFF (default): a day off does NOT create an attendance record even if there are punches. The punches are still stored and show the flag “Day off but checked in” on the Monthly Attendance Review page for HR to handle separately (compensatory leave, overtime…).
+• ON: a day off is processed like a normal day: lunch break excluded, the minimum hours give a full workday (X), fewer hours give 1/2X.","Ngày nghỉ (T7/CN/lễ) mà nhân viên có chấm công thì có tính công hay không.
+
+• TẮT (mặc định): ngày nghỉ KHÔNG sinh bản ghi công dù có lượt chấm. Lượt chấm vẫn được lưu và hiện cờ “Ngày nghỉ nhưng có chấm công” ở trang Soát công tháng để HR xử lý riêng (nghỉ bù, tăng ca…).
+• BẬT: ngày nghỉ được chấm công y như ngày thường — trừ nghỉ trưa, đủ số giờ tối thiểu mới đủ công (X), thiếu giờ thành 1/2X."
+Only available when From Date and To Date are the same day; choose Morning / Afternoon in the Session field.,Chỉ chọn được khi Từ ngày và Đến ngày là cùng một ngày; buổi Sáng / Chiều chọn ở ô Buổi.
+Taken from From Date when half day is selected.,Tự lấy theo Từ ngày khi chọn nửa ngày.
+"Includes days that are NOT working days: weekends and public holidays. When ticked, the slip generates workdays for those days too; ticking it by mistake creates extra workdays.",Gồm cả ngày KHÔNG phải đi làm — nghỉ cuối tuần lẫn ngày lễ. Bật thì phiếu sinh công cho cả những ngày đó; tick nhầm là sinh ra ngày công thừa.
+Create Expense Claim,Tạo đề nghị thanh toán
+Approver (COO),Người duyệt (COO)
+Company,Công ty
+Decision Date,Ngày QĐ
+Decision No.,Số QĐ
+Department / Unit,Phòng ban / Đơn vị
+Destination,Nơi đến
+Estimated Budget,Dự trù kinh phí
+From Date,Từ ngày,Business Trip
+Trip Purpose,Mục đích công tác
+Registered By,Người đăng ký
+Notes,Ghi chú
+Approval,Duyệt,Business Trip
+Business Travellers,Người đi công tác
+To Date,Đến ngày,Business Trip
+Transport,Phương tiện
+Travellers,Người đi
+Status,Trạng thái
+From Date cannot be after To Date.,Từ ngày không được sau Đến ngày.
+Please add at least one traveller.,Vui lòng thêm ít nhất một người đi công tác.
+Select the approver (COO) before submitting for approval.,Cần chọn người duyệt (COO) trước khi trình duyệt.
+Approve business trip request {0},Duyệt đề nghị công tác {0}
+Issue the business trip decision for {0},Ra QĐ cử đi công tác {0}
+Prepare the expense claim for business trip {0},Làm đề nghị thanh toán công tác {0}
+Changed absent day (V) to CT for Business Trip {0},Chuyển ngày vắng (V) sang CT theo Công Tác {0}
+Changed auto-generated workday (check-in exempt) to CT for Business Trip {0},Chuyển công tự sinh (miễn chấm công) sang CT theo Công Tác {0}
+An expense claim can only be created after the trip has been approved and the decision issued.,Chỉ tạo đề nghị thanh toán sau khi chuyến đã được duyệt và ra QĐ.
+Could not determine your employee record.,Không xác định được nhân viên của bạn.
+The employee is not in the traveller list of this trip.,Nhân viên không có trong danh sách người đi công tác của chuyến này.
+An expense claim already exists for this person: {0},Đã có đề nghị thanh toán cho người này: {0}
+Employee,Nhân viên
+Full Name,Họ tên,Business Trip Traveler
+Estimated Cost,Dự trù chi phí,Business Trip Traveler
+Expense Claim,Đề nghị thanh toán,Business Trip Traveler
+You do not have permission to access this resource.,Không có quyền truy cập tài nguyên này.
+Total Allowances,Tổng phụ cấp
+Basic Salary,Lương cơ bản
+Contract Type,Loại hợp đồng
+Contract No. (on Paper),Số hợp đồng (trên giấy)
+Title / Main Content,Tiêu đề / nội dung chính
+Department,Bộ phận,Employment Contract
+Job Title,Chức danh,Employment Contract
+Document Type,Loại văn bản,Employment Contract
+Full Name,Họ và tên
+End Date,Ngày kết thúc
+Leave blank for an indefinite term,Để trống nếu không xác định thời hạn
+Social Insurance Salary,Lương đóng BHXH
+Signed,Đã ký
+Job Duties,Công việc phải làm
+Imported from Old Data (No Scan),Nhập từ dữ liệu cũ (không có bản scan)
+Parent Contract,Hợp đồng gốc,Employment Contract
+Probation End Date,Ngày kết thúc thử việc
+Remind Before Expiry (Days),Nhắc trước khi hết hạn (ngày)
+"Notes on Salary, Bonus and Benefits","Ghi chú lương, thưởng, chế độ"
+General Information,Thông tin chung
+Term,Thời hạn
+Signing,Ký kết
+"Salary and Allowances (HR Manager, Accounting and Management Only)","Lương và phụ cấp (chỉ HR Manager, Kế toán, Lãnh đạo xem)"
+Job Content,Nội dung công việc
+Signed for the Company By,Người ký bên công ty
+Signed Scan,Bản scan đã ký
+Required before ticking Signed,Bắt buộc trước khi tick Đã ký
+Signing Date,Ngày ký
+Start Date,Ngày bắt đầu
+Termination / Liquidation Date,Ngày chấm dứt / thanh lý
+Termination Reason,Lý do chấm dứt
+Work Location,Địa điểm làm việc
+Working Hours,Thời giờ làm việc,Employment Contract
+An annex / liquidation record must select its parent contract.,Phụ lục / biên bản phải chọn Hợp đồng gốc.
+The parent contract cannot be the document itself.,Hợp đồng gốc không được là chính nó.
+Attach the signed scan before ticking Signed.,Phải đính kèm bản scan đã ký trước khi tick Đã ký.
+The end date must be after the start date.,Ngày kết thúc phải sau ngày bắt đầu.
+The date range is missing,Thiếu khoảng ngày
+Prepared By,Người lập,Signature
+Approved By,Người duyệt,Signature
+Address: {0},Địa chỉ: {0}
+Month {0} Year {1},Tháng {0} Năm {1}
+"{0}, {1}/{2}/{3}","{0}, ngày {1} tháng {2} năm {3}"
+Department heads can see their own calendar and their department's employees on the Monthly Calendar grid,Trưởng bộ phận xem được lịch của mình và nhân viên trong bộ phận trên lưới Lịch tháng
+Department Head,Trưởng bộ phận
+"MVL-HR-xxxxx, assigned automatically when an Active employee is saved, for employment types other than Part-time/KPI","MVL-HR-xxxxx, tự cấp khi lưu nhân sự Active, loại hình không phải Part-time/KPI"
+Employee ID,Mã nhân viên
+"Tick for service accounts that do not check in: they do not appear in the Monthly Attendance Report, the Excel file or the Monthly Attendance Sheet.","Tick cho tài khoản phục vụ công việc, không chấm công: không xuất hiện trên Báo cáo chấm công tháng, file Excel và Bảng Công Tháng."
+Exclude from Attendance Sheet,Không đưa vào bảng công
+Requesting Account,Tài khoản yêu cầu
+Requester Name,Tên người yêu cầu
+Business Trip Location ,Công tác tại 
+Taxable income P = (O - Subtract) / Divisor.,Thu nhập tính thuế P = (O - Trừ) / Chia.
+Subtract,Trừ
+Upper Threshold (<=),Ngưỡng trên (<=)
+Applies when NET income (O) <= this threshold (leave the last bracket blank = infinity).,Áp dụng khi thu nhập NET (O) <= ngưỡng này (bậc cuối để trống = vô cực).
+Tax Rate,Thuế suất
+Amount subtracted in the progressive tax table.,Số trừ của biểu lũy tiến từng phần.
+Upper Threshold (<),Ngưỡng trên (<)
+Applies when taxable income < this threshold (leave the last bracket blank = infinity).,Áp dụng khi thu nhập tính thuế < ngưỡng này (bậc cuối để trống = vô cực).
+"Employee {0} has Confirmation Date {1}, but the official structure assignment {2} starts on {3}. The two dates must match: correct the Confirmation Date, or cancel {2} and create a new assignment starting on {1}.","Nhân viên {0} có Confirmation Date (ngày chính thức) là {1} nhưng bản phân bổ cơ cấu chính thức {2} lại bắt đầu từ {3}. Hai ngày này phải trùng nhau: sửa Confirmation Date, hoặc huỷ {2} và tạo lại bản phân bổ bắt đầu từ {1}."
+Confirmation Date Mismatch,Ngày chính thức không khớp
+Employee {0} is official from {1} (Confirmation Date) but has no official structure assignment effective from {1}. Create and submit a Salary Structure Assignment for the official structure with From Date = {1}.,Nhân viên {0} chính thức từ {1} (Confirmation Date) nhưng chưa có bản phân bổ cơ cấu chính thức hiệu lực từ {1}. Hãy tạo và submit Phân bổ cấu trúc lương (Salary Structure Assignment) cho cơ cấu chính thức với From Date = {1}.
+Official Assignment Missing,Thiếu bản phân bổ chính thức
+"Employee {0} is official from {1}, so the days before {1} must use a Probation structure assignment. The assignment effective on {2} is {3} (structure {4}, from {5}). Cancel it and create an official structure assignment starting on {1}.","Nhân viên {0} chính thức từ {1}, nên các ngày trước {1} phải dùng bản phân bổ cơ cấu Thử việc. Đang hiệu lực ngày {2} là {3} (cơ cấu {4}, từ {5}). Hãy huỷ bản đó và tạo bản phân bổ cơ cấu chính thức bắt đầu từ {1}."
+Wrong Assignment for the Probation Period,Sai bản phân bổ giai đoạn thử việc
+"The employee is official from {0} (Confirmation Date), so this payroll period needs 2 slips: {1} - {2} (probation) and {0} - {3} (official). Payroll Entry splits them automatically; when creating them manually, set From Date / To Date to exactly these two date ranges.",Nhân viên chính thức từ {0} (Confirmation Date) nên kỳ lương này phải lập 2 phiếu: {1} – {2} (thử việc) và {0} – {3} (chính thức). Payroll Entry tự tách; lập tay thì đặt Từ ngày / Đến ngày theo đúng hai cặp ngày trên.
+"Assignment {0} (structure {1}) starts on {2}, in the middle of the payroll period. If this is the confirmation date: enter Confirmation Date = {2} in the employee record and run payroll through Payroll Entry (the system splits it into 2 slips), or create 2 slips manually (probation until {3}, official from {2}).","Bản phân bổ {0} (cơ cấu {1}) bắt đầu từ {2}, giữa kỳ lương. Nếu đây là ngày chính thức: điền Confirmation Date = {2} trong hồ sơ nhân viên rồi lập lương qua Payroll Entry — hệ thống tự tách 2 phiếu — hoặc lập tay 2 phiếu (thử việc đến {3}, chính thức từ {2})."
+"Employee {0} is official from {1} (Confirmation Date), so this payroll period needs 2 slips: {2} - {3} (probation) and {1} - {4} (official). Payroll Entry splits them automatically; when creating them manually, change From Date / To Date to exactly these two date ranges.",Nhân viên {0} chính thức từ {1} (Confirmation Date) nên kỳ lương này phải lập 2 phiếu: {2} – {3} (thử việc) và {1} – {4} (chính thức). Payroll Entry tự tách; lập tay thì sửa Từ ngày / Đến ngày theo đúng hai cặp ngày trên.
+Payroll Period Must Be Split into 2 Slips,Kỳ lương phải tách 2 phiếu
+"Employee {0} is official from {1} (Confirmation Date), so the period {2} - {3} is still probation and must use a Probation structure assignment, not structure {4}. Create a Probation assignment for the period before {1} and an official assignment starting on {1}.","Nhân viên {0} chính thức từ {1} (Confirmation Date), nên kỳ {2} – {3} còn là thử việc và phải dùng bản phân bổ cơ cấu Thử việc, không phải cơ cấu {4}. Hãy tạo bản phân bổ Thử việc cho giai đoạn trước {1} và bản phân bổ chính thức bắt đầu từ {1}."
+Payroll Period Before Confirmation Date,Kỳ lương trước ngày chính thức
+Month,Tháng
+Year,Năm
+Department,Phòng ban
+Include Draft Slips,Gồm cả phiếu nháp
+Export Payroll Register,Xuất bảng lương
+Format,Định dạng
+Excel: Miyano template with signature block,"Excel — mẫu Miyano, có khối ký"
+CSV: raw data,CSV — dữ liệu thô
+Signature Block,Khối trình ký
+Prepared By,Người lập
+Leave blank for the name of the logged-in user,Để trống = tên người đang đăng nhập
+Preparer's Job Title,Chức vụ người lập
+Leave blank for the job title on the logged-in user's employee record,Để trống = chức vụ trên hồ sơ nhân viên của người đăng nhập
+Approver,Người duyệt,MVL Salary Register
+Leave blank to print only the title and sign by hand,"Để trống = chỉ in chức danh, ký tên tay"
+Approver's Job Title,Chức vụ người duyệt
+Chief Operating Officer,Giám đốc vận hành,MVL Salary Register
+Download,Tải về,MVL Salary Register
+TOTAL,TỔNG CỘNG
+Employee ID,Mã NV,MVL Salary Register
+Full Name,Họ tên,MVL Salary Register
+Contract Type,Loại Hợp đồng,MVL Salary Register
+Contract Type (Status),Loại Hợp đồng (Status),MVL Salary Register
+Salary Coefficient,Hệ số lương,MVL Salary Register
+Monthly Salary,Lương tháng,MVL Salary Register
+Social Insurance Salary,Lương đóng BHXH,MVL Salary Register
+Working Days,Số công làm việc,MVL Salary Register
+Actual Salary,Lương thực tế,MVL Salary Register
+Lunch Allowance,Phụ cấp ăn trưa,MVL Salary Register
+Phone Allowance,Hỗ trợ điện thoại,MVL Salary Register
+Fuel & Travel Allowance,"Hỗ trợ xăng xe, đi lại",MVL Salary Register
+KPI Bonus,Thưởng KPI,MVL Salary Register
+Holiday Bonus (Holiday/Tet),Thưởng (Lễ/Tết),MVL Salary Register
+Net Pay before PIT and Social Insurance,"Lương thực lĩnh chưa trừ thuế TNCN, BHXH",MVL Salary Register
+Personal Deduction,Giảm trừ bản thân,MVL Salary Register
+Number of Dependents,Số người phụ thuộc,MVL Salary Register
+Total Family Deductions,Tổng các khoản giảm trừ,MVL Salary Register
+Income Basis for Conversion,Thu nhập làm căn cứ quy đổi,MVL Salary Register
+Taxable Income,Thu nhập tính thuế,MVL Salary Register
+PIT,Thuế TNCN/PIT,MVL Salary Register
+Employer Insurance,Bảo hiểm công ty trả,MVL Salary Register
+Employee Insurance,Bảo hiểm NLĐ trả,MVL Salary Register
+Trade Union Fee,KPCĐ,MVL Salary Register
+Net Pay after PIT and Social Insurance,"Thực lĩnh sau khi trừ TNCN, BHXH",MVL Salary Register
+Assessable Income,Thu nhập chịu thuế,MVL Salary Register
+PAYROLL,BẢNG LƯƠNG
+"Employer Insurance
+(Employer)","Bảo hiểm công ty trả
+Employer"
+INCLUDES DRAFT SLIPS — NOT FINAL,GỒM CẢ PHIẾU NHÁP — CHƯA CHỐT
+Lunches,Số buổi ăn trưa,MVL Salary Register
+Amount,Thành tiền,MVL Salary Register
+Kept,Giữ lại,MVL Salary Register
+Paid to Canteen Fund,Nộp quỹ canteen,MVL Salary Register
+From Date: {0}             To Date: {1},Từ ngày: {0}             Đến ngày: {1}
+Standard Workdays:,Số công làm việc chuẩn:
+Lunch {0}.{1},Ăn trưa tháng {0}.{1}
+Total,Tổng,MVL Salary Register
+Several rates - see each row,Nhiều mức - xem từng dòng
+Missing month/year: this Excel export is only for the MVL Salary Register report.,Thiếu tháng/năm: đường xuất Excel này chỉ dùng cho báo cáo Bảng lương MVL.
+MVL Salary Details,Chi tiết lương MVL
+Salary Type,Loại lương
+Salary Coefficient (E),Hệ số lương (E)
+Number of Dependents (M),Số người phụ thuộc (M)
+Lunch Days,Số ngày ăn trưa
+Lunches Kept (not paid to canteen),Số buổi giữ lại tiền ăn
+Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution.,Chỉ Chính thức đóng BHXH và KPCĐ theo mức này; loại khác bỏ qua ô này. Để trống → không đóng.
+"Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert ignore this field.","Tick → được giảm trừ bản thân. Với Bán thời gian cư trú, tick còn chuyển sang giảm trừ gia cảnh + thuế lũy tiến như chính thức; bỏ tick → khấu trừ 10%. Khoán / Chuyên gia bỏ qua ô này."
+Leave blank → use the actual working days (payment_days).,Để trống → dùng số công thực tế (payment_days).
+Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% withholding); untick = non-resident / foreigner → 20% withholding.,Chỉ dùng cho Bán thời gian: tick = cư trú → theo ô Đăng ký giảm trừ (lũy tiến hoặc khấu trừ 10%); bỏ tick = không cư trú / người nước ngoài → khấu trừ 20%.
+MVL Salary Configuration,Cấu hình lương MVL
+Social Insurance Salary (G),Lương đóng BHXH (G)
+Register Personal Deduction,Đăng ký giảm trừ bản thân
+Lunch Days (if different from working days),Số ngày ăn (nếu khác số công)
+Resident Individual,Cá nhân cư trú
+Payroll period {0} - {1} has no finalized Monthly Attendance Sheet for employee {2}. Review and finalize attendance before calculating salary.,Kỳ lương {0} - {1} chưa có Bảng Công Tháng nào được chốt cho nhân viên {2}. Phải soát công và chốt công trước khi tính lương.
+Attendance Not Finalized,Chưa chốt công
+Employee {0} has no row in the finalized Monthly Attendance Sheet {1}.,Nhân viên {0} không có hàng nào trong Bảng Công Tháng đã chốt {1}.
+Missing from Attendance Sheet,Thiếu trong bảng công
+"The salary slip does not match the finalized Monthly Attendance Sheet {0}.<br>Finalized sheet: <b>{1}</b> paid workdays<br>Salary slip: <b>{2}</b> (payment_days{4})<br>Difference: <b>{3}</b> days. Reopen the finalized sheet, review attendance and finalize it again.","Phiếu lương không khớp Bảng Công Tháng đã chốt {0}.<br>Bảng đã chốt: <b>{1}</b> công được trả<br>Phiếu lương: <b>{2}</b> (payment_days{4})<br>Lệch <b>{3}</b> ngày. Hãy mở lại bảng chốt, soát công rồi chốt lại."
+Attendance Sheet and Salary Slip Differ,Lệch giữa bảng công và phiếu lương
+The payroll period of employee {0} has 2 slips (probation and official). Create both slips before submitting so that total workdays can be checked against the Monthly Attendance Sheet.,Kỳ lương của nhân viên {0} gồm 2 phiếu (thử việc và chính thức). Phải lập đủ 2 phiếu trước khi submit để đối soát tổng công với Bảng Công Tháng.
+Both Slips Not Created Yet,Chưa đủ 2 phiếu
+", total of 2 slips",", tổng 2 phiếu"
+Month and year are required.,Phải chọn tháng và năm.
+A reason for the sync is required.,Phải nhập lý do đồng bộ.
+Period finalized in {0},Kỳ đã chốt tại {0}
+Code already correct or cannot be derived,Mã đã đúng hoặc không suy được
+Auto-generated: employee exempt from check-in (full workday),Tự sinh: nhân viên miễn chấm công (full công)
+Set to a full workday: employee exempt from check-in (old code {0}).,Sửa về đủ công: nhân viên miễn chấm công (mã cũ {0}).
+blank,trống
+Day off / outside employment period,Ngày nghỉ / ngoài thời gian làm việc
+Paid public holiday,Nghỉ lễ hưởng lương
+Legend,Chú thích
+Approve attendance request {0} ({1}),Duyệt yêu cầu chấm công {0} ({1})
+Only the approver ({0}) or HR can approve this attendance request.,Chỉ người duyệt ({0}) hoặc Nhân sự mới được duyệt yêu cầu chấm công này.
+not assigned,chưa chỉ định
+Not Allowed to Approve,Không có quyền duyệt
+"Please choose whether you had lunch at the company that half day (field ""Had Lunch?"").","Hãy chọn buổi đó bạn có ăn trưa ở công ty không (ô ""Có ăn trưa?"")."
+Lunch Information Missing,Thiếu thông tin ăn trưa
+Only HR can review and adjust attendance.,Chỉ Nhân sự mới được soát và điều chỉnh công.
+Not Permitted,Không có quyền,Monthly Attendance Review
+Only one punch,Chỉ có 1 lượt chấm
+Fewer hours than required,Thiếu giờ so với quy định
+Working day without a record,Ngày làm việc không có bản ghi
+Day off but checked in,Ngày nghỉ nhưng có chấm công
+Unexcused absence,Vắng không lý do
+An adjustment reason is required.,Phải nhập lý do điều chỉnh.
+Attendance code {0} does not exist.,Mã công {0} không tồn tại.
+Day {0} already has attendance record {1}. Edit that record instead of creating a new one.,Ngày {0} đã có bản ghi công {1} — hãy sửa bản ghi đó thay vì tạo mới.
+Day {0} is not a working day for this employee.,Ngày {0} không phải ngày làm việc của nhân viên này.
+ATTENDANCE SHEET,BẢNG CHẤM CÔNG
+Missing month/year: this Excel export is only for the Monthly Attendance Report.,Thiếu tháng/năm: đường xuất Excel này chỉ dùng cho báo cáo Bảng chấm công tháng.
+Column group on the monthly attendance sheet. Decides which column the day goes into and whether it counts towards Total Paid Days.,Nhóm cột trên bảng công tháng. Quyết định ngày đó vào cột nào và có tính Tổng công hay không.
+"Fraction of the day counted as actual work (0, 0.5 or 1).","Phần ngày tính là công đi làm thực tế / worked-công fraction (0, 0.5 or 1)."
+"Attendance code {0} is already mapped to leave type {1} with status {2}. A (status, leave type) pair can have only one code: edit or unlink the other code first.","Mã công {0} đã ứng với loại nghỉ {1} ở trạng thái {2}. Một cặp (trạng thái, loại nghỉ) chỉ được có đúng một mã — sửa hoặc gỡ mã kia trước."
+Duplicate Code for a Leave Type,Trùng mã cho một loại nghỉ
+Attendance Record,Ngày công
+Date,Ngày
+Corrected By,Người sửa
+Corrected On,Thời điểm sửa
+Employee Name,Tên nhân viên
+New Code,Mã mới
+New Half Day,Nửa ngày mới
+New Leave Type,Loại nghỉ mới
+New Status,Status mới
+Old Code,Mã cũ
+Old Half Day,Nửa ngày cũ
+Old Leave Type,Loại nghỉ cũ
+Old Status,Status cũ
+Adjustment Reason,Lý do điều chỉnh
+Payroll Status Before / After,Trạng thái payroll trước / sau
+Reason,Lý do
+The attendance adjustment log is an audit trail and cannot be edited after creation.,Nhật ký điều chỉnh công là vết kiểm toán — không sửa được sau khi tạo.
+Only a System Manager can delete the attendance adjustment log.,Chỉ System Manager mới xoá được nhật ký điều chỉnh công.
+Get Employees,Lấy nhân viên,Monthly Attendance Sheet
+Get Attendance Data,Lấy dữ liệu chấm công
+Fetching attendance data...,Đang lấy dữ liệu chấm công...
+Added {0} employees to the attendance sheet.,Đã lấy {0} nhân viên vào bảng công.
+Review Attendance,Soát công
+Calculate Salary,Tính lương
+Salary,Lương
+Monthly Attendance Sheet,Bảng công tháng,Monthly Attendance Sheet
+Fetching the employee list...,Đang lấy danh sách nhân viên...
+There are no employees in the company / department / month of this sheet.,Không có nhân viên nào trong công ty / phòng ban / tháng của bảng này.
+Get Employees - Month {0}/{1},Lấy nhân viên — tháng {0}/{1}
+"People excluded from sheet {0} (previous month) are already unticked. Review, then click Apply.",Đã bỏ tick sẵn những người bảng {0} (tháng trước) đã bỏ. Kiểm tra lại rồi bấm Áp dụng.
+Fetching attendance data again...,Đang lấy lại dữ liệu chấm công...
+The attendance sheet has {0} employees ({1} excluded).,Bảng công có {0} nhân viên (bỏ {1}).
+only the {0} selected employees,chỉ gồm {0} nhân viên đã chọn
+{0} employees excluded,bỏ {0} nhân viên
+"This sheet {0}. On finalizing, only the people on this sheet have their period locked; excluded people must be finalized on another sheet.","Bảng này {0}. Khi chốt, chỉ những người có tên trong bảng bị khoá kỳ; người bị bỏ phải chốt ở một bảng khác."
+Calculating salary from the finalized attendance sheet...,Đang tính lương theo bảng công đã chốt...
+Newly created: <b>{0}</b> slips,Đã tạo mới: <b>{0}</b> phiếu
+Workdays refreshed for: <b>{0}</b> draft slips,Đã lấy lại số công cho: <b>{0}</b> phiếu nháp
+Skipped <b>{0}</b> SUBMITTED slips (cancel a slip first to change an amount already paid): {1},Bỏ qua <b>{0}</b> phiếu ĐÃ SUBMIT (muốn đổi số đã trả thì phải huỷ phiếu trước): {1}
+<span class='text-danger'>Could not calculate {0} slips:</span><br>{1},<span class='text-danger'>Không tính được {0} phiếu:</span><br>{1}
+Salary Calculation Result,Kết quả tính lương
+Nothing to calculate.,Không có gì để tính.
+<b>Total Paid Days</b> = days the company pays = Worked + Annual Leave + Personal Leave + Compensatory Off + Work Accident. Sick / child sickness / maternity are paid by <b>social insurance</b>; unpaid leave and absence are not paid. These three groups are outside Total Paid Days and have their own columns. Public holidays are counted separately.,"<b>Tổng công</b> = số ngày công ty trả lương = Công đi làm + Phép + Việc riêng + Nghỉ bù + TNLĐ. Ốm / chăm con ốm / thai sản do <b>BHXH</b> chi trả, nghỉ không lương và vắng không được trả — cả ba nhóm này đứng ngoài Tổng công và có cột riêng. Nghỉ lễ đếm riêng."
+Exclude Employees,Bỏ nhân viên
+A sheet with selected/excluded employees only locks the period for the people listed on it.,Bảng có chọn/bỏ nhân viên chỉ khoá kỳ đúng những người có tên trong bảng.
+From Date,Từ ngày,Monthly Attendance Sheet
+Include Subsidiary Companies,Gồm công ty con
+Only These Employees,Chỉ gồm nhân viên
+"One employee ID per line. Blank = everyone in scope. Set from the Monthly Attendance Report (Employee filter), then click Finalize Monthly Attendance.",Mỗi dòng một mã nhân viên. Trống = mọi người trong phạm vi. Đặt từ báo cáo Bảng chấm công tháng (bộ lọc Nhân viên) rồi bấm Chốt công tháng.
+Timekeeper,Người chấm công
+Attendance Details,Chi tiết chấm công
+Employee Scope,Phạm vi nhân viên
+Sort By,Sắp xếp
+To Date,Đến ngày,Monthly Attendance Sheet
+The employee list can only be changed while the sheet is a draft.,Chỉ đổi danh sách nhân viên được khi bảng còn ở trạng thái nháp.
+Select at least one employee for the attendance sheet.,Chọn ít nhất một nhân viên cho bảng công.
+No One Selected,Chưa chọn ai
+"The sheet has no employees from the selected list. Check the Department, then click Get Employees to choose again.","Bảng chưa có nhân viên nào trong danh sách đã chọn. Kiểm tra lại Phòng ban, rồi bấm Lấy nhân viên để chọn lại."
+Empty Finalized Sheet,Bảng chốt trống
+The attendance sheet still has {0} unresolved cells ({1}). Finalizing LOCKS the period; to change it you must cancel this sheet.,"Bảng công còn {0} ô chưa xử lý ({1}). Chốt xong sẽ KHOÁ kỳ, muốn sửa phải huỷ bảng này."
+Unresolved Cells Remain,Còn ô bất thường
+Please select the month and year.,Vui lòng chọn tháng và năm.
+Monthly Attendance Sheet {0} already exists for this unit/month.,Đã có Bảng công tháng {0} cho đơn vị/tháng này.
+"Monthly Attendance Sheet {0} already finalizes some employees of this unit/month. To finalize the others, select them in the Employee filter (or use Exclude Employees) on the Monthly Attendance Report, then click Finalize Monthly Attendance.","Đã có Bảng công tháng {0} chốt một phần nhân viên của đơn vị/tháng này. Muốn chốt những người còn lại, chọn họ ở bộ lọc Nhân viên (hoặc dùng Bỏ nhân viên) trên báo cáo Bảng chấm công tháng rồi bấm Chốt công tháng."
+Period Already Has a Finalized Sheet,Kỳ đã có bảng chốt
+"{0} is already on Monthly Attendance Sheet {1} for the same period. Each person can be on only one finalized sheet: untick them under Get Employees, or cancel the other sheet (delete it if it is still a draft) first.","{0} đã nằm trên Bảng công tháng {1} của cùng kỳ. Mỗi người chỉ được nằm trên một bảng chốt — bỏ tick họ ở nút Lấy nhân viên, hoặc huỷ bảng kia (xoá nếu còn nháp) trước."
+Employee on Two Finalized Sheets,Trùng nhân viên giữa hai bảng chốt
+Attendance must be finalized (submitted) before calculating salary.,Phải chốt công (submit) trước khi tính lương.
+Data can only be fetched while the sheet is a draft.,Chỉ lấy dữ liệu được khi bảng còn ở trạng thái nháp.
+Absent,Vắng,Monthly Attendance Sheet Detail
+Unexplained absence: not counted in Total Paid Days.,Vắng không lý do — không tính vào Tổng công.
+Annual Leave,Phép
+"Annual leave: paid by the company, included in Total Paid Days.","Nghỉ phép năm — công ty trả lương, đã nằm trong Tổng công."
+"Compensatory leave for a day worked: paid by the company, included in Total Paid Days.","Nghỉ bù cho ngày đã làm — công ty trả, đã nằm trong Tổng công."
+Full Name,Họ tên,Monthly Attendance Sheet Detail
+Number of lunches in the period (used for the lunch allowance).,Số buổi ăn trưa trong kỳ (dùng cho phụ cấp ăn trưa).
+Marriage Leave,Nghỉ kết hôn
+"Own marriage leave (code KH): paid, included in Total Paid Days.","Nghỉ kết hôn của bản thân (mã KH) — có lương, đã nằm trong Tổng công."
+Maternity,Thai sản
+"Maternity leave: paid by social insurance, NOT counted in Total Paid Days.","Nghỉ thai sản — BHXH chi trả, KHÔNG tính vào Tổng công."
+Personal Leave,Việc riêng
+"Paid personal leave (marriage, child's marriage, bereavement): included in Total Paid Days.","Nghỉ việc riêng có lương (kết hôn, con kết hôn, tang) — đã nằm trong Tổng công."
+Public Holiday,Nghỉ lễ
+"Paid public holiday: counted separately, NOT added to Total Paid Days.","Ngày nghỉ lễ hưởng lương — đếm riêng, KHÔNG cộng vào Tổng công."
+Sick,Ốm
+"Sick leave / child sickness leave: paid by social insurance, NOT counted in Total Paid Days.","Nghỉ ốm / chăm con ốm — BHXH chi trả, KHÔNG tính vào Tổng công."
+Total Paid Days,Tổng công
+"DAYS THE COMPANY PAYS (same as the Total Paid Days column of the monthly attendance report) = worked days + PAID leave borne by the company (annual leave, paid personal leave, compensatory leave, work accident). EXCLUDES sickness / child sickness / maternity (paid by social insurance), unpaid leave, absence and public holidays.","SỐ NGÀY CÔNG TY TRẢ LƯƠNG (giống cột Tổng công của báo cáo chấm công tháng) = công đi làm + nghỉ CÓ LƯƠNG do công ty trả (phép năm, việc riêng có lương, nghỉ bù, tai nạn lao động). KHÔNG gồm ốm / chăm con ốm / thai sản (BHXH chi trả), nghỉ không lương, vắng và nghỉ lễ."
+Unpaid,Không lương,Monthly Attendance Sheet Detail
+"Unpaid leave: nobody pays, NOT counted in Total Paid Days.","Nghỉ không lương — không ai trả, KHÔNG tính vào Tổng công."
+Work Accident,TNLĐ
+"Leave due to a work accident (Art. 38.3, Law on Occupational Safety and Health): the company pays full salary, included in Total Paid Days.","Nghỉ do tai nạn lao động — Đ.38.3 ATVSLĐ: công ty trả đủ lương, đã nằm trong Tổng công."
+Type,Loại
+Public Holiday = the whole company is off with full pay. Make-up Working Day = a weekend day that must be worked.,"Nghỉ lễ = cả công ty nghỉ, hưởng nguyên lương. Làm bù = ngày cuối tuần phải đi làm."
+Day Name,Tên ngày
+Date (Gregorian),Ngày (dương lịch)
+Generating Holiday List...,Đang sinh Holiday List...
+Generated {0}. Open it to check the public holidays.,Đã sinh {0}. Mở để kiểm tra ngày nghỉ lễ.
+Working days change in {0} months — this is the DENOMINATOR of the salary slip.,Số ngày công đổi ở {0} tháng — đây là MẪU SỐ của phiếu lương.
+A make-up working day should be in the same month as the day off it makes up for; otherwise the working days of both months change.,"Ngày làm bù nên nằm cùng tháng với ngày nghỉ ghép nó bù cho, nếu không số ngày công của cả hai tháng đều đổi."
+<p>This is the <b>source of truth</b> for the work calendar. The Holiday List is <i>generated</i> from here: do not edit the Holiday List by hand; edit here and generate again.</p><p>Working days of the week are set on each <b>Shift</b> (Shift Type); the field below is only the default calendar for employees without a shift.</p><p><b>Editing this page changes the denominator of the salary slip.</b> Check the before/after workday table at the bottom of the page before saving.</p>,"<p>Đây là <b>nguồn sự thật</b> cho lịch làm việc. Holiday List là kết quả <i>sinh ra</i> từ đây — đừng sửa tay Holiday List, sửa ở đây rồi bấm sinh lại.</p><p>Ngày làm việc trong tuần khai trên từng <b>Ca</b> (Shift Type); ô dưới đây chỉ là lịch mặc định cho nhân viên chưa phân ca.</p><p><b>Sửa ở trang này là đổi mẫu số của phiếu lương.</b> Xem bảng số ngày công trước/sau ở cuối trang trước khi lưu.</p>"
+Special Days,Ngày đặc biệt
+"Every day that DIFFERS from the weekly schedule. <b>Public Holiday</b>: Lunar New Year, Hung Kings' Commemoration, company holidays, bridge days: all with full pay, pushed down to the Holiday List. <b>Make-up Working Day</b>: a weekend day that must be worked. Solar-calendar holidays (1/1, 30/4, 1/5, 1/9, 2/9) are generated automatically; no need to enter them. A holiday falling on a day off automatically gets a compensatory day off. <b>A make-up working day should be in the same month as the bridge day it compensates</b>; otherwise the workday count of both months changes.","Mọi ngày KHÁC với lịch tuần. <b>Nghỉ lễ</b>: Tết Nguyên Đán, Giỗ Tổ, lễ riêng công ty, nghỉ ghép — đều hưởng nguyên lương và sẽ được đẩy xuống Holiday List. <b>Làm bù</b>: ngày cuối tuần phải đi làm. Lễ dương (1/1, 30/4, 1/5, 1/9, 2/9) tự sinh, không cần nhập. Lễ rơi vào ngày nghỉ sẽ tự sinh nghỉ bù. <b>Ngày làm bù nên nằm cùng tháng với ngày nghỉ ghép nó bù cho</b>, nếu không số ngày công của hai tháng đều đổi."
+Special Days of the Year,Ngày đặc biệt trong năm
+Default Work Calendar,Lịch làm việc mặc định
+Default Working Days,Ngày làm việc mặc định
+"The weekdays the company works, used for employees without a shift or whose shift has no working days set. A shift with its own setting takes precedence.","Những thứ trong tuần công ty đi làm, dùng cho nhân viên chưa phân ca hoặc ca chưa khai. Ca có khai riêng thì ca thắng."
+Generate / Update Holiday List,Sinh / Cập nhật Holiday List
+Generate for Year,Sinh cho năm
+Year for which to generate / update the public holiday list.,Năm cần sinh / cập nhật lịch nghỉ lễ.
+Workdays per Month,Số ngày công từng tháng
+Row {0}: date {1} is not in year {2}.,Dòng {0}: ngày {1} không thuộc năm {2}.
+Date {0} is declared twice (rows {1} and {2}).,Ngày {0} khai hai lần (dòng {1} và {2}).
+Date {0} is in a finalized attendance period ({1}). Cancel the finalized period before changing the calendar.,Ngày {0} thuộc kỳ đã chốt công ({1}). Huỷ chốt kỳ trước khi sửa lịch.
+Select the Company in Work Calendar Settings first.,Hãy chọn Công ty trong Cấu hình lịch làm việc trước.
+Generated / updated {0}.,Đã sinh / cập nhật {0}.
+Apply,Áp dụng
+Select at least one employee.,Chọn ít nhất một nhân viên.
+"Search by name, ID, department...","Tìm theo tên, mã, phòng ban..."
+Select All,Chọn hết,Employee Picker
+Clear All,Bỏ hết,Employee Picker
+Selected: {0}/{1} · excluded: {2},Đang chọn: {0}/{1} · bỏ: {2}
+"Leave type {0} has no attendance code for status {1}. Create an Attendance Code with Status = {1} and Leave Type = {0}, then save this application again.","Loại nghỉ {0} chưa có mã công cho trạng thái {1}. Tạo một Mã Công với Trạng thái = {1} và Loại nghỉ = {0}, rồi lưu lại đơn này."
+Attendance Code Missing,Thiếu mã công
+A half-day leave must specify the session: Morning or Afternoon.,Nghỉ nửa ngày phải chọn buổi nghỉ: Sáng hay Chiều.
+Attendance code {0} is not a leave code (it is mapped to status {1}). Choose a code with status {2}.,Mã công {0} không phải mã nghỉ (nó ứng với trạng thái {1}). Chọn mã có trạng thái {2}.
+or,hoặc
+Invalid Attendance Code,Mã công không hợp lệ
+"Attendance code {0} is mapped to leave type {1}. Choose another code, or unlink it in Attendance Code {0} first if you really want to move the code to {2}.","Mã công {0} đang ứng với loại nghỉ {1}. Chọn một mã khác, hoặc gỡ liên kết ở Mã Công {0} trước nếu thật sự muốn chuyển mã sang {2}."
+Attendance Code Already Assigned,Mã công đã có chủ
+"Leave type {0} has no attendance code. Leave days of this type will give <b>0 workdays</b> and be blank on the attendance sheet, and leave applications of this type will be blocked. Choose ""Full-day Attendance Code"" above, or create an Attendance Code with Leave Type = {0}.","Loại nghỉ {0} chưa có mã công nào. Ngày nghỉ theo loại này sẽ ra <b>0 công</b> và để trống trên bảng chấm công, còn đơn nghỉ theo loại này sẽ bị chặn. Chọn ""Mã công cả ngày"" ở trên, hoặc tạo một Mã Công có Loại nghỉ = {0}."
+No Attendance Code Linked,Chưa gắn mã công
+Monthly Attendance Review,Soát công tháng
+Save All,Lưu tất cả
+Reload,Tải lại
+Back to Monthly Attendance Sheet,Về bảng công tháng
+Finalize Monthly Attendance,Chốt công tháng
+Generate Workdays for Exempt Employees,Sinh công miễn chấm công
+Checking workdays...,Đang kiểm tra ngày công...
+Nothing to Fix,Không có gì để sửa
+All workdays of check-in-exempt employees this month are already correct.,Mọi ngày công của nhân viên miễn chấm công trong tháng này đã đúng.
+Create (X),Tạo mới (X)
+Set to Full Workday,Sửa về đủ công
+Record Check-in/out Times,Ghi giờ vào/ra
+Keep: leave,Giữ nguyên — nghỉ phép
+Keep: business trip / work from home,Giữ nguyên — công tác / làm ở nhà
+Keep: attendance request exists,Giữ nguyên — có đơn chấm công
+Skip: period finalized,Bỏ qua — kỳ đã chốt
+Generate Workdays for Check-in-Exempt Employees,Sinh công cho nhân viên miễn chấm công
+"Will create {0} days, fix {1} days and record check-in/out times for {2} days.","Sẽ tạo {0} ngày, sửa {1} ngày, ghi giờ vào/ra {2} ngày."
+No days need fixing. The {0} days below are intentionally left unchanged:,Không có ngày nào cần sửa. {0} ngày dưới đây được giữ nguyên có chủ ý:
+Action,Việc sẽ làm,Monthly Attendance Review
+Write {0} Changes,Ghi {0} thay đổi
+Writing workdays...,Đang ghi ngày công...
+"Created {0}, fixed {1}, recorded times for {2} days.","Đã tạo {0}, sửa {1}, ghi giờ {2} ngày."
+Opening the attendance sheet...,Đang mở bảng chốt công...
+{0} edited cells are not saved yet. Reload the grid with the new list and discard those changes?,Còn {0} ô đã sửa chưa lưu. Tải lại lưới theo danh sách mới sẽ bỏ các thay đổi đó?
+There are no employees in this period.,Không có nhân viên nào trong kỳ này.
+"This is not a working day, so there is no workday to add.",Ngày này không phải ngày làm việc nên không có công để bổ sung.
+Add Workday on {0},Bổ sung công ngày {0}
+Change Attendance Code on {0},Sửa mã công ngày {0}
+Attendance Code,Mã công,Monthly Attendance Review
+New Attendance Code,Mã công mới
+Required: the reason is written to the Attendance Correction Log.,Bắt buộc — lý do được ghi vào Nhật ký điều chỉnh công.
+Record,Ghi nhận,Monthly Attendance Review
+{0} cells pending save,{0} ô chờ lưu
+No Changes Yet,Chưa có thay đổi
+No cell has been changed yet.,Chưa có ô nào được sửa.
+Saving adjustments...,Đang lưu điều chỉnh...
+Saved {0} adjustments,Đã lưu {0} điều chỉnh
+Saved {0} adjustments. Review the monthly attendance sheet now?,Đã lưu {0} điều chỉnh. Xem lại bảng công tháng bây giờ?
+"The attendance period of {0} was finalized in {1}. To change it, cancel that finalized sheet first.",Kỳ chấm công của ngày {0} đã chốt tại {1}. Muốn sửa thì phải huỷ bảng chốt đó trước.
+Period Finalized,Kỳ đã chốt
+Select Employees,Chọn nhân viên
+Sync Attendance Codes,Đồng bộ mã công
+Checking attendance codes...,Đang rà mã công...
+Nothing to Sync,Không có gì để đồng bộ
+All workdays in the period already match their codes.,Mọi ngày công trong kỳ đã khớp mã.
+Sync Attendance Codes - {0} days,Đồng bộ mã công — {0} ngày
+"Only the displayed attendance code changes. Status, leave type and half day stay the same, so pay does not change.","Chỉ sửa mã công hiển thị. Trạng thái, loại nghỉ và nửa ngày giữ nguyên nên lương không đổi."
+Leave Type,Loại nghỉ,Monthly Attendance Report
+Attendance Code,Mã công,Monthly Attendance Report
+Sync Attendance Codes by Leave Type,Đồng bộ mã công theo loại nghỉ
+Syncing...,Đang đồng bộ...
+Synced {0} days.,Đã đồng bộ {0} ngày.
+Skipped {0} days (period finalized).,Bỏ qua {0} ngày (kỳ đã chốt).
+Export Report,Xuất báo cáo
+"Excel: coloured, with legend","Excel — có màu, kèm chú thích"
+Approver,Người duyệt,Monthly Attendance Report
+Download,Tải về,Monthly Attendance Report
+There are no employees in the company / department / month being viewed.,Không có nhân viên nào trong công ty / phòng ban / tháng đang xem.
+Select Employees - Month {0}/{1},Chọn nhân viên — tháng {0}/{1}
+Filter,Lọc
+only {0},chỉ {0}
+excluding {0},bỏ {0}
+Select Employees ({0}),Chọn nhân viên ({0})
+Marriage Leave,Nghỉ kết hôn,Monthly Attendance Report
+Annual Leave,Phép năm,Monthly Attendance Report
+Sick / Child Sick Care,Ốm / chăm con ốm,Monthly Attendance Report
+Maternity,Thai sản,Monthly Attendance Report
+Work Accident,TNLĐ,Monthly Attendance Report
+Personal Leave,Nghỉ riêng,Monthly Attendance Report
+Unpaid,Không lương,Monthly Attendance Report
+Full workday / business trip,Đi làm đủ / công tác
+Leave / half day,Nghỉ phép / Làm nửa ngày
+Personal leave (paid),Việc riêng
+Sick / maternity / work accident,Ốm / thai sản / TNLĐ
+Absent (unexcused),Vắng
+Unpaid leave,Nghỉ không lương
+Compensatory off,Nghỉ bù
+Public holiday (paid),Nghỉ lễ (có lương)
+Weekly off / relieved,Nghỉ tuần / nghỉ việc
+Employee ID,Mã NV,Monthly Attendance Report
+Lunches,Số buổi ăn trưa
+Avg Hours/Day,TB giờ/ngày
+Created {0}. Remember to declare Lunar New Year + Hung Kings' Commemoration (10th day of the 3rd lunar month) of {1} in Work Calendar Settings.,Đã tạo {0}. Nhớ khai Tết Âm lịch + Giỗ Tổ (10/3 âm) của năm {1} ở Cấu hình lịch làm việc.
+Working days of the week are not set for employee {0} (on the shift or in Work Calendar Settings).,Chưa khai ngày làm việc trong tuần cho nhân viên {0} (trên ca hoặc trong Cấu hình lịch làm việc).
+Half day only applies to a single-day request: From Date and To Date must be the same day.,Nửa ngày chỉ áp dụng cho yêu cầu trong một ngày: Từ ngày và Đến ngày phải là cùng một ngày.
+Half Day Not Allowed,Không thể chọn nửa ngày
+"{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}.","{0} phải là tỷ lệ từ 0 đến dưới 1 (ví dụ 0,02 cho 2%), không phải {1}."
+Queued {0} salary slip emails. See the status in {1}.,Đã xếp hàng gửi {0} email phiếu lương. Xem trạng thái ở {1}.
+NOT sent: {0} slips because the employees have no email (preferred email / user / company email / personal email): {1},KHÔNG gửi {0} phiếu vì nhân viên chưa có email nào (Email ưu tiên / user / email công ty / email cá nhân): {1}
+Sending salary slip email {0} failed,Gửi email phiếu lương {0} lỗi
+Could not send {0} salary slips (see Error Log): {1},Không gửi được {0} phiếu lương (xem Error Log): {1}
+Day Off,Ngày nghỉ
+Day Type,Loại ngày
+Weekend Off,Nghỉ cuối tuần
+Mon,T2,Weekday
+Tue,T3,Weekday
+Wed,T4,Weekday
+Thu,T5,Weekday
+Fri,T6,Weekday
+Sat,T7,Weekday
+Sun,CN,Weekday
+Done,Xong,Monthly Attendance Report
+Done,Xong,Work Calendar Settings
+Generate Holiday List,Tạo danh sách ngày nghỉ,Work Calendar Settings
+Divisor,Chia,Mvl Grossup Bracket
+No.,STT,Row Number
+(shown on the due date),(hiển thị tại ngày hạn)
+(shown on the start date),(hiển thị tại ngày bắt đầu)
++{0} more,+{0} mục nữa,HR Workspace Block
+5S Practice,Thực hành 5S
+5S practice:,Thực hành 5S:
+<b>{0}</b> completed {1},<b>{0}</b> đã {1}
+Actual: {0},Thực: {0}
+Add event on {0}/{1},Thêm sự kiện ngày {0}/{1}
+All,Tất cả,HR Workspace Block
+All day,Cả ngày
+All employees have checked in today,Tất cả nhân viên đã check-in hôm nay
+Amount:,Số tiền:
+April,Tháng 4,HR Workspace Block
+Are you sure you want to <b>Check-out</b> at <b>{0}</b>?,Bạn chắc chắn muốn <b>Check-out</b> lúc <b>{0}</b>?
+Assigned by: {0},Giao bởi: {0}
+Assigned to: {0},Phụ trách: {0}
+August,Tháng 8,HR Workspace Block
+Avg/Day,TB/ngày
+CANCEL,HỦY
+CAPTURE,CHỤP
+"CHECK-INS {0}/{1}: {2} people, {3} logs","CHẤM CÔNG {0}/{1}: {2} người, {3} lượt"
+Checked: <b>{0}/{1}</b> · Uniform failed: <b>{2}</b> · 5S failed: <b>{3}</b>,Đã kiểm tra: <b>{0}/{1}</b> · Đồng phục không đạt: <b>{2}</b> · 5S không đạt: <b>{3}</b>
+Class: {0},Lớp: {0}
+Collapse,Thu gọn
+Could not create the Employee Checkin log.,Không tạo được log Employee Checkin.
+Could not create the photo.,Không tạo được ảnh.
+Could not load data,Không tải được dữ liệu
+Could not open the camera. Check the Camera permission for ERPNext Mobile.,Không mở được camera. Hãy kiểm tra quyền Camera cho ERPNext Mobile.
+Could not switch the camera. Please try again.,Không đổi được camera. Vui lòng thử lại.
+Could not switch the camera. Try again or check the Camera permission.,Không đổi được camera. Thử lại hoặc kiểm tra quyền Camera.
+Course Schedule,Lịch học
+Creating the attendance log...,Đang tạo log chấm công...
+Date of birth: {0},Ngày sinh: {0}
+Date:,Ngày:
+Days with logs: {0} / {1},Ngày có log: {0} / {1}
+December,Tháng 12,HR Workspace Block
+Document: {0} {1},Chứng từ: {0} {1}
+Due,Hạn
+Emp. ID: {0},Mã NV: {0}
+Employee ID: {0},Mã nhân viên: {0}
+Employee record not found.,Không tìm thấy hồ sơ nhân viên.
+Ended,Kết thúc
+Error loading data.,Lỗi tải dữ liệu.
+Error loading uniform &amp; 5S check data.,Lỗi khi tải dữ liệu kiểm tra đồng phục &amp; 5S.
+Error recording attendance.,Lỗi khi chấm công.
+Error saving the check result,Lỗi khi lưu kết quả kiểm tra
+Events,Sự kiện
+Everyone,Tất cả mọi người,HR Workspace Block
+Failed,Không đạt,HR Workspace Block
+February,Tháng 2,HR Workspace Block
+Friday,Thứ 6,Calendar Weekday
+From {0} → {1},Từ {0} → {1}
+From: {0} → To: {1},Từ: {0} → Đến: {1}
+Holiday,Ngày lễ,HR Workspace Block
+Instructor: {0},Giảng viên: {0}
+January,Tháng 1,HR Workspace Block
+July,Tháng 7,HR Workspace Block
+June,Tháng 6,HR Workspace Block
+"Keep your face clear and well lit, then press CAPTURE.","Canh mặt rõ, đủ sáng rồi bấm CHỤP."
+Last Month,Tháng trước
+Loading attendance data...,Đang tải dữ liệu chấm công...
+Loading...,Đang tải...
+Loading…,Đang tải…
+Location: {0},Địa điểm: {0}
+March,Tháng 3,HR Workspace Block
+"Mark ""Passed"" for everyone not yet checked","Đánh dấu ""Đạt"" cho người chưa chấm"
+May,Tháng 5,HR Workspace Block
+Mine + shared calendar,Của tôi + lịch chung
+Monday,Thứ 2,Calendar Weekday
+Month {0}/{1},Tháng {0}/{1}
+Next Month,Tháng sau,HR Workspace Block
+No birthdays this month.,Tháng này không có sinh nhật nào.
+No data.,Không có dữ liệu.
+No department,Chưa có phòng ban
+No employee is linked to your account.,Không tìm thấy nhân viên gắn với tài khoản của bạn.
+No employees are on leave today.,Không có nhân viên nào nghỉ hôm nay.
+No employees to check.,Không có nhân viên cần kiểm tra.
+No logs,Không có log
+No one is on a business trip this week.,Không có ai công tác trong tuần này.
+None,Không có
+Not checked,Chưa kiểm tra
+Note: {0},Ghi chú: {0}
+Notes...,Ghi chú...
+November,Tháng 11,HR Workspace Block
+Number of check-ins this month,Số lượt chấm công trong tháng
+October,Tháng 10,HR Workspace Block
+On Leave,Nghỉ phép,HR Workspace Block
+Only mine,Chỉ của tôi
+Opening camera...,Đang mở camera...
+Opening the camera for the check-in photo...,Mở camera để chụp ảnh Check-in...
+Opening the camera for the check-out photo...,Mở camera để chụp ảnh Check-out...
+Passed,Đạt,HR Workspace Block
+Period: {0} → {1},Thời gian: {0} → {1}
+Please select a month,Vui lòng chọn tháng
+Please try again in <b>{0} minutes</b>.,Vui lòng thử lại sau <b>{0} phút</b>.
+Please use the Chrome browser or update the app.,Vui lòng dùng trình duyệt Chrome hoặc cập nhật app.
+Priority: {0},Ưu tiên: {0}
+Processing attendance...,Đang xử lý chấm công...
+Project,Dự án
+Project: {0},Dự án: {0}
+Purpose:,Mục đích:
+Purpose: {0},Mục đích: {0}
+Room: {0},Phòng: {0}
+SWITCH CAMERA,ĐỔI CAM
+Saturday,Thứ Bảy
+Saturday,Thứ 7,Calendar Weekday
+Saved,Đã lưu
+Select all / deselect all,Chọn tất cả / bỏ chọn tất cả
+September,Tháng 9,HR Workspace Block
+Shift Assignment,Phân ca,HR Workspace Block
+Shift ends: {0},Hết ca: {0}
+Start,Bắt đầu
+Status:,Trạng thái:
+Status: {0},Trạng thái: {0}
+Status: {0} · Progress {1}%,Trạng thái: {0} · Tiến độ {1}%
+Sunday,Chủ nhật,Calendar Weekday
+Switching camera...,Đang đổi camera...
+Taking the photo failed. Please try again.,Chụp ảnh thất bại. Vui lòng thử lại.
+Tasks,Công việc,HR Workspace Block
+The last check was <b>{0}</b> <b>{1} minutes</b> ago.,Lần chấm công trước là <b>{0}</b> cách đây <b>{1} phút</b>.
+This device/app cannot open the camera directly.,Thiết bị/app hiện tại không hỗ trợ mở camera trực tiếp.
+This month: {0} checks · Uniform failed: {1} · 5S failed: {2},Tháng này: {0} lượt kiểm tra · Đồng phục không đạt: {1} · 5S không đạt: {2}
+Thursday,Thứ 5,Calendar Weekday
+To Do,Việc cần làm
+Today,Hôm nay
+Today is a day off ({0}).,Hôm nay là ngày nghỉ ({0}).
+Total Hours,Tổng giờ
+Total actual working hours: {0},Tổng giờ làm thực tế: {0}
+Total: {0},Tổng: {0}
+Tuesday,Thứ 3,Calendar Weekday
+Unable to load business trip data.,Không thể tải dữ liệu công tác.
+Unable to load data.,Không thể tải dữ liệu.
+Unable to load the birthday list.,Không thể tải danh sách sinh nhật.
+Uniform,Đồng phục
+Uniform:,Đồng phục:
+Unknown,Không rõ,HR Workspace Block
+Upload failed.,Upload thất bại.
+Uploading the verification photo...,Đang upload ảnh xác thực...
+Valid: {0} → {1},Áp dụng: {0} → {1}
+Verification Camera,Camera xác thực
+View list,Xem danh sách
+Wednesday,Thứ 4,Calendar Weekday
+Whole department ({0} people),Cả bộ phận ({0} người)
+Whose calendar to view,Xem lịch của ai
+You must be logged in to record attendance.,Bạn phải đăng nhập để chấm công.
+You must take a photo to check in.,Bạn phải chụp ảnh để Check-in.
+You must take a photo to check out.,Bạn phải chụp ảnh để Check-out.
+Your result today,Kết quả hôm nay của bạn
+half day,nửa ngày
+includes a half day,có nửa ngày
+no end date,không thời hạn
+pending approval,chờ duyệt
+{0} days,{0} ngày
+{0} people checked in,{0} người chấm công
+Allowed area: {0} ({1} m),Vùng cho phép: {0} ({1} m)
+Buyer Address,Địa chỉ người mua
+Buyer Name,Tên người mua
+Buyer Tax ID,Mã số thuế người mua
+Total Invoice Amount,Tổng tiền hóa đơn
+Changed the Status for Other Half to {0} via Attendance Request,Đã đổi trạng thái nửa ngày còn lại thành {0} qua Yêu cầu chấm công
+"Leave Type '{0}' is not a Monthly earned leave on this site yet — run `bench migrate` (fixture sync) first, otherwise the whole year would be granted upfront instead of accruing monthly.","Loại nghỉ '{0}' trên site này chưa phải là phép tích lũy hằng tháng — hãy chạy `bench migrate` (đồng bộ fixture) trước, nếu không cả năm sẽ được cấp ngay một lần thay vì tích lũy theo tháng."
+Leaves you can avail against a holiday you worked on. You can claim Compensatory Off Leave using Compensatory Leave Request.,Ngày nghỉ được hưởng bù cho ngày lễ bạn đã đi làm. Bạn có thể xin nghỉ bù bằng Yêu cầu nghỉ bù.
+Mvl Grossup Bracket,Bậc quy đổi Gross (MVL)
+Mvl Tax Bracket,Bậc thuế TNCN (MVL)
+No Department,Không có phòng ban
+Optional — set when the code represents a leave.,Tùy chọn — đặt khi mã này là một loại nghỉ.
+The native Attendance status this code drives (payroll reads this).,Trạng thái Chấm công gốc mà mã này áp vào (bảng lương đọc trường này).
+Check-in,Chấm công vào,HR Workspace Block
+Check-out,Chấm công ra,HR Workspace Block
+{} Active,{} đang làm việc
+{} Pending,{} đang chờ
+{} Open,{} đang mở
+{} Accepted,{} đã chấp nhận
+{} Draft,{} bản nháp
+From-date ,Từ ngày ,Travel Request

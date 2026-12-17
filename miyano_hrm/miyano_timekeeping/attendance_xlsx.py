@@ -22,7 +22,7 @@ from io import BytesIO
 from math import ceil
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import cint, flt
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
@@ -53,9 +53,8 @@ from miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_atte
 # Chú thích tối đa 10 dòng; quá thì tràn sang cụm cột kế bên, không kéo dài xuống dưới.
 MAX_LEGEND_ROWS = 10
 
-# Chữ "Chú thích" — hằng số thuần, KHÔNG bọc `_()`: đây là site tiếng Việt, chuỗi nguồn đã là bản
-# hiển thị, và bọc `_()` ở module level sẽ đóng băng bản dịch ngay lúc import.
-LEGEND_LABEL = "Chú thích"
+# Chữ "Chú thích" — N_() ở module level (bọc `_()` sẽ đóng băng bản dịch lúc import); dịch lúc ghi ô.
+LEGEND_LABEL = N_("Legend")
 
 # Chữ "Chú thích" nằm ở cột Nhân viên, không phải cột STT: cột STT hẹp, chữ tràn ra ngoài trông
 # như dữ liệu lạc dòng.
@@ -77,7 +76,8 @@ FIRST_DATA_ROW = WEEKDAY_ROW + 1
 
 # Cột STT thay cột "Mã NV" của báo cáo: bản in cần số thứ tự, mã hệ thống (HR-EMP-00001) chỉ tốn
 # chỗ. Không đổi `columns` của report vì trên màn hình cột Mã NV là liên kết bấm sang hồ sơ.
-STT_COLUMN = {"fieldname": "stt", "label": "STT", "fieldtype": "Int", "width": 44}
+STT_LABEL = N_("No.")  # bản tiếng Việt: STT (vi.csv, ngữ cảnh "Row Number")
+STT_COLUMN = {"fieldname": "stt", "label": STT_LABEL, "fieldtype": "Int", "width": 44}
 
 PLAIN_FONT = Font()
 # Cột số nào cần khác thường: Tổng công là cột chủ đạo nên in đậm; STT chỉ để đánh dòng nên làm mờ
@@ -129,7 +129,7 @@ def build_workbook(
 
 	wb = Workbook()
 	ws = wb.active
-	ws.title = _("Chấm công")
+	ws.title = _("Attendance")
 
 	last_col = len(columns)
 	write_titles(ws, filters, last_col)
@@ -148,7 +148,8 @@ def build_workbook(
 
 def excel_columns(columns: list[dict]) -> list[dict]:
 	"""Cột của file: thay "Mã NV" bằng STT, giữ nguyên phần còn lại của báo cáo."""
-	return [STT_COLUMN if c.get("fieldname") == "employee" else c for c in columns]
+	stt = dict(STT_COLUMN, label=_(STT_LABEL, context="Row Number"))
+	return [stt if c.get("fieldname") == "employee" else c for c in columns]
 
 
 def write_titles(ws, filters: dict, last_col: int) -> None:
@@ -159,7 +160,7 @@ def write_titles(ws, filters: dict, last_col: int) -> None:
 		ws,
 		filters.get("company"),
 		last_col,
-		_("BẢNG CHẤM CÔNG"),
+		_("ATTENDANCE SHEET"),
 		period_line(filters),
 		title_row=HEADER_ROW - 3,  # tên bảng, kỳ công, rồi một dòng trống trước tiêu đề bảng
 	)
@@ -269,7 +270,7 @@ def write_legend(ws, columns: list[dict], top: int) -> int:
 	span = legend_span(ws, len(columns), groups)
 	code_map = get_code_map()
 
-	label = ws.cell(top, LEGEND_LABEL_COLUMN, LEGEND_LABEL)  # đúng MỘT ô, không gộp
+	label = ws.cell(top, LEGEND_LABEL_COLUMN, _(LEGEND_LABEL))  # đúng MỘT ô, không gộp
 	label.font = Font(bold=True)
 	label.alignment = LEFT
 
@@ -320,7 +321,7 @@ def download(
 	# ném "Please select month and year", đọc một mình không lần ra được là nút Export của báo cáo
 	# NÀO gọi sai (đã mất công lần một lần, 2026-08-03).
 	if not (cint(filters.get("month")) and cint(filters.get("year"))):
-		frappe.throw(_("Thiếu tháng/năm: đường xuất Excel này chỉ dùng cho báo cáo Bảng chấm công tháng."))
+		frappe.throw(_("Missing month/year: this Excel export is only for the Monthly Attendance Report."))
 	columns, data, _message = execute(filters)
 
 	# Dòng ĐANG HIỆN trên màn hình, theo ĐÚNG thứ tự đang hiện (client gửi chỉ số trên `data` gốc, đã

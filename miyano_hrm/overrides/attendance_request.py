@@ -73,9 +73,9 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 		if getdate(self.from_date) != getdate(self.to_date):
 			frappe.throw(
 				_(
-					"Nửa ngày chỉ áp dụng cho yêu cầu trong một ngày: Từ ngày và Đến ngày phải là cùng một ngày."
+					"Half day only applies to a single-day request: From Date and To Date must be the same day."
 				),
-				title=_("Không thể chọn nửa ngày"),
+				title=_("Half Day Not Allowed"),
 			)
 		self.half_day_date = self.from_date
 

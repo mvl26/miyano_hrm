@@ -13,4 +13,4 @@ def get_add_on_details(plan: str | None = None):
 	endpoint. Hook `override_whitelisted_methods` đưa mọi lời gọi HTTP về hàm này; hàm không `allow_guest` nên
 	khách bị chặn từ `frappe.is_whitelisted`, người đã đăng nhập bị chặn ở đây. Không đọc dữ liệu nào.
 	"""
-	frappe.throw(frappe._("Không có quyền truy cập tài nguyên này."), frappe.PermissionError)
+	frappe.throw(frappe._("You do not have permission to access this resource."), frappe.PermissionError)

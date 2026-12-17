@@ -1020,7 +1020,7 @@ class TestHalfDayIsOneDayOnly(RequestCase):
 		self.assertEqual(str(ar.half_day_date), "2098-05-06")
 
 	def test_a_multi_day_request_cannot_be_half_day(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "một ngày"):
+		with self.assertRaisesRegex(frappe.ValidationError, "single-day"):
 			self.request("2098-05-06", "2098-05-08", half_day=1, half_day_date="2098-05-07").insert()
 
 	def test_a_full_day_request_carries_no_half_day_date(self):
@@ -1125,7 +1125,7 @@ class TestLunchAnswerOnRequest(RequestCase):
 
 		with patch.object(m, "lunch_field_ready", return_value=True):
 			for reason in ("Missed Punch", "Late Or Early Leave"):
-				with self.subTest(reason=reason), self.assertRaisesRegex(frappe.ValidationError, "ăn trưa"):
+				with self.subTest(reason=reason), self.assertRaisesRegex(frappe.ValidationError, "lunch"):
 					self.request(reason).insert()
 
 	def test_no_answer_is_required_before_the_field_is_on_the_site(self):

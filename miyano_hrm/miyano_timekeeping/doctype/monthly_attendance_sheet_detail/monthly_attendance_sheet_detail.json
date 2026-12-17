@@ -57,7 +57,7 @@
    "fieldname": "employee",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Nhân viên",
+   "label": "Employee",
    "options": "Employee",
    "reqd": 1
   },
@@ -66,7 +66,7 @@
    "fieldname": "employee_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Họ tên",
+   "label": "Full Name",
    "read_only": 1
   },
   {
@@ -257,111 +257,111 @@
   },
   {
    "columns": 1,
-   "description": "SỐ NGÀY CÔNG TY TRẢ LƯƠNG (giống cột Tổng công của báo cáo chấm công tháng) = công đi làm + nghỉ CÓ LƯƠNG do công ty trả (phép năm, việc riêng có lương, nghỉ bù, tai nạn lao động). KHÔNG gồm ốm / chăm con ốm / thai sản (BHXH chi trả), nghỉ không lương, vắng và nghỉ lễ.",
+   "description": "DAYS THE COMPANY PAYS (same as the Total Paid Days column of the monthly attendance report) = worked days + PAID leave borne by the company (annual leave, paid personal leave, compensatory leave, work accident). EXCLUDES sickness / child sickness / maternity (paid by social insurance), unpaid leave, absence and public holidays.",
    "fieldname": "total_paid_days",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Tổng công",
+   "label": "Total Paid Days",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Nghỉ phép năm — công ty trả lương, đã nằm trong Tổng công.",
+   "description": "Annual leave: paid by the company, included in Total Paid Days.",
    "fieldname": "annual_leave",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Phép",
+   "label": "Annual Leave",
    "precision": "2",
    "read_only": 1
   },
   {
-   "description": "Nghỉ kết hôn của bản thân (mã KH) — có lương, đã nằm trong Tổng công.",
+   "description": "Own marriage leave (code KH): paid, included in Total Paid Days.",
    "fieldname": "marriage_leave",
    "fieldtype": "Float",
-   "label": "Nghỉ kết hôn",
+   "label": "Marriage Leave",
    "precision": "2",
    "read_only": 1
   },
   {
-   "description": "Nghỉ việc riêng có lương (kết hôn, con kết hôn, tang) — đã nằm trong Tổng công.",
+   "description": "Paid personal leave (marriage, child's marriage, bereavement): included in Total Paid Days.",
    "fieldname": "personal_leave",
    "fieldtype": "Float",
-   "label": "Việc riêng",
+   "label": "Personal Leave",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Nghỉ ốm / chăm con ốm — BHXH chi trả, KHÔNG tính vào Tổng công.",
+   "description": "Sick leave / child sickness leave: paid by social insurance, NOT counted in Total Paid Days.",
    "fieldname": "sick_leave",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Ốm",
+   "label": "Sick",
    "precision": "2",
    "read_only": 1
   },
   {
-   "description": "Nghỉ thai sản — BHXH chi trả, KHÔNG tính vào Tổng công.",
+   "description": "Maternity leave: paid by social insurance, NOT counted in Total Paid Days.",
    "fieldname": "maternity_leave",
    "fieldtype": "Float",
-   "label": "Thai sản",
+   "label": "Maternity",
    "precision": "2",
    "read_only": 1
   },
   {
-   "description": "Nghỉ do tai nạn lao động — Đ.38.3 ATVSLĐ: công ty trả đủ lương, đã nằm trong Tổng công.",
+   "description": "Leave due to a work accident (Art. 38.3, Law on Occupational Safety and Health): the company pays full salary, included in Total Paid Days.",
    "fieldname": "work_accident_leave",
    "fieldtype": "Float",
-   "label": "TNLĐ",
+   "label": "Work Accident",
    "precision": "2",
    "read_only": 1
   },
   {
-   "description": "Nghỉ bù cho ngày đã làm — công ty trả, đã nằm trong Tổng công.",
+   "description": "Compensatory leave for a day worked: paid by the company, included in Total Paid Days.",
    "fieldname": "comp_off",
    "fieldtype": "Float",
-   "label": "Nghỉ bù",
+   "label": "Compensatory Off",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Nghỉ không lương — không ai trả, KHÔNG tính vào Tổng công.",
+   "description": "Unpaid leave: nobody pays, NOT counted in Total Paid Days.",
    "fieldname": "unpaid_leave",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Không lương",
+   "label": "Unpaid",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Vắng không lý do — không tính vào Tổng công.",
+   "description": "Unexplained absence: not counted in Total Paid Days.",
    "fieldname": "absent",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Vắng",
+   "label": "Absent",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Ngày nghỉ lễ hưởng lương — đếm riêng, KHÔNG cộng vào Tổng công.",
+   "description": "Paid public holiday: counted separately, NOT added to Total Paid Days.",
    "fieldname": "public_holiday",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Nghỉ lễ",
+   "label": "Public Holiday",
    "precision": "2",
    "read_only": 1
   },
   {
    "columns": 1,
-   "description": "Số buổi ăn trưa trong kỳ (dùng cho phụ cấp ăn trưa).",
+   "description": "Number of lunches in the period (used for the lunch allowance).",
    "fieldname": "lunch_days",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "Ăn trưa",
+   "label": "Lunch",
    "read_only": 1
   }
  ],

@@ -77,7 +77,7 @@ class TestSheetGate(PerTestRollback, FrappeTestCase):
 	def test_a_period_with_no_submitted_sheet_blocks_the_slip(self):
 		with self.assertRaises(frappe.exceptions.ValidationError) as cm:
 			require_submitted_sheet(self.slip())
-		self.assertIn("chưa có Bảng Công Tháng", str(cm.exception))
+		self.assertIn("has no finalized Monthly Attendance Sheet", str(cm.exception))
 
 	def test_a_draft_sheet_does_not_count_as_closed(self):
 		frappe.get_doc(
@@ -106,7 +106,7 @@ class TestSheetGate(PerTestRollback, FrappeTestCase):
 		doc.payment_days = paid_days_in_sheet(row) + 0.5  # ai đó sửa công sau khi chốt
 		with self.assertRaises(frappe.exceptions.ValidationError) as cm:
 			reconcile_with_sheet(doc)
-		self.assertIn("không khớp", str(cm.exception))
+		self.assertIn("does not match", str(cm.exception))
 
 	def test_the_gate_is_a_no_op_while_the_flag_is_off(self):
 		frappe.conf.pop("hrms_enforce_sheet_gate", None)

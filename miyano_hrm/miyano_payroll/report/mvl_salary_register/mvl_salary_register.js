@@ -3,7 +3,7 @@ frappe.query_reports["MVL Salary Register"] = {
 	filters: [
 		{
 			fieldname: "company",
-			label: __("Công ty"),
+			label: __("Company"),
 			fieldtype: "Link",
 			options: "Company",
 			default: frappe.defaults.get_user_default("Company"),
@@ -11,7 +11,7 @@ frappe.query_reports["MVL Salary Register"] = {
 		},
 		{
 			fieldname: "month",
-			label: __("Tháng"),
+			label: __("Month"),
 			fieldtype: "Select",
 			options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => ({
 				value: m,
@@ -22,14 +22,14 @@ frappe.query_reports["MVL Salary Register"] = {
 		},
 		{
 			fieldname: "year",
-			label: __("Năm"),
+			label: __("Year"),
 			fieldtype: "Int",
 			default: new Date().getFullYear(),
 			reqd: 1,
 		},
 		{
 			fieldname: "department",
-			label: __("Phòng ban"),
+			label: __("Department"),
 			fieldtype: "Link",
 			options: "Department",
 		},
@@ -37,7 +37,7 @@ frappe.query_reports["MVL Salary Register"] = {
 			// Mặc định TẮT: bảng lương là chứng từ trình ký, không trộn phiếu chưa chốt vào.
 			// Bật để soát số trước khi duyệt — bản Excel xuất ra sẽ tự ghi rõ là có phiếu nháp.
 			fieldname: "include_drafts",
-			label: __("Gồm cả phiếu nháp"),
+			label: __("Include Draft Slips"),
 			fieldtype: "Check",
 			default: 0,
 		},
@@ -71,51 +71,53 @@ frappe.query_reports["MVL Salary Register"] = {
 // trong hai báo cáo xuất nhầm biểu mẫu của báo cáo kia.
 function mvl_salary_export_dialog(report) {
 	const d = new frappe.ui.Dialog({
-		title: __("Xuất bảng lương"),
+		title: __("Export Payroll Register"),
 		fields: [
 			{
 				fieldname: "file_format",
-				label: __("Định dạng"),
+				label: __("Format"),
 				fieldtype: "Select",
 				options: [
-					{ value: "Excel", label: __("Excel — mẫu Miyano, có khối ký") },
-					{ value: "CSV", label: __("CSV — dữ liệu thô") },
+					{ value: "Excel", label: __("Excel: Miyano template with signature block") },
+					{ value: "CSV", label: __("CSV: raw data") },
 				],
 				default: "Excel",
 				reqd: 1,
 			},
 			{
 				fieldtype: "Section Break",
-				label: __("Khối trình ký"),
+				label: __("Signature Block"),
 				depends_on: "eval:doc.file_format=='Excel'",
 			},
 			{
 				fieldname: "prepared_by",
-				label: __("Người lập"),
+				label: __("Prepared By"),
 				fieldtype: "Data",
-				description: __("Để trống = tên người đang đăng nhập"),
+				description: __("Leave blank for the name of the logged-in user"),
 			},
 			{
 				fieldname: "prepared_title",
-				label: __("Chức vụ người lập"),
+				label: __("Preparer's Job Title"),
 				fieldtype: "Data",
-				description: __("Để trống = chức vụ trên hồ sơ nhân viên của người đăng nhập"),
+				description: __(
+					"Leave blank for the job title on the logged-in user's employee record"
+				),
 			},
 			{ fieldtype: "Column Break" },
 			{
 				fieldname: "approved_by",
-				label: __("Người duyệt"),
+				label: __("Approver", null, "MVL Salary Register"),
 				fieldtype: "Data",
-				description: __("Để trống = chỉ in chức danh, ký tên tay"),
+				description: __("Leave blank to print only the title and sign by hand"),
 			},
 			{
 				fieldname: "approved_title",
-				label: __("Chức vụ người duyệt"),
+				label: __("Approver's Job Title"),
 				fieldtype: "Data",
-				default: __("Giám đốc vận hành"),
+				default: __("Chief Operating Officer", null, "MVL Salary Register"),
 			},
 		],
-		primary_action_label: __("Tải về"),
+		primary_action_label: __("Download", null, "MVL Salary Register"),
 		primary_action: ({
 			file_format,
 			prepared_by,

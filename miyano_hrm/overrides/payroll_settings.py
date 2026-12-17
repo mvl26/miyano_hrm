@@ -26,7 +26,7 @@ class MiyanoPayrollSettings(PayrollSettings):
 			value = self.get(field)
 			if value is not None and not 0 <= value < 1:
 				frappe.throw(
-					_("{0} phải là tỷ lệ từ 0 đến dưới 1 (ví dụ 0,02 cho 2%), không phải {1}.").format(
+					_("{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}.").format(
 						_(self.meta.get_label(field)), value
 					)
 				)

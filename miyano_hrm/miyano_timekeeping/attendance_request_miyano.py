@@ -118,7 +118,7 @@ def assign_to_approver(doc, method=None):
 				"assign_to": [approver],
 				"doctype": "Attendance Request",
 				"name": doc.name,
-				"description": _("Duyệt yêu cầu chấm công {0} ({1})").format(
+				"description": _("Approve attendance request {0} ({1})").format(
 					doc.name, doc.get("reason") or ""
 				),
 			}
@@ -147,10 +147,10 @@ def guard_submit(doc, method=None):
 		return
 	if not is_authorized_approver(doc):
 		frappe.throw(
-			_("Chỉ người duyệt ({0}) hoặc Nhân sự mới được duyệt yêu cầu chấm công này.").format(
-				doc.get("custom_approver") or _("chưa chỉ định")
+			_("Only the approver ({0}) or HR can approve this attendance request.").format(
+				doc.get("custom_approver") or _("not assigned")
 			),
-			title=_("Không có quyền duyệt"),
+			title=_("Not Allowed to Approve"),
 		)
 
 
@@ -189,8 +189,8 @@ def require_lunch_answer(doc, method=None):
 		return
 	if lunch_field_ready() and not lunch_answer(doc):
 		frappe.throw(
-			_('Hãy chọn buổi đó bạn có ăn trưa ở công ty không (ô "Có ăn trưa?").'),
-			title=_("Thiếu thông tin ăn trưa"),
+			_('Please choose whether you had lunch at the company that half day (field "Had Lunch?").'),
+			title=_("Lunch Information Missing"),
 		)
 
 

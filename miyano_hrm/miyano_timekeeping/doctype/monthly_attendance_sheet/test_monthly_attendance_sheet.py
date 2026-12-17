@@ -465,7 +465,7 @@ class TestSubmitWarnsAboutUnreviewedDays(PerTestRollback, FrappeTestCase):
 		doc.submit()
 
 		messages = " ".join(str(m) for m in frappe.message_log)
-		self.assertIn("chưa xử lý", messages)
+		self.assertIn("unresolved", messages)
 
 
 class TestFlowFromReportToPayroll(PerTestRollback, FrappeTestCase):

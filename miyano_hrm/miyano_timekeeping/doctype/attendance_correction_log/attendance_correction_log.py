@@ -22,13 +22,15 @@ from frappe.utils import now_datetime
 class AttendanceCorrectionLog(Document):
 	def validate(self):
 		if not self.is_new():
-			frappe.throw(_("Nhật ký điều chỉnh công là vết kiểm toán — không sửa được sau khi tạo."))
+			frappe.throw(
+				_("The attendance adjustment log is an audit trail and cannot be edited after creation.")
+			)
 		self.corrected_by = self.corrected_by or frappe.session.user
 		self.corrected_on = self.corrected_on or now_datetime()
 
 	def on_trash(self):
 		if "System Manager" not in frappe.get_roles():
-			frappe.throw(_("Chỉ System Manager mới xoá được nhật ký điều chỉnh công."))
+			frappe.throw(_("Only a System Manager can delete the attendance adjustment log."))
 
 
 def log_correction(attendance, before: dict, after: dict, reason: str) -> str:

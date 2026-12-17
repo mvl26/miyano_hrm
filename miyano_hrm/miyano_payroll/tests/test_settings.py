@@ -92,7 +92,7 @@ class TestUnionFeeRate(PerTestRollback, FrappeTestCase):
 		for field in ("union_fee_rate", "insurance_company_rate", "insurance_employee_rate"):
 			s.reload()
 			s.set(field, 2)
-			with self.assertRaisesRegex(frappe.ValidationError, "tỷ lệ", msg=field):
+			with self.assertRaisesRegex(frappe.ValidationError, "rate", msg=field):
 				s.save()
 
 	def test_a_fraction_saves(self):

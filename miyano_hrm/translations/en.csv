@@ -1,0 +1,161 @@
+Nghỉ phép năm,Annual Leave
+Nghỉ ốm,Sick Leave
+Nghỉ chăm con ốm,Child Sick Care Leave
+Sáng,Morning
+Chiều,Afternoon
+Có,Yes
+Không,No
+Ngày nghỉ,Day Off
+Ngoài giờ,Outside Hours
+Tự động,Auto
+Công ty không nấu,Company Not Cooking
+Ăn ở ngoài,Ate Elsewhere
+Nháp,Draft
+Chờ COO duyệt,Awaiting COO Approval
+COO đã duyệt,COO Approved
+Đã ra QĐ,Decision Issued
+Hoàn tất,Completed
+Từ chối,Rejected
+Thử việc,Probation
+Xác định thời hạn,Fixed Term
+Không xác định thời hạn,Indefinite Term
+Khoán việc,Piecework
+Cộng tác viên,Collaborator
+Hợp đồng,Contract
+Phụ lục,Annex
+Biên bản thanh lý,Liquidation Record
+Dự thảo,Draft
+Hiệu lực,In Effect
+Sắp hết hạn,Expiring Soon
+Hết hạn,Expired
+Đã thanh lý,Liquidated
+HĐLĐ - Xem lương,Employment Contract - View Salary
+Công,Workday
+Phép,Annual Leave
+Ốm,Sick
+Thai sản,Maternity
+TNLĐ,Work Accident
+Nghỉ bù,Compensatory Off
+Việc riêng,Personal Leave
+Không lương,Unpaid
+Vắng,Absent
+Họ và tên,Full Name
+Tên,Given Name
+Mã nhân viên,Employee ID
+Phòng ban,Department
+Thứ tự đã chọn,Selected Order
+Nghỉ lễ,Public Holiday
+Làm bù,Make-up Working Day
+BẢNG CHẤM CÔNG THEO THÁNG,MONTHLY ATTENDANCE SHEET
+Chọn tháng:,Select month:
+Xem,View
+Xuất Excel,Export to Excel
+Chấm công tháng,Monthly Attendance
+« Tháng trước,« Previous Month
+Tháng sau »,Next Month »
+Đủ IN/OUT,Both IN/OUT
+Thiếu IN hoặc OUT,Missing IN or OUT
+Không có bản ghi,No records
+Tạm ứng nhân viên,Employee Advances
+Yêu cầu thanh toán,Expense Claims
+-- Tất cả trạng thái --,-- All statuses --
+Đang tải...,Loading...
+Tổng: 0,Total: 0
+Chưa Check-in,Not Checked In
+Nghỉ hôm nay,On Leave Today
+Công tác tuần,Business Trips This Week
+Sinh nhật tháng,Birthdays This Month
+Đồng phục & 5S,Uniform & 5S
+Nhân viên chưa Check-in hôm nay,Employees not checked in today
+Nhân viên nghỉ hôm nay,Employees on leave today
+Công tác trong tuần này,Business trips this week
+Sinh nhật trong tháng này,Birthdays this month
+Kiểm tra đồng phục & 5S hôm nay,Today's uniform & 5S check
+Công tác,Business Trip
+Yêu cầu đi công tác,Travel Requests
+Mục đích công tác,Trip Purpose
+Tạm ứng,Advances
+Phiếu thanh toán,Payment Entries
+Bút toán kế toán,Journal Entries
+Phiếu đề nghị thanh toán,Expense Claims
+Loại đề nghị thanh toán,Expense Claim Types
+Báo cáo kế toán,Accounting Reports
+Các khoản phải thu,Accounts Receivable
+Các khoản phải trả,Accounts Payable
+Sổ cái tổng hợp,General Ledger
+Nghỉ phép,On Leave
+Đơn xin nghỉ phép,Leave Applications
+Yêu cầu nghỉ bù,Compensatory Leave Requests
+Chấm công,Attendance
+Yêu cầu chấm công,Attendance Requests
+Điểm danh,Attendance Records
+Nhân sự,Human Resources
+Nhân viên,Employee
+Nhóm nhân viên,Employee Groups
+Cấp bậc,Employee Grades
+Phím tắt của bạn,Your Shortcuts
+Chương trình đào tạo,Training Program
+Sự kiện đào tạo,Training Event
+Phản hồi đào tạo,Training Feedback
+Kết quả đào tạo,Training Result
+Đào tạo,Training
+Chấm công VN,Vietnam Attendance
+Bảng Công Tháng,Monthly Attendance Sheet
+Công Tác,Business Trip
+Mã công,Attendance Code
+Nhật ký sửa công,Attendance Correction Log
+Cấu hình lịch làm việc,Work Calendar Settings
+Loại ca,Shift Type
+Địa điểm ca làm việc,Shift Location
+Phân công ca làm việc,Shift Assignment
+Lịch trình,Shift Schedule
+Yêu cầu ca làm việc,Shift Request
+Bảng chấm công,Timesheet
+Loại hoạt động,Activity Type
+Báo cáo,Reports
+Bảng chấm công tháng,Monthly Attendance Report
+Giờ làm việc nhân viên,Employee Working Hours
+Hiệu suất giờ làm của nhân viên theo bảng chấm công,Employee Hours Utilization Based On Timesheet
+Nhân viên làm việc vào ngày lễ,Employees Working on a Holiday
+Trả lương,Outgoing Salary
+Chi trả lương,Salary Payout
+Tổng quan,Overview
+Báo cáo chính,Main Reports
+Bảng chấm công hàng tháng,Monthly Attendance Sheet Report
+Phân tích tuyển dụng,Recruitment Analytics
+Phân tích nhân viên,Employee Analytics
+Số dư phép nhân viên,Employee Leave Balance
+Tổng hợp số dư phép nhân viên,Employee Leave Balance Summary
+Tổng hợp tạm ứng nhân viên,Employee Advance Summary
+Nhân viên nghỉ việc,Employee Exits
+Báo cáo khác,Other Reports
+Thông tin nhân viên,Employee Information
+Ngày sinh nhân viên,Employee Birthday
+Nhân viên làm việc vào ngày nghỉ,Employees Working on a Day Off
+Bảng điều khiển nhân sự,Human Resource Dashboard
+Bảng điều khiển tiền lương,Payroll Dashboard
+Dữ liệu &amp; Báo cáo,Data &amp; Reports
+Nghỉ thai sản,Maternity Leave
+Nghỉ tai nạn lao động,Work Accident Leave
+Nghỉ không lương,Unpaid Leave
+Nghỉ kết hôn,Marriage Leave
+Nghỉ con kết hôn,Child's Marriage Leave
+Nghỉ tang,Bereavement Leave
+Làm tại nhà (Work From Home),Work From Home
+Đi làm đủ công,Full Workday
+Làm nửa ngày (thiếu giờ),Half Day (short hours)
+Nghỉ phép nửa ngày,Half-day Annual Leave
+Nghỉ ốm (bản thân),Sick Leave (self)
+Nghỉ không lương cả ngày,Full-day Unpaid Leave
+Nghỉ không lương nửa ngày,Half-day Unpaid Leave
+Vắng không lý do,Unexcused Absence
+Đi công tác,Business Trip
+khoản tạm ứng,Employee Advances
+Chính thức,Permanent
+Bán thời gian,Part-time
+Khoán,Lump-sum
+Chuyên gia,Expert
+Soát công tháng,Monthly Attendance Review
+Đạt,Passed
+Không đạt,Failed
+"<p>Tham số tính lương Miyano (engine MVL) (theo <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Đóng gói sẵn khi cài app, sửa được tại đây khi luật thay đổi. Số liệu riêng từng nhân viên nằm ở <b>Salary Structure Assignment</b>.</p>",<p>Miyano payroll parameters (MVL engine) (per <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Packaged with the app at install; edit here when the law changes. Per-employee figures are in <b>Salary Structure Assignment</b>.</p>

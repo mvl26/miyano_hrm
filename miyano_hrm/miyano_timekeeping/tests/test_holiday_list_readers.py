@@ -203,7 +203,7 @@ class TestEmployeesWorkingOnAHoliday(HolidayReadersBase):
 
 	def test_column_names_the_kind_of_day(self):
 		columns, _data = self.run_report()
-		self.assertEqual(columns[-1]["label"], "Loại ngày")
+		self.assertEqual(columns[-1]["label"], "Day Type")
 
 	def test_report_follows_each_employees_shift(self):
 		emp_sun, emp_mon, emp_tue = (self.scenario.employees[k] for k in ("A", "B", "C"))
@@ -235,10 +235,10 @@ class TestEmployeesWorkingOnAHoliday(HolidayReadersBase):
 		self.assertEqual(
 			mine,
 			{
-				(emp_sun, getdate(SUNDAY), "Nghỉ cuối tuần"),
-				(emp_mon, getdate(MONDAY), "Nghỉ cuối tuần"),
-				(emp_tue, getdate(TUESDAY), "Nghỉ cuối tuần"),
-				(emp_tue, getdate(COMPANY_HOLIDAY), "Nghỉ lễ"),
+				(emp_sun, getdate(SUNDAY), "Weekend Off"),
+				(emp_mon, getdate(MONDAY), "Weekend Off"),
+				(emp_tue, getdate(TUESDAY), "Weekend Off"),
+				(emp_tue, getdate(COMPANY_HOLIDAY), "Public Holiday"),
 			},
 		)
 

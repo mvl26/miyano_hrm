@@ -125,8 +125,8 @@ def create_vn_holiday_list(year, company, name=None, extra_holidays=None):
 
 	doc.save()  # validate() sorts, counts, and rejects duplicate dates
 	frappe.msgprint(
-		_("Đã tạo {0}. Nhớ khai Tết Âm lịch + Giỗ Tổ (10/3 âm) của năm {1} ở Cấu hình lịch làm việc.").format(
-			list_name, year
-		)
+		_(
+			"Created {0}. Remember to declare Lunar New Year + Hung Kings' Commemoration (10th day of the 3rd lunar month) of {1} in Work Calendar Settings."
+		).format(list_name, year)
 	)
 	return doc.name

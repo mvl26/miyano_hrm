@@ -393,7 +393,7 @@ def enqueue_email_salary_slips(names) -> None:
 	if sendable:
 		frappe.enqueue("miyano_hrm.overrides.salary_slip.email_salary_slips", names=sendable)
 		frappe.msgprint(
-			_("Đã xếp hàng gửi {0} email phiếu lương. Xem trạng thái ở {1}.").format(
+			_("Queued {0} salary slip emails. See the status in {1}.").format(
 				len(sendable),
 				f"""<a href='{frappe.utils.get_url_to_list("Email Queue")}' target='blank'>Email Queue</a>""",
 			)
@@ -401,7 +401,7 @@ def enqueue_email_salary_slips(names) -> None:
 	if missing:
 		frappe.msgprint(
 			_(
-				"KHÔNG gửi {0} phiếu vì nhân viên chưa có email nào (Email ưu tiên / user / email công ty / email cá nhân): {1}"
+				"NOT sent: {0} slips because the employees have no email (preferred email / user / company email / personal email): {1}"
 			).format(len(missing), ", ".join(missing)),
 			indicator="orange",
 		)
@@ -452,7 +452,7 @@ def email_salary_slips(names) -> None:
 			salary_slip.deliver_email(receiver)
 		except Exception:
 			frappe.log_error(
-				title=_("Gửi email phiếu lương {0} lỗi").format(name),
+				title=_("Sending salary slip email {0} failed").format(name),
 				reference_doctype="Salary Slip",
 				reference_name=name,
 			)
@@ -461,7 +461,7 @@ def email_salary_slips(names) -> None:
 		frappe.publish_realtime(
 			"msgprint",
 			{
-				"message": _("Không gửi được {0} phiếu lương (xem Error Log): {1}").format(
+				"message": _("Could not send {0} salary slips (see Error Log): {1}").format(
 					len(failed), ", ".join(failed)
 				),
 				"indicator": "red",

@@ -316,7 +316,7 @@ class TestBusinessTrip(PerTestRollback, FrappeTestCase):
 			}
 		).insert().submit()
 
-		with self.assertRaisesRegex(frappe.ValidationError, "đã chốt"):
+		with self.assertRaisesRegex(frappe.ValidationError, "finalized"):
 			apply_workflow(trip, "Duyệt")
 
 		self.assertEqual(self._row(att.name).custom_attendance_code, "V")

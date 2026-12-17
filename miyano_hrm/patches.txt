@@ -9,3 +9,5 @@ miyano_hrm.patches.v1_0.disable_converted_scripts
 miyano_hrm.patches.v16.remove_checkin_image_in_list_view
 miyano_hrm.patches.v16.set_advance_report_reference
 miyano_hrm.patches.v16.clean_hr_workspaces
+miyano_hrm.patches.v16.english_field_labels
+miyano_hrm.patches.v16.translate_html_blocks

@@ -107,7 +107,7 @@ class TestCustomLeaveTypeEndToEnd(PerTestRollback, FrappeTestCase):
 		self.addCleanup(frappe.flags.pop, ENFORCE_LEAVE_CODE_FLAG, None)
 
 		self.allocate()
-		with self.assertRaisesRegex(frappe.ValidationError, "mã công"):
+		with self.assertRaisesRegex(frappe.ValidationError, "attendance code"):
 			self.apply_leave(DAY_FRESH)
 
 	def test_one_code_makes_a_fresh_day_worth_one_cong(self):

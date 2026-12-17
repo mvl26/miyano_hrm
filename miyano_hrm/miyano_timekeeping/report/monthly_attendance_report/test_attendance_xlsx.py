@@ -133,7 +133,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 		expected = next(row["tong_cong"] for row in data if row.get("employee") == self.emp)
 
 		ws = self.sheet()
-		cell = ws.cell(self.find_row(ws, self.emp), self.col_of(ws, "Tổng công"))
+		cell = ws.cell(self.find_row(ws, self.emp), self.col_of(ws, "Total Paid Days"))
 		self.assertEqual(cell.value, expected)
 		self.assertTrue(cell.font.bold, "cột Tổng công phải in đậm như trên màn hình")
 
@@ -148,15 +148,15 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 		self.assertEqual(ws.cell(1, 1).value, MIYANO_LETTERHEAD["name"])
 		self.assertTrue(ws.cell(1, 1).font.bold, "tên pháp nhân phải in đậm")
 		self.assertIn(MIYANO_LETTERHEAD["tax_id"], str(ws.cell(2, 1).value))
-		self.assertIn("Địa chỉ:", str(ws.cell(3, 1).value))
+		self.assertIn("Address:", str(ws.cell(3, 1).value))
 		for row in (1, 2, 3):
 			self.assertEqual(ws.cell(row, 1).alignment.horizontal, "left")
 
 	def test_title_and_period_are_centred_above_the_grid(self):
 		ws = self.sheet()
 		title_row, period_row = HEADER_ROW - 3, HEADER_ROW - 2
-		self.assertEqual(ws.cell(title_row, 1).value, "BẢNG CHẤM CÔNG")
-		self.assertEqual(ws.cell(period_row, 1).value, f"Tháng {self.month:02d} Năm {self.year}")
+		self.assertEqual(ws.cell(title_row, 1).value, "ATTENDANCE SHEET")
+		self.assertEqual(ws.cell(period_row, 1).value, f"Month {self.month:02d} Year {self.year}")
 		for row in (title_row, period_row):
 			self.assertEqual(ws.cell(row, 1).alignment.horizontal, "center")
 		self.assertIsNone(ws.cell(HEADER_ROW - 1, 1).value, "phải có dòng trống trước bảng")
@@ -172,7 +172,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 
 	def test_first_column_is_a_running_number_not_the_employee_id(self):
 		ws = self.sheet()
-		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "STT")
+		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "No.")
 
 		numbers, row = [], FIRST_DATA_ROW
 		while isinstance(ws.cell(row, 1).value, int):
@@ -203,7 +203,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 		att.submit()
 
 		ws = self.sheet()
-		cell = ws.cell(self.find_row(ws, self.emp), self.col_of(ws, "TB giờ/ngày"))
+		cell = ws.cell(self.find_row(ws, self.emp), self.col_of(ws, "Avg Hours/Day"))
 		self.assertEqual(cell.value, "8h00")  # 9.5h trừ 1.5h nghỉ trưa, đọc thành thời lượng
 		self.assertEqual(cell.alignment.horizontal, "center", "cột đọc như số thì không dạt trái")
 
@@ -217,10 +217,10 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 
 		first_day = self.col_of(ws, 1)
 		self.assertEqual(ws.cell(HEADER_ROW, first_day).value, 1)
-		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day).value, "CN")
-		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 1).value, "T2")
-		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 6).value, "T7")  # ngày 7
-		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 7).value, "CN")  # ngày 8, tròn một tuần
+		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day).value, "Sun")
+		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 1).value, "Mon")
+		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 6).value, "Sat")  # ngày 7
+		self.assertEqual(ws.cell(WEEKDAY_ROW, first_day + 7).value, "Sun")  # ngày 8, tròn một tuần
 
 	def test_plain_columns_span_both_header_rows(self):
 		"""Cột không phải cột ngày gộp dọc, không để nhãn lửng lơ trên hàng thứ."""
@@ -228,7 +228,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 		merged = {str(rng) for rng in ws.merged_cells.ranges}
 		self.assertIn(f"A{HEADER_ROW}:A{WEEKDAY_ROW}", merged, "cột STT phải gộp qua hai dòng tiêu đề")
 		self.assertIn(f"B{HEADER_ROW}:B{WEEKDAY_ROW}", merged, "cột Nhân viên phải gộp qua hai dòng")
-		self.assertIsNone(ws.cell(WEEKDAY_ROW, self.col_of(ws, "Tổng công")).value)
+		self.assertIsNone(ws.cell(WEEKDAY_ROW, self.col_of(ws, "Total Paid Days")).value)
 
 	# ── khối chú thích ──────────────────────────────────────────────────────────────────────
 
@@ -292,7 +292,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 			self.assertTrue(frappe.response["filename"].endswith(".xlsx"))
 			ws = load_workbook(BytesIO(frappe.response["filecontent"])).active
 			period = str(ws.cell(HEADER_ROW - 2, 1).value)
-			self.assertEqual(period, f"Tháng {self.month:02d} Năm {self.year}")
+			self.assertEqual(period, f"Month {self.month:02d} Year {self.year}")
 		finally:
 			frappe.local.response = response
 
@@ -305,7 +305,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 
 		with self.assertRaises(frappe.ValidationError) as caught:
 			download(filters=frappe.as_json({}))
-		self.assertIn("Bảng chấm công tháng", str(caught.exception))
+		self.assertIn("Monthly Attendance Report", str(caught.exception))
 
 	# ── khối ký tên cuối bảng ───────────────────────────────────────────────────────────────
 
@@ -363,7 +363,7 @@ class TestAttendanceXlsx(PerTestRollback, FrappeTestCase):
 		today = getdate(nowdate())
 		self.assertEqual(
 			signature_date_line(None),
-			f"{MIYANO_LETTERHEAD['city']}, ngày {today.day:02d} tháng {today.month} năm {today.year}",
+			f"{MIYANO_LETTERHEAD['city']}, {today.day:02d}/{today.month}/{today.year}",  # vi: ngày dd tháng m năm yyyy
 		)
 
 	def test_signature_names_land_under_their_titles(self):

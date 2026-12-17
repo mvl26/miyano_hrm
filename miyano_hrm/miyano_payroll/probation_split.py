@@ -109,28 +109,22 @@ def validate_split_setup(employee: str, period_start, period_end) -> None:
 		if later:
 			frappe.throw(
 				_(
-					"Nhân viên {0} có Confirmation Date (ngày chính thức) là {1} nhưng bản phân bổ cơ cấu "
-					"chính thức {2} lại bắt đầu từ {3}. Hai ngày này phải trùng nhau: sửa Confirmation "
-					"Date, hoặc huỷ {2} và tạo lại bản phân bổ bắt đầu từ {1}."
+					"Employee {0} has Confirmation Date {1}, but the official structure assignment {2} starts on {3}. The two dates must match: correct the Confirmation Date, or cancel {2} and create a new assignment starting on {1}."
 				).format(frappe.bold(name), formatdate(d), later[0].name, formatdate(later[0].from_date)),
-				title=_("Ngày chính thức không khớp"),
+				title=_("Confirmation Date Mismatch"),
 			)
 		frappe.throw(
 			_(
-				"Nhân viên {0} chính thức từ {1} (Confirmation Date) nhưng chưa có bản phân bổ cơ cấu chính "
-				"thức hiệu lực từ {1}. Hãy tạo và submit Salary Structure Assignment cơ cấu chính thức với "
-				"From Date = {1}."
+				"Employee {0} is official from {1} (Confirmation Date) but has no official structure assignment effective from {1}. Create and submit a Salary Structure Assignment for the official structure with From Date = {1}."
 			).format(frappe.bold(name), formatdate(d)),
-			title=_("Thiếu bản phân bổ chính thức"),
+			title=_("Official Assignment Missing"),
 		)
 
 	probation = assignment_on(employee, day_before)
 	if not probation or salary_type_of(probation.salary_structure) != PROBATION:
 		frappe.throw(
 			_(
-				"Nhân viên {0} chính thức từ {1}, nên các ngày trước {1} phải dùng bản phân bổ cơ cấu Thử "
-				"việc. Đang hiệu lực ngày {2} là {3} (cơ cấu {4}, từ {5}). Hãy huỷ bản đó và tạo bản phân "
-				"bổ cơ cấu chính thức bắt đầu từ {1}."
+				"Employee {0} is official from {1}, so the days before {1} must use a Probation structure assignment. The assignment effective on {2} is {3} (structure {4}, from {5}). Cancel it and create an official structure assignment starting on {1}."
 			).format(
 				frappe.bold(name),
 				formatdate(d),
@@ -139,7 +133,7 @@ def validate_split_setup(employee: str, period_start, period_end) -> None:
 				probation.salary_structure if probation else "-",
 				formatdate(probation.from_date) if probation else "-",
 			),
-			title=_("Sai bản phân bổ giai đoạn thử việc"),
+			title=_("Wrong Assignment for the Probation Period"),
 		)
 
 
@@ -153,9 +147,7 @@ def missing_assignment_hint(employee: str, start, end) -> str:
 	if parts:
 		(a_start, a_end), (d, b_end) = parts
 		return _(
-			"Nhân viên chính thức từ {0} (Confirmation Date) nên kỳ lương này phải lập 2 phiếu: {1} – {2} "  # noqa: RUF001 (giữ nguyên chữ của fork)
-			"(thử việc) và {0} – {3} (chính thức). Payroll Entry tự tách; lập tay thì đặt Từ ngày / Đến "  # noqa: RUF001 (giữ nguyên chữ của fork)
-			"ngày theo đúng hai cặp ngày trên."
+			"The employee is official from {0} (Confirmation Date), so this payroll period needs 2 slips: {1} - {2} (probation) and {0} - {3} (official). Payroll Entry splits them automatically; when creating them manually, set From Date / To Date to exactly these two date ranges."
 		).format(formatdate(d), formatdate(a_start), formatdate(a_end), formatdate(b_end))
 	mid = frappe.get_all(
 		"Salary Structure Assignment",
@@ -172,9 +164,7 @@ def missing_assignment_hint(employee: str, start, end) -> str:
 		return ""
 	ssa = mid[0]
 	return _(
-		"Bản phân bổ {0} (cơ cấu {1}) bắt đầu từ {2}, giữa kỳ lương. Nếu đây là ngày chính thức: điền "
-		"Confirmation Date = {2} trong hồ sơ nhân viên rồi lập lương qua Payroll Entry — hệ thống tự "
-		"tách 2 phiếu — hoặc lập tay 2 phiếu (thử việc đến {3}, chính thức từ {2})."
+		"Assignment {0} (structure {1}) starts on {2}, in the middle of the payroll period. If this is the confirmation date: enter Confirmation Date = {2} in the employee record and run payroll through Payroll Entry (the system splits it into 2 slips), or create 2 slips manually (probation until {3}, official from {2})."
 	).format(
 		ssa.name, ssa.salary_structure, formatdate(ssa.from_date), formatdate(add_days(ssa.from_date, -1))
 	)
@@ -214,9 +204,7 @@ def before_validate(doc, method=None):
 		name = doc.get("employee_name") or frappe.db.get_value("Employee", doc.employee, "employee_name")
 		frappe.throw(
 			_(
-				"Nhân viên {0} chính thức từ {1} (Confirmation Date) nên kỳ lương này phải lập 2 phiếu: "
-				"{2} – {3} (thử việc) và {1} – {4} (chính thức). Payroll Entry tự tách; lập tay thì sửa "  # noqa: RUF001 (giữ nguyên chữ của fork)
-				"Từ ngày / Đến ngày theo đúng hai cặp ngày trên."
+				"Employee {0} is official from {1} (Confirmation Date), so this payroll period needs 2 slips: {2} - {3} (probation) and {1} - {4} (official). Payroll Entry splits them automatically; when creating them manually, change From Date / To Date to exactly these two date ranges."
 			).format(
 				frappe.bold(name or doc.employee),
 				formatdate(d),
@@ -224,7 +212,7 @@ def before_validate(doc, method=None):
 				formatdate(a_end),
 				formatdate(b_end),
 			),
-			title=_("Kỳ lương phải tách 2 phiếu"),
+			title=_("Payroll Period Must Be Split into 2 Slips"),
 		)
 	validate_split_setup(doc.employee, period_start, period_end)
 
@@ -242,9 +230,7 @@ def check_official_before_confirmation(doc, method=None):
 	name = doc.get("employee_name") or doc.employee
 	frappe.throw(
 		_(
-			"Nhân viên {0} chính thức từ {1} (Confirmation Date), nên kỳ {2} – {3} còn là thử việc và phải "  # noqa: RUF001 (giữ nguyên chữ của fork)
-			"dùng bản phân bổ cơ cấu Thử việc, không phải cơ cấu {4}. Hãy tạo bản phân bổ Thử việc cho giai "
-			"đoạn trước {1} và bản phân bổ chính thức bắt đầu từ {1}."
+			"Employee {0} is official from {1} (Confirmation Date), so the period {2} - {3} is still probation and must use a Probation structure assignment, not structure {4}. Create a Probation assignment for the period before {1} and an official assignment starting on {1}."
 		).format(
 			frappe.bold(name),
 			formatdate(d),
@@ -252,5 +238,5 @@ def check_official_before_confirmation(doc, method=None):
 			formatdate(doc.end_date),
 			doc.salary_structure,
 		),
-		title=_("Kỳ lương trước ngày chính thức"),
+		title=_("Payroll Period Before Confirmation Date"),
 	)

@@ -39,7 +39,7 @@
    "fieldname": "company",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Công ty",
+   "label": "Company",
    "options": "Company",
    "reqd": 1
   },
@@ -47,14 +47,14 @@
    "fieldname": "department",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Phòng ban / Đơn vị",
+   "label": "Department / Unit",
    "options": "Department"
   },
   {
    "default": "1",
    "fieldname": "include_company_descendants",
    "fieldtype": "Check",
-   "label": "Gồm công ty con"
+   "label": "Include Subsidiary Companies"
   },
   {
    "fieldname": "col_break_period",
@@ -64,7 +64,7 @@
    "fieldname": "month",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Tháng",
+   "label": "Month",
    "options": "\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
    "reqd": 1
   },
@@ -72,26 +72,26 @@
    "fieldname": "year",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "Năm",
+   "label": "Year",
    "reqd": 1
   },
   {
    "fieldname": "from_date",
    "fieldtype": "Date",
-   "label": "Từ ngày",
+   "label": "From Date",
    "read_only": 1
   },
   {
    "fieldname": "to_date",
    "fieldtype": "Date",
-   "label": "Đến ngày",
+   "label": "To Date",
    "read_only": 1
   },
   {
    "default": "__user",
    "fieldname": "prepared_by",
    "fieldtype": "Link",
-   "label": "Người chấm công",
+   "label": "Timekeeper",
    "options": "User"
   },
   {
@@ -99,13 +99,13 @@
    "collapsible_depends_on": "eval:doc.only_employees || doc.excluded_employees",
    "fieldname": "section_break_selection",
    "fieldtype": "Section Break",
-   "label": "Phạm vi nhân viên"
+   "label": "Employee Scope"
   },
   {
-   "description": "Mỗi dòng một mã nhân viên. Trống = mọi người trong phạm vi. Đặt từ báo cáo Bảng chấm công tháng (bộ lọc Nhân viên) rồi bấm Chốt công tháng.",
+   "description": "One employee ID per line. Blank = everyone in scope. Set from the Monthly Attendance Report (Employee filter), then click Finalize Monthly Attendance.",
    "fieldname": "only_employees",
    "fieldtype": "Small Text",
-   "label": "Chỉ gồm nhân viên",
+   "label": "Only These Employees",
    "read_only": 1
   },
   {
@@ -113,29 +113,29 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Bảng có chọn/bỏ nhân viên chỉ khoá kỳ đúng những người có tên trong bảng.",
+   "description": "A sheet with selected/excluded employees only locks the period for the people listed on it.",
    "fieldname": "excluded_employees",
    "fieldtype": "Small Text",
-   "label": "Bỏ nhân viên",
+   "label": "Exclude Employees",
    "read_only": 1
   },
   {
    "default": "Họ và tên",
    "fieldname": "sort_by",
    "fieldtype": "Select",
-   "label": "Sắp xếp",
+   "label": "Sort By",
    "options": "Họ và tên\nTên\nMã nhân viên\nPhòng ban\nThứ tự đã chọn"
   },
   {
    "fieldname": "section_break_emp",
    "fieldtype": "Section Break",
-   "label": "Chi tiết chấm công"
+   "label": "Attendance Details"
   },
   {
-   "description": "<b>Tổng công</b> = số ngày công ty trả lương = Công đi làm + Phép + Việc riêng + Nghỉ bù + TNLĐ. Ốm / chăm con ốm / thai sản do <b>BHXH</b> chi trả, nghỉ không lương và vắng không được trả — cả ba nhóm này đứng ngoài Tổng công và có cột riêng. Nghỉ lễ đếm riêng.",
+   "description": "<b>Total Paid Days</b> = days the company pays = Worked + Annual Leave + Personal Leave + Compensatory Off + Work Accident. Sick / child sickness / maternity are paid by <b>social insurance</b>; unpaid leave and absence are not paid. These three groups are outside Total Paid Days and have their own columns. Public holidays are counted separately.",
    "fieldname": "employees",
    "fieldtype": "Table",
-   "label": "Nhân viên",
+   "label": "Employee",
    "options": "Monthly Attendance Sheet Detail"
   },
   {
@@ -145,7 +145,7 @@
   {
    "fieldname": "remarks",
    "fieldtype": "Small Text",
-   "label": "Ghi chú"
+   "label": "Notes"
   },
   {
    "fieldname": "amended_from",
