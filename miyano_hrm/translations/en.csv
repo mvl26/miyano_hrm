@@ -159,3 +159,14 @@ Soát công tháng,Monthly Attendance Review
 Đạt,Passed
 Không đạt,Failed
 "<p>Tham số tính lương Miyano (engine MVL) (theo <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Đóng gói sẵn khi cài app, sửa được tại đây khi luật thay đổi. Số liệu riêng từng nhân viên nằm ở <b>Salary Structure Assignment</b>.</p>",<p>Miyano payroll parameters (MVL engine) (per <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Packaged with the app at install; edit here when the law changes. Per-employee figures are in <b>Salary Structure Assignment</b>.</p>
+Phiếu lương MVL,MVL Salary Slip
+Giay Di Duong,Travel Pass
+QD Cu Di Cong Tac,Business Trip Decision
+Giấy đề nghị tạm ứng,Advance Request Form
+Giấy thanh toán tiền tạm ứng,Advance Settlement Form
+Mẫu in lương,Salary Print Template
+Giấy đề nghị đi công tác,Business Trip Request Form
+Giấy đề nghị đi công tác 2.0,Business Trip Request Form 2.0
+Giấy đi đường ( quản lý tạo cho nhân viên),Travel Pass (created by manager for employee)
+Quyết định của ban giám đốc,Board of Directors' Decision
+HĐLĐ Miyano,Miyano Employment Contract

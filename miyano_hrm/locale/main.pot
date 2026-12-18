@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Miyano HRM VERSION\n"
 "Report-Msgid-Bugs-To: info@miyano.com.vn\n"
-"POT-Creation-Date: 2026-12-17 16:17+0642\n"
-"PO-Revision-Date: 2026-12-17 16:17+0642\n"
+"POT-Creation-Date: 2026-12-18 12:01+0642\n"
+"PO-Revision-Date: 2026-12-18 12:01+0642\n"
 "Last-Translator: info@miyano.com.vn\n"
 "Language-Team: info@miyano.com.vn\n"
 "MIME-Version: 1.0\n"
@@ -3616,6 +3616,110 @@ msgstr ""
 msgid "Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% withholding); untick = non-resident / foreigner → 20% withholding."
 msgstr ""
 
+#. Module Def name
+#: miyano_hrm/modules.txt
+msgid "Miyano HRM"
+msgstr ""
+
+#. Module Def name
+#: miyano_hrm/modules.txt
+msgid "Miyano Timekeeping"
+msgstr ""
+
+#. Module Def name
+#: miyano_hrm/modules.txt
+msgid "Miyano Business Trip"
+msgstr ""
+
+#. Module Def name
+#: miyano_hrm/modules.txt
+msgid "Miyano Payroll"
+msgstr ""
+
+#. Print Format name (Business Trip)
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json
+msgid "Giay Di Duong"
+msgstr ""
+
+#. Print Format name (Business Trip)
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json
+msgid "QD Cu Di Cong Tac"
+msgstr ""
+
+#. Number Card label
+#: miyano_hrm/miyano_timekeeping/number_card/average_working_hours_per_employee/average_working_hours_per_employee.json
+msgid "Average Working Hours per Employee"
+msgstr ""
+
+#. Number Card label
+#: miyano_hrm/miyano_timekeeping/number_card/employees_under_target/employees_under_target.json
+msgid "Employees Under Target"
+msgstr ""
+
+#. Number Card label
+#: miyano_hrm/miyano_timekeeping/number_card/total_working_hours_(this_month)/total_working_hours_(this_month).json
+msgid "Total Working Hours (This Month)"
+msgstr ""
+
+#. Property Setter Attendance Request.reason options
+#: miyano_hrm/fixtures/property_setter.json
+msgid "On Duty"
+msgstr ""
+
+#. Property Setter Attendance Request.reason options
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Remote Work"
+msgstr ""
+
+#. Property Setter Attendance Request.reason options
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Missed Punch"
+msgstr ""
+
+#. Property Setter Attendance Request.reason options
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Late Or Early Leave"
+msgstr ""
+
+#. Property Setter Attendance Request.half_day description
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Only available when From Date and To Date are the same day; choose Morning / Afternoon in the Session field."
+msgstr ""
+
+#. Property Setter Attendance Request.half_day_date description
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Taken from From Date when half day is selected."
+msgstr ""
+
+#. Property Setter Attendance Request.include_holidays description
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Includes days that are NOT working days: weekends and public holidays. When ticked, the slip generates workdays for those days too; ticking it by mistake creates extra workdays."
+msgstr ""
+
+#. Property Setter Attendance Request.include_holidays label
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Include Non-Working Days"
+msgstr ""
+
+#. Property Setter Expense Claim.expense_details label
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Expense"
+msgstr ""
+
+#. Property Setter Shift Type.mark_auto_attendance_on_holidays description
+#: miyano_hrm/fixtures/property_setter.json
+msgid ""
+"Whether a day off (Sat/Sun/holiday) on which the employee punched counts as a workday.\n"
+"\n"
+"• OFF (default): a day off does NOT create an attendance record even if there are punches. The punches are still stored and show the flag “Day off but checked in” on the Monthly Attendance Review page for HR to handle separately (compensatory leave, overtime…).\n"
+"• ON: a day off is processed like a normal day: lunch break excluded, the minimum hours give a full workday (X), fewer hours give 1/2X."
+msgstr ""
+
+#. Property Setter Shift Type.mark_auto_attendance_on_holidays label
+#: miyano_hrm/fixtures/property_setter.json
+msgid "Mark Auto Attendance on Non-Working Days"
+msgstr ""
+
 #. vi: Phân công
 #: miyano_hrm/translations/vi.csv:10
 msgid "Assign"
@@ -3742,34 +3846,6 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:657
 msgctxt "Expense Claim"
 msgid "Business Trip"
-msgstr ""
-
-#. vi: Ngày nghỉ (T7/CN/lễ) mà nhân viên có chấm công thì có tính công hay
-#. không.  • TẮT (mặc định): ngày nghỉ KHÔNG sinh bản ghi công dù có lượt chấm.
-#. Lượt
-#: miyano_hrm/translations/vi.csv:662
-msgid ""
-"Whether a day off (Sat/Sun/holiday) on which the employee punched counts as a workday.\n"
-"\n"
-"• OFF (default): a day off does NOT create an attendance record even if there are punches. The punches are still stored and show the flag “Day off but checked in” on the Monthly Attendance Review page for HR to handle separately (compensatory leave, overtime…).\n"
-"• ON: a day off is processed like a normal day: lunch break excluded, the minimum hours give a full workday (X), fewer hours give 1/2X."
-msgstr ""
-
-#. vi: Chỉ chọn được khi Từ ngày và Đến ngày là cùng một ngày; buổi Sáng /
-#. Chiều chọn ở ô Buổi.
-#: miyano_hrm/translations/vi.csv:663
-msgid "Only available when From Date and To Date are the same day; choose Morning / Afternoon in the Session field."
-msgstr ""
-
-#. vi: Tự lấy theo Từ ngày khi chọn nửa ngày.
-#: miyano_hrm/translations/vi.csv:664
-msgid "Taken from From Date when half day is selected."
-msgstr ""
-
-#. vi: Gồm cả ngày KHÔNG phải đi làm — nghỉ cuối tuần lẫn ngày lễ. Bật thì
-#. phiếu sinh công cho cả những ngày đó; tick nhầm là sinh ra ngày công thừa.
-#: miyano_hrm/translations/vi.csv:665
-msgid "Includes days that are NOT working days: weekends and public holidays. When ticked, the slip generates workdays for those days too; ticking it by mistake creates extra workdays."
 msgstr ""
 
 #. vi: Từ ngày
@@ -5532,5 +5608,41 @@ msgstr ""
 
 #. Data value stored in Vietnamese, shown via translation
 msgid "Không đạt"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Phiếu lương MVL"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Giấy đề nghị tạm ứng"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Giấy thanh toán tiền tạm ứng"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Mẫu in lương"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Giấy đề nghị đi công tác"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Giấy đề nghị đi công tác 2.0"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Giấy đi đường ( quản lý tạo cho nhân viên)"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Quyết định của ban giám đốc"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "HĐLĐ Miyano"
 msgstr ""
 
