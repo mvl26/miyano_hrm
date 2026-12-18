@@ -186,6 +186,20 @@ Chi phí công ty (thực lĩnh + thuế + BH hai bên + KPCĐ): 226.952.788 the
 
 Chạy thử dùng đúng code tính lương, báo cáo và xuất Excel của app nhưng không tạo phiếu trên site nào. Site `miyano` chỉ có ba phiếu nháp tháng 11 và thiếu chấm công.
 
+### Dữ liệu thử tháng 12/2026 trên site `miyano` (18/12/2026)
+
+Để xem bảng lương mới trong hệ thống, đã dựng 15 nhân viên giả "Thử GROSS 01" đến "Thử GROSS 15" theo STT của sheet
+`Salary 12.2026`. Mỗi người có phân bổ lương GROSS từ 01/12/2026, phụ cấp tháng 12 nhập bằng Additional Salary, và một
+phiếu lương nháp tháng 12.
+
+- 15/15 phiếu khớp file mẫu ở thực lĩnh, BH người lao động và thuế.
+- Báo cáo "MVL Salary Register" tháng 12/2026 (tick "Gồm cả phiếu nháp") ra đủ 37 cột GROSS. Mẫu in "Phiếu lương MVL"
+  và nút xuất Excel chạy được.
+- Phiếu được tạo khi bỏ qua cổng đối soát bảng công, vì tháng 12 chưa có Bảng Công Tháng chốt. Sửa rồi lưu phiếu trên
+  giao diện thì cổng sẽ chặn.
+- **Phải xoá trước khi lập Bảng Công Tháng hoặc bảng lương thật tháng 12**, vì nhân viên giả thuộc công ty `Miyano`.
+  Lệnh xoá: `cd /home/miyano/frappe-bench/sites && ../env/bin/python /home/miyano/du_lieu_thu_gross/demo_gross.py xoa`.
+
 ## 8. Đã chốt và còn phải hỏi
 
 **Đã chốt** ngày 17/12/2026: áp dụng từ 01/2027. Theo file mẫu: chuyên cần tính cả ngày lễ; tách BHXH, BHYT, BHTN; trang phục trả hằng tháng; phụ cấp BH của người nghỉ hưu là dòng riêng.
