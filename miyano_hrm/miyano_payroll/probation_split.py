@@ -21,10 +21,11 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, formatdate, get_first_day, get_last_day, getdate
 
+from miyano_hrm.miyano_payroll.mvl import GROSS_OFFICIAL
 from miyano_hrm.miyano_payroll.setup_mvl import salary_type_of
 
 PROBATION = "Thử việc"
-OFFICIAL = "Chính thức"
+OFFICIAL_TYPES = ("Chính thức", GROSS_OFFICIAL)
 
 
 def period_bounds(day) -> tuple:
@@ -69,7 +70,7 @@ def split_date(employee: str, period_start, period_end):
 		return None  # vào làm thẳng chính thức — không có ngày thử việc nào trong kỳ
 	if relieving and getdate(relieving) < d:
 		return None  # nghỉ việc ngay trong thử việc — không có ngày chính thức nào trong kỳ
-	if type_on(employee, add_days(d, -1)) == PROBATION or type_on(employee, d) == OFFICIAL:
+	if type_on(employee, add_days(d, -1)) == PROBATION or type_on(employee, d) in OFFICIAL_TYPES:
 		return d
 	return None
 
@@ -222,7 +223,7 @@ def check_official_before_confirmation(doc, method=None):
 
 	Đây là cấu hình blend cũ (một bản phân bổ Chính thức từ ngày vào làm + Confirmation Date về sau),
 	trước đây trả hệ số 0,85 cho những ngày đó. Blend đã gỡ; để im thì phiếu lặng lẽ lên 1,0."""
-	if salary_type_of(doc.get("salary_structure")) != OFFICIAL:
+	if salary_type_of(doc.get("salary_structure")) not in OFFICIAL_TYPES:
 		return
 	d = confirmation_date(doc.employee)
 	if not d or getdate(doc.end_date) >= d:

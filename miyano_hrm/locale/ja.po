@@ -4304,8 +4304,8 @@ msgstr "終了日"
 # trang-thai: may-dich
 #. Custom Field description (setup_mvl.FIELD_DESCRIPTIONS)
 #: miyano_hrm/miyano_payroll/setup_mvl.py:290
-msgid "Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
-msgstr "この金額に基づいて社会保険（BHXH）と労働組合費を納付するのは正社員のみで、他の区分ではこの欄は無視されます。空欄の場合は納付しません。"
+msgid "Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
+msgstr "この金額に基づいて社会保険（BHXH）と労働組合費を納付するのは正社員と正社員（GROSS）のみで、他の区分ではこの欄は無視されます。空欄の場合は納付しません。"
 
 # trang-thai: may-dich
 #. Custom Field description (setup_mvl.FIELD_DESCRIPTIONS)
@@ -6757,3 +6757,397 @@ msgstr "取締役会決定書"
 msgid "HĐLĐ Miyano"
 msgstr "Miyano 労働契約書"
 
+# trang-thai: may-dich
+#. vi: Mã NV
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Employee ID"
+msgstr "従業員ID"
+
+# trang-thai: may-dich
+#. vi: Họ tên
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Full Name"
+msgstr "氏名"
+
+# trang-thai: may-dich
+#. vi: Loại Hợp đồng
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type"
+msgstr "契約タイプ"
+
+# trang-thai: may-dich
+#. vi: Loại Hợp đồng (Status)
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type (Status)"
+msgstr "契約タイプ（ステータス）"
+
+# trang-thai: may-dich
+#. vi: Hệ số lương
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Salary Coefficient"
+msgstr "給与係数"
+
+# trang-thai: may-dich
+#. vi: Lương tháng
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Monthly Salary"
+msgstr "月給"
+
+# trang-thai: may-dich
+#. vi: Lương đóng BHXH
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance Salary"
+msgstr "社会保険算定給与"
+
+# trang-thai: may-dich
+#. vi: Số công làm việc
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Working Days"
+msgstr "勤務日数"
+
+# trang-thai: may-dich
+#. vi: Đánh giá chuyên cần
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Rating"
+msgstr "精勤評価"
+
+# trang-thai: may-dich
+#. vi: Lương thực tế
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Actual Salary"
+msgstr "実給与"
+
+# trang-thai: may-dich
+#. vi: Phụ cấp ăn trưa
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Lunch Allowance"
+msgstr "昼食手当"
+
+# trang-thai: may-dich
+#. vi: Trang phục
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Uniform Allowance"
+msgstr "被服手当"
+
+# trang-thai: may-dich
+#. vi: Hỗ trợ điện thoại
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Phone Allowance"
+msgstr "電話手当"
+
+# trang-thai: may-dich
+#. vi: Hỗ trợ xăng xe, đi lại
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Fuel & Travel Allowance"
+msgstr "燃料・交通手当"
+
+# trang-thai: may-dich
+#. vi: Thưởng KPI
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "KPI Bonus"
+msgstr "KPIボーナス"
+
+# trang-thai: may-dich
+#. vi: Thưởng chuyên cần
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Bonus"
+msgstr "精勤手当"
+
+# trang-thai: may-dich
+#. vi: Trực lãnh đạo/hotline
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Management/Hotline Duty"
+msgstr "管理者・ホットライン当番手当"
+
+# trang-thai: may-dich
+#. vi: Thưởng (Lễ/Tết)
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Holiday Bonus (Holiday/Tet)"
+msgstr "祝日ボーナス（祝日・テト）"
+
+# trang-thai: may-dich
+#. vi: Phụ cấp BH (NLĐ nghỉ hưu)
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Insurance Allowance (Retired Employees)"
+msgstr "保険手当（定年退職者）"
+
+# trang-thai: may-dich
+#. vi: Tổng thu nhập
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Income"
+msgstr "総収入"
+
+# trang-thai: may-dich
+#. vi: TN chịu thuế
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Assessable Income"
+msgstr "課税対象収入"
+
+# trang-thai: may-dich
+#. vi: TN miễn thuế
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Tax-exempt Income"
+msgstr "非課税所得"
+
+# trang-thai: may-dich
+#. vi: BHXH - NLĐ
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employee"
+msgstr "社会保険（従業員負担）"
+
+# trang-thai: may-dich
+#. vi: BHXH - Công ty
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employer"
+msgstr "社会保険（会社負担）"
+
+# trang-thai: may-dich
+#. vi: BHYT - NLĐ
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employee"
+msgstr "健康保険（従業員負担）"
+
+# trang-thai: may-dich
+#. vi: BHYT - Công ty
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employer"
+msgstr "健康保険（会社負担）"
+
+# trang-thai: may-dich
+#. vi: BHTN - NLĐ
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employee"
+msgstr "失業保険（従業員負担）"
+
+# trang-thai: may-dich
+#. vi: BHTN - Công ty
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employer"
+msgstr "失業保険（会社負担）"
+
+# trang-thai: may-dich
+#. vi: KPCĐ
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Trade Union Fee"
+msgstr "労働組合費"
+
+# trang-thai: may-dich
+#. vi: Tổng BH NLĐ đóng
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employee Insurance"
+msgstr "従業員負担保険料合計"
+
+# trang-thai: may-dich
+#. vi: Tổng BH công ty đóng
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employer Insurance"
+msgstr "会社負担保険料合計"
+
+# trang-thai: may-dich
+#. vi: Giảm trừ bản thân
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Personal Deduction"
+msgstr "本人控除"
+
+# trang-thai: may-dich
+#. vi: Số người phụ thuộc
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Number of Dependents"
+msgstr "扶養家族数"
+
+# trang-thai: may-dich
+#. vi: Tổng các khoản giảm trừ
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Family Deductions"
+msgstr "控除合計"
+
+# trang-thai: may-dich
+#. vi: Thu nhập tính thuế
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Taxable Income"
+msgstr "課税所得"
+
+# trang-thai: may-dich
+#. vi: Thuế TNCN/PIT
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "PIT"
+msgstr "個人所得税"
+
+# trang-thai: may-dich
+#. vi: Thực lĩnh
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Net Pay"
+msgstr "差引支給額"
+
+# trang-thai: may-dich
+#. vi: Số ngày trừ chuyên cần
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Deduction Days"
+msgstr "精勤手当控除日数"
+
+# trang-thai: may-dich
+#. vi: Số ngày tính chuyên cần
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Days"
+msgstr "精勤手当対象日数"
+
+# trang-thai: may-dich
+#. vi: Lương GROSS (từ 01/2027)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "GROSS Salary (from 01/2027)"
+msgstr "GROSS給与（2027年01月から）"
+
+# trang-thai: may-dich
+#. vi: Thưởng chuyên cần/ngày
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Bonus per Day"
+msgstr "1日あたりの精勤手当"
+
+# trang-thai: may-dich
+#. vi: Nhân với số ngày tính chuyên cần trên phiếu lương.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Multiplied by the diligence days on the salary slip."
+msgstr "給与明細の精勤手当対象日数を掛けて計算します。"
+
+# trang-thai: may-dich
+#. vi: Ăn trưa miễn thuế tối đa/tháng
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Tax-free Lunch Cap per Month"
+msgstr "昼食手当の月額非課税上限"
+
+# trang-thai: may-dich
+#. vi: Phần tiền ăn trưa vượt mức này phải chịu thuế TNCN.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Lunch money above this amount is subject to PIT."
+msgstr "この金額を超える昼食手当は個人所得税（PIT）の課税対象です。"
+
+# trang-thai: may-dich
+#. vi: Trong đó BHYT - Công ty (%)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Health Insurance - Company (%)"
+msgstr "うち健康保険 - 会社負担（%）"
+
+# trang-thai: may-dich
+#. vi: Nằm trong BH - Công ty (3%). BHXH = tổng trừ BHYT, BHTN.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance."
+msgstr "保険料 - 会社負担（3%）に含まれます。社会保険 = 合計 − 健康保険 − 失業保険。"
+
+# trang-thai: may-dich
+#. vi: Trong đó BHTN - Công ty (%)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Unemployment Insurance - Company (%)"
+msgstr "うち失業保険 - 会社負担（%）"
+
+# trang-thai: may-dich
+#. vi: Nằm trong BH - Công ty (1%).
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Company (1%)."
+msgstr "保険料 - 会社負担（1%）に含まれます。"
+
+# trang-thai: may-dich
+#. vi: Trong đó BHYT - NLĐ (%)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Health Insurance - Employee (%)"
+msgstr "うち健康保険 - 従業員負担（%）"
+
+# trang-thai: may-dich
+#. vi: Nằm trong BH - NLĐ (1,5%). BHXH = tổng trừ BHYT, BHTN.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance."
+msgstr "保険料 - 従業員負担（1.5%）に含まれます。社会保険 = 合計 − 健康保険 − 失業保険。"
+
+# trang-thai: may-dich
+#. vi: Trong đó BHTN - NLĐ (%)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Unemployment Insurance - Employee (%)"
+msgstr "うち失業保険 - 従業員負担（%）"
+
+# trang-thai: may-dich
+#. vi: Nằm trong BH - NLĐ (1%).
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Employee (1%)."
+msgstr "保険料 - 従業員負担（1%）に含まれます。"
+
+# trang-thai: may-dich
+#. vi: Đã nghỉ hưu (không đóng BH)
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Retired (No Insurance)"
+msgstr "定年退職者（保険加入なし）"
+
+# trang-thai: may-dich
+#. vi: Có cam kết thuế
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Has Tax Commitment"
+msgstr "納税誓約書あり"
+
+# trang-thai: may-dich
+#. vi: Chỉ dùng cho Chính thức GROSS: tick → không đóng BHXH, BHYT, BHTN, KPCĐ; phần bảo hiểm công ty phải đóng (tính trên Lương đóng BHXH) trả thẳng vào lương, chịu thuế.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and is taxable."
+msgstr "正社員（GROSS）のみ：チェックすると社会保険・健康保険・失業保険・労働組合費を納付しません。会社が負担するはずの保険料（社会保険算定給与に基づく）は給与に直接上乗せされ、課税対象となります。"
+
+# trang-thai: may-dich
+#. vi: Chỉ dùng cho Bán thời gian GROSS: tick = người lao động có bản cam kết thuế → không khấu trừ thuế TNCN.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding."
+msgstr "パートタイム（GROSS）のみ：チェック = 従業員が納税誓約書を提出済み → 個人所得税（PIT）を源泉徴収しません。"
+
+# trang-thai: may-dich
+#. vi: Số ngày không được tính thưởng chuyên cần (đi muộn, về sớm, nghỉ phép… theo quy định công ty). Để trống → tính đủ số công.
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count."
+msgstr "精勤手当の対象外となる日数です（遅刻、早退、休暇など、会社規定による）。空欄の場合は全出勤日を対象とします。"
+
+# trang-thai: may-dich
+#. vi: Tỷ lệ BHYT cộng BHTN không được lớn hơn {0}: phần còn lại là BHXH.
+#: miyano_hrm/overrides/payroll_settings.py
+msgid "Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+msgstr "健康保険と失業保険の料率の合計は{0}を超えることはできません。残りが社会保険です。"
+
+# trang-thai: may-dich
+#. Data value stored in Vietnamese, shown via translation
+msgid "Chính thức GROSS"
+msgstr "正社員（GROSS）"
+
+# trang-thai: may-dich
+#. Data value stored in Vietnamese, shown via translation
+msgid "Bán thời gian GROSS"
+msgstr "パートタイム（GROSS）"

@@ -27,6 +27,12 @@ TAX_WITHHELD_TYPES = ("Thử việc",)
 # Loại DUY NHẤT đóng bảo hiểm bắt buộc (+ KPCĐ). Chặn ở đây chứ không dựa vào việc cấu trúc thiếu
 # component: thử việc có nhập Lương đóng BHXH thì R/S vẫn lọt vào U và vào gương chi phí (mẫu 09/2026 dòng 4).
 INSURED_TYPES = ("Chính thức",)
+# Lương GROSS (áp dụng từ kỳ 01/2027, mẫu bảng lương GROSS 12/2026): BHXH + thuế TNCN trừ vào lương người lao
+# động, không quy đổi NET → gross. Tính ở `compute_gross`; các loại ở trên giữ nguyên luật cũ để phiếu kỳ trước
+# tính lại không đổi số.
+GROSS_OFFICIAL = "Chính thức GROSS"
+GROSS_PARTTIME = "Bán thời gian GROSS"
+GROSS_TYPES = (GROSS_OFFICIAL, GROSS_PARTTIME)
 
 
 @dataclass
@@ -41,6 +47,11 @@ class MVLInput:
 	worked_days: float  # H — công thực tế (payment_days)
 	bonus: float = 0.0  # tiền thưởng (HR tự điền) — cộng vào thu nhập chịu thuế + thực lĩnh
 	is_resident: bool = True  # Bán thời gian: cư trú → khấu trừ 10% (O/0.9); không cư trú → 20% (O/0.8)
+	# ---- chỉ GROSS_TYPES đọc (`bonus` khi đó là các khoản HR nhập CHỊU thuế)
+	exempt_allowance: float = 0.0  # khoản HR nhập miễn thuế: điện thoại, trang phục
+	diligence_days: float | None = None  # số ngày tính chuyên cần; None → bằng số công
+	retired: bool = False  # đã nghỉ hưu: không đóng BH, công ty trả phần BH của mình vào lương
+	tax_commitment: bool = False  # bán thời gian có cam kết thuế ("CK" trên mẫu) → không khấu trừ
 
 
 @dataclass
@@ -57,6 +68,14 @@ class MVLConfig:
 	# Thử việc (TAX_WITHHELD_TYPES): khấu trừ probation_tax_rate khi thu nhập tính thuế > ngưỡng
 	probation_tax_rate: float = 0.10
 	probation_tax_threshold: float = 5_000_000
+	# ---- GROSS_TYPES
+	diligence_rate: float = 30_000  # thưởng chuyên cần / ngày
+	lunch_tax_free_cap: float = 1_200_000  # ăn trưa miễn thuế tối đa / tháng
+	# Phần BHYT, BHTN nằm TRONG `ins_company` / `ins_employee`; BHXH là phần còn lại, nên ba quỹ luôn cộng đúng tổng
+	health_company: float = 0.03
+	unemployment_company: float = 0.01
+	health_employee: float = 0.015
+	unemployment_employee: float = 0.01
 
 
 @dataclass
@@ -73,6 +92,16 @@ class MVLResult:
 	T: float = 0.0  # thực lĩnh
 	U: float = 0.0  # thu nhập chịu thuế kê khai
 	X: float = 0.0  # KPCĐ công ty trả — chi phí công ty, không trừ net, không vào U
+	# ---- GROSS_TYPES
+	diligence: float = 0.0  # thưởng chuyên cần
+	insurance_allowance: float = 0.0  # phần BH công ty trả vào lương người đã nghỉ hưu
+	exempt: float = 0.0  # thu nhập miễn thuế
+	social_company: float = 0.0  # R tách theo quỹ: BHXH / BHYT / BHTN
+	health_company: float = 0.0
+	unemployment_company: float = 0.0
+	social_employee: float = 0.0  # S tách theo quỹ
+	health_employee: float = 0.0
+	unemployment_employee: float = 0.0
 
 
 def default_config() -> MVLConfig:
@@ -133,10 +162,14 @@ def _parttime_registered(inp: MVLInput) -> bool:
 
 def compute_mvl(inp: MVLInput, cfg: MVLConfig) -> MVLResult:
 	"""Chạy toàn bộ Bước 1-9 cho một nhân sự trong một kỳ. Trả mọi số trung gian để in + kiểm."""
-	# GROSS chưa hiện thực (Bước 6.3.6 khác cấu trúc). Fail lớn tiếng thay vì ra phiếu sai âm thầm —
-	# nhánh này để trống sẽ cho P/Q = 0 mà hook vẫn trừ thuế/BHXH. Miyano trả toàn NET.
+	# "GROSS" trần (Bước 6.3.6 của tài liệu cũ) không có luật tính: fail lớn tiếng thay vì ra phiếu sai âm thầm.
+	# Lương GROSS của Miyano là hai loại trong `GROSS_TYPES`.
 	if inp.salary_type == "GROSS":
-		raise ValueError("Loại lương GROSS chưa được hỗ trợ trong engine MVL (Miyano trả toàn NET).")
+		raise ValueError(
+			"Loại lương GROSS trần không có trong engine MVL: dùng " + " hoặc ".join(GROSS_TYPES) + "."
+		)
+	if inp.salary_type in GROSS_TYPES:
+		return compute_gross(inp, cfg)
 	r = MVLResult()
 	is_net_fulltime = inp.salary_type in NET_FULLTIME_TYPES
 	e = _coefficient(inp.salary_type, cfg)
@@ -200,3 +233,51 @@ def compute_mvl(inp: MVLInput, cfg: MVLConfig) -> MVLResult:
 	# sách GROSS (bảng lương 11/2026 ô Y19 = N - J): thuế đã nằm trong thu nhập, KHÔNG cộng thêm.
 	r.U = r.K - r.J if withheld else r.K + r.Q + r.S - r.J
 	return r
+
+
+def compute_gross(inp: MVLInput, cfg: MVLConfig) -> MVLResult:
+	"""Lương GROSS: thực lĩnh T = K - S - Q; thuế tính trên U - S - N, không quy đổi (mẫu GROSS 12/2026)."""
+	r = MVLResult()
+	official = inp.salary_type == GROSS_OFFICIAL
+	r.I = _round(inp.base / inp.standard_days * inp.worked_days)
+	if official:
+		days = inp.worked_days if inp.diligence_days is None else inp.diligence_days
+		r.J = _round(inp.lunch_days * cfg.lunch_rate)
+		r.diligence = _round(days * cfg.diligence_rate)
+		if inp.retired:
+			r.insurance_allowance = _round(inp.bhxh_salary * cfg.ins_company)
+		else:
+			_set_insurance(r, inp.bhxh_salary, cfg)
+
+	exempt_allowance = _round(inp.exempt_allowance)
+	r.K = r.I + r.J + r.diligence + r.insurance_allowance + _round(inp.bonus) + exempt_allowance
+	r.exempt = min(r.J, cfg.lunch_tax_free_cap) + exempt_allowance
+	r.U = r.K - r.exempt
+
+	# Bán thời gian cư trú có đăng ký giảm trừ: lũy tiến, cùng luật với bán thời gian NET (chốt 30/10/2026)
+	progressive = official or (inp.is_resident and inp.register_personal_deduction)
+	if progressive and not inp.tax_commitment:
+		r.N = (
+			cfg.personal_deduction if inp.register_personal_deduction else 0.0
+		) + cfg.dependent_deduction * inp.dependents
+	if not inp.tax_commitment:
+		r.P = max(r.U - r.S - r.N, 0.0)
+	if progressive:
+		r.Q = _progressive_tax(r.P, cfg.tax_brackets)
+	else:
+		r.Q = _round(r.P * (0.10 if inp.is_resident else 0.20))
+	r.T = r.K - r.S - r.Q
+	return r
+
+
+def _set_insurance(r: MVLResult, salary: float, cfg: MVLConfig) -> None:
+	"""BH hai bên tách theo quỹ + KPCĐ. BHXH = tổng - BHYT - BHTN: làm tròn từng quỹ riêng có thể lệch tổng 1đ."""
+	r.R = _round(salary * cfg.ins_company)
+	r.health_company = _round(salary * cfg.health_company)
+	r.unemployment_company = _round(salary * cfg.unemployment_company)
+	r.social_company = r.R - r.health_company - r.unemployment_company
+	r.S = _round(salary * cfg.ins_employee)
+	r.health_employee = _round(salary * cfg.health_employee)
+	r.unemployment_employee = _round(salary * cfg.unemployment_employee)
+	r.social_employee = r.S - r.health_employee - r.unemployment_employee
+	r.X = _round(salary * cfg.union_fee_rate)

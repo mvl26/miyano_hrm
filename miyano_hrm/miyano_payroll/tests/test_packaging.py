@@ -79,11 +79,14 @@ class TestMVLPackaging(PerTestRollback, FrappeTestCase):
 	def test_accounting_config_packaged(self):
 		# cài/migrate phải TỰ dựng cấu hình hạch toán → Payroll Entry ra bút toán ngay, không chạy execute tay
 		ensure_mvl_defaults()
-		from miyano_hrm.miyano_payroll.setup_mvl import COMPONENT_ACCOUNT_NUMBERS, STRUCTURE_NAMES
+		from miyano_hrm.miyano_payroll.mvl import GROSS_OFFICIAL, GROSS_TYPES
+		from miyano_hrm.miyano_payroll.setup_mvl import COMPONENT_ACCOUNT_NUMBERS, STRUCTURE_NAMES, STRUCTURES
 
+		# GROSS không nộp thay gì cho NLĐ: gương chỉ có phần BH + KPCĐ công ty chịu, ở cấu trúc có đóng BH
+		self.assertIn("Chi phí BH & KPCĐ công ty", STRUCTURES[GROSS_OFFICIAL][1])
 		mirror = "Chi phí thuế & BHXH DN nộp thay"
 		self.assertTrue(frappe.db.exists("Salary Component", mirror))  # component gương (= Q+S+R)
-		for s in STRUCTURE_NAMES:  # gương có trong mọi cấu trúc → mọi loại lương hạch toán được
+		for s in set(STRUCTURE_NAMES) - set(GROSS_TYPES):  # gương có trong mọi cấu trúc NET → hạch toán được
 			self.assertTrue(
 				frappe.db.exists(
 					"Salary Detail",

@@ -14,16 +14,16 @@ bench install-app miyano_hrm
 
 ### Chạy test
 
-Chỉ chạy test trên site `miyano2` (bench2), từ thư mục bench:
+Chạy test trên site `miyano`, site duy nhất của bench `frappe-bench` (site có dữ liệu: sao lưu trước khi chạy cả
+bộ), từ thư mục bench:
 
 ```bash
-cd /home/miyano/frappe-bench2
-bench --site miyano2 run-tests --app miyano_hrm
-bench --site miyano2 run-tests --module miyano_hrm.tests.test_core_patches --skip-before-tests
+cd /home/miyano/frappe-bench
+bench --site miyano run-tests --app miyano_hrm
+bench --site miyano run-tests --module miyano_hrm.tests.test_core_patches --skip-before-tests
 ```
 
-Lệnh `--module` không kèm `--app` chạy `before_tests` của mọi app. Hook của `miyano_erp` dựng công ty
-mẫu "Miyano" và vỡ trên `miyano2` (viết tắt "M" đã thuộc công ty khác), nên thêm `--skip-before-tests`
+Lệnh `--module` không kèm `--app` chạy `before_tests` của mọi app đã cài trên site, nên thêm `--skip-before-tests`
 hoặc dùng `--app miyano_hrm`.
 
 ### Lệnh chạy tay

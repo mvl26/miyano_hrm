@@ -3598,7 +3598,7 @@ msgstr ""
 
 #. Custom Field description (setup_mvl.FIELD_DESCRIPTIONS)
 #: miyano_hrm/miyano_payroll/setup_mvl.py:290
-msgid "Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
+msgid "Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
 msgstr ""
 
 #. Custom Field description (setup_mvl.FIELD_DESCRIPTIONS)
@@ -5646,3 +5646,279 @@ msgstr ""
 msgid "HĐLĐ Miyano"
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Employee ID"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Full Name"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type (Status)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Salary Coefficient"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Monthly Salary"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance Salary"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Working Days"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Rating"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Actual Salary"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Lunch Allowance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Uniform Allowance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Phone Allowance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Fuel & Travel Allowance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "KPI Bonus"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Bonus"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Management/Hotline Duty"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Holiday Bonus (Holiday/Tet)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Insurance Allowance (Retired Employees)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Income"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Assessable Income"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Tax-exempt Income"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employer"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employer"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employer"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Trade Union Fee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employee Insurance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employer Insurance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Personal Deduction"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Number of Dependents"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Family Deductions"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Taxable Income"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "PIT"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Net Pay"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Deduction Days"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Days"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "GROSS Salary (from 01/2027)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Diligence Bonus per Day"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Multiplied by the diligence days on the salary slip."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Tax-free Lunch Cap per Month"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Lunch money above this amount is subject to PIT."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Health Insurance - Company (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Unemployment Insurance - Company (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Company (1%)."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Health Insurance - Employee (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Of which Unemployment Insurance - Employee (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Included in Insurance - Employee (1%)."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Retired (No Insurance)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Has Tax Commitment"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and is taxable."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py
+msgid "Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count."
+msgstr ""
+
+#: miyano_hrm/overrides/payroll_settings.py
+msgid "Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Chính thức GROSS"
+msgstr ""
+
+#. Data value stored in Vietnamese, shown via translation
+msgid "Bán thời gian GROSS"
+msgstr ""

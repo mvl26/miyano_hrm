@@ -3,7 +3,7 @@
 
 Công cụ chạy cả bằng `exec()` trên bench không có `miyano_hrm`, nên test nạp nó đúng kiểu đó.
 
-Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_hrm.tests.test_find_hrms_paths`.
+Chạy bằng `bench --site miyano run-tests --app miyano_hrm --module miyano_hrm.tests.test_find_hrms_paths`.
 """
 
 import os

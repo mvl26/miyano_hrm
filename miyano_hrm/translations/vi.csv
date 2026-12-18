@@ -842,7 +842,7 @@ Salary Coefficient (E),Hệ số lương (E)
 Number of Dependents (M),Số người phụ thuộc (M)
 Lunch Days,Số ngày ăn trưa
 Lunches Kept (not paid to canteen),Số buổi giữ lại tiền ăn
-Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution.,Chỉ Chính thức đóng BHXH và KPCĐ theo mức này; loại khác bỏ qua ô này. Để trống → không đóng.
+Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution.,"Chỉ Chính thức và Chính thức GROSS đóng BHXH, KPCĐ theo mức này; loại khác bỏ qua ô này. Để trống → không đóng."
 "Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert ignore this field.","Tick → được giảm trừ bản thân. Với Bán thời gian cư trú, tick còn chuyển sang giảm trừ gia cảnh + thuế lũy tiến như chính thức; bỏ tick → khấu trừ 10%. Khoán / Chuyên gia bỏ qua ô này."
 Leave blank → use the actual working days (payment_days).,Để trống → dùng số công thực tế (payment_days).
 Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% withholding); untick = non-resident / foreigner → 20% withholding.,Chỉ dùng cho Bán thời gian: tick = cư trú → theo ô Đăng ký giảm trừ (lũy tiến hoặc khấu trừ 10%); bỏ tick = không cư trú / người nước ngoài → khấu trừ 20%.
@@ -1313,3 +1313,61 @@ Miyano Payroll,Tính lương Miyano
 Miyano Business Trip,Công tác Miyano
 Giay Di Duong,Giấy đi đường
 QD Cu Di Cong Tac,QĐ cử đi công tác
+Employee ID,Mã NV,MVL Salary Register (GROSS)
+Full Name,Họ tên,MVL Salary Register (GROSS)
+Contract Type,Loại Hợp đồng,MVL Salary Register (GROSS)
+Contract Type (Status),Loại Hợp đồng (Status),MVL Salary Register (GROSS)
+Salary Coefficient,Hệ số lương,MVL Salary Register (GROSS)
+Monthly Salary,Lương tháng,MVL Salary Register (GROSS)
+Social Insurance Salary,Lương đóng BHXH,MVL Salary Register (GROSS)
+Working Days,Số công làm việc,MVL Salary Register (GROSS)
+Diligence Rating,Đánh giá chuyên cần,MVL Salary Register (GROSS)
+Actual Salary,Lương thực tế,MVL Salary Register (GROSS)
+Lunch Allowance,Phụ cấp ăn trưa,MVL Salary Register (GROSS)
+Uniform Allowance,Trang phục,MVL Salary Register (GROSS)
+Phone Allowance,Hỗ trợ điện thoại,MVL Salary Register (GROSS)
+Fuel & Travel Allowance,"Hỗ trợ xăng xe, đi lại",MVL Salary Register (GROSS)
+KPI Bonus,Thưởng KPI,MVL Salary Register (GROSS)
+Diligence Bonus,Thưởng chuyên cần,MVL Salary Register (GROSS)
+Management/Hotline Duty,Trực lãnh đạo/hotline,MVL Salary Register (GROSS)
+Holiday Bonus (Holiday/Tet),Thưởng (Lễ/Tết),MVL Salary Register (GROSS)
+Insurance Allowance (Retired Employees),Phụ cấp BH (NLĐ nghỉ hưu),MVL Salary Register (GROSS)
+Total Income,Tổng thu nhập,MVL Salary Register (GROSS)
+Assessable Income,TN chịu thuế,MVL Salary Register (GROSS)
+Tax-exempt Income,TN miễn thuế,MVL Salary Register (GROSS)
+Social Insurance - Employee,BHXH - NLĐ,MVL Salary Register (GROSS)
+Social Insurance - Employer,BHXH - Công ty,MVL Salary Register (GROSS)
+Health Insurance - Employee,BHYT - NLĐ,MVL Salary Register (GROSS)
+Health Insurance - Employer,BHYT - Công ty,MVL Salary Register (GROSS)
+Unemployment Insurance - Employee,BHTN - NLĐ,MVL Salary Register (GROSS)
+Unemployment Insurance - Employer,BHTN - Công ty,MVL Salary Register (GROSS)
+Trade Union Fee,KPCĐ,MVL Salary Register (GROSS)
+Total Employee Insurance,Tổng BH NLĐ đóng,MVL Salary Register (GROSS)
+Total Employer Insurance,Tổng BH công ty đóng,MVL Salary Register (GROSS)
+Personal Deduction,Giảm trừ bản thân,MVL Salary Register (GROSS)
+Number of Dependents,Số người phụ thuộc,MVL Salary Register (GROSS)
+Total Family Deductions,Tổng các khoản giảm trừ,MVL Salary Register (GROSS)
+Taxable Income,Thu nhập tính thuế,MVL Salary Register (GROSS)
+PIT,Thuế TNCN/PIT,MVL Salary Register (GROSS)
+Net Pay,Thực lĩnh,MVL Salary Register (GROSS)
+Diligence Deduction Days,Số ngày trừ chuyên cần
+Diligence Days,Số ngày tính chuyên cần
+GROSS Salary (from 01/2027),Lương GROSS (từ 01/2027)
+Diligence Bonus per Day,Thưởng chuyên cần/ngày
+Multiplied by the diligence days on the salary slip.,Nhân với số ngày tính chuyên cần trên phiếu lương.
+Tax-free Lunch Cap per Month,Ăn trưa miễn thuế tối đa/tháng
+Lunch money above this amount is subject to PIT.,Phần tiền ăn trưa vượt mức này phải chịu thuế TNCN.
+Of which Health Insurance - Company (%),Trong đó BHYT - Công ty (%)
+Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance.,"Nằm trong BH - Công ty (3%). BHXH = tổng trừ BHYT, BHTN."
+Of which Unemployment Insurance - Company (%),Trong đó BHTN - Công ty (%)
+Included in Insurance - Company (1%).,Nằm trong BH - Công ty (1%).
+Of which Health Insurance - Employee (%),Trong đó BHYT - NLĐ (%)
+Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance.,"Nằm trong BH - NLĐ (1,5%). BHXH = tổng trừ BHYT, BHTN."
+Of which Unemployment Insurance - Employee (%),Trong đó BHTN - NLĐ (%)
+Included in Insurance - Employee (1%).,Nằm trong BH - NLĐ (1%).
+Retired (No Insurance),Đã nghỉ hưu (không đóng BH)
+Has Tax Commitment,Có cam kết thuế
+"Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and is taxable.","Chỉ dùng cho Chính thức GROSS: tick → không đóng BHXH, BHYT, BHTN, KPCĐ; phần bảo hiểm công ty phải đóng (tính trên Lương đóng BHXH) trả thẳng vào lương, chịu thuế."
+Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding.,Chỉ dùng cho Bán thời gian GROSS: tick = người lao động có bản cam kết thuế → không khấu trừ thuế TNCN.
+"Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count.","Số ngày không được tính thưởng chuyên cần (đi muộn, về sớm, nghỉ phép… theo quy định công ty). Để trống → tính đủ số công."
+Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance.,Tỷ lệ BHYT cộng BHTN không được lớn hơn {0}: phần còn lại là BHXH.

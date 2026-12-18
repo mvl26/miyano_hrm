@@ -5,7 +5,7 @@
 của Miyano chỉ đọc phân ca `Active`, nên ca của tháng trước rơi khỏi mẫu số lương. Xem docstring
 `miyano_hrm/miyano_hrm/upstream_jobs.py`.
 
-Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_hrm.miyano_hrm.tests.test_upstream_jobs`.
+Chạy bằng `bench --site miyano run-tests --app miyano_hrm --module miyano_hrm.miyano_hrm.tests.test_upstream_jobs`.
 """
 
 import frappe
