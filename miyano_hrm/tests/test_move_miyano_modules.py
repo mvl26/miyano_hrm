@@ -7,7 +7,7 @@ của JSON fork, nên JSON nào đổi nội dung so với fork (ngoài `module`
 bao giờ lên production. So với fork cần bản clone `$REF` (`MIYANO_HRMS_REF`, mặc định `/home/miyano/frappe-ref/hrms`);
 không có thì bỏ qua (CI). Test ba Number Card thì chạy ở mọi nơi.
 
-Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_hrm.tests.test_move_miyano_modules`.
+Chạy bằng `bench --site miyano run-tests --app miyano_hrm --module miyano_hrm.tests.test_move_miyano_modules`.
 """
 
 import json

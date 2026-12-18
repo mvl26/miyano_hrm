@@ -5,7 +5,7 @@ Mỗi bộ test khác sẽ khẳng định phần của mình TRÊN cảnh này,
 định phía sau đều vô nghĩa. Đây là bộ test canh cho bộ dựng cảnh.
 
 Chuyển từ `hrms/tests/test_work_calendar_fixture.py` của fork `0c2e5de` (Task 6). Mỗi test rollback
-về savepoint (`PerTestRollback`), chạy bằng `bench --site miyano2 run-tests --app miyano_hrm`.
+về savepoint (`PerTestRollback`), chạy bằng `bench --site miyano run-tests --app miyano_hrm`.
 """
 
 import frappe
