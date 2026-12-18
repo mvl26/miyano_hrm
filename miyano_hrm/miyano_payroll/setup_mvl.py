@@ -6,13 +6,17 @@ Thiết kế payslip NET: lương theo công (I) + phụ cấp ăn (J) là Earni
 NLĐ (S) là Deduction `do_not_include_in_total` → hiện trên phiếu nhưng KHÔNG trừ vào net (công ty nộp
 thay) ⇒ net_pay = K tự nhiên. BHXH công ty (R) + thu nhập kê khai (U) lưu ở custom field của slip.
 
+Payslip GROSS (kỳ 01/2027 trở đi): hai cấu trúc riêng, BHXH/BHYT/BHTN phần NLĐ và thuế là Deduction THẬT, trừ
+vào net. Cấu trúc NET giữ nguyên để phiếu kỳ cũ không đổi; chuyển người nào thì gán người đó cấu trúc GROSS.
+
 Chuyển từ `hrms/vn_payroll/setup_mvl.py` của fork `0c2e5de` (Task 13), chỉ đổi đường dẫn import.
 """
 
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-from miyano_hrm.miyano_payroll.mvl import default_config
+from miyano_hrm.miyano_payroll.mvl import GROSS_OFFICIAL, GROSS_PARTTIME, default_config
+from miyano_hrm.miyano_payroll.settings import GROSS_SETTINGS, saved_fields
 
 # Mọi cột tiền của bảng lương MVL là một Salary Component (auto-sinh trong cấu trúc). Chỉ Lương theo
 # công (I) + Phụ cấp ăn (J) là khoản THẬT cộng vào lương; còn lại do_not_include_in_total → hiện trên
@@ -41,10 +45,25 @@ COMPONENTS = [
 	("BHXH - NLĐ (nộp thay)", "Deduction", 0, 1),  # S
 	("BHXH - Công ty", "Deduction", 0, 1),  # R
 	("KPCĐ - Công ty", "Deduction", 0, 1),  # mẫu 09/2026 cột X — công ty chịu, không trừ net
+	# ---- lương GROSS (mẫu 12/2026). Chữ cột theo mẫu đó.
+	("Thưởng chuyên cần", "Earning", 1, 0),  # N — số ngày tính chuyên cần x đơn giá
+	("Trang phục", "Earning", 0, 0),  # J — HR nhập, miễn thuế
+	("Trực lãnh đạo/hotline", "Earning", 1, 0),  # O — HR nhập
+	("Phụ cấp BH (NLĐ nghỉ hưu)", "Earning", 1, 0),  # phần BH công ty trả thẳng cho người không phải đóng BH
+	("Thu nhập miễn thuế", "Earning", 0, 1),  # R — chỉ hiển thị
+	# gương chi phí của GROSS: chỉ phần công ty chịu (BH công ty + KPCĐ); thuế và BH NLĐ trừ vào lương nên không có ở đây
+	("Chi phí BH & KPCĐ công ty", "Earning", 0, 1),
+	("BHXH NLĐ đóng", "Deduction", 0, 0),  # S, U, W — trừ THẬT vào lương
+	("BHYT NLĐ đóng", "Deduction", 0, 0),
+	("BHTN NLĐ đóng", "Deduction", 0, 0),
+	("Thuế TNCN NLĐ chịu", "Deduction", 0, 0),  # AF — trừ THẬT vào lương
+	("BHXH công ty đóng", "Deduction", 0, 1),  # T, V, X — công ty chịu, không trừ net
+	("BHYT công ty đóng", "Deduction", 0, 1),
+	("BHTN công ty đóng", "Deduction", 0, 1),
 ]
 EARNINGS = [c[0] for c in COMPONENTS if c[1] == "Earning"]
 DEDUCTIONS = [c[0] for c in COMPONENTS if c[1] == "Deduction"]
-# Khoản THẬT cộng vào net (NET mode). GROSS thêm Thuế/BHXH NLĐ vào deduction — xử lý ở apply_mvl.
+# Khoản THẬT cộng vào tổng lương của phiếu. Khoản TRỪ thật của GROSS: `salary_slip_hook.GROSS_DEDUCTIONS`.
 REAL_EARNINGS = (
 	"Lương theo công",
 	"Phụ cấp ăn trưa",
@@ -52,17 +71,32 @@ REAL_EARNINGS = (
 	"Hỗ trợ xăng xe",
 	"Thưởng KPI",
 	"Tiền thưởng",
+	"Thưởng chuyên cần",
+	"Trang phục",
+	"Trực lãnh đạo/hotline",
+	"Phụ cấp BH (NLĐ nghỉ hưu)",
 )
 # Component HR TỰ NHẬP theo kỳ (gõ trên phiếu hoặc Additional Salary) — engine đọc chứ KHÔNG ghi đè.
 # Mẫu 09/2026 tính thuế mọi khoản này như nhau (vào O, chịu thuế), nên engine nhận TỔNG của chúng.
 # "Tiền thưởng" = cột Thưởng (Lễ/Tết) của mẫu; giữ tên cũ vì phiếu và bút toán đã dùng.
-HR_ENTERED_COMPONENTS = ("Tiền thưởng", "Hỗ trợ điện thoại", "Hỗ trợ xăng xe", "Thưởng KPI")
+# "Trang phục", "Trực lãnh đạo/hotline" có từ mẫu GROSS 12/2026; nhập cho phiếu NET thì cũng chịu thuế như trên.
+HR_ENTERED_COMPONENTS = (
+	"Tiền thưởng",
+	"Hỗ trợ điện thoại",
+	"Hỗ trợ xăng xe",
+	"Thưởng KPI",
+	"Trang phục",
+	"Trực lãnh đạo/hotline",
+)
+# Riêng phiếu GROSS: hai khoản này miễn thuế (mẫu 12/2026 cột R = ăn trưa + trang phục + điện thoại)
+GROSS_EXEMPT_COMPONENTS = ("Hỗ trợ điện thoại", "Trang phục")
 
 # MỖI LOẠI lương = MỘT Salary Structure riêng, gắn cho NV tương ứng. Thành phần mỗi cấu trúc chỉ gồm
 # đúng các cột XUẤT HIỆN cho loại đó trên bảng Excel: NET toàn thời gian (chính thức/thử việc) có đủ ăn
 # trưa + giảm trừ (+ BHXH cho chính thức); parttime & khoán tối giản (không ăn, không BHXH, không giảm
 # trừ). Loại lương suy TỪ cấu trúc (apply_mvl) nên HR chỉ cần gán đúng cấu trúc, không chọn loại tay.
-# GROSS bị BỎ: engine chưa hiện thực nhánh GROSS (P/Q về 0) → phiếu sai âm thầm. Miyano trả TOÀN NET.
+# Tên cấu trúc = tên loại lương. GROSS có tên riêng (không dùng lại "Chính thức") để một người chuyển NET →
+# GROSS bằng một bản phân bổ mới từ 01/01/2027, còn phiếu các kỳ trước vẫn tính theo cấu trúc NET.
 # {tên cấu trúc: (loại lương, [earnings], [deductions])}
 _PARTTIME_LIKE = [
 	"Lương ngày công",
@@ -146,6 +180,54 @@ STRUCTURES = {
 	),
 	# Chuyên gia: thù lao trọn gói, khấu trừ 10%.
 	"Chuyên gia": ("Chuyên gia", _PARTTIME_LIKE, ["Thuế TNCN (nộp thay)"]),
+	GROSS_OFFICIAL: (
+		GROSS_OFFICIAL,
+		[
+			"Lương ngày công",
+			"Lương đóng BHXH",
+			"Lương theo công",
+			"Phụ cấp ăn trưa",
+			"Trang phục",
+			"Hỗ trợ điện thoại",
+			"Hỗ trợ xăng xe",
+			"Thưởng KPI",
+			"Thưởng chuyên cần",
+			"Trực lãnh đạo/hotline",
+			"Tiền thưởng",
+			"Phụ cấp BH (NLĐ nghỉ hưu)",
+			"Chi phí BH & KPCĐ công ty",
+			"Tổng thu nhập",
+			"Thu nhập miễn thuế",
+			"Thu nhập chịu thuế kê khai",
+			"Thu nhập tính thuế",
+		],
+		[
+			"BHXH NLĐ đóng",
+			"BHYT NLĐ đóng",
+			"BHTN NLĐ đóng",
+			"Giảm trừ bản thân",
+			"Tổng giảm trừ gia cảnh",
+			"Thuế TNCN NLĐ chịu",
+			"BHXH công ty đóng",
+			"BHYT công ty đóng",
+			"BHTN công ty đóng",
+			"KPCĐ - Công ty",
+		],
+	),
+	# Không ăn trưa, không chuyên cần, không BH (mẫu 12/2026 STT 13-15) → công ty không chịu thêm khoản nào
+	GROSS_PARTTIME: (
+		GROSS_PARTTIME,
+		[
+			"Lương ngày công",
+			"Lương theo công",
+			"Tiền thưởng",
+			"Tổng thu nhập",
+			"Thu nhập miễn thuế",
+			"Thu nhập chịu thuế kê khai",
+			"Thu nhập tính thuế",
+		],
+		["Giảm trừ bản thân", "Tổng giảm trừ gia cảnh", "Thuế TNCN NLĐ chịu"],
+	),
 }
 STRUCTURE_NAMES = tuple(STRUCTURES)
 _TYPE_TO_STRUCTURE = {row[0]: name for name, row in STRUCTURES.items()}
@@ -155,6 +237,8 @@ _TYPE_TO_STRUCTURE = {row[0]: name for name, row in STRUCTURES.items()}
 # (do_not_include_in_accounts=1 — chúng chỉ là cột hiển thị/tham chiếu, đưa vào sẽ nhân trùng).
 # Mô hình NET gross-up (doc §9): Nợ 6421 = I+J+phụ cấp+thưởng + (Q+S+R+KPCĐ) ; Có 3335 = Q ;
 # Có 3383 = S+R ; Có 3382 = KPCĐ ; phần dư của JV về Có 334 (payroll payable) = K = net thực trả.
+# Mô hình GROSS: Nợ 6421 = thu nhập + (BH công ty + KPCĐ) ; Có 3335 = thuế ; Có 3383/3384/3386 = BHXH/BHYT/BHTN hai
+# bên ; Có 3382 = KPCĐ ; phần dư về Có 334 = thực lĩnh.
 # TK theo account_number VAS của Miyano.
 COMPONENT_ACCOUNT_NUMBERS = {
 	"Lương theo công": "6421",  # chi phí nhân viên quản lý (Nợ)
@@ -168,6 +252,18 @@ COMPONENT_ACCOUNT_NUMBERS = {
 	"BHXH - NLĐ (nộp thay)": "3383",  # BHXH phải nộp (Có)
 	"BHXH - Công ty": "3383",
 	"KPCĐ - Công ty": "3382",  # kinh phí công đoàn phải nộp (Có); chi phí đã nằm trong gương 6421
+	"Thưởng chuyên cần": "6421",
+	"Trang phục": "6421",
+	"Trực lãnh đạo/hotline": "6421",
+	"Phụ cấp BH (NLĐ nghỉ hưu)": "6421",
+	"Chi phí BH & KPCĐ công ty": "6421",
+	"BHXH NLĐ đóng": "3383",
+	"BHYT NLĐ đóng": "3384",
+	"BHTN NLĐ đóng": "3386",
+	"BHXH công ty đóng": "3383",
+	"BHYT công ty đóng": "3384",
+	"BHTN công ty đóng": "3386",
+	"Thuế TNCN NLĐ chịu": "3335",
 }
 # Danh sách loại lương (giữ cho custom field Select trên SSA — chỉ để hiển thị, apply_mvl suy từ cấu trúc)
 SALARY_TYPES = "\n".join(row[0] for row in STRUCTURES.values())
@@ -263,6 +359,91 @@ def _slip_breakdown_fields():
 		f("custom_lunch_days", "Số ngày ăn trưa", "Int", "custom_dependents_slip"),
 		# buổi ăn giữ lại (không nộp quỹ canteen) — phụ cấp ăn trưa vẫn trả đủ, chỉ để tab Ăn trưa đọc
 		f("custom_lunch_kept_days", "Số buổi giữ lại tiền ăn", "Int", "custom_lunch_days"),
+		{
+			"fieldname": "custom_diligence_deduct_days",
+			"label": "Số ngày trừ chuyên cần",
+			"fieldtype": "Float",
+			"precision": "1",
+			"non_negative": 1,
+			"depends_on": IS_GROSS_OFFICIAL_SLIP,
+			"description": slip_help("custom_diligence_deduct_days"),
+			"insert_after": "custom_lunch_kept_days",
+		},
+		f("custom_diligence_days", "Số ngày tính chuyên cần", "Float", "custom_diligence_deduct_days")
+		| {"precision": "1", "depends_on": IS_GROSS_OFFICIAL_SLIP},
+	]
+
+
+# Ô chuyên cần chỉ có nghĩa với phiếu GROSS chính thức
+IS_GROSS_OFFICIAL_SLIP = f"eval:doc.salary_structure=='{GROSS_OFFICIAL}'"
+
+
+def _gross_settings_fields():
+	"""Tham số lương GROSS trên tab "Lương Miyano (VN)" của Payroll Settings, sau bảng bậc quy đổi NET."""
+
+	def f(fieldname, label, fieldtype, after, description, **extra):
+		return {
+			"fieldname": fieldname,
+			"label": label,
+			"fieldtype": fieldtype,
+			"insert_after": after,
+			"description": description,
+			**extra,
+		}
+
+	def rate(fieldname, label, after, description):
+		return f(fieldname, label, "Float", after, description, precision="3")
+
+	return [
+		{
+			"fieldname": "gross_section",
+			"fieldtype": "Section Break",
+			"label": "Lương GROSS (từ 01/2027)",
+			"insert_after": "grossup_brackets",
+		},
+		f(
+			"diligence_rate_per_day",
+			"Thưởng chuyên cần/ngày",
+			"Currency",
+			"gross_section",
+			"Nhân với số ngày tính chuyên cần trên phiếu lương.",
+		),
+		f(
+			"lunch_tax_free_cap",
+			"Ăn trưa miễn thuế tối đa/tháng",
+			"Currency",
+			"diligence_rate_per_day",
+			"Phần tiền ăn trưa vượt mức này phải chịu thuế TNCN.",
+		),
+		{
+			"fieldname": "column_break_gross",
+			"fieldtype": "Column Break",
+			"insert_after": "lunch_tax_free_cap",
+		},
+		rate(
+			"health_company_rate",
+			"Trong đó BHYT - Công ty (%)",
+			"column_break_gross",
+			"Nằm trong BH - Công ty (3%). BHXH = tổng trừ BHYT, BHTN.",
+		),
+		rate(
+			"unemployment_company_rate",
+			"Trong đó BHTN - Công ty (%)",
+			"health_company_rate",
+			"Nằm trong BH - Công ty (1%).",
+		),
+		rate(
+			"health_employee_rate",
+			"Trong đó BHYT - NLĐ (%)",
+			"unemployment_company_rate",
+			"Nằm trong BH - NLĐ (1,5%). BHXH = tổng trừ BHYT, BHTN.",
+		),
+		rate(
+			"unemployment_employee_rate",
+			"Trong đó BHTN - NLĐ (%)",
+			"health_employee_rate",
+			"Nằm trong BH - NLĐ (1%).",
+		),
 	]
 
 
@@ -287,7 +468,8 @@ OBSOLETE_SLIP_FIELDS = [
 # trong danh sách field thì HR vẫn đọc hướng dẫn cũ (`sync_field_descriptions`).
 FIELD_DESCRIPTIONS = {
 	("Salary Structure Assignment", "custom_bhxh_salary"): (
-		"Chỉ Chính thức đóng BHXH và KPCĐ theo mức này; loại khác bỏ qua ô này. Để trống → không đóng."
+		"Chỉ Chính thức và Chính thức GROSS đóng BHXH, KPCĐ theo mức này; loại khác bỏ qua ô này."
+		" Để trống → không đóng."
 	),
 	("Salary Structure Assignment", "custom_register_personal_deduction"): (
 		"Tick → được giảm trừ bản thân. Với Bán thời gian cư trú, tick còn chuyển sang giảm trừ gia cảnh"
@@ -300,11 +482,26 @@ FIELD_DESCRIPTIONS = {
 		"Chỉ dùng cho Bán thời gian: tick = cư trú → theo ô Đăng ký giảm trừ (lũy tiến hoặc khấu trừ 10%);"
 		" bỏ tick = không cư trú / người nước ngoài → khấu trừ 20%."
 	),
+	("Salary Structure Assignment", "custom_retired"): (
+		"Chỉ dùng cho Chính thức GROSS: tick → không đóng BHXH, BHYT, BHTN, KPCĐ; phần bảo hiểm công ty phải đóng"
+		" (tính trên Lương đóng BHXH) trả thẳng vào lương, chịu thuế."
+	),
+	("Salary Structure Assignment", "custom_tax_commitment"): (
+		"Chỉ dùng cho Bán thời gian GROSS: tick = người lao động có bản cam kết thuế → không khấu trừ thuế TNCN."
+	),
+	("Salary Slip", "custom_diligence_deduct_days"): (
+		"Số ngày không được tính thưởng chuyên cần (đi muộn, về sớm, nghỉ phép… theo quy định công ty)."
+		" Để trống → tính đủ số công."
+	),
 }
 
 
 def ssa_help(fieldname: str) -> str:
 	return FIELD_DESCRIPTIONS[("Salary Structure Assignment", fieldname)]
+
+
+def slip_help(fieldname: str) -> str:
+	return FIELD_DESCRIPTIONS[("Salary Slip", fieldname)]
 
 
 def sync_field_descriptions():
@@ -330,6 +527,9 @@ def ensure_custom_fields():
 	ready = (
 		frappe.db.exists("Custom Field", "Salary Slip-custom_lunch_days")
 		and frappe.db.exists("Custom Field", "Salary Structure Assignment-custom_is_resident")
+		and frappe.db.exists("Custom Field", "Salary Structure Assignment-custom_tax_commitment")
+		and frappe.db.exists("Custom Field", "Salary Slip-custom_diligence_days")
+		and frappe.db.exists("Custom Field", "Payroll Settings-unemployment_employee_rate")
 		and not frappe.db.exists("Custom Field", "Salary Slip-custom_base_salary")
 	)
 	if ready:
@@ -388,8 +588,23 @@ def ensure_custom_fields():
 					"description": ssa_help("custom_is_resident"),
 					"insert_after": "custom_lunch_days_override",
 				},
+				{
+					"fieldname": "custom_retired",
+					"fieldtype": "Check",
+					"label": "Đã nghỉ hưu (không đóng BH)",
+					"description": ssa_help("custom_retired"),
+					"insert_after": "custom_is_resident",
+				},
+				{
+					"fieldname": "custom_tax_commitment",
+					"fieldtype": "Check",
+					"label": "Có cam kết thuế",
+					"description": ssa_help("custom_tax_commitment"),
+					"insert_after": "custom_retired",
+				},
 			],
 			"Salary Slip": _slip_breakdown_fields(),
+			"Payroll Settings": _gross_settings_fields(),
 		},
 		ignore_validate=True,
 	)
@@ -436,12 +651,13 @@ def ensure_settings():
 					"divisor": divisor,
 				},
 			)
-	# Seed KPCĐ khi CHƯA CÓ dòng nào — không dùng `if not s.union_fee_rate`: số 0 là HR cố ý không thu.
-	if s.meta.has_field("union_fee_rate") and not frappe.db.sql(
-		"select 1 from `tabSingles` where doctype = %s and field = 'union_fee_rate'", s.doctype
-	):
-		s.union_fee_rate = cfg.union_fee_rate
-		changed = True
+	# Seed KPCĐ và tham số GROSS khi CHƯA CÓ dòng nào — không dùng `if not s.union_fee_rate`: số 0 là HR cố ý
+	# đặt (không thu KPCĐ, bỏ thưởng chuyên cần).
+	saved = saved_fields()
+	for field, attr in {"union_fee_rate": "union_fee_rate", **GROSS_SETTINGS}.items():
+		if s.meta.has_field(field) and field not in saved:
+			s.set(field, getattr(cfg, attr))
+			changed = True
 	if changed:
 		s.save(ignore_permissions=True)
 

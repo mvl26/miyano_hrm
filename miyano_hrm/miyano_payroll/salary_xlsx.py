@@ -23,6 +23,9 @@ Hai đường ra:
 - `build_workbook(columns, data, filters, signatures, config)` — thuần hàm, không đụng HTTP, để test soi ô.
 - `download(...)` — endpoint cho nút Export trên report.
 
+Kỳ có phiếu GROSS (từ 01/2027) ra bộ cột GROSS của báo cáo, cùng khung và khối ký; dòng 7 thêm tỷ lệ từng quỹ
+BHXH / BHYT / BHTN và đơn giá chuyên cần trên đúng cột.
+
 CHỈ ĐỌC: không đụng Salary Slip, không tính lại đồng nào. Lương bất biến theo định nghĩa.
 
 Chuyển từ `hrms/vn_payroll/salary_xlsx.py` của fork `0c2e5de` (Task 13), chỉ đổi đường dẫn import.
@@ -66,7 +69,7 @@ FIRST_DATA_ROW = HEADER_ROW + 1
 STT_COLUMN = {"fieldname": "stt", "label": "STT", "fieldtype": "Int", "width": 44}
 
 # Nhãn trên file khác nhãn màn hình — mẫu V8 ghi hai dòng; xuống dòng trong nhãn lưới thì xấu.
-EXCEL_LABELS = {"ins_company_r": "Bảo hiểm công ty trả\nEmployer"}
+EXCEL_LABELS = {"Bảo hiểm công ty trả": "Bảo hiểm công ty trả\nEmployer"}
 
 # ---- kiểu chữ & định dạng số của mẫu
 FONT_NAME = "Times New Roman"
@@ -115,6 +118,8 @@ GENERAL_ALIGNED = {"employee_name", "work_type", "dependents", "deduction_n", "c
 NO_WRAP = {"stt", "employee_name", "work_type", "pay_mode", "coefficient", "base_f", "bhxh_g"}
 # cột không cộng ở dòng tổng (mẫu để trống E15)
 NOT_SUMMED = {"coefficient"}
+# số ngày: có thể lẻ nửa ngày nên dòng tổng không được làm tròn
+DAY_COLUMNS = {"worked_days", "diligence_days"}
 
 # Khối trình ký — mẫu: ngày ở R:T ba dòng dưới dòng tổng, chức danh dòng kế, chừa 5 dòng ký tay,
 # rồi tên và chức vụ. Người lập ở I:J, người duyệt ở R:T.
@@ -242,6 +247,8 @@ def write_constants(ws, columns: list[dict], body: list[dict], config: MVLConfig
 		("ins_company_r", config.ins_company, RATE_FORMAT, None, None),
 		("ins_employee_s", config.ins_employee, RATE_FORMAT, None, None),
 		("union_fee", config.union_fee_rate, RATE_FORMAT, None, None),
+		("diligence_bonus", config.diligence_rate, MONEY_FORMAT, "center", None),
+		*((field, rate, RATE_FORMAT, None, None) for field, rate in fund_rates(config).items()),
 	)
 	for fieldname, value, fmt, horizontal, border in constants:
 		if fieldname not in fields:
@@ -253,15 +260,28 @@ def write_constants(ws, columns: list[dict], body: list[dict], config: MVLConfig
 			cell.border = border
 
 
+def fund_rates(config: MVLConfig) -> dict[str, float]:
+	"""Tỷ lệ từng quỹ của mỗi bên theo cột bảng GROSS. BHXH = tổng - BHYT - BHTN, như engine."""
+	rates = {
+		"health_company": config.health_company,
+		"unemployment_company": config.unemployment_company,
+		"health_employee": config.health_employee,
+		"unemployment_employee": config.unemployment_employee,
+	}
+	for side, total in (("company", config.ins_company), ("employee", config.ins_employee)):
+		rates[f"social_{side}"] = flt(total - rates[f"health_{side}"] - rates[f"unemployment_{side}"], 6)
+	return rates
+
+
 def excel_columns(columns: list[dict]) -> list[dict]:
 	"""Cột của file: STT luôn đứng đầu thay cho "Mã NV" (mã hệ thống), đổi nhãn theo mẫu ở chỗ mẫu khác
 	màn hình. Các cột còn lại giữ đúng thứ tự nhận vào — tức thứ tự đang xem trên màn hình."""
 	out = [STT_COLUMN]
 	for c in columns:
-		fieldname = c.get("fieldname")
-		if fieldname == "employee":
+		if c.get("fieldname") == "employee":
 			continue
-		out.append(dict(c, label=EXCEL_LABELS[fieldname]) if fieldname in EXCEL_LABELS else c)
+		label = c.get("label")
+		out.append(dict(c, label=EXCEL_LABELS[label]) if label in EXCEL_LABELS else c)
 	return out
 
 
@@ -427,7 +447,7 @@ def write_total_row(ws, columns: list[dict], row: int, first: int, last: int) ->
 			cell.value = _(TOTAL_LABEL)
 		elif is_numeric(c) and fieldname not in NOT_SUMMED:
 			cell.value = column_sum(ws, i, first, last)
-			cell.number_format = GENERAL if fieldname == "worked_days" else INTEGER_FORMAT
+			cell.number_format = GENERAL if fieldname in DAY_COLUMNS else INTEGER_FORMAT
 	ws.row_dimensions[row].height = TOTAL_HEIGHT
 
 

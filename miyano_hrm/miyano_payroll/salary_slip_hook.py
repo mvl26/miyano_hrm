@@ -14,23 +14,34 @@ import frappe
 from frappe.utils import cint, flt, rounded
 
 from miyano_hrm.miyano_payroll.lunch import lunch_days_for_period, lunch_kept_days_for_period
-from miyano_hrm.miyano_payroll.mvl import TAX_WITHHELD_TYPES, MVLInput, compute_mvl
+from miyano_hrm.miyano_payroll.mvl import (
+	GROSS_OFFICIAL,
+	GROSS_TYPES,
+	TAX_WITHHELD_TYPES,
+	MVLInput,
+	compute_mvl,
+)
 from miyano_hrm.miyano_payroll.probation_split import period_bounds, slip_segment
 from miyano_hrm.miyano_payroll.settings import config_from_settings
-from miyano_hrm.miyano_payroll.setup_mvl import HR_ENTERED_COMPONENTS, REAL_EARNINGS, salary_type_of
+from miyano_hrm.miyano_payroll.setup_mvl import (
+	GROSS_EXEMPT_COMPONENTS,
+	HR_ENTERED_COMPONENTS,
+	REAL_EARNINGS,
+	salary_type_of,
+)
 
 UNION_FEE_COMPONENT = "KPCĐ - Công ty"
 
 TAX_COMPONENT = "Thuế TNCN (nộp thay)"
-# Khoản THẬT cộng vào net (NET). GROSS thêm thuế + BHXH NLĐ vào deduction.
-GROSS_DEDUCTIONS = (TAX_COMPONENT, "BHXH - NLĐ (nộp thay)")
+# Khoản TRỪ THẬT của phiếu GROSS: bảo hiểm phần người lao động + thuế TNCN.
+GROSS_DEDUCTIONS = ("BHXH NLĐ đóng", "BHYT NLĐ đóng", "BHTN NLĐ đóng", "Thuế TNCN NLĐ chịu")
 
 
 def component_values(inp, cfg, r) -> dict:
 	"""Số tiền cho MỖI component MVL (mọi cột tiền của bảng lương)."""
 	# Thử việc tự chịu thuế (TAX_WITHHELD_TYPES) → thuế không phải chi phí công ty, ra khỏi gương
 	tax_on_behalf = 0.0 if inp.salary_type in TAX_WITHHELD_TYPES else r.Q
-	return {
+	values = {
 		"Lương ngày công": inp.base,  # F
 		"Lương đóng BHXH": inp.bhxh_salary,  # G
 		"Lương theo công": r.I,
@@ -49,6 +60,21 @@ def component_values(inp, cfg, r) -> dict:
 		"BHXH - Công ty": r.R,
 		UNION_FEE_COMPONENT: r.X,
 	}
+	if inp.salary_type in GROSS_TYPES:
+		values |= {
+			"Thưởng chuyên cần": r.diligence,
+			"Phụ cấp BH (NLĐ nghỉ hưu)": r.insurance_allowance,
+			"Thu nhập miễn thuế": r.exempt,
+			"Chi phí BH & KPCĐ công ty": r.R + r.X,
+			"BHXH NLĐ đóng": r.social_employee,
+			"BHYT NLĐ đóng": r.health_employee,
+			"BHTN NLĐ đóng": r.unemployment_employee,
+			"Thuế TNCN NLĐ chịu": r.Q,
+			"BHXH công ty đóng": r.social_company,
+			"BHYT công ty đóng": r.health_company,
+			"BHTN công ty đóng": r.unemployment_company,
+		}
+	return values
 
 
 def get_mvl_assignment(doc) -> frappe._dict | None:
@@ -61,9 +87,11 @@ def get_mvl_assignment(doc) -> frappe._dict | None:
 		"custom_register_personal_deduction",
 		"custom_lunch_days_override",
 	]
-	# custom_is_resident có thể chưa migrate → chỉ query khi field đã tồn tại (tránh lỗi cột không có)
-	if frappe.get_meta("Salary Structure Assignment").has_field("custom_is_resident"):
-		fields.append("custom_is_resident")
+	# Ba ô này có thể chưa migrate → chỉ query khi field đã tồn tại (tránh lỗi cột không có)
+	meta = frappe.get_meta("Salary Structure Assignment")
+	fields += [
+		f for f in ("custom_is_resident", "custom_retired", "custom_tax_commitment") if meta.has_field(f)
+	]
 	rows = frappe.get_all(
 		"Salary Structure Assignment",
 		filters={
@@ -186,6 +214,8 @@ def apply_mvl(doc, method=None):
 	# nên phiếu đoạn luôn đếm buổi ăn thực tế trong đoạn của mình.
 	override = 0.0 if slip_segment(doc) is not None else flt(ssa.custom_lunch_days_override)
 	lunch_days = override or lunch_days_for_period(doc.employee, doc.start_date, doc.end_date)
+	is_gross = salary_type in GROSS_TYPES
+	exempt = hr_entered_amount(doc, GROSS_EXEMPT_COMPONENTS) if is_gross else 0.0
 	inp = MVLInput(
 		salary_type=salary_type,
 		base=flt(ssa.base),
@@ -195,7 +225,11 @@ def apply_mvl(doc, method=None):
 		lunch_days=lunch_days,
 		standard_days=standard_days,
 		worked_days=flt(doc.payment_days),
-		bonus=hr_entered_amount(doc),  # HR tự nhập, engine đọc chứ không ghi đè
+		bonus=hr_entered_amount(doc) - exempt,  # HR tự nhập, engine đọc chứ không ghi đè
+		exempt_allowance=exempt,
+		diligence_days=diligence_days(doc) if salary_type == GROSS_OFFICIAL else 0.0,
+		retired=bool(ssa.get("custom_retired")),
+		tax_commitment=bool(ssa.get("custom_tax_commitment")),
 		# Bán thời gian: cư trú (10%) hay không cư trú/nước ngoài (20%) — mặc định cư trú nếu chưa migrate field
 		is_resident=bool(ssa.get("custom_is_resident", 1))
 		if ssa.get("custom_is_resident") is not None
@@ -212,23 +246,28 @@ def apply_mvl(doc, method=None):
 	_set_breakdown_fields(doc, inp, cfg, lunch_days)
 
 
-def hr_entered_amount(doc) -> float:
+def diligence_days(doc) -> float:
+	"""Số ngày tính thưởng chuyên cần = số công của phiếu trừ số ngày HR nhập (ô "Số ngày trừ chuyên cần")."""
+	return max(flt(doc.payment_days) - max(flt(doc.get("custom_diligence_deduct_days")), 0.0), 0.0)
+
+
+def hr_entered_amount(doc, components=HR_ENTERED_COMPONENTS) -> float:
 	"""Tổng các khoản HR tự nhập trên phiếu — engine đọc để tính thuế, KHÔNG ghi đè.
 
 	Cộng MỌI row chứ không lấy row đầu: một component có thể vừa có row gõ tay vừa có row riêng của
 	Additional Salary (`overwrite_salary_structure_amount = 0` thêm row mới thay vì ghi đè)."""
-	return sum(flt(row.amount) for row in doc.earnings if row.salary_component in HR_ENTERED_COMPONENTS)
+	return sum(flt(row.amount) for row in doc.earnings if row.salary_component in components)
 
 
 def _set_component_amounts(doc, inp, values):
 	"""Gán amount cho MỖI component MVL + ép cờ do_not_include_in_total.
 
 	NET: chỉ Lương theo công + Phụ cấp ăn cộng vào net; mọi component khác do_not_include (hiện trên
-	lưới nhưng không làm sai tổng — thuế/BHXH do công ty nộp thay). GROSS thêm thuế + BHXH NLĐ vào trừ.
+	lưới nhưng không làm sai tổng — thuế/BHXH do công ty nộp thay). GROSS: `GROSS_DEDUCTIONS` là khoản trừ thật.
 	Thử việc (TAX_WITHHELD_TYPES) tự chịu thuế → thuế là khoản trừ THẬT: net = thu nhập - thuế, và bút
 	toán accrual ra Có 3335 = thuế / Có 334 = net mà không cần gương chi phí.
 	"""
-	is_gross = inp.salary_type == "GROSS"
+	is_gross = inp.salary_type in GROSS_TYPES
 	withheld = inp.salary_type in TAX_WITHHELD_TYPES
 	for row in list(doc.earnings) + list(doc.deductions):
 		if row.salary_component not in values:
@@ -268,6 +307,8 @@ def _set_breakdown_fields(doc, inp, cfg, lunch_days):
 		# không vượt số buổi ăn của phiếu (SSA có thể ghi đè số buổi ăn thấp hơn số ngày thực ăn)
 		kept = lunch_kept_days_for_period(doc.employee, doc.start_date, doc.end_date)
 		doc.custom_lunch_kept_days = min(kept, int(lunch_days))
+	if doc.meta.has_field("custom_diligence_days"):
+		doc.custom_diligence_days = inp.diligence_days
 
 
 def _effective_coefficient(inp, cfg) -> float:
