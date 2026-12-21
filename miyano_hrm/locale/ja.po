@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miyano_hrm VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 09:33+0707\n"
+"POT-Creation-Date: 2026-12-21 11:08+0707\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -390,7 +390,8 @@ msgid "Action"
 msgstr "処理内容"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:34
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:72
 msgid "Actual Salary"
 msgstr "実給与"
 
@@ -398,6 +399,13 @@ msgstr "実給与"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:800
 msgctxt "MVL Salary Register"
+msgid "Actual Salary"
+msgstr "実給与"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1347
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Actual Salary"
 msgstr "実給与"
 
@@ -507,7 +515,7 @@ msgid "Amended From"
 msgstr "訂正元"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Amount"
 msgstr "金額"
 
@@ -739,7 +747,8 @@ msgid "Are you sure you want to <b>Check-out</b> at <b>{0}</b>?"
 msgstr "<b>{0}</b>に<b>退勤打刻</b>しますか？"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:51
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:54
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:89
 msgid "Assessable Income"
 msgstr "課税対象収入"
 
@@ -747,6 +756,13 @@ msgstr "課税対象収入"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:817
 msgctxt "MVL Salary Register"
+msgid "Assessable Income"
+msgstr "課税対象収入"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1358
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Assessable Income"
 msgstr "課税対象収入"
 
@@ -765,7 +781,7 @@ msgid "Assigned to: {0}"
 msgstr "担当者：{0}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:167
+#: miyano_hrm/miyano_payroll/probation_split.py:168
 #, python-brace-format
 msgid "Assignment {0} (structure {1}) starts on {2}, in the middle of the payroll period. If this is the confirmation date: enter Confirmation Date = {2} in the employee record and run payroll through Payroll Entry (the system splits it into 2 slips), or create 2 slips manually (probation until {3}, official from {2})."
 msgstr "給与体系割当{0}（給与体系{1}）は、給与計算期間の途中の{2}に開始します。この日が正式採用日である場合は、従業員レコードに正式採用日 = {2}を入力して給与計算エントリで給与計算を実行する（システムが明細を2件に分割します）か、明細2件を手動で作成してください（{3}まで試用、{2}から正式採用）。"
@@ -1118,9 +1134,14 @@ msgid "Buyer Tax ID"
 msgstr "購入者税番号"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:129
+#: miyano_hrm/miyano_payroll/setup_mvl.py:164
 msgid "Bán thời gian"
 msgstr "パートタイム"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:236
+msgid "Bán thời gian GROSS"
+msgstr "パートタイム（GROSS）"
 
 # trang-thai: may-dich
 #. Label of a Card Break in the Shift & Attendance Workspace
@@ -1369,14 +1390,19 @@ msgid "Chiều"
 msgstr "午後"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:151
+#: miyano_hrm/miyano_payroll/setup_mvl.py:186
 msgid "Chuyên gia"
 msgstr "専門家"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:82
+#: miyano_hrm/miyano_payroll/setup_mvl.py:117
 msgid "Chính thức"
 msgstr "正社員"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:236
+msgid "Chính thức GROSS"
+msgstr "正社員（GROSS）"
 
 # trang-thai: may-dich
 #. Text shown in the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -1538,7 +1564,7 @@ msgid "Compulsory Insurance"
 msgstr "強制加入保険"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:114
+#: miyano_hrm/miyano_payroll/probation_split.py:115
 msgid "Confirmation Date Mismatch"
 msgstr "正式採用日の不一致"
 
@@ -1551,7 +1577,8 @@ msgstr "契約番号（書面）"
 # trang-thai: may-dich
 #. Label of the contract_kind (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:107
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:28
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:31
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:65
 msgid "Contract Type"
 msgstr "契約タイプ"
 
@@ -1563,7 +1590,15 @@ msgid "Contract Type"
 msgstr "契約タイプ"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:29
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1340
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type"
+msgstr "契約タイプ"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:32
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:66
 msgid "Contract Type (Status)"
 msgstr "契約タイプ（ステータス）"
 
@@ -1571,6 +1606,13 @@ msgstr "契約タイプ（ステータス）"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:795
 msgctxt "MVL Salary Register"
+msgid "Contract Type (Status)"
+msgstr "契約タイプ（ステータス）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1341
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type (Status)"
 msgstr "契約タイプ（ステータス）"
 
@@ -1882,6 +1924,11 @@ msgid "Days At Office"
 msgstr "出社日数"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:505
+msgid "Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count."
+msgstr "精勤手当の対象外となる日数です（遅刻、早退、休暇など、会社規定による）。空欄の場合は全出勤日を対象とします。"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #, python-brace-format
@@ -2047,6 +2094,45 @@ msgstr "デバイスIP"
 #: miyano_hrm/fixtures/custom_field.json:239
 msgid "Did you have lunch at the company that half day? A missed punch / late arrival / early leave means the punches cannot tell, so you must choose. Once the request is approved, the answer is written to the \"Lunch\" field of the workday."
 msgstr "その半日に会社で昼食をとりましたか？打刻漏れ・遅刻・早退の場合は打刻から判断できないため、選択する必要があります。申請が承認されると、回答は勤怠の「昼食」フィールドに書き込まれます。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:78
+msgid "Diligence Bonus"
+msgstr "精勤手当"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1353
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Bonus"
+msgstr "精勤手当"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:412
+msgid "Diligence Bonus per Day"
+msgstr "1日あたりの精勤手当"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:378
+msgid "Diligence Days"
+msgstr "精勤手当対象日数"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:370
+msgid "Diligence Deduction Days"
+msgstr "精勤手当控除日数"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:71
+msgid "Diligence Rating"
+msgstr "精勤評価"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1346
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Rating"
+msgstr "精勤評価"
 
 # trang-thai: may-dich
 #. Label of the divisor (Float) field in DocType 'Mvl Grossup Bracket'
@@ -2277,7 +2363,8 @@ msgstr "従業員グループ"
 # trang-thai: tm-v15
 #. Label of the custom_employee_code (Data) field in DocType 'Employee'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:48
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:26
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:29
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:63
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:59
 msgid "Employee ID"
 msgstr "従業員ID"
@@ -2286,6 +2373,13 @@ msgstr "従業員ID"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:792
 msgctxt "MVL Salary Register"
+msgid "Employee ID"
+msgstr "従業員ID"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1338
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Employee ID"
 msgstr "従業員ID"
 
@@ -2319,7 +2413,7 @@ msgid "Employee Information"
 msgstr "従業員情報"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:48
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:51
 msgid "Employee Insurance"
 msgstr "従業員負担保険料"
 
@@ -2480,7 +2574,7 @@ msgid "Employee was marked Absent for other half due to missing Employee Checkin
 msgstr "打刻がないため、従業員は残り半日を欠勤として登録されました。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:112
+#: miyano_hrm/miyano_payroll/probation_split.py:113
 #, python-brace-format
 msgid "Employee {0} has Confirmation Date {1}, but the official structure assignment {2} starts on {3}. The two dates must match: correct the Confirmation Date, or cancel {2} and create a new assignment starting on {1}."
 msgstr "従業員{0}の正式採用日は{1}ですが、正式採用の給与体系割当{2}は{3}に開始します。2つの日付は一致している必要があります。正式採用日を修正するか、{2}をキャンセルして{1}から開始する新しい割当を作成してください。"
@@ -2492,25 +2586,25 @@ msgid "Employee {0} has no row in the finalized Monthly Attendance Sheet {1}."
 msgstr "締め済みの月次勤怠表{1}に従業員{0}の行がありません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:118
+#: miyano_hrm/miyano_payroll/probation_split.py:119
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date) but has no official structure assignment effective from {1}. Create and submit a Salary Structure Assignment for the official structure with From Date = {1}."
 msgstr "従業員{0}は{1}（正式採用日）から正式採用ですが、{1}から有効な正式採用の給与体系割当がありません。開始日 = {1}として、正式採用の給与体系の給与体系割当を作成して確定してください。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:233
+#: miyano_hrm/miyano_payroll/probation_split.py:234
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date), so the period {2} - {3} is still probation and must use a Probation structure assignment, not structure {4}. Create a Probation assignment for the period before {1} and an official assignment starting on {1}."
 msgstr "従業員{0}は{1}（正式採用日）から正式採用のため、期間{2}～{3}はまだ試用期間であり、給与体系{4}ではなく試用の給与体系割当を使用する必要があります。{1}より前の期間に試用の割当を、{1}から開始する正式採用の割当を作成してください。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:207
+#: miyano_hrm/miyano_payroll/probation_split.py:208
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date), so this payroll period needs 2 slips: {2} - {3} (probation) and {1} - {4} (official). Payroll Entry splits them automatically; when creating them manually, change From Date / To Date to exactly these two date ranges."
 msgstr "従業員{0}は{1}（正式採用日）から正式採用のため、この給与計算期間には明細が2件必要です：{2}～{3}（試用）と{1}～{4}（正式採用）。給与計算エントリでは自動的に分割されます。手動で作成する場合は、開始日／終了日をこの2つの期間に正確に合わせてください。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:127
+#: miyano_hrm/miyano_payroll/probation_split.py:128
 #, python-brace-format
 msgid "Employee {0} is official from {1}, so the days before {1} must use a Probation structure assignment. The assignment effective on {2} is {3} (structure {4}, from {5}). Cancel it and create an official structure assignment starting on {1}."
 msgstr "従業員{0}は{1}から正式採用のため、{1}より前の日は試用の給与体系割当を使用する必要があります。{2}時点で有効な割当は{3}（給与体系{4}、{5}から）です。これをキャンセルし、{1}から開始する正式採用の給与体系割当を作成してください。"
@@ -2535,7 +2629,8 @@ msgid "Employees working on a holiday"
 msgstr "休日出勤の従業員"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:47
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:50
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:75
 msgid "Employer Insurance"
 msgstr "会社負担保険料"
 
@@ -2547,7 +2642,7 @@ msgid "Employer Insurance"
 msgstr "会社負担保険料"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:70
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:75
 msgid ""
 "Employer Insurance\n"
 "(Employer)"
@@ -2870,7 +2965,7 @@ msgid "From Date cannot be after To Date."
 msgstr "開始日を終了日より後にすることはできません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:191
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:198
 #, python-brace-format
 msgid "From Date: {0}             To Date: {1}"
 msgstr "開始日：{0}             終了日：{1}"
@@ -2905,7 +3000,8 @@ msgid "From: {0} → To: {1}"
 msgstr "開始：{0} → 終了：{1}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:40
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:76
 msgid "Fuel & Travel Allowance"
 msgstr "燃料・交通手当"
 
@@ -2916,6 +3012,13 @@ msgctxt "MVL Salary Register"
 msgid "Fuel & Travel Allowance"
 msgstr "燃料・交通手当"
 
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1351
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Fuel & Travel Allowance"
+msgstr "燃料・交通手当"
+
 # trang-thai: tm-v15
 #. Label of the employee_name (Data) field in DocType 'Business Trip Traveler'
 #. Label of the employee_name (Data) field in DocType 'Employment Contract'
@@ -2923,7 +3026,8 @@ msgstr "燃料・交通手当"
 #. Detail'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip_traveler/business_trip_traveler.json:28
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:71
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:27
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:64
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:69
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:60
 msgid "Full Name"
@@ -2940,6 +3044,13 @@ msgstr "氏名"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:793
 msgctxt "MVL Salary Register"
+msgid "Full Name"
+msgstr "氏名"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1339
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Full Name"
 msgstr "氏名"
 
@@ -2962,9 +3073,14 @@ msgid "Full-day Attendance Code"
 msgstr "全日勤怠コード"
 
 # trang-thai: tm-v15
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:76
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:143
 msgid "Full-time"
 msgstr "フルタイム"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:407
+msgid "GROSS Salary (from 01/2027)"
+msgstr "GROSS給与（2027年01月から）"
 
 # trang-thai: may-dich
 #. Label of the sb0 (Section Break) field in DocType 'Employment Contract'
@@ -3175,6 +3291,41 @@ msgid "Half day only applies to a single-day request: From Date and To Date must
 msgstr "半休は1日だけの申請にのみ適用されます。開始日と終了日を同じ日にしてください。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:613
+msgid "Has Tax Commitment"
+msgstr "納税誓約書あり"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:93
+msgid "Health Insurance - Employee"
+msgstr "健康保険（従業員負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1362
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employee"
+msgstr "健康保険（従業員負担）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:94
+msgid "Health Insurance - Employer"
+msgstr "健康保険（会社負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1363
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employer"
+msgstr "健康保険（会社負担）"
+
+# trang-thai: may-dich
+#: miyano_hrm/overrides/payroll_settings.py:51
+#, python-brace-format
+msgid "Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+msgstr "健康保険と失業保険の料率の合計は{0}を超えることはできません。残りが社会保険です。"
+
+# trang-thai: may-dich
 #. Label of a chart in the HR Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:8
 msgid "Hiring vs Attrition Count"
@@ -3208,7 +3359,8 @@ msgid "Holiday"
 msgstr "祝日"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:39
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:42
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:80
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr "祝日ボーナス（祝日・テト）"
 
@@ -3216,6 +3368,13 @@ msgstr "祝日ボーナス（祝日・テト）"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:805
 msgctxt "MVL Salary Register"
+msgid "Holiday Bonus (Holiday/Tet)"
+msgstr "祝日ボーナス（祝日・テト）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1355
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr "祝日ボーナス（祝日・テト）"
 
@@ -3270,7 +3429,7 @@ msgid "Hợp đồng"
 msgstr "契約"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:87
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:92
 msgid "INCLUDES DRAFT SLIPS — NOT FINAL"
 msgstr "下書きの給与明細を含む — 未確定"
 
@@ -3329,13 +3488,33 @@ msgid "Include Subsidiary Companies"
 msgstr "子会社を含める"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:441
+msgid "Included in Insurance - Company (1%)."
+msgstr "保険料 - 会社負担（1%）に含まれます。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:434
+msgid "Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance."
+msgstr "保険料 - 会社負担（3%）に含まれます。社会保険 = 合計 − 健康保険 − 失業保険。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:455
+msgid "Included in Insurance - Employee (1%)."
+msgstr "保険料 - 従業員負担（1%）に含まれます。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:448
+msgid "Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance."
+msgstr "保険料 - 従業員負担（1.5%）に含まれます。社会保険 = 合計 − 健康保険 − 失業保険。"
+
+# trang-thai: may-dich
 #. Property Setter Attendance Request.include_holidays description
 #: miyano_hrm/fixtures/property_setter.json:128
 msgid "Includes days that are NOT working days: weekends and public holidays. When ticked, the slip generates workdays for those days too; ticking it by mistake creates extra workdays."
 msgstr "勤務日ではない日（週休および祝日）も含めます。チェックすると、これらの日にも出勤日数が生成されます。誤ってチェックすると余分な出勤日数が生成されます。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:44
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:47
 msgid "Income Basis for Conversion"
 msgstr "換算基準所得"
 
@@ -3388,6 +3567,18 @@ msgstr "保険料 - 会社負担（%）"
 #: miyano_hrm/fixtures/custom_field.json:2882
 msgid "Insurance - Employee (%)"
 msgstr "保険料 - 従業員負担（%）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:83
+msgid "Insurance Allowance (Retired Employees)"
+msgstr "保険手当（定年退職者）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1356
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Insurance Allowance (Retired Employees)"
+msgstr "保険手当（定年退職者）"
 
 # trang-thai: may-dich
 #. Label of a Link in the Recruitment Workspace
@@ -3570,7 +3761,8 @@ msgid "June"
 msgstr "6月"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:38
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:41
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:77
 msgid "KPI Bonus"
 msgstr "KPIボーナス"
 
@@ -3578,6 +3770,13 @@ msgstr "KPIボーナス"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:804
 msgctxt "MVL Salary Register"
+msgid "KPI Bonus"
+msgstr "KPIボーナス"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1352
+msgctxt "MVL Salary Register (GROSS)"
 msgid "KPI Bonus"
 msgstr "KPIボーナス"
 
@@ -3603,7 +3802,7 @@ msgid "Keep: leave"
 msgstr "変更なし：休暇"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Kept"
 msgstr "本人受取"
 
@@ -3615,7 +3814,7 @@ msgid "Kept"
 msgstr "本人受取"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:137
+#: miyano_hrm/miyano_payroll/setup_mvl.py:172
 msgid "Khoán"
 msgstr "請負"
 
@@ -3817,7 +4016,7 @@ msgid "Leave blank to start from the joining date."
 msgstr "空欄の場合は入社日から適用されます。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:302
+#: miyano_hrm/miyano_payroll/setup_mvl.py:490
 msgid "Leave blank → use the actual working days (payment_days)."
 msgstr "空欄の場合は実際の勤務日数（payment_days）を使用します。"
 
@@ -3911,7 +4110,7 @@ msgstr "経費精算タイプ"
 #. Detail'
 #: miyano_hrm/fixtures/custom_field.json:1400
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:171
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:178
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:364
 msgid "Lunch"
 msgstr "昼食"
@@ -3923,7 +4122,8 @@ msgid "Lunch (Result)"
 msgstr "昼食（結果）"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:35
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:38
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:73
 msgid "Lunch Allowance"
 msgstr "昼食手当"
 
@@ -3931,6 +4131,13 @@ msgstr "昼食手当"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:801
 msgctxt "MVL Salary Register"
+msgid "Lunch Allowance"
+msgstr "昼食手当"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1348
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Lunch Allowance"
 msgstr "昼食手当"
 
@@ -3954,12 +4161,12 @@ msgid "Lunch Break Start"
 msgstr "昼休憩開始"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:266
+#: miyano_hrm/miyano_payroll/setup_mvl.py:365
 msgid "Lunch Days"
 msgstr "昼食日数"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:384
+#: miyano_hrm/miyano_payroll/setup_mvl.py:591
 msgid "Lunch Days (if different from working days)"
 msgstr "昼食日数（勤務日数と異なる場合）"
 
@@ -3982,13 +4189,18 @@ msgid "Lunch allowance per workday (exempt from PIT)."
 msgstr "出勤日1日あたりの昼食手当です。個人所得税（PIT）は非課税です。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:545
+#: miyano_hrm/miyano_payroll/setup_mvl.py:422
+msgid "Lunch money above this amount is subject to PIT."
+msgstr "この金額を超える昼食手当は個人所得税（PIT）の課税対象です。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:568
 #, python-brace-format
 msgid "Lunch {0}.{1}"
 msgstr "昼食{0}.{1}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:558
 msgid "Lunches"
 msgstr "昼食回数"
@@ -4001,7 +4213,7 @@ msgid "Lunches"
 msgstr "昼食回数"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:268
+#: miyano_hrm/miyano_payroll/setup_mvl.py:367
 msgid "Lunches Kept (not paid to canteen)"
 msgstr "本人受取の昼食回数（食堂に納付しない分）"
 
@@ -4036,12 +4248,12 @@ msgid "MST: {0}"
 msgstr "税番号（MST）：{0}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:350
+#: miyano_hrm/miyano_payroll/setup_mvl.py:557
 msgid "MVL Salary Configuration"
 msgstr "MVL給与設定"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:260
+#: miyano_hrm/miyano_payroll/setup_mvl.py:359
 msgid "MVL Salary Details"
 msgstr "MVL給与詳細"
 
@@ -4056,6 +4268,18 @@ msgstr "MVL給与台帳"
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:42
 msgid "MVL-HR-xxxxx, assigned automatically when an Active employee is saved, for employment types other than Part-time/KPI"
 msgstr "MVL-HR-xxxxx、雇用形態がパートタイム／KPI以外のアクティブな従業員を保存すると自動採番"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:79
+msgid "Management/Hotline Duty"
+msgstr "管理者・ホットライン当番手当"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1354
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Management/Hotline Duty"
+msgstr "管理者・ホットライン当番手当"
 
 # trang-thai: may-dich
 #. Label of the maps_to_status (Select) field in DocType 'Attendance Code'
@@ -4187,7 +4411,7 @@ msgid "Missing from Attendance Sheet"
 msgstr "勤怠表に未登録"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:653
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:676
 msgid "Missing month/year: this Excel export is only for the MVL Salary Register report."
 msgstr "月・年が指定されていません。このExcel出力はMVL給与台帳レポート専用です。"
 
@@ -4328,7 +4552,8 @@ msgid "Monthly Attendance Sheet {0} already finalizes some employees of this uni
 msgstr "月次勤怠表{0}で、この部署・月の一部の従業員がすでに締められています。残りの従業員を締めるには、月次勤怠レポートの従業員フィルターで対象者を選択（または「従業員を除外」を使用）してから、「月次勤怠締め」をクリックしてください。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:31
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:34
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:68
 msgid "Monthly Salary"
 msgstr "月給"
 
@@ -4340,10 +4565,22 @@ msgid "Monthly Salary"
 msgstr "月給"
 
 # trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1343
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Monthly Salary"
+msgstr "月給"
+
+# trang-thai: may-dich
 #. Label of the custom_morning_code (Link) field in DocType 'Attendance'
 #: miyano_hrm/fixtures/custom_field.json:1172
 msgid "Morning Code"
 msgstr "午前コード"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:415
+msgid "Multiplied by the diligence days on the salary slip."
+msgstr "給与明細の精勤手当対象日数を掛けて計算します。"
 
 # trang-thai: may-dich
 #. Name of a DocType
@@ -4396,7 +4633,19 @@ msgid "NOT sent: {0} slips because the employees have no email (preferred email 
 msgstr "従業員にメールアドレス（優先メール／ユーザー／会社メール／個人メール）が登録されていないため、{0}件の給与明細を送信できませんでした：{1}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:50
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:111
+msgid "Net Pay"
+msgstr "差引支給額"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1374
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Net Pay"
+msgstr "差引支給額"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:53
 msgid "Net Pay after PIT and Social Insurance"
 msgstr "個人所得税・社会保険控除後の差引支給額"
 
@@ -4408,7 +4657,7 @@ msgid "Net Pay after PIT and Social Insurance"
 msgstr "個人所得税・社会保険控除後の差引支給額"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:40
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:43
 msgid "Net Pay before PIT and Social Insurance"
 msgstr "個人所得税・社会保険控除前の支給額"
 
@@ -4772,7 +5021,7 @@ msgid "No one is on a business trip this week."
 msgstr "今週の出張者はいません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:66
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:69
 #: miyano_hrm/miyano_timekeeping/attendance_xlsx.py:79
 msgid "No."
 msgstr "No."
@@ -4891,8 +5140,9 @@ msgstr "11月"
 #. Label of the so_nguoi_phu_thuoc (Int) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:2141
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:18
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:42
-#: miyano_hrm/miyano_payroll/setup_mvl.py:371
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:45
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:107
+#: miyano_hrm/miyano_payroll/setup_mvl.py:578
 msgid "Number of Dependents"
 msgstr "扶養家族数"
 
@@ -4904,7 +5154,14 @@ msgid "Number of Dependents"
 msgstr "扶養家族数"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:265
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1370
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Number of Dependents"
+msgstr "扶養家族数"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:364
 msgid "Number of Dependents (M)"
 msgstr "扶養家族数（M）"
 
@@ -4938,7 +5195,27 @@ msgid "October"
 msgstr "10月"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:120
+#: miyano_hrm/miyano_payroll/setup_mvl.py:431
+msgid "Of which Health Insurance - Company (%)"
+msgstr "うち健康保険 - 会社負担（%）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:445
+msgid "Of which Health Insurance - Employee (%)"
+msgstr "うち健康保険 - 従業員負担（%）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:439
+msgid "Of which Unemployment Insurance - Company (%)"
+msgstr "うち失業保険 - 会社負担（%）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:453
+msgid "Of which Unemployment Insurance - Employee (%)"
+msgstr "うち失業保険 - 従業員負担（%）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/probation_split.py:121
 msgid "Official Assignment Missing"
 msgstr "正式採用後の給与体系割当なし"
 
@@ -5012,9 +5289,9 @@ msgid "Only HR can review and adjust attendance."
 msgstr "勤怠の確認と修正ができるのはHRのみです。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:293
-msgid "Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
-msgstr "この金額に基づいて社会保険（BHXH）と労働組合費を納付するのは正社員のみで、他の区分ではこの欄は無視されます。空欄の場合は納付しません。"
+#: miyano_hrm/miyano_payroll/setup_mvl.py:481
+msgid "Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
+msgstr "この金額に基づいて社会保険（BHXH）と労働組合費を納付するのは正社員と正社員（GROSS）のみで、他の区分ではこの欄は無視されます。空欄の場合は納付しません。"
 
 # trang-thai: may-dich
 #. Label of the only_employees (Small Text) field in DocType 'Monthly
@@ -5125,12 +5402,13 @@ msgid "Own marriage leave (code KH): paid, included in Total Paid Days."
 msgstr "本人の結婚休暇（コードKH）：有給で、支給対象日数に含まれます。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:54
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:57
 msgid "PAYROLL"
 msgstr "給与台帳"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:46
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:49
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:110
 msgid "PIT"
 msgstr "個人所得税"
 
@@ -5138,6 +5416,13 @@ msgstr "個人所得税"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:812
 msgctxt "MVL Salary Register"
+msgid "PIT"
+msgstr "個人所得税"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1373
+msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
 msgstr "個人所得税"
 
@@ -5167,7 +5452,7 @@ msgid "Paid public holiday: counted separately, NOT added to Total Paid Days."
 msgstr "有給の祝日：別途集計され、支給対象日数には加算されません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Paid to Canteen Fund"
 msgstr "食堂基金納付"
 
@@ -5192,7 +5477,12 @@ msgid "Parent Contract"
 msgstr "親契約"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:305
+#: miyano_hrm/miyano_payroll/setup_mvl.py:502
+msgid "Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding."
+msgstr "パートタイム（GROSS）のみ：チェック = 従業員が納税誓約書を提出済み → 個人所得税（PIT）を源泉徴収しません。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:493
 msgid "Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% withholding); untick = non-resident / foreigner → 20% withholding."
 msgstr "パートタイムのみ：チェックあり＝居住者→「本人控除登録」に従います（累進課税または10%源泉徴収）。チェックなし＝非居住者／外国人→20%源泉徴収となります。"
 
@@ -5239,12 +5529,12 @@ msgid "Payroll Period"
 msgstr "給与計算期間"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:241
+#: miyano_hrm/miyano_payroll/probation_split.py:242
 msgid "Payroll Period Before Confirmation Date"
 msgstr "正式採用日前の給与計算期間"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:215
+#: miyano_hrm/miyano_payroll/probation_split.py:216
 msgid "Payroll Period Must Be Split into 2 Slips"
 msgstr "給与計算期間の給与明細2件への分割が必要"
 
@@ -5310,10 +5600,16 @@ msgid "Period: {0} → {1}"
 msgstr "期間：{0} → {1}"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:497
+msgid "Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and is taxable."
+msgstr "正社員（GROSS）のみ：チェックすると社会保険・健康保険・失業保険・労働組合費を納付しません。会社が負担するはずの保険料（社会保険算定給与に基づく）は給与に直接上乗せされ、課税対象となります。"
+
+# trang-thai: may-dich
 #. Label of the personal_deduction (Currency) field in DocType 'Payroll
 #. Settings'
 #: miyano_hrm/fixtures/custom_field.json:2426
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:41
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:44
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:106
 msgid "Personal Deduction"
 msgstr "本人控除"
 
@@ -5321,6 +5617,13 @@ msgstr "本人控除"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:807
 msgctxt "MVL Salary Register"
+msgid "Personal Deduction"
+msgstr "本人控除"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1369
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Personal Deduction"
 msgstr "本人控除"
 
@@ -5370,7 +5673,8 @@ msgid "Phiếu đề nghị thanh toán"
 msgstr "経費精算"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:36
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:39
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:75
 msgid "Phone Allowance"
 msgstr "電話手当"
 
@@ -5378,6 +5682,13 @@ msgstr "電話手当"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:802
 msgctxt "MVL Salary Register"
+msgid "Phone Allowance"
+msgstr "電話手当"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1350
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Phone Allowance"
 msgstr "電話手当"
 
@@ -5697,7 +6008,7 @@ msgid "Reference: {0}"
 msgstr "参照：{0}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:377
+#: miyano_hrm/miyano_payroll/setup_mvl.py:584
 msgid "Register Personal Deduction"
 msgstr "本人控除登録"
 
@@ -5777,7 +6088,7 @@ msgid "Required: the reason is written to the Attendance Correction Log."
 msgstr "必須です。理由は勤怠修正ログに記録されます。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:392
+#: miyano_hrm/miyano_payroll/setup_mvl.py:599
 msgid "Resident Individual"
 msgstr "居住者"
 
@@ -5786,6 +6097,11 @@ msgstr "居住者"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1988
 msgid "Retention Bonus"
 msgstr "リテンションボーナス"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:606
+msgid "Retired (No Insurance)"
+msgstr "定年退職者（保険加入なし）"
 
 # trang-thai: may-dich
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -5827,7 +6143,7 @@ msgstr "カメラを切り替え"
 # trang-thai: tm-v15
 #. Label of a Card Break in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2076
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:157
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:164
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:51
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:60
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:62
@@ -5840,7 +6156,8 @@ msgid "Salary Calculation Result"
 msgstr "給与計算結果"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:33
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:67
 msgid "Salary Coefficient"
 msgstr "給与係数"
 
@@ -5852,7 +6169,14 @@ msgid "Salary Coefficient"
 msgstr "給与係数"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:264
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1342
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Salary Coefficient"
+msgstr "給与係数"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:363
 msgid "Salary Coefficient (E)"
 msgstr "給与係数（E）"
 
@@ -5915,8 +6239,8 @@ msgid "Salary Structure Assignment"
 msgstr "給与体系割当"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:263
-#: miyano_hrm/miyano_payroll/setup_mvl.py:356
+#: miyano_hrm/miyano_payroll/setup_mvl.py:362
+#: miyano_hrm/miyano_payroll/setup_mvl.py:563
 msgid "Salary Type"
 msgstr "給与区分"
 
@@ -6149,7 +6473,7 @@ msgid "Setup"
 msgstr "セットアップ"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:589
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:612
 msgid "Several rates - see each row"
 msgstr "複数の単価：各行を参照"
 
@@ -6320,6 +6644,30 @@ msgid "Skipped {0} days (period finalized)."
 msgstr "{0}日をスキップしました（締め済み期間）。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:91
+msgid "Social Insurance - Employee"
+msgstr "社会保険（従業員負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1360
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employee"
+msgstr "社会保険（従業員負担）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:92
+msgid "Social Insurance - Employer"
+msgstr "社会保険（会社負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1361
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employer"
+msgstr "社会保険（会社負担）"
+
+# trang-thai: may-dich
 #. Label of the custom_social_insurance_no (Data) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:887
 msgid "Social Insurance Book No."
@@ -6339,7 +6687,8 @@ msgstr "社会保険（BHXH）政策コード"
 #. Label of the luong_dong_bhxh (Currency) field in DocType 'Employee'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:251
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:24
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:32
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:35
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:69
 msgid "Social Insurance Salary"
 msgstr "社会保険算定給与"
 
@@ -6351,7 +6700,14 @@ msgid "Social Insurance Salary"
 msgstr "社会保険算定給与"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:364
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1344
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance Salary"
+msgstr "社会保険算定給与"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:571
 msgid "Social Insurance Salary (G)"
 msgstr "社会保険算定給与（G）"
 
@@ -6400,7 +6756,7 @@ msgid "Standard Hours"
 msgstr "所定時間"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:232
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:239
 msgid "Standard Workdays:"
 msgstr "所定勤務日数："
 
@@ -6571,7 +6927,7 @@ msgid "TNLĐ"
 msgstr "労災"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:22
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:25
 msgid "TOTAL"
 msgstr "合計"
 
@@ -6621,7 +6977,25 @@ msgid "Tax Rate"
 msgstr "税率"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:45
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:90
+msgid "Tax-exempt Income"
+msgstr "非課税所得"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1359
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Tax-exempt Income"
+msgstr "非課税所得"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/setup_mvl.py:419
+msgid "Tax-free Lunch Cap per Month"
+msgstr "昼食手当の月額非課税上限"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:48
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:109
 msgid "Taxable Income"
 msgstr "課税所得"
 
@@ -6629,6 +7003,13 @@ msgstr "課税所得"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:811
 msgctxt "MVL Salary Register"
+msgid "Taxable Income"
+msgstr "課税所得"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1372
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Taxable Income"
 msgstr "課税所得"
 
@@ -6716,7 +7097,7 @@ msgid "The employee is not in the traveller list of this trip."
 msgstr "この従業員はこの出張の出張者リストに含まれていません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:150
+#: miyano_hrm/miyano_payroll/probation_split.py:151
 #, python-brace-format
 msgid "The employee is official from {0} (Confirmation Date), so this payroll period needs 2 slips: {1} - {2} (probation) and {0} - {3} (official). Payroll Entry splits them automatically; when creating them manually, set From Date / To Date to exactly these two date ranges."
 msgstr "この従業員は{0}（正式採用日）から正式採用のため、この給与計算期間には給与明細が2件必要です：{1} - {2}（試用）と{0} - {3}（正式採用）。給与計算エントリでは自動的に分割されます。手動で作成する場合は、開始日／終了日をこの2つの期間に正確に合わせてください。"
@@ -6888,7 +7269,7 @@ msgstr "選択順"
 #. Option for the 'Contract Type' (Select) field in DocType 'Employment
 #. Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
-#: miyano_hrm/miyano_payroll/setup_mvl.py:108
+#: miyano_hrm/miyano_payroll/setup_mvl.py:143
 msgid "Thử việc"
 msgstr "試用"
 
@@ -6900,7 +7281,7 @@ msgid "Tick for service accounts that do not check in: they do not appear in the
 msgstr "打刻しないサービスアカウントの場合にチェックします。月次勤怠レポート、Excelファイル、月次勤怠表には表示されません。"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/setup_mvl.py:297
+#: miyano_hrm/miyano_payroll/setup_mvl.py:485
 msgid "Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert ignore this field."
 msgstr "チェックすると本人控除が適用されます。居住者のパートタイムの場合は、チェックすると正社員と同様に扶養控除＋累進課税に切り替わり、チェックを外すと10%の源泉徴収となります。請負／専門家ではこの欄は無視されます。"
 
@@ -6973,7 +7354,7 @@ msgstr "本日は休日です（{0}）。"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:562
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:585
 #: miyano_hrm/translations/vi.csv:828
 msgctxt "MVL Salary Register"
 msgid "Total"
@@ -6993,7 +7374,32 @@ msgid "Total Allowances"
 msgstr "手当合計"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:43
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:100
+msgid "Total Employee Insurance"
+msgstr "従業員負担保険料合計"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1367
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employee Insurance"
+msgstr "従業員負担保険料合計"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:105
+msgid "Total Employer Insurance"
+msgstr "会社負担保険料合計"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1368
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employer Insurance"
+msgstr "会社負担保険料合計"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:46
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:108
 msgid "Total Family Deductions"
 msgstr "控除合計"
 
@@ -7005,10 +7411,29 @@ msgid "Total Family Deductions"
 msgstr "控除合計"
 
 # trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1371
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Family Deductions"
+msgstr "控除合計"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Attendance'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
 msgid "Total Hours"
 msgstr "合計時間"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:88
+msgid "Total Income"
+msgstr "総収入"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1357
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Income"
+msgstr "総収入"
 
 # trang-thai: may-dich
 #. Label of the total_invoice_amount (Currency) field in DocType 'Expense
@@ -7062,7 +7487,8 @@ msgid "Total: {0}"
 msgstr "合計：{0}"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:49
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:52
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:97
 msgid "Trade Union Fee"
 msgstr "労働組合費"
 
@@ -7070,6 +7496,13 @@ msgstr "労働組合費"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:815
 msgctxt "MVL Salary Register"
+msgid "Trade Union Fee"
+msgstr "労働組合費"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1366
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Trade Union Fee"
 msgstr "労働組合費"
 
@@ -7266,6 +7699,30 @@ msgid "Unable to load the birthday list."
 msgstr "誕生日リストを読み込めませんでした。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:95
+msgid "Unemployment Insurance - Employee"
+msgstr "失業保険（従業員負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1364
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employee"
+msgstr "失業保険（従業員負担）"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:96
+msgid "Unemployment Insurance - Employer"
+msgstr "失業保険（会社負担）"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1365
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employer"
+msgstr "失業保険（会社負担）"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/attendance_review.py:73
 msgid "Unexcused absence"
 msgstr "無断欠勤"
@@ -7283,6 +7740,18 @@ msgstr "無断欠勤：支給対象日数には含まれません。"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Uniform"
 msgstr "制服"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:74
+msgid "Uniform Allowance"
+msgstr "被服手当"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1349
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Uniform Allowance"
+msgstr "被服手当"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -7601,7 +8070,8 @@ msgid "Workdays refreshed for: <b>{0}</b> draft slips"
 msgstr "出勤日数を再取得した下書きの給与明細：<b>{0}</b>件"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:33
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:36
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:70
 msgid "Working Days"
 msgstr "勤務日数"
 
@@ -7609,6 +8079,13 @@ msgstr "勤務日数"
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:799
 msgctxt "MVL Salary Register"
+msgid "Working Days"
+msgstr "勤務日数"
+
+# trang-thai: may-dich
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1345
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Working Days"
 msgstr "勤務日数"
 
@@ -7681,7 +8158,7 @@ msgid "Writing workdays..."
 msgstr "出勤日数を書き込み中…"
 
 # trang-thai: may-dich
-#: miyano_hrm/miyano_payroll/probation_split.py:136
+#: miyano_hrm/miyano_payroll/probation_split.py:137
 msgid "Wrong Assignment for the Probation Period"
 msgstr "試用期間の給与体系割当の誤り"
 
@@ -7900,7 +8377,7 @@ msgid "{0} is already on Monthly Attendance Sheet {1} for the same period. Each 
 msgstr "{0}は同じ期間の月次勤怠表{1}にすでに含まれています。1人の従業員を含められる締め済み勤怠表は1つだけです。先に「従業員を取得」でチェックを外すか、もう一方の勤怠表を取り消して（下書きの場合は削除して）ください。"
 
 # trang-thai: may-dich
-#: miyano_hrm/overrides/payroll_settings.py:29
+#: miyano_hrm/overrides/payroll_settings.py:43
 #, python-brace-format
 msgid "{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}."
 msgstr "{0}は0以上1未満の率である必要があります（例：2%の場合は0.02）。{1}は指定できません。"

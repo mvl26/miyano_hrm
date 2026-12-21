@@ -4,7 +4,7 @@
 Công cụ chạy cả bằng `exec()` trên bench không có `miyano_hrm`, nên test nạp nó đúng kiểu đó:
 đọc file nguồn rồi `exec()` vào một namespace riêng.
 
-Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm --module miyano_hrm.tests.test_hr_snapshot`.
+Chạy bằng `bench --site miyano run-tests --app miyano_hrm --module miyano_hrm.tests.test_hr_snapshot`.
 """
 
 import json

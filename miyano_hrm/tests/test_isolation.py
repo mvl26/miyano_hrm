@@ -4,7 +4,7 @@
 CI 12/2026: `process_auto_attendance` commit giữa test → Yêu cầu chấm công của test trước ở lại DB,
 test sau nổ `OverlappingAttendanceRequestError`. Harness trên máy chặn commit nên không lộ.
 
-Chạy bằng `bench --site miyano2 run-tests --app miyano_hrm`.
+Chạy bằng `bench --site miyano run-tests --app miyano_hrm`.
 """
 
 import unittest

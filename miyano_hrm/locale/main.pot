@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Miyano HRM VERSION\n"
 "Report-Msgid-Bugs-To: info@miyano.com.vn\n"
-"POT-Creation-Date: 2026-12-21 09:33+0707\n"
-"PO-Revision-Date: 2026-12-21 09:33+0707\n"
+"POT-Creation-Date: 2026-12-21 11:08+0707\n"
+"PO-Revision-Date: 2026-12-21 11:08+0707\n"
 "Last-Translator: info@miyano.com.vn\n"
 "Language-Team: info@miyano.com.vn\n"
 "MIME-Version: 1.0\n"
@@ -326,13 +326,20 @@ msgctxt "Monthly Attendance Review"
 msgid "Action"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:34
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:72
 msgid "Actual Salary"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:800
 msgctxt "MVL Salary Register"
+msgid "Actual Salary"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1347
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Actual Salary"
 msgstr ""
 
@@ -425,7 +432,7 @@ msgstr ""
 msgid "Amended From"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Amount"
 msgstr ""
 
@@ -621,13 +628,20 @@ msgstr ""
 msgid "Are you sure you want to <b>Check-out</b> at <b>{0}</b>?"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:51
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:54
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:89
 msgid "Assessable Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:817
 msgctxt "MVL Salary Register"
+msgid "Assessable Income"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1358
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Assessable Income"
 msgstr ""
 
@@ -643,7 +657,7 @@ msgstr ""
 msgid "Assigned to: {0}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:167
+#: miyano_hrm/miyano_payroll/probation_split.py:168
 #, python-brace-format
 msgid "Assignment {0} (structure {1}) starts on {2}, in the middle of the payroll period. If this is the confirmation date: enter Confirmation Date = {2} in the employee record and run payroll through Payroll Entry (the system splits it into 2 slips), or create 2 slips manually (probation until {3}, official from {2})."
 msgstr ""
@@ -940,8 +954,12 @@ msgstr ""
 msgid "Buyer Tax ID"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:129
+#: miyano_hrm/miyano_payroll/setup_mvl.py:164
 msgid "Bán thời gian"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:236
+msgid "Bán thời gian GROSS"
 msgstr ""
 
 #. Label of a Card Break in the Shift & Attendance Workspace
@@ -1150,12 +1168,16 @@ msgstr ""
 msgid "Chiều"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:151
+#: miyano_hrm/miyano_payroll/setup_mvl.py:186
 msgid "Chuyên gia"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:82
+#: miyano_hrm/miyano_payroll/setup_mvl.py:117
 msgid "Chính thức"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:236
+msgid "Chính thức GROSS"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -1294,7 +1316,7 @@ msgstr ""
 msgid "Compulsory Insurance"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:114
+#: miyano_hrm/miyano_payroll/probation_split.py:115
 msgid "Confirmation Date Mismatch"
 msgstr ""
 
@@ -1305,7 +1327,8 @@ msgstr ""
 
 #. Label of the contract_kind (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:107
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:28
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:31
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:65
 msgid "Contract Type"
 msgstr ""
 
@@ -1315,13 +1338,26 @@ msgctxt "MVL Salary Register"
 msgid "Contract Type"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:29
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1340
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Contract Type"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:32
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:66
 msgid "Contract Type (Status)"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:795
 msgctxt "MVL Salary Register"
+msgid "Contract Type (Status)"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1341
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type (Status)"
 msgstr ""
 
@@ -1582,6 +1618,10 @@ msgstr ""
 msgid "Days At Office"
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/setup_mvl.py:505
+msgid "Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count."
+msgstr ""
+
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #, python-brace-format
@@ -1724,6 +1764,38 @@ msgstr ""
 #. Request'
 #: miyano_hrm/fixtures/custom_field.json:239
 msgid "Did you have lunch at the company that half day? A missed punch / late arrival / early leave means the punches cannot tell, so you must choose. Once the request is approved, the answer is written to the \"Lunch\" field of the workday."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:78
+msgid "Diligence Bonus"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1353
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Bonus"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:412
+msgid "Diligence Bonus per Day"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:378
+msgid "Diligence Days"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:370
+msgid "Diligence Deduction Days"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:71
+msgid "Diligence Rating"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1346
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Diligence Rating"
 msgstr ""
 
 #. Label of the divisor (Float) field in DocType 'Mvl Grossup Bracket'
@@ -1925,7 +1997,8 @@ msgstr ""
 
 #. Label of the custom_employee_code (Data) field in DocType 'Employee'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:48
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:26
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:29
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:63
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:59
 msgid "Employee ID"
 msgstr ""
@@ -1933,6 +2006,12 @@ msgstr ""
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:792
 msgctxt "MVL Salary Register"
+msgid "Employee ID"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1338
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Employee ID"
 msgstr ""
 
@@ -1961,7 +2040,7 @@ msgstr ""
 msgid "Employee Information"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:48
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:51
 msgid "Employee Insurance"
 msgstr ""
 
@@ -2097,7 +2176,7 @@ msgstr ""
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:112
+#: miyano_hrm/miyano_payroll/probation_split.py:113
 #, python-brace-format
 msgid "Employee {0} has Confirmation Date {1}, but the official structure assignment {2} starts on {3}. The two dates must match: correct the Confirmation Date, or cancel {2} and create a new assignment starting on {1}."
 msgstr ""
@@ -2107,22 +2186,22 @@ msgstr ""
 msgid "Employee {0} has no row in the finalized Monthly Attendance Sheet {1}."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:118
+#: miyano_hrm/miyano_payroll/probation_split.py:119
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date) but has no official structure assignment effective from {1}. Create and submit a Salary Structure Assignment for the official structure with From Date = {1}."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:233
+#: miyano_hrm/miyano_payroll/probation_split.py:234
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date), so the period {2} - {3} is still probation and must use a Probation structure assignment, not structure {4}. Create a Probation assignment for the period before {1} and an official assignment starting on {1}."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:207
+#: miyano_hrm/miyano_payroll/probation_split.py:208
 #, python-brace-format
 msgid "Employee {0} is official from {1} (Confirmation Date), so this payroll period needs 2 slips: {2} - {3} (probation) and {1} - {4} (official). Payroll Entry splits them automatically; when creating them manually, change From Date / To Date to exactly these two date ranges."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:127
+#: miyano_hrm/miyano_payroll/probation_split.py:128
 #, python-brace-format
 msgid "Employee {0} is official from {1}, so the days before {1} must use a Probation structure assignment. The assignment effective on {2} is {3} (structure {4}, from {5}). Cancel it and create an official structure assignment starting on {1}."
 msgstr ""
@@ -2143,7 +2222,8 @@ msgstr ""
 msgid "Employees working on a holiday"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:47
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:50
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:75
 msgid "Employer Insurance"
 msgstr ""
 
@@ -2153,7 +2233,7 @@ msgctxt "MVL Salary Register"
 msgid "Employer Insurance"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:70
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:75
 msgid ""
 "Employer Insurance\n"
 "(Employer)"
@@ -2427,7 +2507,7 @@ msgstr ""
 msgid "From Date cannot be after To Date."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:191
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:198
 #, python-brace-format
 msgid "From Date: {0}             To Date: {1}"
 msgstr ""
@@ -2457,7 +2537,8 @@ msgstr ""
 msgid "From: {0} → To: {1}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:40
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:76
 msgid "Fuel & Travel Allowance"
 msgstr ""
 
@@ -2467,13 +2548,20 @@ msgctxt "MVL Salary Register"
 msgid "Fuel & Travel Allowance"
 msgstr ""
 
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1351
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Fuel & Travel Allowance"
+msgstr ""
+
 #. Label of the employee_name (Data) field in DocType 'Business Trip Traveler'
 #. Label of the employee_name (Data) field in DocType 'Employment Contract'
 #. Label of the employee_name (Data) field in DocType 'Monthly Attendance Sheet
 #. Detail'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip_traveler/business_trip_traveler.json:28
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:71
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:27
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:64
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:69
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:60
 msgid "Full Name"
@@ -2492,6 +2580,12 @@ msgid "Full Name"
 msgstr ""
 
 #. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1339
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Full Name"
+msgstr ""
+
+#. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:962
 msgctxt "Monthly Attendance Sheet Detail"
 msgid "Full Name"
@@ -2506,8 +2600,12 @@ msgstr ""
 msgid "Full-day Attendance Code"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:76
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:143
 msgid "Full-time"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:407
+msgid "GROSS Salary (from 01/2027)"
 msgstr ""
 
 #. Label of the sb0 (Section Break) field in DocType 'Employment Contract'
@@ -2686,6 +2784,35 @@ msgstr ""
 msgid "Half day only applies to a single-day request: From Date and To Date must be the same day."
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/setup_mvl.py:613
+msgid "Has Tax Commitment"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:93
+msgid "Health Insurance - Employee"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1362
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:94
+msgid "Health Insurance - Employer"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1363
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Health Insurance - Employer"
+msgstr ""
+
+#: miyano_hrm/overrides/payroll_settings.py:51
+#, python-brace-format
+msgid "Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+msgstr ""
+
 #. Label of a chart in the HR Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:8
 msgid "Hiring vs Attrition Count"
@@ -2714,13 +2841,20 @@ msgctxt "HR Workspace Block"
 msgid "Holiday"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:39
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:42
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:80
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:805
 msgctxt "MVL Salary Register"
+msgid "Holiday Bonus (Holiday/Tet)"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1355
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr ""
 
@@ -2766,7 +2900,7 @@ msgstr ""
 msgid "Hợp đồng"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:87
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:92
 msgid "INCLUDES DRAFT SLIPS — NOT FINAL"
 msgstr ""
 
@@ -2815,12 +2949,28 @@ msgstr ""
 msgid "Include Subsidiary Companies"
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/setup_mvl.py:441
+msgid "Included in Insurance - Company (1%)."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:434
+msgid "Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:455
+msgid "Included in Insurance - Employee (1%)."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:448
+msgid "Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance."
+msgstr ""
+
 #. Property Setter Attendance Request.include_holidays description
 #: miyano_hrm/fixtures/property_setter.json:128
 msgid "Includes days that are NOT working days: weekends and public holidays. When ticked, the slip generates workdays for those days too; ticking it by mistake creates extra workdays."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:44
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:47
 msgid "Income Basis for Conversion"
 msgstr ""
 
@@ -2865,6 +3015,16 @@ msgstr ""
 #. Settings'
 #: miyano_hrm/fixtures/custom_field.json:2882
 msgid "Insurance - Employee (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:83
+msgid "Insurance Allowance (Retired Employees)"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1356
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Insurance Allowance (Retired Employees)"
 msgstr ""
 
 #. Label of a Link in the Recruitment Workspace
@@ -3019,13 +3179,20 @@ msgctxt "HR Workspace Block"
 msgid "June"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:38
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:41
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:77
 msgid "KPI Bonus"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:804
 msgctxt "MVL Salary Register"
+msgid "KPI Bonus"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1352
+msgctxt "MVL Salary Register (GROSS)"
 msgid "KPI Bonus"
 msgstr ""
 
@@ -3046,7 +3213,7 @@ msgstr ""
 msgid "Keep: leave"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Kept"
 msgstr ""
 
@@ -3056,7 +3223,7 @@ msgctxt "MVL Salary Register"
 msgid "Kept"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:137
+#: miyano_hrm/miyano_payroll/setup_mvl.py:172
 msgid "Khoán"
 msgstr ""
 
@@ -3227,7 +3394,7 @@ msgstr ""
 msgid "Leave blank to start from the joining date."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:302
+#: miyano_hrm/miyano_payroll/setup_mvl.py:490
 msgid "Leave blank → use the actual working days (payment_days)."
 msgstr ""
 
@@ -3307,7 +3474,7 @@ msgstr ""
 #. Detail'
 #: miyano_hrm/fixtures/custom_field.json:1400
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:171
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:178
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:364
 msgid "Lunch"
 msgstr ""
@@ -3317,13 +3484,20 @@ msgstr ""
 msgid "Lunch (Result)"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:35
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:38
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:73
 msgid "Lunch Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:801
 msgctxt "MVL Salary Register"
+msgid "Lunch Allowance"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1348
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Lunch Allowance"
 msgstr ""
 
@@ -3343,11 +3517,11 @@ msgstr ""
 msgid "Lunch Break Start"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:266
+#: miyano_hrm/miyano_payroll/setup_mvl.py:365
 msgid "Lunch Days"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:384
+#: miyano_hrm/miyano_payroll/setup_mvl.py:591
 msgid "Lunch Days (if different from working days)"
 msgstr ""
 
@@ -3366,12 +3540,16 @@ msgstr ""
 msgid "Lunch allowance per workday (exempt from PIT)."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:545
+#: miyano_hrm/miyano_payroll/setup_mvl.py:422
+msgid "Lunch money above this amount is subject to PIT."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:568
 #, python-brace-format
 msgid "Lunch {0}.{1}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:558
 msgid "Lunches"
 msgstr ""
@@ -3382,7 +3560,7 @@ msgctxt "MVL Salary Register"
 msgid "Lunches"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:268
+#: miyano_hrm/miyano_payroll/setup_mvl.py:367
 msgid "Lunches Kept (not paid to canteen)"
 msgstr ""
 
@@ -3411,11 +3589,11 @@ msgstr ""
 msgid "MST: {0}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:350
+#: miyano_hrm/miyano_payroll/setup_mvl.py:557
 msgid "MVL Salary Configuration"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:260
+#: miyano_hrm/miyano_payroll/setup_mvl.py:359
 msgid "MVL Salary Details"
 msgstr ""
 
@@ -3427,6 +3605,16 @@ msgstr ""
 #. Description of the 'Employee ID' (Data) field in DocType 'Employee'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:42
 msgid "MVL-HR-xxxxx, assigned automatically when an Active employee is saved, for employment types other than Part-time/KPI"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:79
+msgid "Management/Hotline Duty"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1354
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Management/Hotline Duty"
 msgstr ""
 
 #. Label of the maps_to_status (Select) field in DocType 'Attendance Code'
@@ -3539,7 +3727,7 @@ msgstr ""
 msgid "Missing from Attendance Sheet"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:653
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:676
 msgid "Missing month/year: this Excel export is only for the MVL Salary Register report."
 msgstr ""
 
@@ -3659,7 +3847,8 @@ msgstr ""
 msgid "Monthly Attendance Sheet {0} already finalizes some employees of this unit/month. To finalize the others, select them in the Employee filter (or use Exclude Employees) on the Monthly Attendance Report, then click Finalize Monthly Attendance."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:31
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:34
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:68
 msgid "Monthly Salary"
 msgstr ""
 
@@ -3669,9 +3858,19 @@ msgctxt "MVL Salary Register"
 msgid "Monthly Salary"
 msgstr ""
 
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1343
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Monthly Salary"
+msgstr ""
+
 #. Label of the custom_morning_code (Link) field in DocType 'Attendance'
 #: miyano_hrm/fixtures/custom_field.json:1172
 msgid "Morning Code"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:415
+msgid "Multiplied by the diligence days on the salary slip."
 msgstr ""
 
 #. Name of a DocType
@@ -3716,7 +3915,17 @@ msgstr ""
 msgid "NOT sent: {0} slips because the employees have no email (preferred email / user / company email / personal email): {1}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:50
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:111
+msgid "Net Pay"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1374
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Net Pay"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:53
 msgid "Net Pay after PIT and Social Insurance"
 msgstr ""
 
@@ -3726,7 +3935,7 @@ msgctxt "MVL Salary Register"
 msgid "Net Pay after PIT and Social Insurance"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:40
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:43
 msgid "Net Pay before PIT and Social Insurance"
 msgstr ""
 
@@ -4035,7 +4244,7 @@ msgstr ""
 msgid "No one is on a business trip this week."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:66
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:69
 #: miyano_hrm/miyano_timekeeping/attendance_xlsx.py:79
 msgid "No."
 msgstr ""
@@ -4138,8 +4347,9 @@ msgstr ""
 #. Label of the so_nguoi_phu_thuoc (Int) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:2141
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:18
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:42
-#: miyano_hrm/miyano_payroll/setup_mvl.py:371
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:45
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:107
+#: miyano_hrm/miyano_payroll/setup_mvl.py:578
 msgid "Number of Dependents"
 msgstr ""
 
@@ -4149,7 +4359,13 @@ msgctxt "MVL Salary Register"
 msgid "Number of Dependents"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:265
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1370
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Number of Dependents"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:364
 msgid "Number of Dependents (M)"
 msgstr ""
 
@@ -4178,7 +4394,23 @@ msgctxt "HR Workspace Block"
 msgid "October"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:120
+#: miyano_hrm/miyano_payroll/setup_mvl.py:431
+msgid "Of which Health Insurance - Company (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:445
+msgid "Of which Health Insurance - Employee (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:439
+msgid "Of which Unemployment Insurance - Company (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:453
+msgid "Of which Unemployment Insurance - Employee (%)"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/probation_split.py:121
 msgid "Official Assignment Missing"
 msgstr ""
 
@@ -4241,8 +4473,8 @@ msgstr ""
 msgid "Only HR can review and adjust attendance."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:293
-msgid "Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
+#: miyano_hrm/miyano_payroll/setup_mvl.py:481
+msgid "Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other types ignore this field. Leave blank → no contribution."
 msgstr ""
 
 #. Label of the only_employees (Small Text) field in DocType 'Monthly
@@ -4335,17 +4567,24 @@ msgstr ""
 msgid "Own marriage leave (code KH): paid, included in Total Paid Days."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:54
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:57
 msgid "PAYROLL"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:46
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:49
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:110
 msgid "PIT"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:812
 msgctxt "MVL Salary Register"
+msgid "PIT"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1373
+msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
 msgstr ""
 
@@ -4370,7 +4609,7 @@ msgstr ""
 msgid "Paid public holiday: counted separately, NOT added to Total Paid Days."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:131
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:138
 msgid "Paid to Canteen Fund"
 msgstr ""
 
@@ -4391,7 +4630,11 @@ msgctxt "Employment Contract"
 msgid "Parent Contract"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:305
+#: miyano_hrm/miyano_payroll/setup_mvl.py:502
+msgid "Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding."
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:493
 msgid "Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% withholding); untick = non-resident / foreigner → 20% withholding."
 msgstr ""
 
@@ -4431,11 +4674,11 @@ msgstr ""
 msgid "Payroll Period"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:241
+#: miyano_hrm/miyano_payroll/probation_split.py:242
 msgid "Payroll Period Before Confirmation Date"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:215
+#: miyano_hrm/miyano_payroll/probation_split.py:216
 msgid "Payroll Period Must Be Split into 2 Slips"
 msgstr ""
 
@@ -4490,16 +4733,27 @@ msgstr ""
 msgid "Period: {0} → {1}"
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/setup_mvl.py:497
+msgid "Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and is taxable."
+msgstr ""
+
 #. Label of the personal_deduction (Currency) field in DocType 'Payroll
 #. Settings'
 #: miyano_hrm/fixtures/custom_field.json:2426
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:41
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:44
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:106
 msgid "Personal Deduction"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:807
 msgctxt "MVL Salary Register"
+msgid "Personal Deduction"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1369
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Personal Deduction"
 msgstr ""
 
@@ -4541,13 +4795,20 @@ msgstr ""
 msgid "Phiếu đề nghị thanh toán"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:36
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:39
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:75
 msgid "Phone Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:802
 msgctxt "MVL Salary Register"
+msgid "Phone Allowance"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1350
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Phone Allowance"
 msgstr ""
 
@@ -4816,7 +5077,7 @@ msgstr ""
 msgid "Reference: {0}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:377
+#: miyano_hrm/miyano_payroll/setup_mvl.py:584
 msgid "Register Personal Deduction"
 msgstr ""
 
@@ -4884,13 +5145,17 @@ msgstr ""
 msgid "Required: the reason is written to the Attendance Correction Log."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:392
+#: miyano_hrm/miyano_payroll/setup_mvl.py:599
 msgid "Resident Individual"
 msgstr ""
 
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1988
 msgid "Retention Bonus"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:606
+msgid "Retired (No Insurance)"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -4926,7 +5191,7 @@ msgstr ""
 
 #. Label of a Card Break in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2076
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:157
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:164
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:51
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:60
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:62
@@ -4937,7 +5202,8 @@ msgstr ""
 msgid "Salary Calculation Result"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:33
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:67
 msgid "Salary Coefficient"
 msgstr ""
 
@@ -4947,7 +5213,13 @@ msgctxt "MVL Salary Register"
 msgid "Salary Coefficient"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:264
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1342
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Salary Coefficient"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:363
 msgid "Salary Coefficient (E)"
 msgstr ""
 
@@ -5000,8 +5272,8 @@ msgstr ""
 msgid "Salary Structure Assignment"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:263
-#: miyano_hrm/miyano_payroll/setup_mvl.py:356
+#: miyano_hrm/miyano_payroll/setup_mvl.py:362
+#: miyano_hrm/miyano_payroll/setup_mvl.py:563
 msgid "Salary Type"
 msgstr ""
 
@@ -5198,7 +5470,7 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:589
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:612
 msgid "Several rates - see each row"
 msgstr ""
 
@@ -5341,6 +5613,26 @@ msgstr ""
 msgid "Skipped {0} days (period finalized)."
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:91
+msgid "Social Insurance - Employee"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1360
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:92
+msgid "Social Insurance - Employer"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1361
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance - Employer"
+msgstr ""
+
 #. Label of the custom_social_insurance_no (Data) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:887
 msgid "Social Insurance Book No."
@@ -5358,7 +5650,8 @@ msgstr ""
 #. Label of the luong_dong_bhxh (Currency) field in DocType 'Employee'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:251
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:24
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:32
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:35
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:69
 msgid "Social Insurance Salary"
 msgstr ""
 
@@ -5368,7 +5661,13 @@ msgctxt "MVL Salary Register"
 msgid "Social Insurance Salary"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:364
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1344
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Social Insurance Salary"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:571
 msgid "Social Insurance Salary (G)"
 msgstr ""
 
@@ -5409,7 +5708,7 @@ msgstr ""
 msgid "Standard Hours"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:232
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:239
 msgid "Standard Workdays:"
 msgstr ""
 
@@ -5555,7 +5854,7 @@ msgstr ""
 msgid "TNLĐ"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:22
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:25
 msgid "TOTAL"
 msgstr ""
 
@@ -5597,13 +5896,34 @@ msgstr ""
 msgid "Tax Rate"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:45
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:90
+msgid "Tax-exempt Income"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1359
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Tax-exempt Income"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/setup_mvl.py:419
+msgid "Tax-free Lunch Cap per Month"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:48
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:109
 msgid "Taxable Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:811
 msgctxt "MVL Salary Register"
+msgid "Taxable Income"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1372
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Taxable Income"
 msgstr ""
 
@@ -5676,7 +5996,7 @@ msgstr ""
 msgid "The employee is not in the traveller list of this trip."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:150
+#: miyano_hrm/miyano_payroll/probation_split.py:151
 #, python-brace-format
 msgid "The employee is official from {0} (Confirmation Date), so this payroll period needs 2 slips: {1} - {2} (probation) and {0} - {3} (official). Payroll Entry splits them automatically; when creating them manually, set From Date / To Date to exactly these two date ranges."
 msgstr ""
@@ -5821,7 +6141,7 @@ msgstr ""
 #. Option for the 'Contract Type' (Select) field in DocType 'Employment
 #. Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
-#: miyano_hrm/miyano_payroll/setup_mvl.py:108
+#: miyano_hrm/miyano_payroll/setup_mvl.py:143
 msgid "Thử việc"
 msgstr ""
 
@@ -5831,7 +6151,7 @@ msgstr ""
 msgid "Tick for service accounts that do not check in: they do not appear in the Monthly Attendance Report, the Excel file or the Monthly Attendance Sheet."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/setup_mvl.py:297
+#: miyano_hrm/miyano_payroll/setup_mvl.py:485
 msgid "Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert ignore this field."
 msgstr ""
 
@@ -5893,7 +6213,7 @@ msgid "Today is a day off ({0})."
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/miyano_payroll/salary_xlsx.py:562
+#: miyano_hrm/miyano_payroll/salary_xlsx.py:585
 #: miyano_hrm/translations/vi.csv:828
 msgctxt "MVL Salary Register"
 msgid "Total"
@@ -5910,7 +6230,28 @@ msgstr ""
 msgid "Total Allowances"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:43
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:100
+msgid "Total Employee Insurance"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1367
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employee Insurance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:105
+msgid "Total Employer Insurance"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1368
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Employer Insurance"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:46
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:108
 msgid "Total Family Deductions"
 msgstr ""
 
@@ -5920,9 +6261,25 @@ msgctxt "MVL Salary Register"
 msgid "Total Family Deductions"
 msgstr ""
 
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1371
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Family Deductions"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Attendance'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
 msgid "Total Hours"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:88
+msgid "Total Income"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1357
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Total Income"
 msgstr ""
 
 #. Label of the total_invoice_amount (Currency) field in DocType 'Expense
@@ -5969,13 +6326,20 @@ msgstr ""
 msgid "Total: {0}"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:49
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:52
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:97
 msgid "Trade Union Fee"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:815
 msgctxt "MVL Salary Register"
+msgid "Trade Union Fee"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1366
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Trade Union Fee"
 msgstr ""
 
@@ -6142,6 +6506,26 @@ msgstr ""
 msgid "Unable to load the birthday list."
 msgstr ""
 
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:95
+msgid "Unemployment Insurance - Employee"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1364
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employee"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:96
+msgid "Unemployment Insurance - Employer"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1365
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Unemployment Insurance - Employer"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/attendance_review.py:73
 msgid "Unexcused absence"
 msgstr ""
@@ -6156,6 +6540,16 @@ msgstr ""
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Uniform"
+msgstr ""
+
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:74
+msgid "Uniform Allowance"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1349
+msgctxt "MVL Salary Register (GROSS)"
+msgid "Uniform Allowance"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -6423,13 +6817,20 @@ msgstr ""
 msgid "Workdays refreshed for: <b>{0}</b> draft slips"
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:33
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:36
+#: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:70
 msgid "Working Days"
 msgstr ""
 
 #. Context row of translations/vi.csv
 #: miyano_hrm/translations/vi.csv:799
 msgctxt "MVL Salary Register"
+msgid "Working Days"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1345
+msgctxt "MVL Salary Register (GROSS)"
 msgid "Working Days"
 msgstr ""
 
@@ -6490,7 +6891,7 @@ msgstr ""
 msgid "Writing workdays..."
 msgstr ""
 
-#: miyano_hrm/miyano_payroll/probation_split.py:136
+#: miyano_hrm/miyano_payroll/probation_split.py:137
 msgid "Wrong Assignment for the Probation Period"
 msgstr ""
 
@@ -6674,7 +7075,7 @@ msgstr ""
 msgid "{0} is already on Monthly Attendance Sheet {1} for the same period. Each person can be on only one finalized sheet: untick them under Get Employees, or cancel the other sheet (delete it if it is still a draft) first."
 msgstr ""
 
-#: miyano_hrm/overrides/payroll_settings.py:29
+#: miyano_hrm/overrides/payroll_settings.py:43
 #, python-brace-format
 msgid "{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}."
 msgstr ""

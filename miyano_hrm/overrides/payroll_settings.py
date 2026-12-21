@@ -9,11 +9,25 @@ Mã băm `PayrollSettings.validate` của 15.64 được ghim ở `miyano_payrol
 
 import frappe
 from frappe import _
+from frappe.utils import flt
 from hrms.payroll.doctype.payroll_settings.payroll_settings import PayrollSettings
 
 # Tab "Lương Miyano (VN)" (gộp từ MVL Payroll Settings 2026-11-04): lưu dạng TỶ LỆ (0,215 = 21,5%)
 # dù nhãn ghi "(%)" — gõ nhầm 2 thay vì 0,02 là KPCĐ = 200% lương đóng BHXH.
-MVL_RATE_FIELDS = ("insurance_company_rate", "insurance_employee_rate", "union_fee_rate")
+MVL_RATE_FIELDS = (
+	"insurance_company_rate",
+	"insurance_employee_rate",
+	"union_fee_rate",
+	"health_company_rate",
+	"unemployment_company_rate",
+	"health_employee_rate",
+	"unemployment_employee_rate",
+)
+# BHYT + BHTN nằm trong tổng tỷ lệ của mỗi bên; BHXH là phần còn lại (engine GROSS, `mvl._set_insurance`)
+MVL_FUND_RATES = {
+	"insurance_company_rate": ("health_company_rate", "unemployment_company_rate"),
+	"insurance_employee_rate": ("health_employee_rate", "unemployment_employee_rate"),
+}
 
 
 class MiyanoPayrollSettings(PayrollSettings):
@@ -29,4 +43,11 @@ class MiyanoPayrollSettings(PayrollSettings):
 					_("{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}.").format(
 						_(self.meta.get_label(field)), value
 					)
+				)
+		for total, funds in MVL_FUND_RATES.items():
+			if flt(sum(flt(self.get(f)) for f in funds), 9) > flt(self.get(total), 9):
+				frappe.throw(
+					_(
+						"Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+					).format(_(self.meta.get_label(total)))
 				)
