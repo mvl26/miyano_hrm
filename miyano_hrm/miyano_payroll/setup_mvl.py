@@ -10,6 +10,7 @@ Chuyển từ `hrms/vn_payroll/setup_mvl.py` của fork `0c2e5de` (Task 13), ch�
 """
 
 import frappe
+from frappe import N_
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from miyano_hrm.miyano_payroll.mvl import default_config
@@ -74,9 +75,11 @@ _PARTTIME_LIKE = [
 	"Thu nhập tính thuế",
 	"Thu nhập chịu thuế kê khai",
 ]
+# Phần tử đầu của mỗi dòng là lựa chọn của Select "Loại lương" (`SALARY_TYPES`), hiện qua bản dịch: `N_()` để
+# `bench generate-pot-file` lấy được.
 STRUCTURES = {
 	"Chính thức": (
-		"Chính thức",
+		N_("Chính thức"),
 		[
 			"Lương ngày công",
 			"Lương đóng BHXH",
@@ -102,7 +105,7 @@ STRUCTURES = {
 		],
 	),
 	"Thử việc": (
-		"Thử việc",
+		N_("Thử việc"),
 		[
 			"Lương ngày công",
 			"Lương theo công",
@@ -123,7 +126,7 @@ STRUCTURES = {
 	# Bán thời gian: cư trú + đăng ký giảm trừ → giảm trừ + lũy tiến như chính thức; còn lại khấu trừ 10%
 	# (cư trú) / 20% (không cư trú) — chọn qua cờ trên SSA. Có cột giảm trừ để phiếu hiện được N.
 	"Bán thời gian": (
-		"Bán thời gian",
+		N_("Bán thời gian"),
 		_PARTTIME_LIKE,
 		["Giảm trừ bản thân", "Tổng giảm trừ gia cảnh", "Thuế TNCN (nộp thay)"],
 	),
@@ -131,7 +134,7 @@ STRUCTURES = {
 	# 10/2026 dòng 22, HR chốt 2026-11-04). Gương chi phí = 0 (Q=0) nhưng vẫn có để cấu trúc đồng nhất
 	# (bút toán ra Nợ 6421 = I / Có 334 = I).
 	"Khoán": (
-		"Khoán",
+		N_("Khoán"),
 		[
 			"Lương ngày công",
 			"Lương theo công",
@@ -145,7 +148,7 @@ STRUCTURES = {
 		["Thuế TNCN (nộp thay)"],
 	),
 	# Chuyên gia: thù lao trọn gói, khấu trừ 10%.
-	"Chuyên gia": ("Chuyên gia", _PARTTIME_LIKE, ["Thuế TNCN (nộp thay)"]),
+	"Chuyên gia": (N_("Chuyên gia"), _PARTTIME_LIKE, ["Thuế TNCN (nộp thay)"]),
 }
 STRUCTURE_NAMES = tuple(STRUCTURES)
 _TYPE_TO_STRUCTURE = {row[0]: name for name, row in STRUCTURES.items()}
@@ -254,15 +257,15 @@ def _slip_breakdown_fields():
 		{
 			"fieldname": "custom_mvl_section",
 			"fieldtype": "Section Break",
-			"label": "MVL Salary Details",
+			"label": N_("MVL Salary Details"),
 			"insert_after": "net_pay",
 		},
-		f("custom_salary_type", "Salary Type", "Data", "custom_mvl_section"),
-		f("custom_coefficient", "Salary Coefficient (E)", "Float", "custom_salary_type"),
-		f("custom_dependents_slip", "Number of Dependents (M)", "Int", "custom_coefficient"),
-		f("custom_lunch_days", "Lunch Days", "Int", "custom_dependents_slip"),
+		f("custom_salary_type", N_("Salary Type"), "Data", "custom_mvl_section"),
+		f("custom_coefficient", N_("Salary Coefficient (E)"), "Float", "custom_salary_type"),
+		f("custom_dependents_slip", N_("Number of Dependents (M)"), "Int", "custom_coefficient"),
+		f("custom_lunch_days", N_("Lunch Days"), "Int", "custom_dependents_slip"),
 		# buổi ăn giữ lại (không nộp quỹ canteen) — phụ cấp ăn trưa vẫn trả đủ, chỉ để tab Ăn trưa đọc
-		f("custom_lunch_kept_days", "Lunches Kept (not paid to canteen)", "Int", "custom_lunch_days"),
+		f("custom_lunch_kept_days", N_("Lunches Kept (not paid to canteen)"), "Int", "custom_lunch_days"),
 	]
 
 
@@ -286,19 +289,19 @@ OBSOLETE_SLIP_FIELDS = [
 # guard của `ensure_custom_fields` không chạy lại `create_custom_fields`, nên đổi luật mà chỉ sửa chữ
 # trong danh sách field thì HR vẫn đọc hướng dẫn cũ (`sync_field_descriptions`).
 FIELD_DESCRIPTIONS = {
-	("Salary Structure Assignment", "custom_bhxh_salary"): (
+	("Salary Structure Assignment", "custom_bhxh_salary"): N_(
 		"Only Permanent staff pay social insurance and trade union fee on this amount; other types ignore "
 		"this field. Leave blank → no contribution."
 	),
-	("Salary Structure Assignment", "custom_register_personal_deduction"): (
+	("Salary Structure Assignment", "custom_register_personal_deduction"): N_(
 		"Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family "
 		"deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert "
 		"ignore this field."
 	),
-	("Salary Structure Assignment", "custom_lunch_days_override"): (
+	("Salary Structure Assignment", "custom_lunch_days_override"): N_(
 		"Leave blank → use the actual working days (payment_days)."
 	),
-	("Salary Structure Assignment", "custom_is_resident"): (
+	("Salary Structure Assignment", "custom_is_resident"): N_(
 		"Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% "
 		"withholding); untick = non-resident / foreigner → 20% withholding."
 	),
@@ -344,13 +347,13 @@ def ensure_custom_fields():
 				{
 					"fieldname": "custom_mvl_section",
 					"fieldtype": "Section Break",
-					"label": "MVL Salary Configuration",
+					"label": N_("MVL Salary Configuration"),
 					"insert_after": "base",
 				},
 				{
 					"fieldname": "custom_salary_type",
 					"fieldtype": "Select",
-					"label": "Salary Type",
+					"label": N_("Salary Type"),
 					"options": SALARY_TYPES,
 					"default": "Chính thức",
 					"insert_after": "custom_mvl_section",
@@ -358,27 +361,27 @@ def ensure_custom_fields():
 				{
 					"fieldname": "custom_bhxh_salary",
 					"fieldtype": "Currency",
-					"label": "Social Insurance Salary (G)",
+					"label": N_("Social Insurance Salary (G)"),
 					"description": ssa_help("custom_bhxh_salary"),
 					"insert_after": "custom_salary_type",
 				},
 				{
 					"fieldname": "custom_dependents",
 					"fieldtype": "Int",
-					"label": "Number of Dependents",
+					"label": N_("Number of Dependents"),
 					"insert_after": "custom_bhxh_salary",
 				},
 				{
 					"fieldname": "custom_register_personal_deduction",
 					"fieldtype": "Check",
-					"label": "Register Personal Deduction",
+					"label": N_("Register Personal Deduction"),
 					"description": ssa_help("custom_register_personal_deduction"),
 					"insert_after": "custom_dependents",
 				},
 				{
 					"fieldname": "custom_lunch_days_override",
 					"fieldtype": "Int",
-					"label": "Lunch Days (if different from working days)",
+					"label": N_("Lunch Days (if different from working days)"),
 					"description": ssa_help("custom_lunch_days_override"),
 					"insert_after": "custom_register_personal_deduction",
 				},
@@ -386,7 +389,7 @@ def ensure_custom_fields():
 					"fieldname": "custom_is_resident",
 					"fieldtype": "Check",
 					"default": "1",
-					"label": "Resident Individual",
+					"label": N_("Resident Individual"),
 					"description": ssa_help("custom_is_resident"),
 					"insert_after": "custom_lunch_days_override",
 				},

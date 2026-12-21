@@ -1129,7 +1129,7 @@ Sat,T7,Weekday
 Sun,CN,Weekday
 Done,Xong,Monthly Attendance Report
 Done,Xong,Work Calendar Settings
-Generate Holiday List,Tạo danh sách ngày nghỉ,Work Calendar Settings
+Generate Holiday List,Sinh Holiday List,Work Calendar Settings
 Divisor,Chia,Mvl Grossup Bracket
 No.,STT,Row Number
 (shown on the due date),(hiển thị tại ngày hạn)
@@ -1313,3 +1313,33 @@ Miyano Payroll,Tính lương Miyano
 Miyano Business Trip,Công tác Miyano
 Giay Di Duong,Giấy đi đường
 QD Cu Di Cong Tac,QĐ cử đi công tác
+Recipient's Name,Tên người nhận
+Attendance Correction Log,Nhật ký sửa công
+Attendance Overview,Tổng quan chấm công
+COO,COO
+Code Name,Tên mã công
+Device IP,IP máy chấm công
+Employee Lifecycle,Vòng đời nhân viên
+Employment Contract,Hợp đồng lao động
+Expense Invoice,Hoá đơn chi phí
+Hiring vs Attrition Count,Số tuyển mới và nghỉ việc
+Human Resource,Nhân sự
+Invoice Issue Date,Ngày lập hoá đơn
+Jun,Tháng Sáu
+Jul,Tháng Bảy
+MST: {0},MST: {0}
+Maps to Status,Ứng với trạng thái
+Masters,Danh mục
+Salary Payout,Chi trả lương
+Seller Address,Địa chỉ người bán
+Seller Name,Tên người bán
+Seller Tax ID,MST người bán
+"The attendance symbol, e.g. X, P, Ô.","Ký hiệu công, ví dụ X, P, Ô."
+To-date,Đến ngày
+Training Event (Week),Sự kiện đào tạo (tuần)
+Work Calendar Day,Ngày lịch làm việc
+Work Calendar Settings,Cấu hình lịch làm việc
+Work Fraction,Hệ số công
+vn-net-to-gross,vn-net-to-gross
+vn-standard-gross,vn-standard-gross
+{} Unclaimed,{} chưa quyết toán

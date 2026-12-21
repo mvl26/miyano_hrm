@@ -46,6 +46,18 @@ import sys
 import textwrap
 from dataclasses import dataclass, field
 
+from frappe import N_
+
+# Chữ người xem thấy trong mã thay của các bản vá dưới đây: nằm trong chuỗi nguồn nên bộ trích không đọc được. Đánh dấu ở
+# đây để `bench generate-pot-file` đưa vào `main.pot` (`test_messages_in_patched_code_are_marked` giữ danh sách đủ).
+PATCHED_CODE_MESSAGES = (
+	N_("Holiday"),
+	N_("Day Off"),
+	N_("Day Type"),
+	N_("Public Holiday"),
+	N_("Weekend Off"),
+)
+
 
 @dataclass(frozen=True)
 class CorePatch:
