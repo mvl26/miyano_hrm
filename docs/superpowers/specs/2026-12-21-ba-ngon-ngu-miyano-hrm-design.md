@@ -133,12 +133,16 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
   `miyano_erp` sai), tên tháng "Tháng 1"–"Tháng 12", tên tiếng Việt viết thường.
 - Bản dịch dòng `vi.csv` trùng `hrms` nhưng phải giữ vì `miyano_erp` dịch khác: liệt kê ở
   `test_vn_translations.NEEDED_OVER_LATER_APPS`.
+- **Tiếng Nhật của chuỗi chỉ HR dùng lấy đúng chữ của `miyano_erp`** (người dùng chốt 22/12/2026): đổi 1.090 dòng của
+  file gieo theo `ja` của `miyano_erp`, trừ chỗ chữ đó trái bảng thuật ngữ (Train, HR, KRA, Payroll Correction, ba câu
+  còn chữ "Web Form" / "Naming Series" thì theo câu của `miyano_erp` nhưng thay thuật ngữ). Ngoại lệ liệt kê ở
+  `test_hr_glossary.JAPANESE_NOT_FROM_MIYANO_ERP`. Site đã chạy `own_hr_translations` nhận qua patch
+  `japanese_follows_miyano_erp`.
 
 **D7. Ngoài phạm vi:**
 - Tiếng Nhật của nhãn `frappe` và `erpnext`: `erp_ai` đã gieo 966 nhãn lõi.
 - Thuật ngữ Frappe trong chuỗi app khác cũng dùng (Workspace, Custom Field, Material Request…): sửa ở `miyano_erp` và
   `erp_ai` (D10).
-- Khoảng 1.100 câu tiếng Nhật chỉ HR dùng mà chữ khác bản `miyano_erp` nhưng không trái bảng thuật ngữ: giữ.
 - Chuyển `vi.csv` sang `.po` (lý do ở D2).
 - Nhánh `version-15`.
 
@@ -184,7 +188,8 @@ lương trong email vẫn tiếng Việt khi người gửi đặt `en`.
 `miyano_hrm/tests/test_hr_glossary.py` (D10): bảng thuật ngữ đủ cột; tên DocType, Report, Page chỉ HR dùng chứa đúng
 chữ của bảng (khớp cụm dài trước), tên tiếng Việt viết thường, tên tiếng Nhật không có khoảng trắng giữa hai hệ chữ;
 mọi chuỗi chỉ HR dùng giữ thuật ngữ `giu-nguyen` và dịch thuật ngữ `dich`; mọi chuỗi chỉ HR dùng hiện bản của
-`miyano_hrm`; bản ghi người thêm hay sửa được giữ, bản ghi gieo chưa ai sửa được thay, chuỗi app khác dùng không bị đụng.
+`miyano_hrm`; bản ghi người thêm hay sửa được giữ, bản ghi gieo chưa ai sửa được thay, chuỗi app khác dùng không bị đụng;
+trên site có `miyano_erp`, tiếng Nhật chỉ HR dùng trùng chữ `miyano_erp` trừ ngoại lệ đã liệt kê.
 
 `miyano_hrm/tests/test_runtime_text_language.py` (D9): cảnh báo và thông báo của Attendance Request, lỗi mã công, thông
 báo gửi phiếu lương, nhãn tuần, dòng MST của tiêu đề Excel, trạng thái nhân viên trong bộ chọn, tên ngày lễ. Report
@@ -196,7 +201,8 @@ và tên ngày lễ theo ngôn ngữ người xem. `vn_test_utils.use_reader_lan
 1. Kéo code, rồi chạy `bench build --app miyano_hrm` để dựng `.mo` trong `sites/assets/locale/<lang>/LC_MESSAGES/`.
    Chỉ dựng `.mo` thì dùng `bench compile-po-to-mo --app miyano_hrm`.
 2. Chạy `bench --site <site> migrate`. Lệnh này chạy các patch `english_field_labels`, `translate_html_blocks`,
-   `translate_print_formats`, `translate_html_block_values`, `seed_core_ja_translations` và `own_hr_translations`, và
+   `translate_print_formats`, `translate_html_block_values`, `seed_core_ja_translations`, `own_hr_translations` và
+   `japanese_follows_miyano_erp`, và
    đồng bộ lại 4 mẫu in chuẩn. Patch
    `translate_print_formats` in tên mẫu gieo nào đã bị sửa trên site mà nó không thay.
 3. Chạy `bench --site <site> clear-cache`.
@@ -218,6 +224,7 @@ và tên ngày lễ theo ngôn ngữ người xem. `vn_test_utils.use_reader_lan
 - `miyano_hrm/patches/v16/seed_core_ja_translations.py`, `miyano_hrm/patches/v16/translate_print_formats.py`
 - `miyano_hrm/overrides/salary_slip.py` (`slip_print_language`), `miyano_hrm/tests/vn_test_utils.py`
   (`print_like_print_view`)
-- `docs/thuat-ngu-hr.csv`, `miyano_hrm/miyano_hrm/hr_translations.py`, `miyano_hrm/patches/v16/own_hr_translations.py`
+- `docs/thuat-ngu-hr.csv`, `miyano_hrm/miyano_hrm/hr_translations.py`, `miyano_hrm/patches/v16/own_hr_translations.py`,
+  `miyano_hrm/patches/v16/japanese_follows_miyano_erp.py`
 - `miyano_hrm/tests/test_translations.py`, `miyano_hrm/tests/test_runtime_text_language.py`,
   `miyano_hrm/tests/test_hr_glossary.py`, `miyano_hrm/tests/test_vn_translations.py`

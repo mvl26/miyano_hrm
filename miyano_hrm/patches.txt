@@ -15,3 +15,4 @@ miyano_hrm.patches.v16.translate_print_formats
 miyano_hrm.patches.v16.translate_html_block_values
 miyano_hrm.patches.v16.seed_core_ja_translations
 miyano_hrm.patches.v16.own_hr_translations
+miyano_hrm.patches.v16.japanese_follows_miyano_erp

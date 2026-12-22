@@ -361,6 +361,54 @@ def japanese_values(source: str) -> list[str]:
 	]
 
 
+# Tiếng Nhật của chuỗi chỉ HR dùng lấy đúng chữ của `miyano_erp` (người dùng chốt 22/12/2026), trừ chỗ chữ đó trái bảng
+# thuật ngữ. Chuỗi gốc -> lý do.
+JAPANESE_NOT_FROM_MIYANO_ERP = {
+	"Train": "miyano_erp: 列車 (tàu hỏa); nhãn workspace này là đào tạo: 研修",
+	"HR": "miyano_erp: HR; bảng thuật ngữ: 人事",
+	"KRA": "miyano_erp: 重要業績領域 (KRA); bảng thuật ngữ giữ KRA",
+	"Payroll Correction": "miyano_erp: 給与訂正; bảng thuật ngữ: Payroll là 給与計算",
+	"Application Web Form Route": "miyano_erp còn chữ Web Form; bảng thuật ngữ: Webフォーム",
+	"Exit Questionnaire Web Form": "miyano_erp còn chữ Web Form; bảng thuật ngữ: Webフォーム",
+	"Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.": (
+		"miyano_erp còn chữ Naming Series; bảng thuật ngữ: 採番シリーズ"
+	),
+}
+
+
+class TestJapaneseFollowsMiyanoErp(unittest.TestCase):
+	"""Cùng một chuỗi, cùng chữ tiếng Nhật với `miyano_erp`. Chỉ kiểm được trên site có `miyano_erp` (CI không có)."""
+
+	@classmethod
+	def setUpClass(cls):
+		if "miyano_erp" not in frappe.get_installed_apps():
+			raise unittest.SkipTest("site không cài miyano_erp")
+		cls.erp = {
+			**hr_translations.csv_translations("miyano_erp", "ja"),
+			**hr_translations.po_translations("miyano_erp", "ja"),
+		}
+		cls.own = hr_translations.own_translations("ja")
+
+	def test_hr_only_japanese_is_miyano_erps(self):
+		bad = [
+			(source, text, self.erp[source])
+			for source, text in self.own.items()
+			if self.erp.get(source)
+			and text != self.erp[source]
+			and source not in JAPANESE_NOT_FROM_MIYANO_ERP
+		]
+		self.assertEqual(bad, [])
+
+	def test_every_exception_still_differs(self):
+		"""Ngoại lệ nào `miyano_erp` đã sửa cho khớp thì bỏ khỏi danh sách."""
+		stale = [
+			source
+			for source in JAPANESE_NOT_FROM_MIYANO_ERP
+			if source not in self.own or self.erp.get(source) in (None, self.own[source])
+		]
+		self.assertEqual(stale, [])
+
+
 class TestOwnHrTranslationsRuns(unittest.TestCase):
 	"""Site đã có app chạy qua patch, site mới chạy qua `after_install`; cả hai sau khi gieo tiếng Nhật của `hrms`."""
 
@@ -370,6 +418,15 @@ class TestOwnHrTranslationsRuns(unittest.TestCase):
 		self.assertGreater(
 			lines.index("miyano_hrm.patches.v16.own_hr_translations"),
 			lines.index("miyano_hrm.patches.v16.seed_core_ja_translations"),
+		)
+
+	def test_site_that_ran_it_gets_the_japanese_of_miyano_erp(self):
+		"""Site đã chạy `own_hr_translations` nhận tiếng Nhật theo `miyano_erp` qua patch sau đó."""
+		with open(frappe.get_app_path("miyano_hrm", "patches.txt"), encoding="utf-8") as handle:
+			lines = [line.strip() for line in handle]
+		self.assertGreater(
+			lines.index("miyano_hrm.patches.v16.japanese_follows_miyano_erp"),
+			lines.index("miyano_hrm.patches.v16.own_hr_translations"),
 		)
 
 	def test_new_site_runs_it_after_the_core_japanese_seed(self):
