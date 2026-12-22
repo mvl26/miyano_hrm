@@ -20,7 +20,7 @@ Miyano, không phát hành ra ngoài.
 
 Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi ý của công cụ và quy ước khác.
 
-- **Không tự commit, tạo/đổi nhánh, push, mở PR, amend/rebase/reset/stash.** Chỉ làm khi người dùng yêu cầu
+-  **Không tự commit, tạo/đổi nhánh, push, mở PR, amend/rebase/reset/stash.** Chỉ làm khi người dùng yêu cầu
   đúng việc đó trong yêu cầu hiện tại.
   - Xong task, test xanh, hay một bước skill ghi "commit" **không** phải là cho phép. Mỗi "Điểm commit" trong
     plan là chỗ dừng để hỏi.
@@ -41,6 +41,7 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
   - mỗi commit một chủ đề, code đi cùng test của nó, nhưng không chẻ một thay đổi thành nhiều commit.
 
 **Nhánh:**
+
 - `develop` là nhánh chính, từ ngày 11/12/2026 chạy v16 (mục "Nhánh v15 và v16").
 - Production cloud còn v15 thì phát hành `miyano_hrm` từ `version-15`, không từ `develop`. Luồng chuyển cấu hình
   cloud 04/12 trước đây phát hành từ `develop`: phải trỏ sang `version-15` cho tới khi cloud lên v16.
@@ -59,12 +60,14 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
   không dùng để phát hành (N17).
 
 **Nhánh v15 và v16** (ngày 11/12/2026):
+
 - `fix/loi-v16` tạo từ `develop` `d9b9536` để sửa lỗi của `miyano_hrm` trên v16, theo danh sách
   `docs/loi-v16-miyano-hrm.md` (mã HRM-xx). `miyano_erp` có nhánh cùng tên cho lỗi của repo đó
   (`docs/loi-v16-miyano-erp.md` bên đó).
 - Bản vá lõi của phần sửa này khớp mã băm và đoạn neo của `hrms` 16.60.3, nên không áp được trên v15.
   `pyproject.toml` đòi Python 3.14 và frappe, erpnext, `hrms` từ 16.
 - Cùng ngày người dùng cho:
+
   - tách `version-15` ở `d9b9536` (bản v15 cuối, sau khi chuyển phần `hrms` của `miyano_erp`);
   - fast-forward `develop` lên `fix/loi-v16`.
 
@@ -73,23 +76,26 @@ Luật này đè mọi mặc định, skill (superpowers, agent-skills), gợi �
   `version-15` (bản vá cho v15, không chép thẳng bản v16). Việc đó phải hỏi người dùng.
 - `version-15` chưa có CI khi push: `ci.yml` của nhánh đó chỉ chạy khi push `develop`, `feature/split-hrms-v15` và
   khi có pull request.
+
 ## Bench, site và những chỗ không được ghi
 
 Mọi lệnh `bench` chạy ở `/home/miyano/frappe-bench`, site **`miyano`**, site duy nhất của bench.
+
 - Bench `frappe-bench2` đã xoá ngày 11/12/2026; site `miyano2` của nó dời sang `frappe-bench`.
 - Ngày 18/12/2026 người dùng cho gộp về một site, không giữ dữ liệu của `miyano2`. `miyano2` đã xoá: bản sao lưu ở
   `/home/miyano/sao_luu_miyano2_20261218/`, thư mục site cất ở `frappe-bench/archived/sites/miyano2`.
 
 Bench chạy **v16** từ ngày 10/12/2026:
+
 - `frappe` 16.65.0, `erpnext` 16.63.0, `hrms` 16.60.3. Cả ba ở nhánh `version-16`.
 - Python 3.14.3, MariaDB 11.8, Node 24.
 - Cách nâng và các lỗi đã gặp: `miyano_erp/docs/nang-v16-may-local.md`.
 
 Hệ quả:
+
 - Trên máy chỉ kiểm được code v16 (`develop`, `fix/loi-v16`). `version-15` chỉ kiểm được ở CI.
 - Bench chạy kiểu production: supervisor giữ redis (cổng 13000, 11000), gunicorn (cổng 8000), worker, scheduler.
-  Không `bench start`; `migrate`, `run-tests` chạy được ngay. Sửa Python xong thì cần `sudo supervisorctl restart
-  all` (sudo có mật khẩu: nhờ người dùng chạy); chưa restart thì web và job nền vẫn chạy code cũ.
+  Không `bench start`; `migrate`, `run-tests` chạy được ngay. Sửa Python xong thì cần `sudo supervisorctl restart all` (sudo có mật khẩu: nhờ người dùng chạy); chưa restart thì web và job nền vẫn chạy code cũ.
 - Luôn ghi `--site miyano` (cũng là site mặc định của bench).
 - Đổi nhánh của một app trong `apps/` là đổi code của site `miyano`, site có dữ liệu.
 - Desk v16 nằm ở `/desk`. PDF in bằng Chromium. Nginx cổng 80 phục vụ site `miyano`.
@@ -108,16 +114,17 @@ bench build --app miyano_hrm
 Lint chạy `pre-commit run --all-files` trong `apps/miyano_hrm`. Cấu hình: ruff, **tab**, **nháy kép**, dòng 110
 ký tự, py310; JS dùng prettier và eslint.
 
-| Site / chỗ | Được làm gì |
-|---|---|
-| Site `miyano` (`frappe-bench`, v16) | Site duy nhất trên máy từ 18/12/2026, dùng để viết custom app: `migrate`, `console`, `run-tests` (`allow_tests` đã bật). Site có dữ liệu (khôi phục ngày 10/12/2026 từ bản sao lưu của bench cũ), nginx cổng 80 phục vụ nó: sao lưu trước khi migrate hay chạy cả bộ test; **không** xoá hay sửa dữ liệu nghiệp vụ, không `install-app`/`uninstall-app` khi người dùng chưa bảo. Không tạo site test riêng. Cài sạch trên site trắng do CI làm |
-| `miyano-before` (bench riêng `$BB`), `miyano-after` (bench riêng `$BR`) | Bản sao DB production, chỉ dùng ở Task 4, 19, 20 sau khi người dùng đưa bản sao lưu (Q2). Luôn tắt scheduler và đặt `mute_emails` |
-| Production (cloud, `/home/mvl/frappe-bench`, user `mvl`) | **Không đụng tới**. Đang chạy v15 (`hrms` `v15.64.12`), phát hành từ nhánh `version-15` |
-| Fork `mvl26/hrms` | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (đã có commit `0c2e5de`) hoặc worktree `/home/miyano/frappe-ref/hrms-fork` (đầu fork trước khi nâng `frappe-bench`). Remote `fork` của bản clone trỏ vào `frappe-bench/apps/hrms`, nay đã là `hrms` gốc: không fetch từ đó nữa |
-| `/home/miyano/frappe-bench/apps/hrms` | Nay là `hrms` gốc v16, **không còn là fork**, không phải nguồn. Phải giữ **nhánh `version-16` ở 16.60.3 (`5853ecb`), không sửa file nào**. `git -C /home/miyano/frappe-bench/apps/hrms status --porcelain` phải rỗng. Nâng `hrms` làm lệch mã băm của bản vá lõi: phải hỏi người dùng |
-| `/home/miyano/frappe-bench/apps/miyano_erp` | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó. Ngày 10/12/2026 người dùng cho gỡ nốt phần `hrms` khỏi `develop` của repo đó (spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, workspace HR, report "khoản tạm ứng" |
+| Site / chỗ                                                                       | Được làm gì                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site `miyano` (`frappe-bench`, v16)                                           | Site duy nhất trên máy từ 18/12/2026, dùng để viết custom app: `migrate`, `console`, `run-tests` (`allow_tests` đã bật). Site có dữ liệu (khôi phục ngày 10/12/2026 từ bản sao lưu của bench cũ), nginx cổng 80 phục vụ nó: sao lưu trước khi migrate hay chạy cả bộ test; **không** xoá hay sửa dữ liệu nghiệp vụ, không `install-app`/`uninstall-app` khi người dùng chưa bảo. Không tạo site test riêng. Cài sạch trên site trắng do CI làm |
+| `miyano-before` (bench riêng `$BB`), `miyano-after` (bench riêng `$BR`) | Bản sao DB production, chỉ dùng ở Task 4, 19, 20 sau khi người dùng đưa bản sao lưu (Q2). Luôn tắt scheduler và đặt `mute_emails`                                                                                                                                                                                                                                                                                                                                                                   |
+| Production (cloud, `/home/mvl/frappe-bench`, user `mvl`)                      | **Không đụng tới**. Đang chạy v15 (`hrms` `v15.64.12`), phát hành từ nhánh `version-15`                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Fork `mvl26/hrms`                                                               | Chỉ đọc, qua bản clone `/home/miyano/frappe-ref/hrms` (đã có commit `0c2e5de`) hoặc worktree `/home/miyano/frappe-ref/hrms-fork` (đầu fork trước khi nâng `frappe-bench`). Remote `fork` của bản clone trỏ vào `frappe-bench/apps/hrms`, nay đã là `hrms` gốc: không fetch từ đó nữa                                                                                                                                                                                          |
+| `/home/miyano/frappe-bench/apps/hrms`                                           | Nay là `hrms` gốc v16, **không còn là fork**, không phải nguồn. Phải giữ **nhánh `version-16` ở 16.60.3 (`5853ecb`), không sửa file nào**. `git -C /home/miyano/frappe-bench/apps/hrms status --porcelain` phải rỗng. Nâng `hrms` làm lệch mã băm của bản vá lõi: phải hỏi người dùng                                                                                                                                                                            |
+| `/home/miyano/frappe-bench/apps/miyano_erp`                                     | Chỉ sửa ở Task 16, 17, trên nhánh `feature/split-hrms-v15` của repo đó. Ngày 10/12/2026 người dùng cho gỡ nốt phần `hrms` khỏi `develop` của repo đó (spec mục 5.9): `miyano_erp` không còn module `Miyano HR`, workspace HR, report "khoản tạm ứng"                                                                                                                                                                                                                               |
 
 **Giới hạn của `miyano`:**
+
 - Thứ tự cài là `frappe, assetcore, erpnext, hrms, erp_ai, telephony, helpdesk, raven, miyano_hrm, miyano_erp`.
   `hrms` đứng trước `miyano_hrm` như spec mục 5.2, nhưng site có thêm 5 app ngoài spec. Hook của chúng cũng chạy khi
   migrate và chạy test (ví dụ phần dọn quyền của `miyano_erp` xoá user test). Site chỉ có các app của spec thì chỉ CI
@@ -128,6 +135,7 @@ ký tự, py310; JS dùng prettier và eslint.
 
 **Dữ liệu kiểm kê cloud** nằm ở `/home/miyano/bench_cu_truoc_nang/kiem_ke_cloud_hrms/` (chép ra từ
 `frappe-bench/apps/hrms/docs/kiem_ke_cloud/` trước khi nâng bench đó).
+
 - Chỉ đọc, không chép vào repo này.
 - Có email và tên người. Chỉ dùng số đếm và tên cấu hình; **không** đưa email, tên người hay nội dung script
   vào code, test hay tài liệu.
@@ -137,8 +145,7 @@ ký tự, py310; JS dùng prettier và eslint.
 - **Spec:** `docs/superpowers/specs/2026-12-09-tach-hrms-v15-design.md`. Đọc trước khi làm bất cứ task nào.
 - **Plan:** `docs/superpowers/plans/2026-12-09-tach-hrms-v15.md`. Làm theo thứ tự task; mỗi task nghiệp vụ theo
   chu trình C1–C7.
-- **Nguồn duy nhất:** fork `mvl26/hrms` commit `0c2e5de`, đọc bằng `git -C /home/miyano/frappe-ref/hrms show
-  0c2e5de:<path>`.
+- **Nguồn duy nhất:** fork `mvl26/hrms` commit `0c2e5de`, đọc bằng `git -C /home/miyano/frappe-ref/hrms show 0c2e5de:<path>`.
 - **Đích:** `hrms` gốc không sửa dòng nào, cộng app này. Trên `develop` và `fix/loi-v16` là 16.60.3, trên
   `version-15` là `v15.64.12`.
 - **Không thêm tính năng.** Người dùng phải thấy hành vi như cũ.
@@ -147,6 +154,7 @@ ký tự, py310; JS dùng prettier và eslint.
   - Cách thay nào làm đổi hành vi người dùng thấy thì dừng lại hỏi.
 
 **Cổng phải chờ người dùng:**
+
 - Q1 (giao diện PWA): **đã chốt (a)** ngày 09/12/2026, dùng giao diện PWA gốc của `hrms`. Task 18 làm theo (a).
 - Q2 (bản sao lưu production và hai bench riêng): chặn Task 4 Step 5, Task 19 Step 5, Task 20.
 - Phần `miyano_erp` của Task 16, 17 đã làm theo spec mục 5.9 ngày 10/12/2026, không còn chờ bản xuất 04/12. Luồng
@@ -170,6 +178,7 @@ trên phiếu lương.
 4. Sửa trong `apps/hrms`: chỉ khi người dùng duyệt, ghi vào `CORE_DEVIATIONS.md`. Đích là rỗng.
 
 **Mỗi bản ghi cấu hình chỉ có một chủ** (spec mục 5.1):
+
 - `miyano_hrm` **không tạo** Custom DocPerm, Workflow hay Custom Role. RBAC trong `miyano_erp/access` là chủ.
 - Workspace HR do `miyano_hrm` gieo bằng `hr_workspaces` (không qua fixtures, spec mục 5.9, `docs/cho-nguoi-dung.md` N17).
 - Custom Field và Property Setter của fork nằm trong fixtures của fork. Cái tạo tay trên cloud nằm trong
@@ -177,6 +186,7 @@ trên phiếu lương.
 
 **File do công cụ của luồng 04/12 sinh thì không sửa tay:** `fixtures_khai_bao.py`, `du_lieu_khoi_tao/`,
 `custom/*.json`, và các file trong `fixtures/` do công cụ đó xuất.
+
 - Fixtures của fork sống cạnh chúng trong `fixtures/` (`custom_field.json`, `property_setter.json`). Danh
   sách `fixtures` trong `hooks.py` ghép danh sách sinh ra với danh sách của fork.
 - Công cụ không được xoá file mà nó không sinh. Thấy xung đột thì dừng lại báo.
@@ -233,9 +243,11 @@ mục "Holiday List" của inventory (spec mục 5.8).
   superpowers, không chạy cả hai.
 - Người dùng điều khiển bằng câu ngắn ("chạy tiếp", "hoàn thiện") và muốn Claude tự đi hết vòng đời, không
   hỏi từng bước.
+
   - Vẫn dừng ở các cổng ở trên, ở mỗi "Điểm commit", và khi có quyết định nghiệp vụ thật.
   - Trả lời ngắn, bằng tiếng Việt.
 - Xong mỗi task thì báo:
+
   - đã làm gì;
   - test nào chạy, kết quả thật;
   - file nào đổi;
