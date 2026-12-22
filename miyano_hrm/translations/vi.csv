@@ -436,7 +436,6 @@ Training Result Employee,Kết quả đào tạo của nhân viên
 Travel Itinerary,Lịch trình di chuyển
 Travel From,Điểm đi
 Travel To,Điểm đến
-Train,Đào tạo
 Meal Preference,Sở thích bữa ăn
 Non-Vegetarian,Không ăn chay
 Non Diary,Không sữa
@@ -1143,6 +1142,7 @@ April,Tháng 4,HR Workspace Block
 Are you sure you want to <b>Check-out</b> at <b>{0}</b>?,Bạn chắc chắn muốn <b>Check-out</b> lúc <b>{0}</b>?
 Assigned by: {0},Giao bởi: {0}
 Assigned to: {0},Phụ trách: {0}
+Attendance Sheet,Bảng chấm công
 August,Tháng 8,HR Workspace Block
 Avg/Day,TB/ngày
 CANCEL,HỦY

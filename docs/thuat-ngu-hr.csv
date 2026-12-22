@@ -78,7 +78,7 @@ Employee Benefit,bat-buoc,phúc lợi nhân viên,従業員福利厚生,
 Employee Tax Exemption,bat-buoc,miễn giảm thuế của nhân viên,従業員税免除,ja theo miyano_erp (免除)
 Income Tax,bat-buoc,thuế thu nhập,所得税,
 Income Tax Slab,bat-buoc,bậc thuế thu nhập,所得税率表,
-Training,bat-buoc,đào tạo,研修,nhãn Train trên workspace là đào tạo: miyano_erp dịch 列車 (tàu hỏa)
+Training,bat-buoc,đào tạo,研修,thẻ workspace dùng Training; Train là phương tiện đi lại (Tàu / 列車)
 Vehicle,bat-buoc,xe,車両,"vi: xe, như Nhật ký xe, Dịch vụ xe"
 Employment Contract,bat-buoc,hợp đồng lao động,雇用契約,
 Employment Type,bat-buoc,loại hình lao động,雇用形態,

@@ -573,6 +573,11 @@ class TestReaderLanguage(PerTestRollback, FrappeTestCase):
 		self.assertEqual(self.translate("en", "Hết hạn", "Employment Contract"), "Expired")
 		self.assertEqual(self.translate("ja", "Hết hạn", "Employment Contract"), "期限切れ")
 
+	def test_expired_contract_without_context(self):
+		"""Badge ở list không truyền ngữ cảnh. Site không có `miyano_erp` (như CI) đọc dòng không ngữ cảnh của
+		`miyano_hrm`: trạng thái "Hết hạn" là 期限切れ, không phải 有効期限 (ngày hết hạn)."""
+		self.assertEqual(hr_translations.po_translations("miyano_hrm", "ja").get("Hết hạn"), "期限切れ")
+
 	def test_employee_who_left(self):
 		"""Dòng chung của "Left" là "bên trái": "Còn lại" / 左."""
 		self.assertEqual(self.translate("vi", "Left", "Employee"), "Đã nghỉ việc")
@@ -814,7 +819,20 @@ UNTRANSLATED_SCRIPT_TEXT = (
 	(re.compile(r"add_custom_button\(\s*[\"'`]"), "nhãn nút chưa bọc __()"),
 	(re.compile(r"msgprint\(\s*[\"'`]"), "thông báo chưa bọc __()"),
 	(re.compile(r">T\$\{"), "nhãn tháng ghép tay"),
+	(re.compile(r"book_append_sheet\([^)]*,\s*[\"'`]"), "tên sheet Excel chưa bọc __()"),
+	(re.compile(r"writeFile\(\s*\w+\s*,\s*[\"'`][^$\"'`]"), "tên tệp Excel ghép chữ chưa dịch"),
 )
+# Ô ngày giờ trình duyệt tự vẽ (giá trị và bảng chọn) theo ngôn ngữ của trình duyệt: `__()` không với tới.
+BROWSER_DRAWN_DATE = re.compile(r"""type\s*=\s*["']?(?:month|week|date|datetime-local)\b""")
+
+
+def seeded_blocks() -> list[dict]:
+	from miyano_hrm.miyano_hrm import hr_customizations, hr_workspaces
+
+	return [
+		*hr_workspaces.load_data()["custom_html_blocks"],
+		hr_customizations.load_data()["custom_html_block"],
+	]
 
 
 class TestScriptsTranslateWhatTheyShow(unittest.TestCase):
@@ -823,6 +841,16 @@ class TestScriptsTranslateWhatTheyShow(unittest.TestCase):
 		for source, code in script_sources().items():
 			for pattern, why in UNTRANSLATED_SCRIPT_TEXT:
 				found += [f"{source}: {m.group(0)!r} ({why})" for m in pattern.finditer(code)]
+		self.assertEqual(found, [])
+
+	def test_no_block_lets_the_browser_draw_the_month(self):
+		"""Ô chọn tháng của khối "Attendance" từng là `<input type="month">`: tên tháng hiện theo ngôn ngữ trình duyệt."""
+		found = [
+			block["name"]
+			for block in seeded_blocks()
+			if BROWSER_DRAWN_DATE.search(block["html"] or "")
+			or BROWSER_DRAWN_DATE.search(block.get("script") or "")
+		]
 		self.assertEqual(found, [])
 
 	def test_code_messages_have_an_english_source(self):
@@ -841,6 +869,63 @@ class TestScriptsTranslateWhatTheyShow(unittest.TestCase):
 			if VIETNAMESE.search(message) and message not in record_names
 		)
 		self.assertEqual(vietnamese, [])
+
+
+class TestAttendanceMonthSelectPatch(FrappeTestCase):
+	"""Khối "Attendance" đã có trên site giữ `<input type="month">`. Patch thay HTML và script bằng bản gieo (ô chọn
+	tháng, năm có dịch) khi bản trên site còn là bản trước đó, không đụng bản người đã sửa."""
+
+	NAME = "Attendance"
+
+	def setUp(self):
+		from miyano_hrm.patches.v16 import attendance_block_month_select
+
+		self.patch = attendance_block_month_select
+		self.seed = next(b for b in seeded_blocks() if b["name"] == self.NAME)
+		frappe.db.savepoint("attendance_block_month_select")
+		self.addCleanup(frappe.clear_cache)
+		self.addCleanup(frappe.db.rollback, save_point="attendance_block_month_select")
+
+	def put_on_site(self, html: str, script: str):
+		frappe.db.set_value(
+			"Custom HTML Block", self.NAME, {"html": html, "script": script}, update_modified=False
+		)
+
+	def on_site(self) -> tuple[str, str]:
+		return tuple(frappe.db.get_value("Custom HTML Block", self.NAME, ["html", "script"]))
+
+	def run_patch(self, html: str = "<old/>", script: str = "/* old */"):
+		previous = {"html": self.patch.sha1(html), "script": self.patch.sha1(script)}
+		with mock.patch.dict(self.patch.PREVIOUS_SHA1, previous, clear=True):
+			self.patch.execute()
+
+	def test_previous_copy_gets_the_month_and_year_selects(self):
+		self.put_on_site("<old/>", "/* old */")
+		self.run_patch()
+		self.assertEqual(self.on_site(), (self.seed["html"], self.seed["script"]))
+
+	def test_script_already_new_still_gets_the_new_html(self):
+		"""Site chưa chạy `translate_html_blocks`: patch đó vừa đưa script gieo hiện tại, HTML còn ô tháng cũ."""
+		self.put_on_site("<old/>", self.seed["script"])
+		self.run_patch()
+		self.assertEqual(self.on_site(), (self.seed["html"], self.seed["script"]))
+
+	def test_edited_parts_are_left_alone(self):
+		self.put_on_site("<edited/>", "/* edited */")
+		self.run_patch()
+		self.assertEqual(self.on_site(), ("<edited/>", "/* edited */"))
+
+	def test_known_versions_are_not_the_current_seed(self):
+		self.assertEqual(set(self.patch.PREVIOUS_SHA1), {"html", "script"})
+		for part, sha1 in self.patch.PREVIOUS_SHA1.items():
+			self.assertNotEqual(sha1, self.patch.sha1(self.seed[part]), part)
+
+	def test_runs_after_the_other_block_patches(self):
+		with open(frappe.get_app_path("miyano_hrm", "patches.txt"), encoding="utf-8") as handle:
+			lines = [line.strip() for line in handle]
+		mine = lines.index("miyano_hrm.patches.v16.attendance_block_month_select")
+		self.assertGreater(mine, lines.index("miyano_hrm.patches.v16.translate_html_blocks"))
+		self.assertGreater(mine, lines.index("miyano_hrm.patches.v16.translate_html_block_values"))
 
 
 class TestTranslateHtmlBlockValuesPatch(FrappeTestCase):

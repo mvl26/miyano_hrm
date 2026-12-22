@@ -236,9 +236,11 @@ class TestOwnHrTranslations(HrTranslationCase):
 					bad.append((lang, source, translation, shown.get(source)))
 		self.assertEqual(bad, [])
 
-	def test_training_label_is_training_not_a_train(self):
-		"""`miyano_erp` dịch nhãn "Train" của workspace thành 列車 (tàu hỏa)."""
-		self.assertEqual(self.read("ja", "Train"), "研修")
+	def test_train_is_a_means_of_travel(self):
+		"""Frappe dịch không theo ngữ cảnh: "Train" là phương tiện đi lại của Travel Itinerary (`mode_of_travel`). Thẻ
+		đào tạo trên workspace dùng nhãn "Training" của `hrms` gốc."""
+		self.assertEqual((self.read("vi", "Train"), self.read("ja", "Train")), ("Tàu", "列車"))
+		self.assertEqual((self.read("vi", "Training"), self.read("ja", "Training")), ("Đào tạo", "研修"))
 
 	def test_seller_address_is_vietnamese_in_every_view(self):
 		"""`miyano_erp` để "Seller Address" bằng tiếng Anh; dòng có ngữ cảnh chỉ sửa được trên form."""
@@ -276,14 +278,14 @@ class TestOwnHrTranslations(HrTranslationCase):
 
 	def test_a_seeded_record_nobody_edited_is_replaced(self):
 		"""Bản ghi gieo hàng loạt (cùng mốc tạo) chưa ai sửa: thay, và vẫn là bản chưa ai sửa."""
-		self.seed_records(("Train", "列車"), ("Miyano glossary test", "テスト"))
+		self.seed_records(("Train", "研修"), ("Miyano glossary test", "テスト"))
 		hr_translations.own_hr_translations()
 		record = frappe.get_all(
 			"Translation",
 			filters={"language": "ja", "source_text": "Train"},
 			fields=["translated_text", "creation", "modified"],
 		)
-		self.assertEqual([r.translated_text for r in record], ["研修"])
+		self.assertEqual([r.translated_text for r in record], ["列車"])
 		self.assertEqual(record[0].creation, record[0].modified)
 
 	def test_a_seeded_record_hiding_another_apps_translation_is_removed(self):
@@ -364,7 +366,6 @@ def japanese_values(source: str) -> list[str]:
 # Tiếng Nhật của chuỗi chỉ HR dùng lấy đúng chữ của `miyano_erp` (người dùng chốt 22/12/2026), trừ chỗ chữ đó trái bảng
 # thuật ngữ. Chuỗi gốc -> lý do.
 JAPANESE_NOT_FROM_MIYANO_ERP = {
-	"Train": "miyano_erp: 列車 (tàu hỏa); nhãn workspace này là đào tạo: 研修",
 	"HR": "miyano_erp: HR; bảng thuật ngữ: 人事",
 	"KRA": "miyano_erp: 重要業績領域 (KRA); bảng thuật ngữ giữ KRA",
 	"Payroll Correction": "miyano_erp: 給与訂正; bảng thuật ngữ: Payroll là 給与計算",
@@ -427,6 +428,15 @@ class TestOwnHrTranslationsRuns(unittest.TestCase):
 		self.assertGreater(
 			lines.index("miyano_hrm.patches.v16.japanese_follows_miyano_erp"),
 			lines.index("miyano_hrm.patches.v16.own_hr_translations"),
+		)
+
+	def test_site_that_ran_it_gets_the_japanese_of_the_train(self):
+		"""Bản ghi ja "Train" → 研修 đã gieo được thay qua patch đổi nhãn thẻ đào tạo, chạy sau các patch trên."""
+		with open(frappe.get_app_path("miyano_hrm", "patches.txt"), encoding="utf-8") as handle:
+			lines = [line.strip() for line in handle]
+		self.assertGreater(
+			lines.index("miyano_hrm.patches.v16.training_card_label"),
+			lines.index("miyano_hrm.patches.v16.japanese_follows_miyano_erp"),
 		)
 
 	def test_new_site_runs_it_after_the_core_japanese_seed(self):

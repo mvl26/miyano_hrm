@@ -2,7 +2,7 @@
 
 Frappe ghép bản dịch theo thứ tự cài app rồi đặt bản ghi `Translation` lên trên. `miyano_erp` cài sau `miyano_hrm`
 nên dòng không ngữ cảnh của nó đè dòng của `miyano_hrm`, kể cả ở chuỗi của `hrms` mà nó dịch hộ từ trước khi tách
-(ví dụ "Train" thành 列車). Ở những chuỗi chỉ HR dùng, hàm ở đây ghi bản ghi `Translation` mang bản dịch của
+(ví dụ "HR" để nguyên tiếng Anh). Ở những chuỗi chỉ HR dùng, hàm ở đây ghi bản ghi `Translation` mang bản dịch của
 `miyano_hrm` (spec `docs/superpowers/specs/2026-12-21-ba-ngon-ngu-miyano-hrm-design.md` mục D10).
 
 - Chuỗi chỉ HR dùng: không có trong `main.pot` của app nào đã cài ngoài `hrms`, `miyano_hrm`. Chuỗi app khác cũng

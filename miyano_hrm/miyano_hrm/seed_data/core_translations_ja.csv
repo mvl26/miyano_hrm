@@ -1856,6 +1856,7 @@ Total salary booked for this employee from the beginning of the year (payroll pe
 "Total weightage for all {0} must add up to 100. Currently, it is {1}%",すべての{0}の重み付けの合計は100である必要があります。現在は{1}%です
 Total working Days Per Year,年間総勤務日数
 Total working hours should not be greater than max working hours {0},総労働時間は最大労働時間{0}を超えてはなりません
+Train,列車
 Trainer Email,研修講師メール
 Trainer Name,研修講師名
 Training Date,研修日
