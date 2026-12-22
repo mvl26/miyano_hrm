@@ -18,13 +18,13 @@ frappe.ui.form.on("Work Calendar Settings", {
 				method: "miyano_hrm.miyano_timekeeping.doctype.work_calendar_settings.work_calendar_settings.generate_holiday_list",
 				args: { year: frm.doc.generate_for_year, company: frm.doc.company },
 				freeze: true,
-				freeze_message: __("Đang sinh Holiday List..."),
+				freeze_message: __("Generating Holiday List..."),
 				callback(r) {
 					if (!r.message) return;
 					frappe.msgprint({
-						title: __("Xong"),
+						title: __("Done", null, "Work Calendar Settings"),
 						indicator: "green",
-						message: __("Đã sinh {0}. Mở để kiểm tra ngày nghỉ lễ.", [
+						message: __("Generated {0}. Open it to check the public holidays.", [
 							`<a href="/app/holiday-list/${encodeURIComponent(
 								r.message
 							)}">${frappe.utils.escape_html(r.message)}</a>`,
@@ -54,13 +54,17 @@ function render_preview(frm) {
 				const diff = after - before;
 				const style = diff ? ' style="background:#fdf1d7;font-weight:600"' : "";
 				const note = diff ? ` (${diff > 0 ? "+" : ""}${diff})` : "";
-				return `<td${style}>T${m}<br>${after}${note}</td>`;
+				return `<td${style}>${__(
+					"M{0}",
+					[m],
+					"Work Calendar Settings"
+				)}<br>${after}${note}</td>`;
 			})
 			.join("");
 
 		const warning = changed.length
 			? `<p style="color:#b32626"><b>${__(
-					"Số ngày công đổi ở {0} tháng — đây là MẪU SỐ của phiếu lương.",
+					"Working days change in {0} months — this is the DENOMINATOR of the salary slip.",
 					[changed.length]
 			  )}</b></p>`
 			: "";
@@ -71,7 +75,7 @@ function render_preview(frm) {
 				<tbody><tr>${cells}</tr></tbody>
 			</table>
 			<p class="text-muted">${__(
-				"Ngày làm bù nên nằm cùng tháng với ngày nghỉ ghép nó bù cho, nếu không số ngày công của cả hai tháng đều đổi."
+				"A make-up working day should be in the same month as the day off it makes up for; otherwise the working days of both months change."
 			)}</p>
 		`);
 	});

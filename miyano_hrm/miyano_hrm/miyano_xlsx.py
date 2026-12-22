@@ -11,7 +11,7 @@ Chỉ dựng ô, không đọc dữ liệu nghiệp vụ nào ngoài Company/Add
 """
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import cint, getdate, nowdate
 from openpyxl.styles import Alignment, Border, Font, Side
 
@@ -44,8 +44,8 @@ HEADER_HEIGHT = 34  # đủ hai dòng chữ ở cỡ mặc định
 
 # Khối trình ký cuối bảng — bản Excel gốc của Miyano (`docs/Bang_Cham_Cong_06-2026_final.xlsx`)
 # xếp cả hai chữ ký ở NỬA PHẢI: người duyệt sát mép phải, người lập lùi vào giữa.
-SIGN_PREPARED_LABEL = "Người lập"
-SIGN_APPROVED_LABEL = "Người duyệt"
+SIGN_PREPARED_LABEL = N_("Prepared By")
+SIGN_APPROVED_LABEL = N_("Approved By")
 
 # Bề ngang mỗi khối ký, tính bằng cột (bản gốc gộp 10 cột ngày: AF..AO). Bảng hẹp thì co lại.
 SIGN_BLOCK_WIDTH = 10
@@ -73,10 +73,10 @@ def company_lines(company: str | None) -> list[str]:
 	tax_id = frappe.db.get_value("Company", company, "tax_id") if company else None
 	lines = [MIYANO_LETTERHEAD["name"]]
 	if tax_id or MIYANO_LETTERHEAD["tax_id"]:
-		lines.append(_("MST: {0}").format(tax_id or MIYANO_LETTERHEAD["tax_id"]))
+		lines.append(_("Tax ID: {0}").format(tax_id or MIYANO_LETTERHEAD["tax_id"]))
 	address = company_address(company) or MIYANO_LETTERHEAD["address"]
 	if address:
-		lines.append(_("Địa chỉ: {0}").format(address))
+		lines.append(_("Address: {0}").format(address))
 	return lines
 
 
@@ -123,7 +123,7 @@ def company_city(company: str | None) -> str | None:
 
 def period_line(filters: dict) -> str:
 	"""Dòng kỳ dưới tên biểu mẫu: `Tháng 06 Năm 2026`."""
-	return _("Tháng {0} Năm {1}").format(f"{cint(filters.get('month')):02d}", cint(filters.get("year")))
+	return _("Month {0} Year {1}").format(f"{cint(filters.get('month')):02d}", cint(filters.get("year")))
 
 
 def write_letterhead(ws, company: str | None, last_col: int, title: str, subtitle: str, title_row: int):
@@ -175,7 +175,7 @@ def signature_date_line(company: str | None) -> str:
 	Ngày là ngày xuất file (ngày trình ký), địa danh lấy `city` của Address công ty khi có."""
 	today = getdate(nowdate())
 	city = short_city(company_city(company) or MIYANO_LETTERHEAD["city"])
-	return _("{0}, ngày {1} tháng {2} năm {3}").format(city, f"{today.day:02d}", today.month, today.year)
+	return _("{0}, {1}/{2}/{3}").format(city, f"{today.day:02d}", today.month, today.year)
 
 
 def signature_names(signatures: dict | None) -> tuple[str, str]:
@@ -225,7 +225,7 @@ def write_signatures(
 		(prepared_block, SIGN_PREPARED_LABEL, prepared_name),
 		(approved_block, SIGN_APPROVED_LABEL, approved_name),
 	):
-		title = ws.cell(top + 1, block[0], label)
+		title = ws.cell(top + 1, block[0], _(label, context="Signature"))
 		title.font, title.alignment = Font(bold=True), CENTER
 		merge_across(ws, top + 1, block)
 

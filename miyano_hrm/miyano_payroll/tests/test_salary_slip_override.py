@@ -75,7 +75,12 @@ UPSTREAM_SALARY_SLIP_METHODS = {
 	"_get_number_of_holidays": "dc040dd243676aa2fd033e95089374eade9171e322787fad65ba3906b3300f60",
 }
 # Gốc chưa có; lớp con định nghĩa mới. Gốc thêm vào thì phải đọc lại lớp con.
-UPSTREAM_SALARY_SLIP_ABSENT = ("get_rest_days_for_employee", "deliver_email", "slip_html_for_email")
+UPSTREAM_SALARY_SLIP_ABSENT = (
+	"get_rest_days_for_employee",
+	"deliver_email",
+	"slip_html_for_email",
+	"slip_print_language",
+)
 
 # `PayrollEntry.validate_existing_salary_slips`: chép thân 15.64, đổi điều kiện ngày (phiếu NẰM TRONG kỳ).
 UPSTREAM_PAYROLL_ENTRY_METHODS = {

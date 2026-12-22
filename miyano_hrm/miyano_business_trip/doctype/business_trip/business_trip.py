@@ -20,16 +20,16 @@ class BusinessTrip(Document):
 
 	def validate_dates(self):
 		if self.from_date and self.to_date and getdate(self.from_date) > getdate(self.to_date):
-			frappe.throw(_("Từ ngày không được sau Đến ngày."))
+			frappe.throw(_("From Date cannot be after To Date."))
 
 	def validate_travelers(self):
 		if not self.travelers:
-			frappe.throw(_("Vui lòng thêm ít nhất một người đi công tác."))
+			frappe.throw(_("Please add at least one traveller."))
 
 	def validate_approver(self):
 		# Người duyệt (COO) bắt buộc trước khi rời trạng thái Nháp (trình duyệt qua workflow).
 		if self.workflow_state and self.workflow_state != "Nháp" and not self.approver_coo:
-			frappe.throw(_("Cần chọn người duyệt (COO) trước khi trình duyệt."))
+			frappe.throw(_("Select the approver (COO) before submitting for approval."))
 
 	# --- notifications / assignment on workflow state change ---
 	def on_update(self):
@@ -44,15 +44,15 @@ class BusinessTrip(Document):
 			return
 		state = self.workflow_state
 		if state == "Chờ COO duyệt":
-			self.assign_actor(self.approver_coo, _("Duyệt đề nghị công tác {0}").format(self.name))
+			self.assign_actor(self.approver_coo, _("Approve business trip request {0}").format(self.name))
 		elif state == "COO đã duyệt":
 			self.create_travel_attendance()  # approved → mark travel days as CT (đi công tác)
 			for user in self.hr_manager_users():
-				self.assign_actor(user, _("Ra QĐ cử đi công tác {0}").format(self.name))
+				self.assign_actor(user, _("Issue the business trip decision for {0}").format(self.name))
 		elif state == "Đã ra QĐ":
 			self.assign_actor(
 				self.employee_user(self.registered_by),
-				_("Làm đề nghị thanh toán công tác {0}").format(self.name),
+				_("Prepare the expense claim for business trip {0}").format(self.name),
 			)
 
 	def assign_actor(self, user, description):
@@ -199,9 +199,9 @@ class BusinessTrip(Document):
 		doc.add_comment(
 			"Comment",
 			(
-				_("Chuyển ngày vắng (V) sang CT theo Công Tác {0}")
+				_("Changed absent day (V) to CT for Business Trip {0}")
 				if was_absent
-				else _("Chuyển công tự sinh (miễn chấm công) sang CT theo Công Tác {0}")
+				else _("Changed auto-generated workday (check-in exempt) to CT for Business Trip {0}")
 			).format(self.name),
 		)
 
@@ -216,20 +216,24 @@ class BusinessTrip(Document):
 		the trip's COO as expense_approver. The traveler completes the expense rows and saves; the
 		claim links back via the Expense Claim hook. Defaults to the current user's employee."""
 		if self.workflow_state not in ("Đã ra QĐ", "Hoàn tất"):
-			frappe.throw(_("Chỉ tạo đề nghị thanh toán sau khi chuyến đã được duyệt và ra QĐ."))
+			frappe.throw(
+				_(
+					"An expense claim can only be created after the trip has been approved and the decision issued."
+				)
+			)
 
 		employee = employee or frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
 		if not employee:
-			frappe.throw(_("Không xác định được nhân viên của bạn."))
+			frappe.throw(_("Could not determine your employee record."))
 
 		row = next((t for t in self.travelers if t.employee == employee), None)
 		if not row:
-			frappe.throw(_("Nhân viên không có trong danh sách người đi công tác của chuyến này."))
+			frappe.throw(_("The employee is not in the traveller list of this trip."))
 		existing = row.expense_claim or frappe.db.exists(
 			"Expense Claim", {"custom_business_trip": self.name, "employee": employee, "docstatus": ["<", 2]}
 		)
 		if existing:
-			frappe.throw(_("Đã có đề nghị thanh toán cho người này: {0}").format(existing))
+			frappe.throw(_("An expense claim already exists for this person: {0}").format(existing))
 
 		claim = frappe.new_doc("Expense Claim")
 		claim.employee = employee

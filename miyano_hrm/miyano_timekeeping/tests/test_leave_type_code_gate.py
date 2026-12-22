@@ -77,7 +77,7 @@ class TestLeaveTypeCodeGate(PerTestRollback, FrappeTestCase):
 		"""Loại nghỉ chưa gắn mã → chặn ngay, và chặn vì ĐÚNG lý do (không phải hết phép)."""
 		lt = self.unmapped_leave_type()
 		self.allocate(lt)  # số dư đủ → nếu vẫn chặn thì đúng là do thiếu mã
-		with self.assertRaisesRegex(frappe.ValidationError, "mã công"):
+		with self.assertRaisesRegex(frappe.ValidationError, "attendance code"):
 			self.leave_doc(lt, "2099-06-15").insert(ignore_permissions=True)
 
 	def test_blocks_half_day_when_only_a_full_day_code_exists(self):

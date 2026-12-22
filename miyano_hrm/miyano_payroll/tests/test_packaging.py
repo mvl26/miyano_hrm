@@ -20,7 +20,7 @@ from miyano_hrm.miyano_payroll.tests.test_salary_slip_mvl import (
 	mark_full_month,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import default_company, print_like_print_view
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 
@@ -136,7 +136,7 @@ class TestMVLPackaging(PerTestRollback, FrappeTestCase):
 		ss = make_slip(emp)
 		ss.submit()
 
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		# phiếu phải in đủ mọi thành phần bảng lương F..U
 		for label in (
 			"PHIẾU LƯƠNG",
@@ -177,7 +177,7 @@ class TestPayslipPrintFormat0926(PerTestRollback, FrappeTestCase):
 		mark_full_month(emp)
 		ss = make_slip(emp, salary_type="Thử việc")
 		ss.submit()
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		self.assertIn("GROSS", html)
 		self.assertIn("Thuế TNCN (Q) — khấu trừ vào lương", html)
 		self.assertNotIn("công ty nộp thay", html)
@@ -191,7 +191,7 @@ class TestPayslipPrintFormat0926(PerTestRollback, FrappeTestCase):
 		mark_full_month(emp)
 		ss = make_slip(emp)
 		ss.submit()
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		self.assertIn("Thuế TNCN (Q) — công ty nộp thay", html)
 		self.assertNotIn("GROSS", html)
 
@@ -210,7 +210,7 @@ class TestPayslipPrintFormat0926(PerTestRollback, FrappeTestCase):
 				row.amount = 1_000_000
 		ss.save()
 		ss.submit()
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		self.assertIn("Hỗ trợ điện thoại", html)
 		self.assertNotIn("Hỗ trợ xăng xe", html)  # = 0 → ẩn
 		# 1tr gõ tay + 1.234tr AS = 2.234.000, định dạng y như macro `m(v)` của bản in: cách nhóm số tuỳ

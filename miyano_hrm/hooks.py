@@ -139,6 +139,9 @@ after_install = [
 	# Report "khoản tạm ứng" rồi workspace HR và khối HTML (Task 3, spec mục 5.9): báo cáo trước workspace
 	"miyano_hrm.miyano_hrm.hr_reports.after_install",
 	"miyano_hrm.miyano_hrm.hr_workspaces.after_install",
+	# Tiếng Nhật của chuỗi `hrms` gốc thành bản ghi Translation, gieo một lần; site có sẵn nhận từ patch
+	# `seed_core_ja_translations`
+	"miyano_hrm.miyano_hrm.core_translations.seed_core_translations",
 ]
 after_migrate = [
 	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",

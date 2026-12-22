@@ -40,26 +40,26 @@
   {
    "fieldname": "destination",
    "fieldtype": "Data",
-   "label": "Nơi đến",
+   "label": "Destination",
    "reqd": 1,
    "in_list_view": 1
   },
   {
    "fieldname": "purpose",
    "fieldtype": "Small Text",
-   "label": "Mục đích công tác"
+   "label": "Trip Purpose"
   },
   {
    "fieldname": "from_date",
    "fieldtype": "Date",
-   "label": "Từ ngày",
+   "label": "From Date",
    "reqd": 1,
    "in_list_view": 1
   },
   {
    "fieldname": "to_date",
    "fieldtype": "Date",
-   "label": "Đến ngày",
+   "label": "To Date",
    "reqd": 1,
    "in_list_view": 1
   },
@@ -71,56 +71,56 @@
    "fieldname": "company",
    "fieldtype": "Link",
    "options": "Company",
-   "label": "Công ty"
+   "label": "Company"
   },
   {
    "fieldname": "department",
    "fieldtype": "Link",
    "options": "Department",
-   "label": "Phòng ban / Đơn vị"
+   "label": "Department / Unit"
   },
   {
    "fieldname": "registered_by",
    "fieldtype": "Link",
    "options": "Employee",
-   "label": "Người đăng ký"
+   "label": "Registered By"
   },
   {
    "fieldname": "transport",
    "fieldtype": "Data",
-   "label": "Phương tiện"
+   "label": "Transport"
   },
   {
    "fieldname": "estimated_cost",
    "fieldtype": "Currency",
-   "label": "Dự trù kinh phí"
+   "label": "Estimated Budget"
   },
   {
    "fieldname": "sec_travelers",
    "fieldtype": "Section Break",
-   "label": "Người đi công tác"
+   "label": "Business Travellers"
   },
   {
    "fieldname": "travelers",
    "fieldtype": "Table",
    "options": "Business Trip Traveler",
-   "label": "Người đi"
+   "label": "Travellers"
   },
   {
    "fieldname": "sec_approval",
    "fieldtype": "Section Break",
-   "label": "Duyệt"
+   "label": "Approval"
   },
   {
    "fieldname": "approver_coo",
    "fieldtype": "Link",
    "options": "User",
-   "label": "Người duyệt (COO)"
+   "label": "Approver (COO)"
   },
   {
    "fieldname": "workflow_state",
    "fieldtype": "Select",
-   "label": "Trạng thái",
+   "label": "Status",
    "options": "\nNháp\nChờ COO duyệt\nCOO đã duyệt\nĐã ra QĐ\nHoàn tất\nTừ chối",
    "default": "Nháp",
    "read_only": 1,
@@ -135,13 +135,13 @@
   {
    "fieldname": "decision_no",
    "fieldtype": "Data",
-   "label": "Số QĐ",
+   "label": "Decision No.",
    "allow_on_submit": 1
   },
   {
    "fieldname": "decision_date",
    "fieldtype": "Date",
-   "label": "Ngày QĐ",
+   "label": "Decision Date",
    "allow_on_submit": 1
   },
   {
@@ -151,7 +151,7 @@
   {
    "fieldname": "remarks",
    "fieldtype": "Small Text",
-   "label": "Ghi chú"
+   "label": "Notes"
   },
   {
    "fieldname": "amended_from",

@@ -196,11 +196,13 @@ class MonthlyAttendanceSheet(Document):
 		vào làm sau này vẫn tự có tên trên bảng, chẳng ai bị rơi khỏi bảng chỉ vì chưa ai nhớ tick.
 		Tick đủ cả phạm vi → danh sách trống → lại là bảng cả phòng ban/công ty."""
 		if self.docstatus != 0:
-			frappe.throw(_("Chỉ đổi danh sách nhân viên được khi bảng còn ở trạng thái nháp."))
+			frappe.throw(_("The employee list can only be changed while the sheet is a draft."))
 		keep = set(employee_list(employees))
 		scope = [e.name for e in self.scope_employees()]
 		if not keep.intersection(scope):
-			frappe.throw(_("Chọn ít nhất một nhân viên cho bảng công."), title=_("Chưa chọn ai"))
+			frappe.throw(
+				_("Select at least one employee for the attendance sheet."), title=_("No One Selected")
+			)
 		self.only_employees = ""
 		self.excluded_employees = "\n".join(e for e in scope if e not in keep)
 		if self.sort_by == SORT_PICKED:  # hết danh sách "Chỉ gồm" thì không còn thứ tự đã chọn
@@ -217,10 +219,9 @@ class MonthlyAttendanceSheet(Document):
 		if self.has_employee_selection() and not self.employees:
 			frappe.throw(
 				_(
-					"Bảng chưa có nhân viên nào trong danh sách đã chọn. Kiểm tra lại Phòng ban, rồi bấm "
-					"Lấy nhân viên để chọn lại."
+					"The sheet has no employees from the selected list. Check the Department, then click Get Employees to choose again."
 				),
-				title=_("Bảng chốt trống"),
+				title=_("Empty Finalized Sheet"),
 			)
 
 	def warn_about_unreviewed_days(self):
@@ -243,16 +244,16 @@ class MonthlyAttendanceSheet(Document):
 		detail = ", ".join(f"{labels.get(f, f)}: {n}" for f, n in sorted(counts.items()))
 		frappe.msgprint(
 			_(
-				"Bảng công còn {0} ô chưa xử lý ({1}). Chốt xong sẽ KHOÁ kỳ, muốn sửa phải huỷ bảng này."
+				"The attendance sheet still has {0} unresolved cells ({1}). Finalizing LOCKS the period; to change it you must cancel this sheet."
 			).format(sum(counts.values()), detail),
-			title=_("Còn ô bất thường"),
+			title=_("Unresolved Cells Remain"),
 			indicator="orange",
 		)
 
 	def set_period_dates(self):
 		year, month = cint(self.year), cint(self.month)
 		if not (year and month):
-			frappe.throw(_("Vui lòng chọn tháng và năm."))
+			frappe.throw(_("Please select the month and year."))
 		days = monthrange(year, month)[1]
 		self.from_date = getdate(f"{year}-{month:02d}-01")
 		self.to_date = getdate(f"{year}-{month:02d}-{days:02d}")
@@ -284,15 +285,15 @@ class MonthlyAttendanceSheet(Document):
 		same_scope = [o for o in others if (o.department or None) == (self.department or None)]
 		whole = [o.name for o in same_scope if not o.partial]
 		if whole:
-			frappe.throw(_("Đã có Bảng công tháng {0} cho đơn vị/tháng này.").format(whole[0]))
+			frappe.throw(
+				_("Monthly Attendance Sheet {0} already exists for this unit/month.").format(whole[0])
+			)
 		if same_scope and not self.has_employee_selection():
 			frappe.throw(
 				_(
-					"Đã có Bảng công tháng {0} chốt một phần nhân viên của đơn vị/tháng này. Muốn chốt "
-					"những người còn lại, chọn họ ở bộ lọc Nhân viên (hoặc dùng Bỏ nhân viên) trên báo "
-					"cáo Bảng chấm công tháng rồi bấm Chốt công tháng."
+					"Monthly Attendance Sheet {0} already finalizes some employees of this unit/month. To finalize the others, select them in the Employee filter (or use Exclude Employees) on the Monthly Attendance Report, then click Finalize Monthly Attendance."
 				).format(", ".join(o.name for o in same_scope)),
-				title=_("Kỳ đã có bảng chốt"),
+				title=_("Period Already Has a Finalized Sheet"),
 			)
 		self.check_nobody_on_two_sheets(others)
 
@@ -334,13 +335,12 @@ class MonthlyAttendanceSheet(Document):
 		if clash:
 			frappe.throw(
 				_(
-					"{0} đã nằm trên Bảng công tháng {1} của cùng kỳ. Mỗi người chỉ được nằm trên một bảng "
-					"chốt — bỏ tick họ ở nút Lấy nhân viên, hoặc huỷ bảng kia (xoá nếu còn nháp) trước."
+					"{0} is already on Monthly Attendance Sheet {1} for the same period. Each person can be on only one finalized sheet: untick them under Get Employees, or cancel the other sheet (delete it if it is still a draft) first."
 				).format(
 					", ".join(sorted((people.get(e) or frappe._dict()).employee_name or e for e in clash)),
 					", ".join(sorted(set().union(*clash.values()))),
 				),
-				title=_("Trùng nhân viên giữa hai bảng chốt"),
+				title=_("Employee on Two Finalized Sheets"),
 			)
 
 	@frappe.whitelist()
@@ -356,7 +356,7 @@ class MonthlyAttendanceSheet(Document):
 		  không thể là tác dụng phụ của một nút bấm.
 		"""
 		if self.docstatus != 1:
-			frappe.throw(_("Phải chốt công (submit) trước khi tính lương."))
+			frappe.throw(_("Attendance must be finalized (submitted) before calculating salary."))
 
 		from miyano_hrm.miyano_payroll.probation_split import segments
 
@@ -408,7 +408,7 @@ class MonthlyAttendanceSheet(Document):
 		)
 
 		if self.docstatus != 0:
-			frappe.throw(_("Chỉ lấy dữ liệu được khi bảng còn ở trạng thái nháp."))
+			frappe.throw(_("Data can only be fetched while the sheet is a draft."))
 		self.set_period_dates()
 
 		self.set("employees", [])

@@ -40,14 +40,14 @@ class MiyanoPayrollSettings(PayrollSettings):
 			value = self.get(field)
 			if value is not None and not 0 <= value < 1:
 				frappe.throw(
-					_("{0} phải là tỷ lệ từ 0 đến dưới 1 (ví dụ 0,02 cho 2%), không phải {1}.").format(
+					_("{0} must be a rate from 0 to less than 1 (e.g. 0.02 for 2%), not {1}.").format(
 						_(self.meta.get_label(field)), value
 					)
 				)
 		for total, funds in MVL_FUND_RATES.items():
 			if flt(sum(flt(self.get(f)) for f in funds), 9) > flt(self.get(total), 9):
 				frappe.throw(
-					_("Tỷ lệ BHYT cộng BHTN không được lớn hơn {0}: phần còn lại là BHXH.").format(
-						_(self.meta.get_label(total))
-					)
+					_(
+						"Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance."
+					).format(_(self.meta.get_label(total)))
 				)

@@ -258,7 +258,9 @@ class TestHopDongLaoDong(FrappeTestCase):
 			cls.original = contract(cls.employee, **dict(SIGNED, end_date="2027-12-31")).insert().name
 
 	def test_kiem_tra_va_trang_thai_like_the_original_script(self):
-		results = run_save_cases(self.employee, self.original, hdld.kiem_tra_va_trang_thai)
+		# Bản chụp là chữ của script gốc (tiếng Việt): chạy trong ngôn ngữ vi để so đúng chữ người dùng thấy.
+		with patch.object(frappe.local, "lang", "vi"):
+			results = run_save_cases(self.employee, self.original, hdld.kiem_tra_va_trang_thai)
 		self.assertEqual(results, self.expected["kiem_tra_va_trang_thai"])
 		# Mấy điểm chính, đọc được khi bản chụp đổi:
 		self.assertEqual(results["còn đúng 30 ngày"]["status"], "Sắp hết hạn")

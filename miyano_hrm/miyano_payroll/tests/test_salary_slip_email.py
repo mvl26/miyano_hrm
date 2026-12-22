@@ -219,6 +219,43 @@ class TestSalarySlipEmailContent(PerTestRollback, FrappeTestCase):
 			frappe.db.get_value("Employee", emp, "employee_name"), html, "thân email không lộ phiếu"
 		)
 
+	def sent_by_english_user(self):
+		"""Job gửi chạy theo ngôn ngữ người bấm gửi; trên site phần lớn người dùng đặt `en`."""
+		from frappe.translate import clear_cache
+
+		# mẫu in chuẩn chỉ đồng bộ từ JSON khi migrate: nạp bản đã bọc `_()` trong transaction của test
+		frappe.reload_doc("miyano_payroll", "print_format", "phieu_luong_mvl", force=True)
+		self.addCleanup(clear_cache)
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		frappe.local.lang = "en"
+		clear_cache()
+
+	def test_slip_in_the_body_prints_in_the_print_format_language(self):
+		"""Chữ của "Phiếu lương MVL" qua `_()`, mẫu để `default_print_language = vi`: phiếu trong email in tiếng
+		Việt như màn in, không theo ngôn ngữ của người gửi."""
+		self.sent_by_english_user()
+		slip = bare_slip(employee_with_emails("ss_mail_vi@codes.com", personal_email="ss.vi@codes.com"))
+
+		frappe.get_doc("Salary Slip", slip).email_salary_slip()
+
+		html, _attachments = queued_mail(slip)
+		self.assertIn("PHIẾU LƯƠNG", html)
+		self.assertNotIn("PAYSLIP", html)
+
+	def test_locked_pdf_prints_in_the_print_format_language(self):
+		frappe.db.set_single_value(
+			"Payroll Settings", {"encrypt_salary_slips_in_emails": 1, "password_policy": "{name}"}
+		)
+		self.sent_by_english_user()
+		slip = bare_slip(
+			employee_with_emails("ss_mail_vi_pdf@codes.com", personal_email="ss.vipdf@codes.com")
+		)
+
+		with patch.object(frappe, "attach_print", wraps=frappe.attach_print) as attach_print:
+			frappe.get_doc("Salary Slip", slip).email_salary_slip()
+
+		self.assertEqual(attach_print.call_args.kwargs.get("lang"), "vi")
+
 	def test_future_posting_date_holds_the_email(self):
 		"""15.64 giữ email tới ngày hạch toán khi ngày đó ở tương lai (`send_after`); huỷ phiếu thì
 		`delete_unsent_emails` của 15.64 bỏ email chưa gửi."""

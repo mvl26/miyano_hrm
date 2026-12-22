@@ -38,7 +38,7 @@ Phương thức 15.64 thêm mà không đổi (`validate_shifts`, `get_active_sh
 """
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import add_days, date_diff, format_date, get_link_to_form, getdate
 from hrms.hr.doctype.attendance_request.attendance_request import AttendanceRequest
 from hrms.hr.utils import validate_active_employee, validate_dates
@@ -73,9 +73,9 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 		if getdate(self.from_date) != getdate(self.to_date):
 			frappe.throw(
 				_(
-					"Nửa ngày chỉ áp dụng cho yêu cầu trong một ngày: Từ ngày và Đến ngày phải là cùng một ngày."
+					"Half day only applies to a single-day request: From Date and To Date must be the same day."
 				),
-				title=_("Không thể chọn nửa ngày"),
+				title=_("Half Day Not Allowed"),
 			)
 		self.half_day_date = self.from_date
 
@@ -174,17 +174,17 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 					doc.db_set("half_day_status", other_half)
 					text = _(
 						"Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
-					).format(frappe.bold(old_status), frappe.bold(status), frappe.bold(other_half))
+					).format(frappe.bold(_(old_status)), frappe.bold(_(status)), frappe.bold(_(other_half)))
 				else:
 					text = _("Changed the status from {0} to {1} via Attendance Request").format(
-						frappe.bold(old_status), frappe.bold(status)
+						frappe.bold(_(old_status)), frappe.bold(_(status))
 					)
 				doc.add_comment(comment_type="Info", text=text)
 
 				frappe.msgprint(
 					_("Updated status from {0} to {1} for date {2} in the attendance record {3}").format(
-						frappe.bold(old_status),
-						frappe.bold(status),
+						frappe.bold(_(old_status)),
+						frappe.bold(_(status)),
 						frappe.bold(format_date(date)),
 						get_link_to_form("Attendance", doc.name),
 					),
@@ -196,7 +196,7 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 				doc.add_comment(
 					comment_type="Info",
 					text=_("Changed the Status for Other Half to {0} via Attendance Request").format(
-						frappe.bold(other_half)
+						frappe.bold(_(other_half))
 					),
 				)
 		else:
@@ -329,12 +329,20 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 			attendance_date = add_days(self.from_date, day)
 
 			if not self.include_holidays and not is_working_day(self.employee, attendance_date):
-				attendance_warnings.append({"date": attendance_date, "reason": "Holiday", "action": "Skip"})
+				attendance_warnings.append(
+					{"date": attendance_date, "reason": N_("Holiday"), "action": N_("Skip")}
+				)
 			elif self.blocked_by_leave(attendance_date):
-				attendance_warnings.append({"date": attendance_date, "reason": "On Leave", "action": "Skip"})
+				attendance_warnings.append(
+					{"date": attendance_date, "reason": N_("On Leave"), "action": N_("Skip")}
+				)
 			elif self.status_unchanged(attendance_date):
 				attendance_warnings.append(
-					{"date": attendance_date, "reason": "Attendance status unchanged", "action": "Skip"}
+					{
+						"date": attendance_date,
+						"reason": N_("Attendance status unchanged"),
+						"action": N_("Skip"),
+					}
 				)
 			else:
 				attendance = self.get_attendance_doc(attendance_date)
@@ -342,9 +350,9 @@ class MiyanoAttendanceRequest(AttendanceRequest):
 					attendance_warnings.append(
 						{
 							"date": attendance_date,
-							"reason": "Attendance already marked",
+							"reason": N_("Attendance already marked"),
 							"record": attendance.name,
-							"action": "Overwrite",
+							"action": N_("Overwrite"),
 						}
 					)
 

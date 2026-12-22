@@ -13,7 +13,7 @@ from frappe.tests.utils import FrappeTestCase
 from miyano_hrm.miyano_business_trip.doctype.business_trip.business_trip import link_claim_to_trip
 from miyano_hrm.miyano_hrm.setup_vn_defaults import ensure_defaults
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import test_employee
+from miyano_hrm.tests.vn_test_utils import print_like_print_view, test_employee
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 # Bản ghi test mặc định của DocType liên kết (User, Employee, Expense Claim…) thuộc hạ tầng test của Frappe/ERPNext
@@ -316,7 +316,7 @@ class TestBusinessTrip(PerTestRollback, FrappeTestCase):
 			}
 		).insert().submit()
 
-		with self.assertRaisesRegex(frappe.ValidationError, "đã chốt"):
+		with self.assertRaisesRegex(frappe.ValidationError, "finalized"):
 			apply_workflow(trip, "Duyệt")
 
 		self.assertEqual(self._row(att.name).custom_attendance_code, "V")
@@ -326,11 +326,11 @@ class TestBusinessTrip(PerTestRollback, FrappeTestCase):
 		doc = self._approved_trip()
 		frappe.db.set_value("Business Trip", doc.name, "decision_no", "01/QĐ-CT", update_modified=False)
 
-		qd = frappe.get_print("Business Trip", doc.name, print_format="QD Cu Di Cong Tac")
+		qd = print_like_print_view("Business Trip", doc.name, "QD Cu Di Cong Tac")
 		self.assertIn("QUYẾT ĐỊNH", qd)
 		self.assertIn(doc.destination, qd)
 
-		gdd = frappe.get_print("Business Trip", doc.name, print_format="Giay Di Duong")
+		gdd = print_like_print_view("Business Trip", doc.name, "Giay Di Duong")
 		self.assertIn("GIẤY ĐI ĐƯỜNG", gdd)
 		emp_name = frappe.db.get_value("Employee", self.emp, "employee_name")
 		if emp_name:

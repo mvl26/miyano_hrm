@@ -22,7 +22,12 @@ from erpnext.setup.doctype.employee.test_employee import make_employee
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import assign_holiday_list, default_company, test_employee
+from miyano_hrm.tests.vn_test_utils import (
+	assign_holiday_list,
+	default_company,
+	print_like_print_view,
+	test_employee,
+)
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays, work_every_day
 
 # Test tự dựng công ty, phòng ban, nhân viên và ngày công, không cần bộ bản ghi `_Test ...` của runner cho
@@ -358,9 +363,7 @@ class TestMonthlyAttendanceSheet(PerTestRollback, FrappeTestCase):
 		sheet.populate_from_attendance()
 		sheet.save()
 
-		html = frappe.get_print(
-			"Monthly Attendance Sheet", sheet.name, print_format="Monthly Attendance Sheet"
-		)
+		html = print_like_print_view("Monthly Attendance Sheet", sheet.name, "Monthly Attendance Sheet")
 		self.assertIn("BẢNG CHẤM CÔNG THÁNG", html)
 		self.assertIn("NGƯỜI CHẤM CÔNG", html)  # sign box 1
 		self.assertIn("PHÒNG NHÂN SỰ", html)  # sign box 2
@@ -394,9 +397,7 @@ class TestMonthlyAttendanceSheet(PerTestRollback, FrappeTestCase):
 		row = next(r for r in sheet.employees if r.employee == emp)
 		self.assertEqual(row.marriage_leave, 1.0, "tiền đề: bảng có ghi nhận ngày KH")
 
-		html = frappe.get_print(
-			"Monthly Attendance Sheet", sheet.name, print_format="Monthly Attendance Sheet"
-		)
+		html = print_like_print_view("Monthly Attendance Sheet", sheet.name, "Monthly Attendance Sheet")
 		self.assertIn("<th>KH</th>", html)
 		self.assertIn('<td class="bct-kh">1.0</td>', html)
 
@@ -416,12 +417,15 @@ class TestMonthlyAttendanceSheet(PerTestRollback, FrappeTestCase):
 		sheet.populate_from_attendance()
 		sheet.save()
 
-		html = frappe.get_print(
-			"Monthly Attendance Sheet", sheet.name, print_format="Monthly Attendance Sheet"
-		)
+		html = print_like_print_view("Monthly Attendance Sheet", sheet.name, "Monthly Attendance Sheet")
 		self.assertTrue(attendance_cell_style("X"), "tiền đề: mã X có màu")
 		self.assertIn(f'<td style="{attendance_cell_style("X")}">X</td>', html)
-		self.assertIn(STATE_STYLE["work"]["label"], html)  # bảng màu ở chân bản in
+		# bảng màu ở chân bản in, nhãn theo ngôn ngữ in của mẫu
+		lang = frappe.db.get_value("Print Format", "Monthly Attendance Sheet", "default_print_language")
+		label = STATE_STYLE["work"][
+			"label"
+		]  # biến, không viết thẳng trong _(): bộ trích sẽ lấy "work", "label" làm msgid
+		self.assertIn(frappe._(label, lang=lang), html)
 
 
 class TestSubmitWarnsAboutUnreviewedDays(PerTestRollback, FrappeTestCase):
@@ -465,7 +469,7 @@ class TestSubmitWarnsAboutUnreviewedDays(PerTestRollback, FrappeTestCase):
 		doc.submit()
 
 		messages = " ".join(str(m) for m in frappe.message_log)
-		self.assertIn("chưa xử lý", messages)
+		self.assertIn("unresolved", messages)
 
 
 class TestFlowFromReportToPayroll(PerTestRollback, FrappeTestCase):

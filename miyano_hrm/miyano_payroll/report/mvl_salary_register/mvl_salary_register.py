@@ -14,7 +14,7 @@ Chuyển từ `hrms/payroll/report/mvl_salary_register/mvl_salary_register.py` c
 """
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import cint, flt, get_first_day, get_last_day, getdate
 
 from miyano_hrm.miyano_payroll.mvl import GROSS_OFFICIAL, GROSS_TYPES, TAX_WITHHELD_TYPES
@@ -22,80 +22,93 @@ from miyano_hrm.miyano_payroll.setup_mvl import STRUCTURE_NAMES
 
 # Nhãn dòng cuối bảng. Hằng số vì bộ xuất Excel (`miyano_payroll/salary_xlsx.py`) in đậm đúng
 # dòng này — hai nơi gõ tay hai chuỗi là sớm muộn lệch nhau.
-TOTAL_LABEL = "TỔNG CỘNG"
+TOTAL_LABEL = N_("TOTAL")
 
 # (fieldname, nhãn, kiểu, tên Salary Component | None, width). Thứ tự = thứ tự cột Excel.
 COLUMNS = [
-	("employee", "Mã NV", "Link", None, 110),
-	("employee_name", "Họ tên", "Data", None, 150),
-	("work_type", "Loại Hợp đồng", "Data", None, 100),
-	("pay_mode", "Loại Hợp đồng (Status)", "Data", None, 80),
-	("coefficient", "Hệ số lương", "Float", None, 65),
-	("base_f", "Lương tháng", "Currency", "Lương ngày công", 120),
-	("bhxh_g", "Lương đóng BHXH", "Currency", "Lương đóng BHXH", 120),
-	("worked_days", "Số công làm việc", "Float", None, 75),
-	("work_i", "Lương thực tế", "Currency", "Lương theo công", 120),
-	("lunch_j", "Phụ cấp ăn trưa", "Currency", "Phụ cấp ăn trưa", 110),
-	("phone", "Hỗ trợ điện thoại", "Currency", "Hỗ trợ điện thoại", 110),
-	("fuel", "Hỗ trợ xăng xe, đi lại", "Currency", "Hỗ trợ xăng xe", 110),
-	("kpi_bonus", "Thưởng KPI", "Currency", "Thưởng KPI", 110),
-	("holiday_bonus", "Thưởng (Lễ/Tết)", "Currency", "Tiền thưởng", 110),
-	("gross_k", "Lương thực lĩnh chưa trừ thuế TNCN, BHXH", "Currency", "Tổng thu nhập", 130),
-	("personal_l", "Giảm trừ bản thân", "Currency", "Giảm trừ bản thân", 120),
-	("dependents", "Số người phụ thuộc", "Int", None, 90),
-	("deduction_n", "Tổng các khoản giảm trừ", "Currency", "Tổng giảm trừ gia cảnh", 120),
-	("converted_o", "Thu nhập làm căn cứ quy đổi", "Currency", "Thu nhập quy đổi", 120),
-	("taxable_p", "Thu nhập tính thuế", "Currency", "Thu nhập tính thuế", 120),
-	("tax_q", "Thuế TNCN/PIT", "Currency", "Thuế TNCN (nộp thay)", 110),
-	("ins_company_r", "Bảo hiểm công ty trả", "Currency", "BHXH - Công ty", 110),
-	("ins_employee_s", "Bảo hiểm NLĐ trả", "Currency", "BHXH - NLĐ (nộp thay)", 110),
-	("union_fee", "KPCĐ", "Currency", "KPCĐ - Công ty", 100),
-	("net_t", "Thực lĩnh sau khi trừ TNCN, BHXH", "Currency", None, 130),
-	("declared_u", "Thu nhập chịu thuế", "Currency", "Thu nhập chịu thuế kê khai", 130),
+	("employee", N_("Employee ID"), "Link", None, 110),
+	("employee_name", N_("Full Name"), "Data", None, 150),
+	("work_type", N_("Contract Type"), "Data", None, 100),
+	("pay_mode", N_("Contract Type (Status)"), "Data", None, 80),
+	("coefficient", N_("Salary Coefficient"), "Float", None, 65),
+	("base_f", N_("Monthly Salary"), "Currency", "Lương ngày công", 120),
+	("bhxh_g", N_("Social Insurance Salary"), "Currency", "Lương đóng BHXH", 120),
+	("worked_days", N_("Working Days"), "Float", None, 75),
+	("work_i", N_("Actual Salary"), "Currency", "Lương theo công", 120),
+	("lunch_j", N_("Lunch Allowance"), "Currency", "Phụ cấp ăn trưa", 110),
+	("phone", N_("Phone Allowance"), "Currency", "Hỗ trợ điện thoại", 110),
+	("fuel", N_("Fuel & Travel Allowance"), "Currency", "Hỗ trợ xăng xe", 110),
+	("kpi_bonus", N_("KPI Bonus"), "Currency", "Thưởng KPI", 110),
+	("holiday_bonus", N_("Holiday Bonus (Holiday/Tet)"), "Currency", "Tiền thưởng", 110),
+	("gross_k", N_("Net Pay before PIT and Social Insurance"), "Currency", "Tổng thu nhập", 130),
+	("personal_l", N_("Personal Deduction"), "Currency", "Giảm trừ bản thân", 120),
+	("dependents", N_("Number of Dependents"), "Int", None, 90),
+	("deduction_n", N_("Total Family Deductions"), "Currency", "Tổng giảm trừ gia cảnh", 120),
+	("converted_o", N_("Income Basis for Conversion"), "Currency", "Thu nhập quy đổi", 120),
+	("taxable_p", N_("Taxable Income"), "Currency", "Thu nhập tính thuế", 120),
+	("tax_q", N_("PIT"), "Currency", "Thuế TNCN (nộp thay)", 110),
+	("ins_company_r", N_("Employer Insurance"), "Currency", "BHXH - Công ty", 110),
+	("ins_employee_s", N_("Employee Insurance"), "Currency", "BHXH - NLĐ (nộp thay)", 110),
+	("union_fee", N_("Trade Union Fee"), "Currency", "KPCĐ - Công ty", 100),
+	("net_t", N_("Net Pay after PIT and Social Insurance"), "Currency", None, 130),
+	("declared_u", N_("Assessable Income"), "Currency", "Thu nhập chịu thuế kê khai", 130),
 ]
 
 # Mẫu bảng lương GROSS 12/2026. Cột lấy từ nhiều component (tuple) là để kỳ có cả hai kiểu phiếu vẫn đủ số:
 # chính thức sang GROSS nhưng thử việc, khoán, chuyên gia còn dùng cấu trúc cũ.
 _EMPLOYEE_FUNDS = ("BHXH NLĐ đóng", "BHYT NLĐ đóng", "BHTN NLĐ đóng")
 _COMPANY_FUNDS = ("BHXH công ty đóng", "BHYT công ty đóng", "BHTN công ty đóng")
+GROSS_CONTEXT = "MVL Salary Register (GROSS)"
 GROSS_COLUMNS = [
-	("employee", "Mã NV", "Link", None, 110),
-	("employee_name", "Họ tên", "Data", None, 150),
-	("work_type", "Loại Hợp đồng", "Data", None, 100),
-	("pay_mode", "Loại Hợp đồng (Status)", "Data", None, 80),
-	("coefficient", "Hệ số lương", "Float", None, 65),
-	("base_f", "Lương tháng", "Currency", "Lương ngày công", 120),
-	("bhxh_g", "Lương đóng BHXH", "Currency", "Lương đóng BHXH", 120),
-	("worked_days", "Số công làm việc", "Float", None, 75),
-	("diligence_days", "Đánh giá chuyên cần", "Float", None, 75),
-	("work_i", "Lương thực tế", "Currency", "Lương theo công", 120),
-	("lunch_j", "Phụ cấp ăn trưa", "Currency", "Phụ cấp ăn trưa", 110),
-	("uniform", "Trang phục", "Currency", "Trang phục", 110),
-	("phone", "Hỗ trợ điện thoại", "Currency", "Hỗ trợ điện thoại", 110),
-	("fuel", "Hỗ trợ xăng xe, đi lại", "Currency", "Hỗ trợ xăng xe", 110),
-	("kpi_bonus", "Thưởng KPI", "Currency", "Thưởng KPI", 110),
-	("diligence_bonus", "Thưởng chuyên cần", "Currency", "Thưởng chuyên cần", 110),
-	("duty", "Trực lãnh đạo/hotline", "Currency", "Trực lãnh đạo/hotline", 110),
-	("holiday_bonus", "Thưởng (Lễ/Tết)", "Currency", "Tiền thưởng", 110),
-	("ins_allowance", "Phụ cấp BH (NLĐ nghỉ hưu)", "Currency", "Phụ cấp BH (NLĐ nghỉ hưu)", 110),
-	("gross_k", "Tổng thu nhập", "Currency", "Tổng thu nhập", 130),
-	("declared_u", "TN chịu thuế", "Currency", "Thu nhập chịu thuế kê khai", 130),
-	("exempt", "TN miễn thuế", "Currency", "Thu nhập miễn thuế", 120),
-	("social_employee", "BHXH - NLĐ", "Currency", "BHXH NLĐ đóng", 110),
-	("social_company", "BHXH - Công ty", "Currency", "BHXH công ty đóng", 110),
-	("health_employee", "BHYT - NLĐ", "Currency", "BHYT NLĐ đóng", 110),
-	("health_company", "BHYT - Công ty", "Currency", "BHYT công ty đóng", 110),
-	("unemployment_employee", "BHTN - NLĐ", "Currency", "BHTN NLĐ đóng", 110),
-	("unemployment_company", "BHTN - Công ty", "Currency", "BHTN công ty đóng", 110),
-	("union_fee", "KPCĐ", "Currency", "KPCĐ - Công ty", 100),
-	("ins_employee_s", "Tổng BH NLĐ đóng", "Currency", (*_EMPLOYEE_FUNDS, "BHXH - NLĐ (nộp thay)"), 110),
-	("ins_company_r", "Tổng BH công ty đóng", "Currency", (*_COMPANY_FUNDS, "BHXH - Công ty"), 110),
-	("personal_l", "Giảm trừ bản thân", "Currency", "Giảm trừ bản thân", 120),
-	("dependents", "Số người phụ thuộc", "Int", None, 90),
-	("deduction_n", "Tổng các khoản giảm trừ", "Currency", "Tổng giảm trừ gia cảnh", 120),
-	("taxable_p", "Thu nhập tính thuế", "Currency", "Thu nhập tính thuế", 120),
-	("tax_q", "Thuế TNCN/PIT", "Currency", ("Thuế TNCN NLĐ chịu", "Thuế TNCN (nộp thay)"), 110),
-	("net_t", "Thực lĩnh", "Currency", None, 130),
+	("employee", N_("Employee ID"), "Link", None, 110),
+	("employee_name", N_("Full Name"), "Data", None, 150),
+	("work_type", N_("Contract Type"), "Data", None, 100),
+	("pay_mode", N_("Contract Type (Status)"), "Data", None, 80),
+	("coefficient", N_("Salary Coefficient"), "Float", None, 65),
+	("base_f", N_("Monthly Salary"), "Currency", "Lương ngày công", 120),
+	("bhxh_g", N_("Social Insurance Salary"), "Currency", "Lương đóng BHXH", 120),
+	("worked_days", N_("Working Days"), "Float", None, 75),
+	("diligence_days", N_("Diligence Rating"), "Float", None, 75),
+	("work_i", N_("Actual Salary"), "Currency", "Lương theo công", 120),
+	("lunch_j", N_("Lunch Allowance"), "Currency", "Phụ cấp ăn trưa", 110),
+	("uniform", N_("Uniform Allowance"), "Currency", "Trang phục", 110),
+	("phone", N_("Phone Allowance"), "Currency", "Hỗ trợ điện thoại", 110),
+	("fuel", N_("Fuel & Travel Allowance"), "Currency", "Hỗ trợ xăng xe", 110),
+	("kpi_bonus", N_("KPI Bonus"), "Currency", "Thưởng KPI", 110),
+	("diligence_bonus", N_("Diligence Bonus"), "Currency", "Thưởng chuyên cần", 110),
+	("duty", N_("Management/Hotline Duty"), "Currency", "Trực lãnh đạo/hotline", 110),
+	("holiday_bonus", N_("Holiday Bonus (Holiday/Tet)"), "Currency", "Tiền thưởng", 110),
+	(
+		"ins_allowance",
+		N_("Insurance Allowance (Retired Employees)"),
+		"Currency",
+		"Phụ cấp BH (NLĐ nghỉ hưu)",
+		110,
+	),
+	("gross_k", N_("Total Income"), "Currency", "Tổng thu nhập", 130),
+	("declared_u", N_("Assessable Income"), "Currency", "Thu nhập chịu thuế kê khai", 130),
+	("exempt", N_("Tax-exempt Income"), "Currency", "Thu nhập miễn thuế", 120),
+	("social_employee", N_("Social Insurance - Employee"), "Currency", "BHXH NLĐ đóng", 110),
+	("social_company", N_("Social Insurance - Employer"), "Currency", "BHXH công ty đóng", 110),
+	("health_employee", N_("Health Insurance - Employee"), "Currency", "BHYT NLĐ đóng", 110),
+	("health_company", N_("Health Insurance - Employer"), "Currency", "BHYT công ty đóng", 110),
+	("unemployment_employee", N_("Unemployment Insurance - Employee"), "Currency", "BHTN NLĐ đóng", 110),
+	("unemployment_company", N_("Unemployment Insurance - Employer"), "Currency", "BHTN công ty đóng", 110),
+	("union_fee", N_("Trade Union Fee"), "Currency", "KPCĐ - Công ty", 100),
+	(
+		"ins_employee_s",
+		N_("Total Employee Insurance"),
+		"Currency",
+		(*_EMPLOYEE_FUNDS, "BHXH - NLĐ (nộp thay)"),
+		110,
+	),
+	("ins_company_r", N_("Total Employer Insurance"), "Currency", (*_COMPANY_FUNDS, "BHXH - Công ty"), 110),
+	("personal_l", N_("Personal Deduction"), "Currency", "Giảm trừ bản thân", 120),
+	("dependents", N_("Number of Dependents"), "Int", None, 90),
+	("deduction_n", N_("Total Family Deductions"), "Currency", "Tổng giảm trừ gia cảnh", 120),
+	("taxable_p", N_("Taxable Income"), "Currency", "Thu nhập tính thuế", 120),
+	("tax_q", N_("PIT"), "Currency", ("Thuế TNCN NLĐ chịu", "Thuế TNCN (nộp thay)"), 110),
+	("net_t", N_("Net Pay"), "Currency", None, 130),
 ]
 
 
@@ -108,8 +121,16 @@ def execute(filters=None):
 
 
 def get_columns(spec=None):
+	# Bảng GROSS có ngữ cảnh dịch riêng: nhãn mẫu GROSS 12/2026 khác nhãn mẫu NET ở cùng chuỗi tiếng Anh
+	# (ví dụ "Assessable Income" là "TN chịu thuế" bên GROSS, "Thu nhập chịu thuế" bên NET).
+	context = GROSS_CONTEXT if spec is GROSS_COLUMNS else "MVL Salary Register"
 	return [
-		{"label": _(label), "fieldname": key, "fieldtype": ftype, "width": width}
+		{
+			"label": _(label, context=context),
+			"fieldname": key,
+			"fieldtype": ftype,
+			"width": width,
+		}
 		| ({"options": "Employee"} if key == "employee" else {})
 		| ({"precision": 2} if key == "coefficient" else {})
 		for key, label, ftype, _comp, width in (spec or COLUMNS)
@@ -119,7 +140,7 @@ def get_columns(spec=None):
 def work_type(salary_type: str) -> str:
 	# hiện đúng loại lao động (Chính thức/Thử việc/Bán thời gian/Khoán/Chuyên gia); gộp 2 loại toàn thời gian.
 	if salary_type in ("Chính thức", "Thử việc", GROSS_OFFICIAL):
-		return "Toàn thời gian"
+		return _("Full-time")
 	# "Bán thời gian GROSS" → "Bán thời gian": chữ GROSS đã nằm ở cột Status
 	return (salary_type or "").removesuffix(" GROSS")
 

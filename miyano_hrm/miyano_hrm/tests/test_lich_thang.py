@@ -276,7 +276,9 @@ class TestLichThang(FrappeTestCase):
 		cls.addClassCleanup(leader.stop)
 
 	def test_every_viewer_and_scope_like_the_original_script(self):
-		got = run_cases(lich_thang.mg_lich_thang, self.scenario)
+		# Bản chụp là chữ của script gốc (tiếng Việt): chạy trong ngôn ngữ vi để so đúng chữ người dùng thấy.
+		with patch.object(frappe.local, "lang", "vi"):
+			got = run_cases(lich_thang.mg_lich_thang, self.scenario)
 		expected = load_expected()
 		self.assertEqual(len(got), 37)
 		for g, e in zip(got, expected, strict=True):

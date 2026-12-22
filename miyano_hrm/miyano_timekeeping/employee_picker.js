@@ -17,11 +17,11 @@ miyano_hrm.employee_picker = {
 			title: title,
 			size: "large",
 			fields: [{ fieldtype: "HTML", fieldname: "picker" }],
-			primary_action_label: apply_label || __("Áp dụng"),
+			primary_action_label: apply_label || __("Apply"),
 			primary_action() {
 				const keep = people.filter((p) => p.selected).map((p) => p.employee);
 				if (!keep.length) {
-					frappe.msgprint(__("Chọn ít nhất một nhân viên."));
+					frappe.msgprint(__("Select at least one employee."));
 					return;
 				}
 				dialog.hide();
@@ -39,18 +39,26 @@ miyano_hrm.employee_picker = {
 			${note ? `<div class="text-muted small mb-2">${note}</div>` : ""}
 			<div class="d-flex align-items-center mb-2" style="gap: var(--padding-sm)">
 				<input type="search" class="form-control input-sm vn-pick-search"
-					placeholder="${__("Tìm theo tên, mã, phòng ban...")}">
-				<button class="btn btn-xs btn-default text-nowrap vn-pick-all">${__("Chọn hết")}</button>
-				<button class="btn btn-xs btn-default text-nowrap vn-pick-none">${__("Bỏ hết")}</button>
+					placeholder="${__("Search by name, ID, department...")}">
+				<button class="btn btn-xs btn-default text-nowrap vn-pick-all">${__(
+					"Select All",
+					null,
+					"Employee Picker"
+				)}</button>
+				<button class="btn btn-xs btn-default text-nowrap vn-pick-none">${__(
+					"Clear All",
+					null,
+					"Employee Picker"
+				)}</button>
 			</div>
 			<div class="text-muted small mb-1 vn-pick-count"></div>
 			<div style="max-height: 55vh; overflow-y: auto">
 				<table class="table table-sm table-hover mb-0">
 					<thead><tr>
 						<th style="width: 2.5rem"></th>
-						<th>${__("Mã nhân viên")}</th>
-						<th>${__("Họ và tên")}</th>
-						<th>${__("Phòng ban")}</th>
+						<th>${__("Employee ID")}</th>
+						<th>${__("Full Name")}</th>
+						<th>${__("Department")}</th>
 					</tr></thead>
 					<tbody>${people
 						.map(
@@ -71,7 +79,9 @@ miyano_hrm.employee_picker = {
 			const n = people.filter((p) => p.selected).length;
 			$wrap
 				.find(".vn-pick-count")
-				.text(__("Đang chọn: {0}/{1} · bỏ: {2}", [n, people.length, people.length - n]));
+				.text(
+					__("Selected: {0}/{1} · excluded: {2}", [n, people.length, people.length - n])
+				);
 		};
 		const set_row = ($tr, on) => {
 			people[$tr.data("idx")].selected = on;

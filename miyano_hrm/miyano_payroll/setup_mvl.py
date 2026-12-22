@@ -13,6 +13,7 @@ Chuyển từ `hrms/vn_payroll/setup_mvl.py` của fork `0c2e5de` (Task 13), ch�
 """
 
 import frappe
+from frappe import N_
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from miyano_hrm.miyano_payroll.mvl import GROSS_OFFICIAL, GROSS_PARTTIME, default_config
@@ -108,9 +109,12 @@ _PARTTIME_LIKE = [
 	"Thu nhập tính thuế",
 	"Thu nhập chịu thuế kê khai",
 ]
+# Phần tử đầu của mỗi dòng là lựa chọn của Select "Loại lương" (`SALARY_TYPES`), hiện qua bản dịch: `N_()` để
+# `bench generate-pot-file` lấy được. Hai loại GROSS là hằng số của `mvl.py` (engine thuần, không nạp frappe) nên
+# đánh dấu ở `GROSS_TYPE_MESSAGES`.
 STRUCTURES = {
 	"Chính thức": (
-		"Chính thức",
+		N_("Chính thức"),
 		[
 			"Lương ngày công",
 			"Lương đóng BHXH",
@@ -136,7 +140,7 @@ STRUCTURES = {
 		],
 	),
 	"Thử việc": (
-		"Thử việc",
+		N_("Thử việc"),
 		[
 			"Lương ngày công",
 			"Lương theo công",
@@ -157,7 +161,7 @@ STRUCTURES = {
 	# Bán thời gian: cư trú + đăng ký giảm trừ → giảm trừ + lũy tiến như chính thức; còn lại khấu trừ 10%
 	# (cư trú) / 20% (không cư trú) — chọn qua cờ trên SSA. Có cột giảm trừ để phiếu hiện được N.
 	"Bán thời gian": (
-		"Bán thời gian",
+		N_("Bán thời gian"),
 		_PARTTIME_LIKE,
 		["Giảm trừ bản thân", "Tổng giảm trừ gia cảnh", "Thuế TNCN (nộp thay)"],
 	),
@@ -165,7 +169,7 @@ STRUCTURES = {
 	# 10/2026 dòng 22, HR chốt 2026-11-04). Gương chi phí = 0 (Q=0) nhưng vẫn có để cấu trúc đồng nhất
 	# (bút toán ra Nợ 6421 = I / Có 334 = I).
 	"Khoán": (
-		"Khoán",
+		N_("Khoán"),
 		[
 			"Lương ngày công",
 			"Lương theo công",
@@ -179,7 +183,7 @@ STRUCTURES = {
 		["Thuế TNCN (nộp thay)"],
 	),
 	# Chuyên gia: thù lao trọn gói, khấu trừ 10%.
-	"Chuyên gia": ("Chuyên gia", _PARTTIME_LIKE, ["Thuế TNCN (nộp thay)"]),
+	"Chuyên gia": (N_("Chuyên gia"), _PARTTIME_LIKE, ["Thuế TNCN (nộp thay)"]),
 	GROSS_OFFICIAL: (
 		GROSS_OFFICIAL,
 		[
@@ -229,6 +233,8 @@ STRUCTURES = {
 		["Giảm trừ bản thân", "Tổng giảm trừ gia cảnh", "Thuế TNCN NLĐ chịu"],
 	),
 }
+GROSS_TYPE_MESSAGES = (N_("Chính thức GROSS"), N_("Bán thời gian GROSS"))
+assert GROSS_TYPE_MESSAGES == (GROSS_OFFICIAL, GROSS_PARTTIME)
 STRUCTURE_NAMES = tuple(STRUCTURES)
 _TYPE_TO_STRUCTURE = {row[0]: name for name, row in STRUCTURES.items()}
 
@@ -350,18 +356,18 @@ def _slip_breakdown_fields():
 		{
 			"fieldname": "custom_mvl_section",
 			"fieldtype": "Section Break",
-			"label": "Chi tiết lương MVL",
+			"label": N_("MVL Salary Details"),
 			"insert_after": "net_pay",
 		},
-		f("custom_salary_type", "Loại lương", "Data", "custom_mvl_section"),
-		f("custom_coefficient", "Hệ số lương (E)", "Float", "custom_salary_type"),
-		f("custom_dependents_slip", "Số người phụ thuộc (M)", "Int", "custom_coefficient"),
-		f("custom_lunch_days", "Số ngày ăn trưa", "Int", "custom_dependents_slip"),
+		f("custom_salary_type", N_("Salary Type"), "Data", "custom_mvl_section"),
+		f("custom_coefficient", N_("Salary Coefficient (E)"), "Float", "custom_salary_type"),
+		f("custom_dependents_slip", N_("Number of Dependents (M)"), "Int", "custom_coefficient"),
+		f("custom_lunch_days", N_("Lunch Days"), "Int", "custom_dependents_slip"),
 		# buổi ăn giữ lại (không nộp quỹ canteen) — phụ cấp ăn trưa vẫn trả đủ, chỉ để tab Ăn trưa đọc
-		f("custom_lunch_kept_days", "Số buổi giữ lại tiền ăn", "Int", "custom_lunch_days"),
+		f("custom_lunch_kept_days", N_("Lunches Kept (not paid to canteen)"), "Int", "custom_lunch_days"),
 		{
 			"fieldname": "custom_diligence_deduct_days",
-			"label": "Số ngày trừ chuyên cần",
+			"label": N_("Diligence Deduction Days"),
 			"fieldtype": "Float",
 			"precision": "1",
 			"non_negative": 1,
@@ -369,7 +375,7 @@ def _slip_breakdown_fields():
 			"description": slip_help("custom_diligence_deduct_days"),
 			"insert_after": "custom_lunch_kept_days",
 		},
-		f("custom_diligence_days", "Số ngày tính chuyên cần", "Float", "custom_diligence_deduct_days")
+		f("custom_diligence_days", N_("Diligence Days"), "Float", "custom_diligence_deduct_days")
 		| {"precision": "1", "depends_on": IS_GROSS_OFFICIAL_SLIP},
 	]
 
@@ -398,22 +404,22 @@ def _gross_settings_fields():
 		{
 			"fieldname": "gross_section",
 			"fieldtype": "Section Break",
-			"label": "Lương GROSS (từ 01/2027)",
+			"label": N_("GROSS Salary (from 01/2027)"),
 			"insert_after": "grossup_brackets",
 		},
 		f(
 			"diligence_rate_per_day",
-			"Thưởng chuyên cần/ngày",
+			N_("Diligence Bonus per Day"),
 			"Currency",
 			"gross_section",
-			"Nhân với số ngày tính chuyên cần trên phiếu lương.",
+			N_("Multiplied by the diligence days on the salary slip."),
 		),
 		f(
 			"lunch_tax_free_cap",
-			"Ăn trưa miễn thuế tối đa/tháng",
+			N_("Tax-free Lunch Cap per Month"),
 			"Currency",
 			"diligence_rate_per_day",
-			"Phần tiền ăn trưa vượt mức này phải chịu thuế TNCN.",
+			N_("Lunch money above this amount is subject to PIT."),
 		),
 		{
 			"fieldname": "column_break_gross",
@@ -422,27 +428,31 @@ def _gross_settings_fields():
 		},
 		rate(
 			"health_company_rate",
-			"Trong đó BHYT - Công ty (%)",
+			N_("Of which Health Insurance - Company (%)"),
 			"column_break_gross",
-			"Nằm trong BH - Công ty (3%). BHXH = tổng trừ BHYT, BHTN.",
+			N_(
+				"Included in Insurance - Company (3%). Social insurance = total minus health and unemployment insurance."
+			),
 		),
 		rate(
 			"unemployment_company_rate",
-			"Trong đó BHTN - Công ty (%)",
+			N_("Of which Unemployment Insurance - Company (%)"),
 			"health_company_rate",
-			"Nằm trong BH - Công ty (1%).",
+			N_("Included in Insurance - Company (1%)."),
 		),
 		rate(
 			"health_employee_rate",
-			"Trong đó BHYT - NLĐ (%)",
+			N_("Of which Health Insurance - Employee (%)"),
 			"unemployment_company_rate",
-			"Nằm trong BH - NLĐ (1,5%). BHXH = tổng trừ BHYT, BHTN.",
+			N_(
+				"Included in Insurance - Employee (1.5%). Social insurance = total minus health and unemployment insurance."
+			),
 		),
 		rate(
 			"unemployment_employee_rate",
-			"Trong đó BHTN - NLĐ (%)",
+			N_("Of which Unemployment Insurance - Employee (%)"),
 			"health_employee_rate",
-			"Nằm trong BH - NLĐ (1%).",
+			N_("Included in Insurance - Employee (1%)."),
 		),
 	]
 
@@ -467,31 +477,33 @@ OBSOLETE_SLIP_FIELDS = [
 # guard của `ensure_custom_fields` không chạy lại `create_custom_fields`, nên đổi luật mà chỉ sửa chữ
 # trong danh sách field thì HR vẫn đọc hướng dẫn cũ (`sync_field_descriptions`).
 FIELD_DESCRIPTIONS = {
-	("Salary Structure Assignment", "custom_bhxh_salary"): (
-		"Chỉ Chính thức và Chính thức GROSS đóng BHXH, KPCĐ theo mức này; loại khác bỏ qua ô này."
-		" Để trống → không đóng."
+	("Salary Structure Assignment", "custom_bhxh_salary"): N_(
+		"Only Permanent and Permanent GROSS staff pay social insurance and trade union fee on this amount; other "
+		"types ignore this field. Leave blank → no contribution."
 	),
-	("Salary Structure Assignment", "custom_register_personal_deduction"): (
-		"Tick → được giảm trừ bản thân. Với Bán thời gian cư trú, tick còn chuyển sang giảm trừ gia cảnh"
-		" + thuế lũy tiến như chính thức; bỏ tick → khấu trừ 10%. Khoán / Chuyên gia bỏ qua ô này."
+	("Salary Structure Assignment", "custom_register_personal_deduction"): N_(
+		"Tick → personal deduction applies. For resident Part-time staff, ticking also switches to family "
+		"deductions + progressive tax like Permanent staff; untick → 10% withholding. Lump-sum / Expert "
+		"ignore this field."
 	),
-	("Salary Structure Assignment", "custom_lunch_days_override"): (
-		"Để trống → dùng số công thực tế (payment_days)."
+	("Salary Structure Assignment", "custom_lunch_days_override"): N_(
+		"Leave blank → use the actual working days (payment_days)."
 	),
-	("Salary Structure Assignment", "custom_is_resident"): (
-		"Chỉ dùng cho Bán thời gian: tick = cư trú → theo ô Đăng ký giảm trừ (lũy tiến hoặc khấu trừ 10%);"
-		" bỏ tick = không cư trú / người nước ngoài → khấu trừ 20%."
+	("Salary Structure Assignment", "custom_is_resident"): N_(
+		"Part-time only: tick = resident → follows Register Personal Deduction (progressive or 10% "
+		"withholding); untick = non-resident / foreigner → 20% withholding."
 	),
-	("Salary Structure Assignment", "custom_retired"): (
-		"Chỉ dùng cho Chính thức GROSS: tick → không đóng BHXH, BHYT, BHTN, KPCĐ; phần bảo hiểm công ty phải đóng"
-		" (tính trên Lương đóng BHXH) trả thẳng vào lương, chịu thuế."
+	("Salary Structure Assignment", "custom_retired"): N_(
+		"Permanent GROSS only: tick → no social, health or unemployment insurance and no trade union fee; the "
+		"insurance the company would pay (on the Social Insurance Salary) is paid straight into the salary and "
+		"is taxable."
 	),
-	("Salary Structure Assignment", "custom_tax_commitment"): (
-		"Chỉ dùng cho Bán thời gian GROSS: tick = người lao động có bản cam kết thuế → không khấu trừ thuế TNCN."
+	("Salary Structure Assignment", "custom_tax_commitment"): N_(
+		"Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding."
 	),
-	("Salary Slip", "custom_diligence_deduct_days"): (
-		"Số ngày không được tính thưởng chuyên cần (đi muộn, về sớm, nghỉ phép… theo quy định công ty)."
-		" Để trống → tính đủ số công."
+	("Salary Slip", "custom_diligence_deduct_days"): N_(
+		"Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave "
+		"blank → all working days count."
 	),
 }
 
@@ -542,13 +554,13 @@ def ensure_custom_fields():
 				{
 					"fieldname": "custom_mvl_section",
 					"fieldtype": "Section Break",
-					"label": "Cấu hình lương MVL",
+					"label": N_("MVL Salary Configuration"),
 					"insert_after": "base",
 				},
 				{
 					"fieldname": "custom_salary_type",
 					"fieldtype": "Select",
-					"label": "Loại lương",
+					"label": N_("Salary Type"),
 					"options": SALARY_TYPES,
 					"default": "Chính thức",
 					"insert_after": "custom_mvl_section",
@@ -556,27 +568,27 @@ def ensure_custom_fields():
 				{
 					"fieldname": "custom_bhxh_salary",
 					"fieldtype": "Currency",
-					"label": "Lương đóng BHXH (G)",
+					"label": N_("Social Insurance Salary (G)"),
 					"description": ssa_help("custom_bhxh_salary"),
 					"insert_after": "custom_salary_type",
 				},
 				{
 					"fieldname": "custom_dependents",
 					"fieldtype": "Int",
-					"label": "Số người phụ thuộc",
+					"label": N_("Number of Dependents"),
 					"insert_after": "custom_bhxh_salary",
 				},
 				{
 					"fieldname": "custom_register_personal_deduction",
 					"fieldtype": "Check",
-					"label": "Đăng ký giảm trừ bản thân",
+					"label": N_("Register Personal Deduction"),
 					"description": ssa_help("custom_register_personal_deduction"),
 					"insert_after": "custom_dependents",
 				},
 				{
 					"fieldname": "custom_lunch_days_override",
 					"fieldtype": "Int",
-					"label": "Số ngày ăn (nếu khác số công)",
+					"label": N_("Lunch Days (if different from working days)"),
 					"description": ssa_help("custom_lunch_days_override"),
 					"insert_after": "custom_register_personal_deduction",
 				},
@@ -584,21 +596,21 @@ def ensure_custom_fields():
 					"fieldname": "custom_is_resident",
 					"fieldtype": "Check",
 					"default": "1",
-					"label": "Cá nhân cư trú",
+					"label": N_("Resident Individual"),
 					"description": ssa_help("custom_is_resident"),
 					"insert_after": "custom_lunch_days_override",
 				},
 				{
 					"fieldname": "custom_retired",
 					"fieldtype": "Check",
-					"label": "Đã nghỉ hưu (không đóng BH)",
+					"label": N_("Retired (No Insurance)"),
 					"description": ssa_help("custom_retired"),
 					"insert_after": "custom_is_resident",
 				},
 				{
 					"fieldname": "custom_tax_commitment",
 					"fieldtype": "Check",
-					"label": "Có cam kết thuế",
+					"label": N_("Has Tax Commitment"),
 					"description": ssa_help("custom_tax_commitment"),
 					"insert_after": "custom_retired",
 				},

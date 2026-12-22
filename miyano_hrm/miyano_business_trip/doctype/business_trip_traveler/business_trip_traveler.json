@@ -17,7 +17,7 @@
    "fieldname": "employee",
    "fieldtype": "Link",
    "options": "Employee",
-   "label": "Nhân viên",
+   "label": "Employee",
    "reqd": 1,
    "in_list_view": 1,
    "columns": 2
@@ -25,7 +25,7 @@
   {
    "fieldname": "employee_name",
    "fieldtype": "Data",
-   "label": "Họ tên",
+   "label": "Full Name",
    "fetch_from": "employee.employee_name",
    "read_only": 1,
    "in_list_view": 1,
@@ -34,14 +34,14 @@
   {
    "fieldname": "is_registrant",
    "fieldtype": "Check",
-   "label": "Người đăng ký",
+   "label": "Registered By",
    "in_list_view": 1,
    "columns": 1
   },
   {
    "fieldname": "estimated_cost",
    "fieldtype": "Currency",
-   "label": "Dự trù chi phí",
+   "label": "Estimated Cost",
    "in_list_view": 1,
    "columns": 2
   },
@@ -49,7 +49,7 @@
    "fieldname": "expense_claim",
    "fieldtype": "Link",
    "options": "Expense Claim",
-   "label": "Đề nghị thanh toán",
+   "label": "Expense Claim",
    "read_only": 1,
    "in_list_view": 1,
    "columns": 2
@@ -57,7 +57,7 @@
   {
    "fieldname": "notes",
    "fieldtype": "Data",
-   "label": "Ghi chú"
+   "label": "Notes"
   }
  ],
  "index_web_pages_for_search": 1,

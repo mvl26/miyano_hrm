@@ -17,7 +17,7 @@
    "fieldname": "year",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "Năm",
+   "label": "Year",
    "reqd": 1
   },
   {
@@ -25,17 +25,17 @@
    "fieldname": "holiday_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Ngày (dương lịch)",
+   "label": "Date (Gregorian)",
    "reqd": 1
   },
   {
    "columns": 2,
    "default": "Nghỉ lễ",
-   "description": "Nghỉ lễ = cả công ty nghỉ, hưởng nguyên lương. Làm bù = ngày cuối tuần phải đi làm.",
+   "description": "Public Holiday = the whole company is off with full pay. Make-up Working Day = a weekend day that must be worked.",
    "fieldname": "day_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Loại",
+   "label": "Type",
    "options": "Nghỉ lễ\nLàm bù",
    "reqd": 1
   },
@@ -44,7 +44,7 @@
    "fieldname": "description",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Tên ngày",
+   "label": "Day Name",
    "reqd": 1
   }
  ],

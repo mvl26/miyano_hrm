@@ -46,6 +46,17 @@ import sys
 import textwrap
 from dataclasses import dataclass, field
 
+from frappe import N_
+
+# Chữ người xem thấy trong mã thay của các bản vá dưới đây: nằm trong chuỗi nguồn nên bộ trích không đọc được. Đánh dấu ở
+# đây để `bench generate-pot-file` đưa vào `main.pot` (`test_messages_in_patched_code_are_marked` giữ danh sách đủ).
+PATCHED_CODE_MESSAGES = (
+	N_("Day Off"),
+	N_("Day Type"),
+	N_("Public Holiday"),
+	N_("Weekend Off"),
+)
+
 
 @dataclass(frozen=True)
 class CorePatch:
@@ -124,7 +135,7 @@ PATCHES: tuple[CorePatch, ...] = (
 			{
 				"doctype": "Holiday",
 				"attendance_date": day,
-				"title": _("Holiday") if is_holiday else _("Ngày nghỉ"),
+				"title": _("Public Holiday") if is_holiday else _("Day Off"),
 				"name": f"work-schedule::{day}",
 				"allDay": 1,
 			}
@@ -192,7 +203,7 @@ PATCHES: tuple[CorePatch, ...] = (
 				"doctype": "Holiday",
 				"from_date": day,
 				"to_date": day,
-				"title": _("Holiday") if day in holidays else _("Ngày nghỉ"),
+				"title": _("Public Holiday") if day in holidays else _("Day Off"),
 				"name": f"work-schedule::{day}",
 				"allDay": 1,
 			}
@@ -212,7 +223,7 @@ PATCHES: tuple[CorePatch, ...] = (
 			"label": _("Holiday"),
 """,
 				"""\
-			"label": _("Loại ngày"),
+			"label": _("Day Type"),
 """,
 			),
 		),
@@ -285,8 +296,8 @@ PATCHES: tuple[CorePatch, ...] = (
 			day = getdate(r.attendance_date)
 			if day not in off_days:
 				continue
-			kind = _("Nghỉ lễ") if day in holidays else _("Nghỉ cuối tuần")
-			data.append([r.employee, r.employee_name, r.attendance_date, r.status, kind])
+			kind = _("Public Holiday") if day in holidays else _("Weekend Off")
+			data.append([r.employee, r.employee_name, r.attendance_date, _(r.status), kind])
 
 	return data""",
 			),

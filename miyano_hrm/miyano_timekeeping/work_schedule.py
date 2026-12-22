@@ -126,7 +126,7 @@ def employee_weekdays(employee: str, date) -> frozenset[int]:
 	if days is None:
 		frappe.throw(
 			_(
-				"Chưa khai ngày làm việc trong tuần cho nhân viên {0} (trên ca hoặc trong Cấu hình lịch làm việc)."
+				"Working days of the week are not set for employee {0} (on the shift or in Work Calendar Settings)."
 			).format(employee),
 			exc=WorkScheduleNotConfigured,
 		)
@@ -292,7 +292,7 @@ def weekdays_by_date(employee: str, start, end) -> dict[date, frozenset[int]]:
 		if days is None:
 			frappe.throw(
 				_(
-					"Chưa khai ngày làm việc trong tuần cho nhân viên {0} (trên ca hoặc trong Cấu hình lịch làm việc)."
+					"Working days of the week are not set for employee {0} (on the shift or in Work Calendar Settings)."
 				).format(employee),
 				exc=WorkScheduleNotConfigured,
 			)

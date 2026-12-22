@@ -47,7 +47,12 @@ def execute(filters=None):
 	report_summary = get_report_summary(daily_rows)
 
 	if filters.view == "Detail":
-		return get_detail_columns(), daily_rows, None, None, report_summary
+		# Cột Status kiểu Data nên Desk không dịch. Dịch lúc trả về: phần tính ở trên so với giá trị gốc.
+		shown = []
+		for row in daily_rows:
+			status = row["status"]  # biến: viết thẳng `_(row["status"])` thì bộ trích lấy "status" làm msgid
+			shown.append({**row, "status": _(status)})
+		return get_detail_columns(), shown, None, None, report_summary
 
 	summary_rows = get_summary_rows(filters, employees, daily_rows)
 	return get_summary_columns(), summary_rows, None, None, report_summary

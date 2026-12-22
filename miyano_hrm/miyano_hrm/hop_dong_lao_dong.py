@@ -16,6 +16,7 @@ cron `5 7 * * *` của `miyano_hrm`. DocType "Employment Contract" (JSON, contro
 """
 
 import frappe
+from frappe import _
 from frappe.utils import add_days, date_diff, formatdate, getdate, now, today
 
 VAI_TRO_NHAN_NHAC = "HĐLĐ - Xem lương"
@@ -36,13 +37,13 @@ def _trang_thai(d, hom_nay):
 def kiem_tra_va_trang_thai(doc, method=None):
 	d = doc
 	if d.document_kind != "Hợp đồng" and not d.parent_contract:
-		frappe.throw("Phụ lục / biên bản phải chọn Hợp đồng gốc.")
+		frappe.throw(_("An annex / liquidation record must select its parent contract."))
 	if d.parent_contract and d.parent_contract == d.name:
-		frappe.throw("Hợp đồng gốc không được là chính nó.")
+		frappe.throw(_("The parent contract cannot be the document itself."))
 	if d.is_signed and not d.signed_file and not d.legacy_import:
-		frappe.throw("Phải đính kèm bản scan đã ký trước khi tick Đã ký.")
+		frappe.throw(_("Attach the signed scan before ticking Signed."))
 	if d.end_date and d.start_date and getdate(d.end_date) < getdate(d.start_date):
-		frappe.throw("Ngày kết thúc phải sau ngày bắt đầu.")
+		frappe.throw(_("The end date must be after the start date."))
 	if d.contract_kind == "Không xác định thời hạn":
 		d.end_date = None
 	d.status = _trang_thai(d, getdate(today()))

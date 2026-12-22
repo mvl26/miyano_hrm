@@ -34,7 +34,7 @@ Chuyển từ `hrms/vn_payroll/salary_xlsx.py` của fork `0c2e5de` (Task 13), c
 from io import BytesIO
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import cint, flt, get_first_day, get_last_day, getdate
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -54,7 +54,7 @@ from miyano_hrm.miyano_payroll.report.mvl_salary_register.mvl_salary_register im
 	get_columns,
 )
 
-SHEET_TITLE = "BẢNG LƯƠNG"  # mẫu 09/2026 ô A5
+SHEET_TITLE = N_("PAYROLL")  # mẫu 09/2026 ô A5
 
 # Mẫu: tiêu đề bảng ở dòng 8, dữ liệu từ dòng 9. Neo bằng hằng số chứ không đếm theo số dòng pháp
 # nhân thực ghi: thiếu MST hay địa chỉ thì khối trên ngắn lại, bảng vẫn phải bắt đầu đúng chỗ.
@@ -66,10 +66,13 @@ FIRST_DATA_ROW = HEADER_ROW + 1
 
 # Cột STT thay cột "Mã NV" của báo cáo: bản in cần số thứ tự, mã hệ thống (HR-EMP-00001) chỉ tốn
 # chỗ. Không đổi `columns` của report vì trên màn hình cột Mã NV là liên kết bấm sang hồ sơ.
-STT_COLUMN = {"fieldname": "stt", "label": "STT", "fieldtype": "Int", "width": 44}
+STT_LABEL = N_("No.")  # bản tiếng Việt: STT (vi.csv, ngữ cảnh "Row Number")
+STT_COLUMN = {"fieldname": "stt", "label": STT_LABEL, "fieldtype": "Int", "width": 44}
 
 # Nhãn trên file khác nhãn màn hình — mẫu V8 ghi hai dòng; xuống dòng trong nhãn lưới thì xấu.
-EXCEL_LABELS = {"Bảo hiểm công ty trả": "Bảo hiểm công ty trả\nEmployer"}
+# Khoá là nhãn nguồn tiếng Anh của cột màn hình, so với nhãn ĐÃ DỊCH: chỉ cột "Employer Insurance" của bảng
+# NET đổi; cột "Total Employer Insurance" của bảng GROSS cùng fieldname nhưng giữ nguyên.
+EXCEL_LABELS = {N_("Employer Insurance"): N_("Employer Insurance\n(Employer)")}
 
 # ---- kiểu chữ & định dạng số của mẫu
 FONT_NAME = "Times New Roman"
@@ -86,7 +89,7 @@ GENERAL = "General"
 
 # Dấu cảnh báo trên dòng kỳ khi bảng có lẫn phiếu chưa chốt. Không có nó thì tờ giấy trình ký
 # trông y hệt bản chính thức — người duyệt ký lên những con số còn có thể đổi mà không biết.
-DRAFT_WARNING = "GỒM CẢ PHIẾU NHÁP — CHƯA CHỐT"
+DRAFT_WARNING = N_("INCLUDES DRAFT SLIPS — NOT FINAL")
 
 THIN = Side(style="thin")  # mẫu: viền mảnh màu tự động (đen)
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
@@ -132,7 +135,7 @@ SIGN_NAME_OFFSET = 6  # từ dòng chức danh xuống dòng tên (mẫu 19 → 
 LUNCH_HEADER_ROW = 3
 LUNCH_FONT_SIZE = 11
 LUNCH_WIDTHS = {"A": 9.14, "B": 23.0, "C": 16.29, "D": 13.0, "E": 10.86, "F": 18.71}
-LUNCH_LABELS = ("Số buổi ăn trưa", "Thành tiền", "Giữ lại", "Nộp quỹ canteen")
+LUNCH_LABELS = (N_("Lunches"), N_("Amount"), N_("Kept"), N_("Paid to Canteen Fund"))
 
 
 def font(bold: bool = False, italic: bool = False, size: int = FONT_SIZE) -> Font:
@@ -172,7 +175,7 @@ def build_workbook(
 	write_signatures(ws, end_row + SIGN_GAP_AFTER_TABLE, signatures, filters.get("company"))
 	setup_print(ws, last_col)
 
-	write_lunch_sheet(wb.create_sheet(sheet_name(_("Ăn trưa"), filters)), body, filters, config)
+	write_lunch_sheet(wb.create_sheet(sheet_name(_("Lunch"), filters)), body, filters, config)
 	return wb
 
 
@@ -192,7 +195,7 @@ def period_bounds(filters: dict):
 def period_line(filters: dict) -> str:
 	"""Mẫu A6: `Từ ngày: 01/09/2026             Đến ngày: 30/09/2026`, kèm cảnh báo phiếu nháp."""
 	start, end = period_bounds(filters)
-	line = _("Từ ngày: {0}             Đến ngày: {1}").format(
+	line = _("From Date: {0}             To Date: {1}").format(
 		start.strftime("%d/%m/%Y"), end.strftime("%d/%m/%Y")
 	)
 	if cint(filters.get("include_drafts")):
@@ -233,7 +236,7 @@ def write_constants(ws, columns: list[dict], body: list[dict], config: MVLConfig
 		label_col, days_col = fields.index("coefficient") + 1, fields.index("worked_days") + 1
 		for c in range(label_col, days_col):
 			ws.cell(row, c).border = UNDERLINE
-		label = ws.cell(row, label_col, _("Số công làm việc chuẩn:"))
+		label = ws.cell(row, label_col, _("Standard Workdays:"))
 		label.font, label.alignment = font(), Alignment(horizontal="right", vertical="center")
 		if days_col - 1 > label_col:
 			ws.merge_cells(start_row=row, start_column=label_col, end_row=row, end_column=days_col - 1)
@@ -276,12 +279,13 @@ def fund_rates(config: MVLConfig) -> dict[str, float]:
 def excel_columns(columns: list[dict]) -> list[dict]:
 	"""Cột của file: STT luôn đứng đầu thay cho "Mã NV" (mã hệ thống), đổi nhãn theo mẫu ở chỗ mẫu khác
 	màn hình. Các cột còn lại giữ đúng thứ tự nhận vào — tức thứ tự đang xem trên màn hình."""
-	out = [STT_COLUMN]
+	out = [dict(STT_COLUMN, label=_(STT_LABEL, context="Row Number"))]
+	excel_labels = {_(src, context="MVL Salary Register"): dst for src, dst in EXCEL_LABELS.items()}
 	for c in columns:
 		if c.get("fieldname") == "employee":
 			continue
 		label = c.get("label")
-		out.append(dict(c, label=EXCEL_LABELS[label]) if label in EXCEL_LABELS else c)
+		out.append(dict(c, label=_(excel_labels[label])) if label in excel_labels else c)
 	return out
 
 
@@ -522,7 +526,7 @@ def write_signatures(ws, top: int, signatures: dict | None, company: str | None)
 		(PREPARED_COLS, SIGN_PREPARED_LABEL, prepared_name, prepared_title),
 		(APPROVED_COLS, SIGN_APPROVED_LABEL, approved_name, approved_title),
 	):
-		place(ws, title_row, cols, _(label), font(bold=True))
+		place(ws, title_row, cols, _(label, context="Signature"), font(bold=True))
 		place(ws, name_row, cols, name or None, font(bold=True))
 		place(ws, name_row + 1, cols, job or None, font(bold=True))
 	for r in range(top, name_row + 2):
@@ -561,14 +565,14 @@ def write_lunch_sheet(ws, body: list[dict], filters: dict, config: MVLConfig) ->
 	eaters = [r for r in body if (r.get("lunch_j") or 0) > 0]
 
 	small = font(size=LUNCH_FONT_SIZE)
-	ws.cell(1, 1, _("Ăn trưa tháng {0}.{1}").format(cint(filters.get("month")), cint(filters.get("year"))))
+	ws.cell(1, 1, _("Lunch {0}.{1}").format(cint(filters.get("month")), cint(filters.get("year"))))
 	ws.cell(1, 4, applied_lunch_rate(eaters, config)).number_format = TAX_FORMAT
 	ws["A1"].font = ws["D1"].font = small
 
 	for col in (1, 2):
 		ws.cell(LUNCH_HEADER_ROW, col).border = BORDER
 	for col, label in enumerate(LUNCH_LABELS, start=3):
-		cell = ws.cell(LUNCH_HEADER_ROW, col, _(label))
+		cell = ws.cell(LUNCH_HEADER_ROW, col, _(label, context="MVL Salary Register"))
 		cell.font, cell.border = font(bold=True, size=LUNCH_FONT_SIZE), BORDER
 		cell.alignment = Alignment(horizontal="center", vertical="bottom")
 
@@ -578,7 +582,7 @@ def write_lunch_sheet(ws, body: list[dict], filters: dict, config: MVLConfig) ->
 		write_lunch_row(ws, row, stt, r)
 
 	total = row + 1
-	ws.cell(total, 2, _("Tổng")).font = font()
+	ws.cell(total, 2, _("Total", context="MVL Salary Register")).font = font()
 	first = LUNCH_HEADER_ROW + 1
 	for col, bold in ((4, False), (6, True)):
 		cell = ws.cell(total, col, column_sum(ws, col, first, row) if eaters else 0)
@@ -605,7 +609,7 @@ def applied_lunch_rate(eaters: list[dict], config: MVLConfig):
 	}
 	if not rates:
 		return config.lunch_rate
-	return rates.pop() if len(rates) == 1 else _("Nhiều mức - xem từng dòng")
+	return rates.pop() if len(rates) == 1 else _("Several rates - see each row")
 
 
 def kept_amount(r: dict) -> int:
@@ -669,7 +673,7 @@ def download(
 	# query report nên nút Export của báo cáo khác rất dễ gọi nhầm vào đây — nói thẳng ra thay vì
 	# trả một file rỗng khó hiểu (đúng bẫy đã dính với bảng chấm công, 2026-08-03).
 	if not (cint(filters.get("month")) and cint(filters.get("year"))):
-		frappe.throw(_("Thiếu tháng/năm: đường xuất Excel này chỉ dùng cho báo cáo Bảng lương MVL."))
+		frappe.throw(_("Missing month/year: this Excel export is only for the MVL Salary Register report."))
 
 	columns, data = execute(filters)
 

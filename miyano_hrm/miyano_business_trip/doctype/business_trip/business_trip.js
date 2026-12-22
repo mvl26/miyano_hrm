@@ -2,7 +2,7 @@
 frappe.ui.form.on("Business Trip", {
 	refresh(frm) {
 		if (["Đã ra QĐ", "Hoàn tất"].includes(frm.doc.workflow_state)) {
-			frm.add_custom_button(__("Tạo đề nghị thanh toán"), () => {
+			frm.add_custom_button(__("Create Expense Claim"), () => {
 				frm.call({ doc: frm.doc, method: "make_expense_claim", freeze: true }).then(
 					(r) => {
 						if (r.message) {

@@ -52,14 +52,14 @@
   {
    "fieldname": "sb0",
    "fieldtype": "Section Break",
-   "label": "Thông tin chung"
+   "label": "General Information"
   },
   {
    "fieldname": "employee",
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Nhân viên",
+   "label": "Employee",
    "options": "Employee",
    "reqd": 1
   },
@@ -68,7 +68,7 @@
    "fieldname": "employee_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Họ và tên",
+   "label": "Full Name",
    "read_only": 1
   },
   {
@@ -76,7 +76,7 @@
    "fetch_if_empty": 1,
    "fieldname": "department",
    "fieldtype": "Link",
-   "label": "Bộ phận",
+   "label": "Department",
    "options": "Department"
   },
   {
@@ -84,7 +84,7 @@
    "fetch_if_empty": 1,
    "fieldname": "designation",
    "fieldtype": "Link",
-   "label": "Chức danh",
+   "label": "Job Title",
    "options": "Designation"
   },
   {
@@ -92,7 +92,7 @@
    "fetch_if_empty": 1,
    "fieldname": "company",
    "fieldtype": "Link",
-   "label": "Công ty",
+   "label": "Company",
    "options": "Company"
   },
   {
@@ -104,7 +104,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Loại hợp đồng",
+   "label": "Contract Type",
    "options": "Thử việc\nXác định thời hạn\nKhông xác định thời hạn\nKhoán việc\nCộng tác viên",
    "reqd": 1
   },
@@ -113,7 +113,7 @@
    "fieldname": "document_kind",
    "fieldtype": "Select",
    "in_standard_filter": 1,
-   "label": "Loại văn bản",
+   "label": "Document Type",
    "options": "Hợp đồng\nPhụ lục\nBiên bản thanh lý",
    "reqd": 1
   },
@@ -121,7 +121,7 @@
    "depends_on": "eval:doc.document_kind!=\"Hợp đồng\"",
    "fieldname": "parent_contract",
    "fieldtype": "Link",
-   "label": "Hợp đồng gốc",
+   "label": "Parent Contract",
    "mandatory_depends_on": "eval:doc.document_kind!=\"Hợp đồng\"",
    "options": "Employment Contract"
   },
@@ -129,12 +129,12 @@
    "fieldname": "contract_number",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Số hợp đồng (trên giấy)"
+   "label": "Contract No. (on Paper)"
   },
   {
    "fieldname": "contract_title",
    "fieldtype": "Data",
-   "label": "Tiêu đề / nội dung chính"
+   "label": "Title / Main Content"
   },
   {
    "default": "Dự thảo",
@@ -142,34 +142,34 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Trạng thái",
+   "label": "Status",
    "options": "Dự thảo\nHiệu lực\nSắp hết hạn\nHết hạn\nĐã thanh lý",
    "read_only": 1
   },
   {
    "fieldname": "sb1",
    "fieldtype": "Section Break",
-   "label": "Thời hạn"
+   "label": "Term"
   },
   {
    "fieldname": "start_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Ngày bắt đầu",
+   "label": "Start Date",
    "reqd": 1
   },
   {
-   "description": "Để trống nếu không xác định thời hạn",
+   "description": "Leave blank for an indefinite term",
    "fieldname": "end_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Ngày kết thúc"
+   "label": "End Date"
   },
   {
    "depends_on": "eval:doc.contract_kind==\"Thử việc\"",
    "fieldname": "probation_end_date",
    "fieldtype": "Date",
-   "label": "Ngày kết thúc thử việc"
+   "label": "Probation End Date"
   },
   {
    "fieldname": "cb1",
@@ -179,34 +179,34 @@
    "default": "30",
    "fieldname": "reminder_days",
    "fieldtype": "Int",
-   "label": "Nhắc trước khi hết hạn (ngày)"
+   "label": "Remind Before Expiry (Days)"
   },
   {
    "fieldname": "termination_date",
    "fieldtype": "Date",
-   "label": "Ngày chấm dứt / thanh lý"
+   "label": "Termination / Liquidation Date"
   },
   {
    "depends_on": "termination_date",
    "fieldname": "termination_reason",
    "fieldtype": "Small Text",
-   "label": "Lý do chấm dứt"
+   "label": "Termination Reason"
   },
   {
    "fieldname": "sb2",
    "fieldtype": "Section Break",
-   "label": "Ký kết"
+   "label": "Signing"
   },
   {
    "default": "0",
    "fieldname": "is_signed",
    "fieldtype": "Check",
-   "label": "Đã ký"
+   "label": "Signed"
   },
   {
    "fieldname": "signed_on",
    "fieldtype": "Date",
-   "label": "Ngày ký",
+   "label": "Signing Date",
    "mandatory_depends_on": "is_signed"
   },
   {
@@ -216,39 +216,39 @@
   {
    "fieldname": "signed_by_company",
    "fieldtype": "Link",
-   "label": "Người ký bên công ty",
+   "label": "Signed for the Company By",
    "options": "User"
   },
   {
-   "description": "Bắt buộc trước khi tick Đã ký",
+   "description": "Required before ticking Signed",
    "fieldname": "signed_file",
    "fieldtype": "Attach",
-   "label": "Bản scan đã ký"
+   "label": "Signed Scan"
   },
   {
    "default": "0",
    "fieldname": "legacy_import",
    "fieldtype": "Check",
-   "label": "Nhập từ dữ liệu cũ (không có bản scan)",
+   "label": "Imported from Old Data (No Scan)",
    "read_only": 1
   },
   {
    "fieldname": "sb3",
    "fieldtype": "Section Break",
-   "label": "Lương và phụ cấp (chỉ HR Manager, Kế toán, Lãnh đạo xem)",
+   "label": "Salary and Allowances (HR Manager, Accounting and Management Only)",
    "permlevel": 1
   },
   {
    "fieldname": "basic_salary",
    "fieldtype": "Currency",
-   "label": "Lương cơ bản",
+   "label": "Basic Salary",
    "options": "VND",
    "permlevel": 1
   },
   {
    "fieldname": "insurance_salary",
    "fieldtype": "Currency",
-   "label": "Lương đóng BHXH",
+   "label": "Social Insurance Salary",
    "options": "VND",
    "permlevel": 1
   },
@@ -260,41 +260,41 @@
   {
    "fieldname": "allowance_total",
    "fieldtype": "Currency",
-   "label": "Tổng phụ cấp",
+   "label": "Total Allowances",
    "options": "VND",
    "permlevel": 1
   },
   {
    "fieldname": "salary_note",
    "fieldtype": "Small Text",
-   "label": "Ghi chú lương, thưởng, chế độ",
+   "label": "Notes on Salary, Bonus and Benefits",
    "permlevel": 1
   },
   {
    "collapsible": 1,
    "fieldname": "sb4",
    "fieldtype": "Section Break",
-   "label": "Nội dung công việc"
+   "label": "Job Content"
   },
   {
    "fieldname": "work_location",
    "fieldtype": "Data",
-   "label": "Địa điểm làm việc"
+   "label": "Work Location"
   },
   {
    "fieldname": "working_time",
    "fieldtype": "Small Text",
-   "label": "Thời giờ làm việc"
+   "label": "Working Hours"
   },
   {
    "fieldname": "job_description",
    "fieldtype": "Small Text",
-   "label": "Công việc phải làm"
+   "label": "Job Duties"
   },
   {
    "fieldname": "note",
    "fieldtype": "Small Text",
-   "label": "Ghi chú"
+   "label": "Notes"
   }
  ],
  "grid_page_length": 50,

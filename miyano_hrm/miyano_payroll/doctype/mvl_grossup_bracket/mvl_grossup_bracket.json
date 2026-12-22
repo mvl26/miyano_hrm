@@ -13,26 +13,26 @@
  "fields": [
   {
    "columns": 3,
-   "description": "Áp dụng khi thu nhập NET (O) <= ngưỡng này (bậc cuối để trống = vô cực).",
+   "description": "Applies when NET income (O) <= this threshold (leave the last bracket blank = infinity).",
    "fieldname": "threshold_upto",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Ngưỡng trên (<=)"
+   "label": "Upper Threshold (<=)"
   },
   {
    "columns": 3,
    "fieldname": "subtract",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Trừ"
+   "label": "Subtract"
   },
   {
    "columns": 2,
-   "description": "Thu nhập tính thuế P = (O - Trừ) / Chia.",
+   "description": "Taxable income P = (O - Subtract) / Divisor.",
    "fieldname": "divisor",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Chia",
+   "label": "Divisor",
    "reqd": 1
   }
  ],

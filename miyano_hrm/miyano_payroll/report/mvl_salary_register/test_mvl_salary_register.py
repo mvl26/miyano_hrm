@@ -62,7 +62,7 @@ class TestBangLuongMVL(PerTestRollback, FrappeTestCase):
 			self.assertNotIn(gone, labels)
 
 		row = next(r for r in data if r.get("employee") == emp)
-		self.assertEqual(row["work_type"], "Toàn thời gian")
+		self.assertEqual(row["work_type"], "Full-time")
 		self.assertEqual(row["pay_mode"], "NET")
 		self.assertEqual(row["work_i"], 25_000_000)  # I đi làm đủ
 		self.assertEqual(row["tax_q"], 173_684)  # Q
@@ -75,7 +75,7 @@ class TestBangLuongMVL(PerTestRollback, FrappeTestCase):
 		self.assertEqual(row["lunch_days"], ss.custom_lunch_days)
 
 		total = data[-1]
-		self.assertEqual(total["employee_name"], "TỔNG CỘNG")
+		self.assertEqual(total["employee_name"], "TOTAL")
 		self.assertGreaterEqual(total["net_t"], row["net_t"])
 		self.assertGreaterEqual(total["union_fee"], 500_000)
 
@@ -142,9 +142,9 @@ class TestBangLuongMVL(PerTestRollback, FrappeTestCase):
 		)
 		rows = list(csv.reader(io.StringIO(frappe.response["filecontent"].decode("utf-8"))))
 		label = frappe._(frappe.get_meta("Employee").get_label("employee_number"))  # nhãn của server
-		self.assertEqual(rows[0], [label, "Họ tên", "Thực lĩnh sau khi trừ TNCN, BHXH"])
+		self.assertEqual(rows[0], [label, "Full Name", "Net Pay after PIT and Social Insurance"])
 		self.assertEqual([r[0] for r in rows[1:]], ["A-001", "B-002", ""])
-		self.assertEqual(rows[-1][1], "TỔNG CỘNG")
+		self.assertEqual(rows[-1][1], "TOTAL")
 
 	def test_probation_pay_mode_is_gross(self):
 		# `docs/Bang luong 11.xlsx`: thử việc = mã chính sách GROSS (NLĐ tự chịu thuế khấu trừ 10%);
@@ -154,34 +154,34 @@ class TestBangLuongMVL(PerTestRollback, FrappeTestCase):
 			self.assertEqual(pay_mode(salary_type), "NET", salary_type)
 
 	def test_columns_follow_template_09_2026(self):
-		# nhãn cột = nguyên văn hàng 8 của docs/Salary_template_clean.xlsx (cột A STT ↔ Mã NV trên màn hình)
+		# nhãn cột (bản vi.csv) = nguyên văn hàng 8 của docs/Salary_template_clean.xlsx; test chạy tiếng Anh (cột A STT ↔ Mã NV trên màn hình)
 		expected = [
-			"Mã NV",
-			"Họ tên",
-			"Loại Hợp đồng",
-			"Loại Hợp đồng (Status)",
-			"Hệ số lương",
-			"Lương tháng",
-			"Lương đóng BHXH",
-			"Số công làm việc",
-			"Lương thực tế",
-			"Phụ cấp ăn trưa",
-			"Hỗ trợ điện thoại",
-			"Hỗ trợ xăng xe, đi lại",
-			"Thưởng KPI",
-			"Thưởng (Lễ/Tết)",
-			"Lương thực lĩnh chưa trừ thuế TNCN, BHXH",
-			"Giảm trừ bản thân",
-			"Số người phụ thuộc",
-			"Tổng các khoản giảm trừ",
-			"Thu nhập làm căn cứ quy đổi",
-			"Thu nhập tính thuế",
-			"Thuế TNCN/PIT",
-			"Bảo hiểm công ty trả",
-			"Bảo hiểm NLĐ trả",
-			"KPCĐ",
-			"Thực lĩnh sau khi trừ TNCN, BHXH",
-			"Thu nhập chịu thuế",
+			"Employee ID",
+			"Full Name",
+			"Contract Type",
+			"Contract Type (Status)",
+			"Salary Coefficient",
+			"Monthly Salary",
+			"Social Insurance Salary",
+			"Working Days",
+			"Actual Salary",
+			"Lunch Allowance",
+			"Phone Allowance",
+			"Fuel & Travel Allowance",
+			"KPI Bonus",
+			"Holiday Bonus (Holiday/Tet)",
+			"Net Pay before PIT and Social Insurance",
+			"Personal Deduction",
+			"Number of Dependents",
+			"Total Family Deductions",
+			"Income Basis for Conversion",
+			"Taxable Income",
+			"PIT",
+			"Employer Insurance",
+			"Employee Insurance",
+			"Trade Union Fee",
+			"Net Pay after PIT and Social Insurance",
+			"Assessable Income",
 		]
 		self.assertEqual([c["label"] for c in get_columns()], expected)
 

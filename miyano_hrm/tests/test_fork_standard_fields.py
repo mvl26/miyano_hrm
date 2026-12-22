@@ -56,13 +56,14 @@ FORK_STANDARD_FIELDS = [
 	("Payroll Settings", "grossup_brackets", "Table", "Mvl Grossup Bracket"),
 ]
 
+# Mô tả trong Property Setter là chuỗi gốc tiếng Anh; bản tiếng Việt của fork nằm ở translations/vi.csv.
 SHIFT_TYPE_HOLIDAY_DESCRIPTION = (
-	"Ngày nghỉ (T7/CN/lễ) mà nhân viên có chấm công thì có tính công hay không.\n\n"
-	"• TẮT (mặc định): ngày nghỉ KHÔNG sinh bản ghi công dù có lượt chấm. Lượt chấm vẫn được lưu và "
-	"hiện cờ “Ngày nghỉ nhưng có chấm công” ở trang Soát công tháng để HR xử lý riêng (nghỉ bù, "
-	"tăng ca…).\n"
-	"• BẬT: ngày nghỉ được chấm công y như ngày thường — trừ nghỉ trưa, đủ số giờ tối thiểu mới đủ công "
-	"(X), thiếu giờ thành 1/2X."
+	"Whether a day off (Sat/Sun/holiday) on which the employee punched counts as a workday.\n\n"
+	"• OFF (default): a day off does NOT create an attendance record even if there are punches. The punches "
+	"are still stored and show the flag “Day off but checked in” on the Monthly Attendance Review page for HR "
+	"to handle separately (compensatory leave, overtime…).\n"
+	"• ON: a day off is processed like a normal day: lunch break excluded, the minimum hours give a full "
+	"workday (X), fewer hours give 1/2X."
 )
 
 # (doctype, fieldname hoặc None nếu là thuộc tính DocType, thuộc tính, giá trị trong JSON fork).
@@ -78,9 +79,10 @@ FORK_PROPERTIES = [
 		"Attendance Request",
 		"half_day",
 		"description",
-		"Chỉ chọn được khi Từ ngày và Đến ngày là cùng một ngày; buổi Sáng / Chiều chọn ở ô Buổi.",
+		"Only available when From Date and To Date are the same day; choose Morning / Afternoon in the Session "
+		"field.",
 	),
-	("Attendance Request", "half_day_date", "description", "Tự lấy theo Từ ngày khi chọn nửa ngày."),
+	("Attendance Request", "half_day_date", "description", "Taken from From Date when half day is selected."),
 	("Attendance Request", "half_day_date", "hidden", 1),
 	("Attendance Request", "half_day_date", "mandatory_depends_on", None),
 	("Attendance Request", "half_day_date", "read_only", 1),
@@ -88,8 +90,8 @@ FORK_PROPERTIES = [
 		"Attendance Request",
 		"include_holidays",
 		"description",
-		"Gồm cả ngày KHÔNG phải đi làm — nghỉ cuối tuần lẫn ngày lễ. Bật thì phiếu sinh công cho cả những "
-		"ngày đó; tick nhầm là sinh ra ngày công thừa.",
+		"Includes days that are NOT working days: weekends and public holidays. When ticked, the slip "
+		"generates workdays for those days too; ticking it by mistake creates extra workdays.",
 	),
 	("Attendance Request", "include_holidays", "label", "Include Non-Working Days"),
 	(

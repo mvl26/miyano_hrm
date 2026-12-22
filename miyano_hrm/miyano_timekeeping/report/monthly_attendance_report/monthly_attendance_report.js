@@ -7,7 +7,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 	filters: [
 		{
 			fieldname: "month",
-			label: __("Tháng"),
+			label: __("Month"),
 			fieldtype: "Select",
 			options: [
 				{ value: 1, label: __("Jan") },
@@ -28,13 +28,13 @@ frappe.query_reports["Monthly Attendance Report"] = {
 		},
 		{
 			fieldname: "year",
-			label: __("Năm"),
+			label: __("Year"),
 			fieldtype: "Select",
 			reqd: 1,
 		},
 		{
 			fieldname: "company",
-			label: __("Công ty"),
+			label: __("Company"),
 			fieldtype: "Link",
 			options: "Company",
 			default: frappe.defaults.get_user_default("Company"),
@@ -43,7 +43,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 			// Để trống = cả công ty. Chọn phòng ban thì "Soát công" và "Chốt công tháng" bên dưới
 			// cũng đi theo đúng phòng đó (bảng chốt theo phòng chỉ khoá kỳ của phòng đó).
 			fieldname: "department",
-			label: __("Phòng ban"),
+			label: __("Department"),
 			fieldtype: "Link",
 			options: "Department",
 			get_query: () => {
@@ -53,7 +53,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 		},
 		{
 			fieldname: "include_company_descendants",
-			label: __("Gồm công ty con"),
+			label: __("Include Subsidiary Companies"),
 			fieldtype: "Check",
 			default: 1,
 		},
@@ -62,10 +62,10 @@ frappe.query_reports["Monthly Attendance Report"] = {
 		// (tick cả loạt, lọc MỘT lần — 2026-12-08; trước là hai ô chọn, mỗi người chọn là chạy lại báo
 		// cáo). Vẫn là bộ lọc để nhận / chuyển tiếp danh sách qua route_options (Bảng Công Tháng, Soát
 		// công). Không còn ô Sắp xếp: sắp theo cột ngay trên bảng, file Excel theo đúng thứ tự đang hiện.
-		{ fieldname: "only_employees", label: __("Nhân viên"), fieldtype: "Data", hidden: 1 },
+		{ fieldname: "only_employees", label: __("Employee"), fieldtype: "Data", hidden: 1 },
 		{
 			fieldname: "excluded_employees",
-			label: __("Bỏ nhân viên"),
+			label: __("Exclude Employees"),
 			fieldtype: "Data",
 			hidden: 1,
 		},
@@ -75,11 +75,11 @@ frappe.query_reports["Monthly Attendance Report"] = {
 		// Luồng chấm công: BẢNG CÔNG (đang ở đây) -> soát công -> chốt công -> lương.
 		// Hai nút này là chặng nối; đứng ở báo cáo là đi tiếp được, không phải nhớ đường.
 		// Hai chặng sau đi theo đúng danh sách nhân viên đang chọn/bỏ ở đây (quyết định 2026-12-01).
-		report.vn_pick_button = report.page.add_inner_button(__("Chọn nhân viên"), () =>
+		report.vn_pick_button = report.page.add_inner_button(__("Select Employees"), () =>
 			vn_report_pick_employees(report)
 		);
 
-		report.page.add_inner_button(__("Soát công"), () => {
+		report.page.add_inner_button(__("Review Attendance"), () => {
 			const f = report.get_values();
 			frappe.route_options = {
 				month: String(f.month),
@@ -91,7 +91,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 			frappe.set_route("attendance-review");
 		});
 
-		report.page.add_inner_button(__("Chốt công tháng"), () => {
+		report.page.add_inner_button(__("Finalize Monthly Attendance"), () => {
 			const f = report.get_values();
 			frappe.call({
 				method: "miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet.get_or_create_sheet",
@@ -103,7 +103,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 					...vn_report_selection(f),
 				},
 				freeze: true,
-				freeze_message: __("Đang mở bảng chốt công..."),
+				freeze_message: __("Opening the attendance sheet..."),
 				callback: (r) => {
 					if (r.message) frappe.set_route("Form", "Monthly Attendance Sheet", r.message);
 				},
@@ -112,19 +112,19 @@ frappe.query_reports["Monthly Attendance Report"] = {
 
 		// Dọn các ngày mà mã công lệch với status/leave_type (thường là V kẹt lại sau khi đơn nghỉ
 		// duyệt đè lên bản ghi Vắng). XEM TRƯỚC rồi mới áp — đây là dữ liệu lương thật.
-		report.page.add_inner_button(__("Đồng bộ mã công"), () => {
+		report.page.add_inner_button(__("Sync Attendance Codes"), () => {
 			const f = report.get_values();
 			frappe.call({
 				method: "miyano_hrm.miyano_timekeeping.attendance_code_sync.preview_sync",
 				args: { filters: { month: String(f.month), year: f.year, company: f.company } },
 				freeze: true,
-				freeze_message: __("Đang rà mã công..."),
+				freeze_message: __("Checking attendance codes..."),
 				callback: (r) => {
 					const changes = (r.message && r.message.changes) || [];
 					if (!changes.length) {
 						frappe.msgprint({
-							title: __("Không có gì để đồng bộ"),
-							message: __("Mọi ngày công trong kỳ đã khớp mã."),
+							title: __("Nothing to Sync"),
+							message: __("All workdays in the period already match their codes."),
 							indicator: "green",
 						});
 						return;
@@ -136,7 +136,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 									c.employee_name || c.employee
 								)}</td>
 								 <td>${c.attendance_date}</td>
-								 <td>${frappe.utils.escape_html(c.leave_type || c.status || "")}</td>
+								 <td>${frappe.utils.escape_html(__(c.leave_type || c.status || ""))}</td>
 								 <td>${
 										c.old_code === c.new_code
 											? frappe.utils.escape_html(c.new_code)
@@ -154,48 +154,54 @@ frappe.query_reports["Monthly Attendance Report"] = {
 						)
 						.join("");
 					const d = new frappe.ui.Dialog({
-						title: __("Đồng bộ mã công — {0} ngày", [changes.length]),
+						title: __("Sync Attendance Codes - {0} days", [changes.length]),
 						size: "large",
 						fields: [
 							{
 								fieldtype: "HTML",
 								options: `<p>${__(
-									"Chỉ sửa mã công hiển thị. Trạng thái, loại nghỉ và nửa ngày giữ nguyên nên lương không đổi."
+									"Only the displayed attendance code changes. Status, leave type and half day stay the same, so pay does not change."
 								)}</p>
 								<div style="max-height:50vh;overflow:auto">
 								<table class="table table-bordered"><thead><tr>
-								<th>${__("Nhân viên")}</th><th>${__("Ngày")}</th><th>${__("Loại nghỉ")}</th><th>${__(
-									"Mã công"
-								)}</th><th>${__("Công")}</th>
+								<th>${__("Employee")}</th><th>${__("Date")}</th><th>${__(
+									"Leave Type",
+									null,
+									"Monthly Attendance Report"
+								)}</th><th>${__(
+									"Attendance Code",
+									null,
+									"Monthly Attendance Report"
+								)}</th><th>${__("Work Credit")}</th>
 								</tr></thead><tbody>${rows}</tbody></table></div>`,
 							},
 							{
 								fieldtype: "Small Text",
 								fieldname: "reason",
-								label: __("Lý do"),
+								label: __("Reason"),
 								reqd: 1,
-								default: __("Đồng bộ mã công theo loại nghỉ"),
+								default: __("Sync Attendance Codes by Leave Type"),
 							},
 						],
-						primary_action_label: __("Áp dụng"),
+						primary_action_label: __("Apply"),
 						primary_action: (v) => {
 							frappe.call({
 								method: "miyano_hrm.miyano_timekeeping.attendance_code_sync.apply_sync",
 								args: { rows: changes, reason: v.reason },
 								freeze: true,
-								freeze_message: __("Đang đồng bộ..."),
+								freeze_message: __("Syncing..."),
 								callback: (res) => {
 									d.hide();
 									const m = res.message || {};
-									let msg = __("Đã đồng bộ {0} ngày.", [m.applied || 0]);
+									let msg = __("Synced {0} days.", [m.applied || 0]);
 									if ((m.skipped || []).length)
 										msg +=
 											"<br>" +
-											__("Bỏ qua {0} ngày (kỳ đã chốt).", [
+											__("Skipped {0} days (period finalized).", [
 												m.skipped.length,
 											]);
 									frappe.msgprint({
-										title: __("Xong"),
+										title: __("Done", null, "Monthly Attendance Report"),
 										message: msg,
 										indicator: "green",
 									});
@@ -279,39 +285,39 @@ frappe.query_reports["Monthly Attendance Report"] = {
 // CSV giữ nguyên đường `export_query` của Frappe để không mất năng lực nào.
 function vn_export_dialog(report) {
 	const d = new frappe.ui.Dialog({
-		title: __("Xuất báo cáo"),
+		title: __("Export Report"),
 		fields: [
 			{
 				fieldname: "file_format",
-				label: __("Định dạng"),
+				label: __("Format"),
 				fieldtype: "Select",
 				options: [
-					{ value: "Excel", label: __("Excel — có màu, kèm chú thích") },
-					{ value: "CSV", label: __("CSV — dữ liệu thô") },
+					{ value: "Excel", label: __("Excel: coloured, with legend") },
+					{ value: "CSV", label: __("CSV: raw data") },
 				],
 				default: "Excel",
 				reqd: 1,
 			},
 			{
 				fieldtype: "Section Break",
-				label: __("Khối trình ký"),
+				label: __("Signature Block"),
 				depends_on: "eval:doc.file_format=='Excel'",
 			},
 			{
 				fieldname: "prepared_by",
-				label: __("Người lập"),
+				label: __("Prepared By"),
 				fieldtype: "Data",
-				description: __("Để trống = tên người đang đăng nhập"),
+				description: __("Leave blank for the name of the logged-in user"),
 			},
 			{ fieldtype: "Column Break" },
 			{
 				fieldname: "approved_by",
-				label: __("Người duyệt"),
+				label: __("Approver", null, "Monthly Attendance Report"),
 				fieldtype: "Data",
-				description: __("Để trống = chỉ in chức danh, ký tên tay"),
+				description: __("Leave blank to print only the title and sign by hand"),
 			},
 		],
-		primary_action_label: __("Tải về"),
+		primary_action_label: __("Download", null, "Monthly Attendance Report"),
 		primary_action: ({ file_format, prepared_by, approved_by }) => {
 			d.hide();
 			report.make_access_log("Export", file_format);
@@ -388,7 +394,7 @@ function vn_report_pick_employees(report) {
 				include_company_descendants: f.include_company_descendants,
 			},
 			freeze: true,
-			freeze_message: __("Đang lấy danh sách nhân viên..."),
+			freeze_message: __("Fetching the employee list..."),
 		})
 		.then((r) => {
 			const { only_employees, excluded_employees } = vn_report_selection(f);
@@ -402,14 +408,14 @@ function vn_report_pick_employees(report) {
 			}));
 			if (!people.length) {
 				frappe.msgprint(
-					__("Không có nhân viên nào trong công ty / phòng ban / tháng đang xem.")
+					__("There are no employees in the company / department / month being viewed.")
 				);
 				return;
 			}
 			miyano_hrm.employee_picker.open({
-				title: __("Chọn nhân viên — tháng {0}/{1}", [f.month, f.year]),
+				title: __("Select Employees - Month {0}/{1}", [f.month, f.year]),
 				people: people,
-				apply_label: __("Lọc"),
+				apply_label: __("Filter"),
 				on_apply: (keep) => {
 					const dropped = people.filter((p) => !keep.includes(p.employee));
 					report.set_filter_value({
@@ -426,10 +432,10 @@ function vn_report_update_pick_button(report) {
 	if (!report || !report.vn_pick_button) return;
 	const { only_employees, excluded_employees } = vn_report_selection(report.get_values() || {});
 	const parts = [];
-	if (only_employees.length) parts.push(__("chỉ {0}", [only_employees.length]));
-	if (excluded_employees.length) parts.push(__("bỏ {0}", [excluded_employees.length]));
+	if (only_employees.length) parts.push(__("only {0}", [only_employees.length]));
+	if (excluded_employees.length) parts.push(__("excluding {0}", [excluded_employees.length]));
 	report.vn_pick_button.text(
-		parts.length ? __("Chọn nhân viên ({0})", [parts.join(", ")]) : __("Chọn nhân viên")
+		parts.length ? __("Select Employees ({0})", [parts.join(", ")]) : __("Select Employees")
 	);
 }
 

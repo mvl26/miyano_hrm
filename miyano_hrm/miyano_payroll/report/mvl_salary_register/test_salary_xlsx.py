@@ -109,7 +109,7 @@ class TestSalaryXlsxLayout(PerTestRollback, FrappeTestCase):
 		self.assertEqual(ws["A1"].value, MIYANO_LETTERHEAD["name"])
 		self.assertTrue(ws["A1"].font.bold)
 		self.assertIn(MIYANO_LETTERHEAD["tax_id"], ws["A2"].value)
-		self.assertIn("Địa chỉ", ws["A3"].value)
+		self.assertIn("Address", ws["A3"].value)
 		self.assertIn("Thành phố Hà Nội", ws["A3"].value)  # địa chỉ công ty giữ ĐẦY ĐỦ (HR 2026-11-04)
 		self.assertEqual(ws["A1"].alignment.horizontal, "left")
 		merged = {str(r) for r in ws.merged_cells.ranges}
@@ -128,13 +128,13 @@ class TestSalaryXlsxLayout(PerTestRollback, FrappeTestCase):
 			patch("miyano_hrm.miyano_hrm.miyano_xlsx.company_city", return_value="Thành phố Hà Nội"),
 			patch("miyano_hrm.miyano_hrm.miyano_xlsx.company_address", return_value=full),
 		):
-			self.assertTrue(signature_date_line(None).startswith("Hà Nội, ngày "))
-			self.assertEqual(company_lines(None)[-1], f"Địa chỉ: {full}")
+			self.assertRegex(signature_date_line(None), r"^Hà Nội, \d{2}/\d{1,2}/\d{4}$")
+			self.assertEqual(company_lines(None)[-1], f"Address: {full}")
 
 	def test_title_is_bang_luong(self):
 		ws = build()
 		self.assertEqual(ws["A5"].value, SHEET_TITLE)
-		self.assertEqual(ws["A5"].value, "BẢNG LƯƠNG")
+		self.assertEqual(ws["A5"].value, "PAYROLL")
 		self.assertTrue(ws["A5"].font.bold)
 		self.assertEqual(ws["A5"].font.sz, 16)
 		self.assertEqual(ws["A5"].alignment.horizontal, "center")
@@ -142,13 +142,13 @@ class TestSalaryXlsxLayout(PerTestRollback, FrappeTestCase):
 	def test_period_line_is_a_date_range(self):
 		# mẫu A6: "Từ ngày: dd/mm/202y             Đến ngày: dd/mm/202y"
 		value = build()["A6"].value
-		self.assertTrue(value.startswith("Từ ngày: 01/07/2026"), value)
-		self.assertIn("Đến ngày: 31/07/2026", value)
+		self.assertTrue(value.startswith("From Date: 01/07/2026"), value)
+		self.assertIn("To Date: 31/07/2026", value)
 
 	def test_row7_carries_standard_days_and_rates(self):
 		"""Mẫu dòng 7: công chuẩn ở H, giảm trừ người phụ thuộc trên cột Số NPT, ba tỷ lệ trên V/W/X."""
 		ws, cfg = build(), default_config()
-		self.assertEqual(ws["E7"].value, "Số công làm việc chuẩn:")
+		self.assertEqual(ws["E7"].value, "Standard Workdays:")
 		self.assertEqual(ws["E7"].alignment.horizontal, "right")
 		self.assertIn("E7:G7", {str(r) for r in ws.merged_cells.ranges})
 		self.assertEqual(ws["H7"].value, 22)
@@ -166,11 +166,11 @@ class TestSalaryXlsxLayout(PerTestRollback, FrappeTestCase):
 
 	def test_header_row_matches_the_template(self):
 		ws = build()
-		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "STT")
+		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "No.")
 		labels = [ws.cell(HEADER_ROW, i).value for i in range(2, len(FIELDS) + 1)]
 		expected = [c["label"] for c in get_columns()][1:]
 		# riêng V8 mẫu ghi hai dòng
-		expected[col("ins_company_r") - 2] = "Bảo hiểm công ty trả\nEmployer"
+		expected[col("ins_company_r") - 2] = "Employer Insurance\n(Employer)"
 		self.assertEqual(labels, expected)
 
 		head = ws.cell(HEADER_ROW, col("gross_k"))
@@ -183,10 +183,10 @@ class TestSalaryXlsxLayout(PerTestRollback, FrappeTestCase):
 	def test_column_letters_match_the_template(self):
 		# A STT … Z Thu nhập chịu thuế: 26 cột, đúng chữ cột của mẫu
 		ws = build()
-		self.assertEqual(ws["H8"].value, "Số công làm việc")
-		self.assertEqual(ws["O8"].value, "Lương thực lĩnh chưa trừ thuế TNCN, BHXH")
-		self.assertEqual(ws["X8"].value, "KPCĐ")
-		self.assertEqual(ws["Z8"].value, "Thu nhập chịu thuế")
+		self.assertEqual(ws["H8"].value, "Working Days")
+		self.assertEqual(ws["O8"].value, "Net Pay before PIT and Social Insurance")
+		self.assertEqual(ws["X8"].value, "Trade Union Fee")
+		self.assertEqual(ws["Z8"].value, "Assessable Income")
 		self.assertIsNone(ws["AA8"].value)
 
 	def test_freeze_panes_and_zoom_like_the_template(self):
@@ -289,19 +289,19 @@ class TestLunchSheet(PerTestRollback, FrappeTestCase):
 
 	def test_lunch_sheet_lists_only_people_with_lunch(self):
 		ws = workbook().worksheets[1]
-		self.assertEqual(ws.title, "Ăn trưa 07.2026")
-		self.assertEqual(ws["A1"].value, "Ăn trưa tháng 7.2026")
+		self.assertEqual(ws.title, "Lunch 07.2026")
+		self.assertEqual(ws["A1"].value, "Lunch 7.2026")
 		self.assertEqual(ws["D1"].value, default_config().lunch_rate)
 		self.assertEqual(
 			[ws.cell(3, c).value for c in range(3, 7)],
-			["Số buổi ăn trưa", "Thành tiền", "Giữ lại", "Nộp quỹ canteen"],
+			["Lunches", "Amount", "Kept", "Paid to Canteen Fund"],
 		)
 		self.assertEqual([ws["A4"].value, ws["B4"].value, ws["C4"].value], [1, "Trần Thị Bình", 16])
 		self.assertEqual(ws["D4"].value, 560_000.0)  # đúng số trên phiếu lương (cột J)
 		self.assertEqual(ws["E4"].value, 0)
 		self.assertEqual(ws["F4"].value, 560_000.0)  # nộp quỹ = thành tiền - giữ lại, ghi SỐ
 		# Lê Văn Cường (bán thời gian) có buổi ăn nhưng không được phụ cấp → không có dòng; kế là Tổng
-		self.assertEqual(ws["B5"].value, "Tổng")
+		self.assertEqual(ws["B5"].value, "Total")
 		self.assertEqual(ws["D5"].value, 560_000.0)
 		self.assertEqual(ws["F5"].value, 560_000.0)
 
@@ -336,7 +336,7 @@ class TestSalaryXlsxEdges(PerTestRollback, FrappeTestCase):
 	def test_empty_period_still_produces_a_signable_form(self):
 		ws = build_workbook(get_columns(), [], FILTERS).worksheets[0]
 		self.assertEqual(ws["A5"].value, SHEET_TITLE)
-		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "STT")
+		self.assertEqual(ws.cell(HEADER_ROW, 1).value, "No.")
 		self.assertIsNotNone(find(ws, SIGN_APPROVED_LABEL))
 
 	def test_including_drafts_stamps_the_period_line(self):
@@ -346,7 +346,7 @@ class TestSalaryXlsxEdges(PerTestRollback, FrappeTestCase):
 		self.assertNotIn(DRAFT_WARNING, clean)
 		ws = workbook(filters=dict(FILTERS, include_drafts=1)).worksheets[0]
 		self.assertIn(DRAFT_WARNING, ws["A6"].value)
-		self.assertIn("Từ ngày: 01/07/2026", ws["A6"].value)
+		self.assertIn("From Date: 01/07/2026", ws["A6"].value)
 
 	def test_download_rejects_a_call_from_another_report(self):
 		"""Bị gọi nhầm từ báo cáo khác thì nói rõ, đừng ném lỗi khó hiểu của `execute()`."""
@@ -354,7 +354,7 @@ class TestSalaryXlsxEdges(PerTestRollback, FrappeTestCase):
 
 		with self.assertRaises(frappe.ValidationError) as cm:
 			download(filters=frappe.as_json({"company": "X"}))
-		self.assertIn("Bảng lương", str(cm.exception))
+		self.assertIn("MVL Salary Register", str(cm.exception))
 
 
 def keyed_rows():
@@ -409,7 +409,9 @@ class TestExportFollowsTheView(PerTestRollback, FrappeTestCase):
 
 		ws = build_workbook(cols, data, FILTERS).worksheets[0]
 		header = [ws.cell(HEADER_ROW, i).value for i in range(1, 4)]
-		self.assertEqual(header, ["STT", "Thực lĩnh sau khi trừ TNCN, BHXH", "Họ tên"])  # STT luôn đầu
+		self.assertEqual(
+			header, ["No.", "Net Pay after PIT and Social Insurance", "Full Name"]
+		)  # STT luôn đầu
 		self.assertIsNone(ws.cell(HEADER_ROW, 4).value)  # Mã NV hệ thống không lên tờ giấy
 
 	def test_an_added_employee_column_is_filled_from_the_employee_record(self):
@@ -479,7 +481,7 @@ class TestExportFollowsTheView(PerTestRollback, FrappeTestCase):
 		view = [view_col("employee_name"), view_col("employee"), view_col("net_t")]
 		cols, data = apply_view(get_columns(), keyed_rows(), view_columns=view, row_keys=["Sal Slip/B"])
 		table = csv_table(cols, data)
-		self.assertEqual(table[0], ["Họ tên", "Mã NV", "Thực lĩnh sau khi trừ TNCN, BHXH"])
+		self.assertEqual(table[0], ["Full Name", "Employee ID", "Net Pay after PIT and Social Insurance"])
 		self.assertEqual(table[1], ["Lê Văn Cường", "HR-EMP-00002", 25_994_783.0])
 		self.assertEqual(table[2], [TOTAL_LABEL, None, 25_994_783.0])
 		self.assertEqual(len(table), 3)

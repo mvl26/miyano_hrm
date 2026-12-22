@@ -27,7 +27,7 @@ from miyano_hrm.miyano_payroll.tests.test_salary_slip_mvl import (
 	slip_amounts,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import default_company, print_like_print_view
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 PAYROLL = {"payroll_based_on": "Attendance", "lunch_rate_per_day": 50_000}
@@ -206,7 +206,7 @@ class TestGrossSetup(GrossCase):
 	def test_fund_rates_cannot_exceed_the_total(self):
 		s = frappe.get_single("Payroll Settings")
 		s.health_employee_rate = 0.2  # tổng BH NLĐ chỉ 10,5% → BHXH sẽ âm
-		with self.assertRaisesRegex(frappe.ValidationError, "BHYT"):
+		with self.assertRaisesRegex(frappe.ValidationError, "Health insurance"):
 			s.save()
 
 
@@ -224,10 +224,16 @@ class TestGrossRegister(GrossCase):
 		row = next(r for r in data if r.get("employee") == emp)
 
 		labels = [c["label"] for c in columns]
-		for label in ("Đánh giá chuyên cần", "TN miễn thuế", "BHYT - NLĐ", "BHTN - Công ty", "Thực lĩnh"):
+		for label in (
+			"Diligence Rating",
+			"Tax-exempt Income",
+			"Health Insurance - Employee",
+			"Unemployment Insurance - Employer",
+			"Net Pay",
+		):
 			self.assertIn(label, labels)
-		self.assertNotIn("Thu nhập làm căn cứ quy đổi", labels)
-		self.assertEqual((row["work_type"], row["pay_mode"]), ("Toàn thời gian", "GROSS"))
+		self.assertNotIn("Income Basis for Conversion", labels)
+		self.assertEqual((row["work_type"], row["pay_mode"]), ("Full-time", "GROSS"))
 		self.assertEqual(row["ins_employee_s"], 2_625_000)  # tổng ba quỹ
 		self.assertEqual(row["ins_company_r"], 5_375_000)
 		# tờ giấy phải tự cộng được: các khoản thu nhập = Tổng thu nhập; tổng - BH - thuế = thực lĩnh
@@ -267,14 +273,14 @@ class TestGrossRegister(GrossCase):
 		ws = build_workbook(columns, data, PERIOD, config=config_from_settings()).worksheets[0]
 		at = {ws.cell(HEADER_ROW, c).value: c for c in range(1, ws.max_column + 1)}
 		for label, value in (
-			("BHXH - NLĐ", 0.08),
-			("BHXH - Công ty", 0.175),
-			("BHYT - NLĐ", 0.015),
-			("BHYT - Công ty", 0.03),
-			("BHTN - NLĐ", 0.01),
-			("BHTN - Công ty", 0.01),
-			("KPCĐ", 0.02),
-			("Thưởng chuyên cần", 30_000),
+			("Social Insurance - Employee", 0.08),
+			("Social Insurance - Employer", 0.175),
+			("Health Insurance - Employee", 0.015),
+			("Health Insurance - Employer", 0.03),
+			("Unemployment Insurance - Employee", 0.01),
+			("Unemployment Insurance - Employer", 0.01),
+			("Trade Union Fee", 0.02),
+			("Diligence Bonus", 30_000),
 		):
 			self.assertAlmostEqual(ws.cell(CONSTANTS_ROW, at[label]).value, value, msg=label)
 
@@ -285,7 +291,7 @@ class TestGrossPrintAndSplit(GrossCase):
 		frappe.reload_doc("miyano_payroll", "print_format", "phieu_luong_mvl", force=True)
 		ss = make_slip(self.official("gross_print@codes.com"), salary_type=GROSS_OFFICIAL)
 		ss.submit()
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		for text in ("GROSS", "Thưởng chuyên cần", "BHXH", "BHYT", "BHTN", "Thu nhập miễn thuế", "THỰC LĨNH"):
 			self.assertIn(text, html)
 		self.assertNotIn("nộp thay", html)

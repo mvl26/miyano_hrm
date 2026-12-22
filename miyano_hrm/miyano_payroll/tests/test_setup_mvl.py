@@ -164,4 +164,6 @@ class TestSetupMVL(PerTestRollback, FrappeTestCase):
 			self.assertEqual(
 				frappe.db.get_value("Custom Field", f"{doctype}-{fieldname}", "description"), text, fieldname
 			)
-		self.assertIn("lũy tiến", FIELD_DESCRIPTIONS[("Salary Structure Assignment", "custom_is_resident")])
+		self.assertIn(
+			"progressive", FIELD_DESCRIPTIONS[("Salary Structure Assignment", "custom_is_resident")]
+		)

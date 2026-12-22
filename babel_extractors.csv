@@ -1,0 +1,11 @@
+**/seed_data/hr_workspaces.json,miyano_hrm.gettext_extractors.seed_workspaces
+**/seed_data/hr_customizations.json,miyano_hrm.gettext_extractors.seed_customizations
+**/seed_data/attendance_code.json,miyano_hrm.gettext_extractors.seed_records
+**/seed_data/leave_type.json,miyano_hrm.gettext_extractors.seed_records
+**/seed_data/hr_reports.json,miyano_hrm.gettext_extractors.seed_records
+**/translations/vi.csv,miyano_hrm.gettext_extractors.translation_contexts
+**/fixtures/property_setter.json,miyano_hrm.gettext_extractors.property_setters
+**/page/*/*.json,miyano_hrm.gettext_extractors.page
+**/print_format/*/*.json,miyano_hrm.gettext_extractors.print_format
+**/number_card/*/*.json,miyano_hrm.gettext_extractors.number_card
+**/modules.txt,miyano_hrm.gettext_extractors.module_names

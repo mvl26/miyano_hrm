@@ -13,25 +13,29 @@ frappe.ui.form.on("Monthly Attendance Sheet", {
 		frm.set_df_property("employees", "cannot_delete_rows", true);
 
 		if (frm.doc.docstatus === 0) {
-			frm.add_custom_button(__("Lấy nhân viên"), () => pick_employees(frm));
+			frm.add_custom_button(__("Get Employees", null, "Monthly Attendance Sheet"), () =>
+				pick_employees(frm)
+			);
 
-			frm.add_custom_button(__("Lấy dữ liệu chấm công"), () => {
+			frm.add_custom_button(__("Get Attendance Data"), () => {
 				frm.call({
 					doc: frm.doc,
 					method: "populate_from_attendance",
 					freeze: true,
-					freeze_message: __("Đang lấy dữ liệu chấm công..."),
+					freeze_message: __("Fetching attendance data..."),
 				}).then((r) => {
 					frm.refresh_field("employees");
 					frappe.show_alert({
-						message: __("Đã lấy {0} nhân viên vào bảng công.", [r.message || 0]),
+						message: __("Added {0} employees to the attendance sheet.", [
+							r.message || 0,
+						]),
 						indicator: "green",
 					});
 				});
 			});
 
 			// còn nháp thì vẫn sửa được — cho quay lại bước soát cho nhanh
-			frm.add_custom_button(__("Soát công"), () => {
+			frm.add_custom_button(__("Review Attendance"), () => {
 				frappe.route_options = {
 					month: frm.doc.month,
 					year: frm.doc.year,
@@ -44,30 +48,33 @@ frappe.ui.form.on("Monthly Attendance Sheet", {
 		}
 
 		if (frm.doc.docstatus === 1) {
-			frm.add_custom_button(__("Tính lương"), () => run_payroll(frm), __("Lương"));
+			frm.add_custom_button(__("Calculate Salary"), () => run_payroll(frm), __("Salary"));
 			frm.add_custom_button(
-				__("Xem phiếu lương"),
+				__("View Salary Slips"),
 				() => {
 					frappe.set_route("List", "Salary Slip", {
 						start_date: frm.doc.from_date,
 						end_date: frm.doc.to_date,
 					});
 				},
-				__("Lương")
+				__("Salary")
 			);
-			frm.page.set_inner_btn_group_as_primary(__("Lương"));
+			frm.page.set_inner_btn_group_as_primary(__("Salary"));
 		}
 
-		frm.add_custom_button(__("Bảng công tháng"), () => {
-			frappe.route_options = {
-				month: frm.doc.month,
-				year: frm.doc.year,
-				company: frm.doc.company,
-				department: frm.doc.department,
-				...sheet_selection(frm),
-			};
-			frappe.set_route("query-report", "Monthly Attendance Report");
-		});
+		frm.add_custom_button(
+			__("Monthly Attendance Sheet", null, "Monthly Attendance Sheet"),
+			() => {
+				frappe.route_options = {
+					month: frm.doc.month,
+					year: frm.doc.year,
+					company: frm.doc.company,
+					department: frm.doc.department,
+					...sheet_selection(frm),
+				};
+				frappe.set_route("query-report", "Monthly Attendance Report");
+			}
+		);
 	},
 });
 
@@ -93,22 +100,22 @@ function pick_employees(frm) {
 		doc: frm.doc,
 		method: "employee_choices",
 		freeze: true,
-		freeze_message: __("Đang lấy danh sách nhân viên..."),
+		freeze_message: __("Fetching the employee list..."),
 	}).then((r) => {
 		const data = r.message || {};
 		const people = data.employees || [];
 		if (!people.length) {
 			frappe.msgprint(
-				__("Không có nhân viên nào trong công ty / phòng ban / tháng của bảng này.")
+				__("There are no employees in the company / department / month of this sheet.")
 			);
 			return;
 		}
 		miyano_hrm.employee_picker.open({
-			title: __("Lấy nhân viên — tháng {0}/{1}", [frm.doc.month, frm.doc.year]),
+			title: __("Get Employees - Month {0}/{1}", [frm.doc.month, frm.doc.year]),
 			people: people,
 			note: data.carried_from
 				? __(
-						"Đã bỏ tick sẵn những người bảng {0} (tháng trước) đã bỏ. Kiểm tra lại rồi bấm Áp dụng.",
+						"People excluded from sheet {0} (previous month) are already unticked. Review, then click Apply.",
 						[`<b>${frappe.utils.escape_html(data.carried_from)}</b>`]
 				  )
 				: "",
@@ -123,12 +130,12 @@ function apply_employee_choice(frm, keep, total) {
 		method: "apply_employee_choice",
 		args: { employees: keep },
 		freeze: true,
-		freeze_message: __("Đang lấy lại dữ liệu chấm công..."),
+		freeze_message: __("Fetching attendance data again..."),
 	}).then((r) => {
 		frm.dirty();
 		return frm.save().then(() => {
 			frappe.show_alert({
-				message: __("Bảng công có {0} nhân viên (bỏ {1}).", [
+				message: __("The attendance sheet has {0} employees ({1} excluded).", [
 					r.message || 0,
 					total - keep.length,
 				]),
@@ -147,11 +154,12 @@ function show_selection_headline(frm) {
 	}
 	const parts = [];
 	if (only_employees.length)
-		parts.push(__("chỉ gồm {0} nhân viên đã chọn", [only_employees.length]));
-	if (excluded_employees.length) parts.push(__("bỏ {0} nhân viên", [excluded_employees.length]));
+		parts.push(__("only the {0} selected employees", [only_employees.length]));
+	if (excluded_employees.length)
+		parts.push(__("{0} employees excluded", [excluded_employees.length]));
 	frm.dashboard.set_headline(
 		__(
-			"Bảng này {0}. Khi chốt, chỉ những người có tên trong bảng bị khoá kỳ; người bị bỏ phải chốt ở một bảng khác.",
+			"This sheet {0}. On finalizing, only the people on this sheet have their period locked; excluded people must be finalized on another sheet.",
 			[parts.join(", ")]
 		),
 		"blue"
@@ -163,31 +171,32 @@ function run_payroll(frm) {
 		doc: frm.doc,
 		method: "create_salary_slips",
 		freeze: true,
-		freeze_message: __("Đang tính lương theo bảng công đã chốt..."),
+		freeze_message: __("Calculating salary from the finalized attendance sheet..."),
 	}).then((r) => {
 		const m = r.message || {};
 		const lines = [];
-		if (m.created?.length) lines.push(__("Đã tạo mới: <b>{0}</b> phiếu", [m.created.length]));
+		if (m.created?.length)
+			lines.push(__("Newly created: <b>{0}</b> slips", [m.created.length]));
 		if (m.refreshed?.length)
-			lines.push(__("Đã lấy lại số công cho: <b>{0}</b> phiếu nháp", [m.refreshed.length]));
+			lines.push(__("Workdays refreshed for: <b>{0}</b> draft slips", [m.refreshed.length]));
 		if (m.submitted?.length)
 			lines.push(
 				__(
-					"Bỏ qua <b>{0}</b> phiếu ĐÃ SUBMIT (muốn đổi số đã trả thì phải huỷ phiếu trước): {1}",
+					"Skipped <b>{0}</b> SUBMITTED slips (cancel a slip first to change an amount already paid): {1}",
 					[m.submitted.length, m.submitted.join(", ")]
 				)
 			);
 		if (m.failed?.length)
 			lines.push(
-				__("<span class='text-danger'>Không tính được {0} phiếu:</span><br>{1}", [
+				__("<span class='text-danger'>Could not calculate {0} slips:</span><br>{1}", [
 					m.failed.length,
 					m.failed.join("<br>"),
 				])
 			);
 
 		frappe.msgprint({
-			title: __("Kết quả tính lương"),
-			message: lines.join("<br>") || __("Không có gì để tính."),
+			title: __("Salary Calculation Result"),
+			message: lines.join("<br>") || __("Nothing to calculate."),
 			indicator: m.failed?.length ? "red" : "green",
 		});
 	});

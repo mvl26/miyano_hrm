@@ -21,59 +21,59 @@
   {
    "fieldname": "intro_html",
    "fieldtype": "HTML",
-   "options": "<p>Đây là <b>nguồn sự thật</b> cho lịch làm việc. Holiday List là kết quả <i>sinh ra</i> từ đây — đừng sửa tay Holiday List, sửa ở đây rồi bấm sinh lại.</p><p>Ngày làm việc trong tuần khai trên từng <b>Ca</b> (Shift Type); ô dưới đây chỉ là lịch mặc định cho nhân viên chưa phân ca.</p><p><b>Sửa ở trang này là đổi mẫu số của phiếu lương.</b> Xem bảng số ngày công trước/sau ở cuối trang trước khi lưu.</p>"
+   "options": "<p>This is the <b>source of truth</b> for the work calendar. The Holiday List is <i>generated</i> from here: do not edit the Holiday List by hand; edit here and generate again.</p><p>Working days of the week are set on each <b>Shift</b> (Shift Type); the field below is only the default calendar for employees without a shift.</p><p><b>Editing this page changes the denominator of the salary slip.</b> Check the before/after workday table at the bottom of the page before saving.</p>"
   },
   {
    "fieldname": "company",
    "fieldtype": "Link",
-   "label": "Công ty",
+   "label": "Company",
    "options": "Company",
    "reqd": 1
   },
   {
    "fieldname": "default_days_section",
    "fieldtype": "Section Break",
-   "label": "Lịch làm việc mặc định"
+   "label": "Default Work Calendar"
   },
   {
-   "description": "Những thứ trong tuần công ty đi làm, dùng cho nhân viên chưa phân ca hoặc ca chưa khai. Ca có khai riêng thì ca thắng.",
+   "description": "The weekdays the company works, used for employees without a shift or whose shift has no working days set. A shift with its own setting takes precedence.",
    "fieldname": "default_working_days",
    "fieldtype": "Table",
-   "label": "Ngày làm việc mặc định",
+   "label": "Default Working Days",
    "options": "Assignment Rule Day"
   },
   {
    "fieldname": "calendar_days_section",
    "fieldtype": "Section Break",
-   "label": "Ngày đặc biệt trong năm"
+   "label": "Special Days of the Year"
   },
   {
-   "description": "Mọi ngày KHÁC với lịch tuần. <b>Nghỉ lễ</b>: Tết Nguyên Đán, Giỗ Tổ, lễ riêng công ty, nghỉ ghép — đều hưởng nguyên lương và sẽ được đẩy xuống Holiday List. <b>Làm bù</b>: ngày cuối tuần phải đi làm. Lễ dương (1/1, 30/4, 1/5, 1/9, 2/9) tự sinh, không cần nhập. Lễ rơi vào ngày nghỉ sẽ tự sinh nghỉ bù. <b>Ngày làm bù nên nằm cùng tháng với ngày nghỉ ghép nó bù cho</b>, nếu không số ngày công của hai tháng đều đổi.",
+   "description": "Every day that DIFFERS from the weekly schedule. <b>Public Holiday</b>: Lunar New Year, Hung Kings' Commemoration, company holidays, bridge days: all with full pay, pushed down to the Holiday List. <b>Make-up Working Day</b>: a weekend day that must be worked. Solar-calendar holidays (1/1, 30/4, 1/5, 1/9, 2/9) are generated automatically; no need to enter them. A holiday falling on a day off automatically gets a compensatory day off. <b>A make-up working day should be in the same month as the bridge day it compensates</b>; otherwise the workday count of both months changes.",
    "fieldname": "calendar_days",
    "fieldtype": "Table",
-   "label": "Ngày đặc biệt",
+   "label": "Special Days",
    "options": "Work Calendar Day"
   },
   {
    "fieldname": "generate_section",
    "fieldtype": "Section Break",
-   "label": "Sinh Holiday List"
+   "label": "Generate Holiday List"
   },
   {
-   "description": "Năm cần sinh / cập nhật lịch nghỉ lễ.",
+   "description": "Year for which to generate / update the public holiday list.",
    "fieldname": "generate_for_year",
    "fieldtype": "Int",
-   "label": "Sinh cho năm"
+   "label": "Generate for Year"
   },
   {
    "fieldname": "generate_button",
    "fieldtype": "Button",
-   "label": "Sinh / Cập nhật Holiday List"
+   "label": "Generate / Update Holiday List"
   },
   {
    "fieldname": "preview_html",
    "fieldtype": "HTML",
-   "label": "Số ngày công từng tháng"
+   "label": "Workdays per Month"
   }
  ],
  "index_web_pages_for_search": 1,

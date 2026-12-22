@@ -9,7 +9,7 @@
 frappe.pages["attendance-review"].on_page_load = function (wrapper) {
 	const page = frappe.ui.make_app_page({
 		parent: wrapper,
-		title: __("Soát công tháng"),
+		title: __("Monthly Attendance Review"),
 		single_column: true,
 	});
 	new AttendanceReview(page);
@@ -29,7 +29,7 @@ class AttendanceReview {
 	make_filters() {
 		const today = frappe.datetime.now_date(true);
 		this.month = this.page.add_select(
-			__("Tháng"),
+			__("Month"),
 			Array.from({ length: 12 }, (_, i) => ({ label: String(i + 1), value: String(i + 1) }))
 		);
 		this.month.val(String(today.getMonth() + 1));
@@ -37,20 +37,20 @@ class AttendanceReview {
 		this.year = this.page.add_field({
 			fieldtype: "Int",
 			fieldname: "year",
-			label: __("Năm"),
+			label: __("Year"),
 			default: today.getFullYear(),
 		});
 		this.company = this.page.add_field({
 			fieldtype: "Link",
 			fieldname: "company",
-			label: __("Công ty"),
+			label: __("Company"),
 			options: "Company",
 			default: frappe.defaults.get_user_default("Company"),
 		});
 		this.department = this.page.add_field({
 			fieldtype: "Link",
 			fieldname: "department",
-			label: __("Phòng ban"),
+			label: __("Department"),
 			options: "Department",
 		});
 
@@ -77,13 +77,13 @@ class AttendanceReview {
 						.then((r) => r.message || []),
 				change: refresh_soon,
 			});
-		this.only_employees = employee_picker("only_employees", __("Nhân viên"));
-		this.excluded_employees = employee_picker("excluded_employees", __("Bỏ nhân viên"));
+		this.only_employees = employee_picker("only_employees", __("Employee"));
+		this.excluded_employees = employee_picker("excluded_employees", __("Exclude Employees"));
 		// giá trị phải khớp `SORT_OPTIONS` ở monthly_attendance_report.py
 		this.sort_by = this.page.add_field({
 			fieldtype: "Select",
 			fieldname: "sort_by",
-			label: __("Sắp xếp"),
+			label: __("Sort By"),
 			options: ["Họ và tên", "Tên", "Mã nhân viên", "Phòng ban", "Thứ tự đã chọn"],
 			default: "Họ và tên",
 		});
@@ -119,15 +119,19 @@ class AttendanceReview {
 	}
 
 	make_actions() {
-		this.page.set_primary_action(__("Lưu tất cả"), () => this.save_all());
-		this.page.set_secondary_action(__("Tải lại"), () => this.refresh());
+		this.page.set_primary_action(__("Save All"), () => this.save_all());
+		this.page.set_secondary_action(__("Reload"), () => this.refresh());
 		// chặng nối của luồng: soát xong thì về báo cáo xem lại, rồi chốt công
-		this.page.add_inner_button(__("Về bảng công tháng"), () => this.go_to_report());
-		this.page.add_inner_button(__("Chốt công tháng"), () => this.go_to_sheet());
+		this.page.add_inner_button(__("Back to Monthly Attendance Sheet"), () =>
+			this.go_to_report()
+		);
+		this.page.add_inner_button(__("Finalize Monthly Attendance"), () => this.go_to_sheet());
 		// Sinh bù công cho nhân viên miễn chấm công. KHÔNG dành cho việc hằng ngày (lượt quét mỗi
 		// giờ đã lo) — chỉ cho ba lúc nó không với tới: bù ngoài cửa sổ 31 ngày, dựng lại sau khi
 		// huỷ chốt kỳ, và chạy ngay lúc soát công. Xem trước rồi mới ghi vì nó đụng số liệu lương.
-		this.page.add_inner_button(__("Sinh công miễn chấm công"), () => this.preview_exempt());
+		this.page.add_inner_button(__("Generate Workdays for Exempt Employees"), () =>
+			this.preview_exempt()
+		);
 	}
 
 	preview_exempt() {
@@ -135,7 +139,7 @@ class AttendanceReview {
 			method: "miyano_hrm.miyano_timekeeping.attendance_exempt.preview_month",
 			args: this.filters(),
 			freeze: true,
-			freeze_message: __("Đang kiểm tra ngày công..."),
+			freeze_message: __("Checking workdays..."),
 			callback: (r) => this.show_exempt_plan(r.message),
 		});
 	}
@@ -146,21 +150,23 @@ class AttendanceReview {
 		const viec = (s.create || 0) + (s.repair || 0) + (s.attach || 0);
 		if (!viec && !(plan.rows || []).length) {
 			frappe.msgprint({
-				title: __("Không có gì để sửa"),
-				message: __("Mọi ngày công của nhân viên miễn chấm công trong tháng này đã đúng."),
+				title: __("Nothing to Fix"),
+				message: __(
+					"All workdays of check-in-exempt employees this month are already correct."
+				),
 				indicator: "green",
 			});
 			return;
 		}
 
 		const NHAN = {
-			create: __("Tạo mới (X)"),
-			repair: __("Sửa về đủ công"),
-			attach: __("Ghi giờ vào/ra"),
-			leave: __("Giữ nguyên — nghỉ phép"),
-			trip_wfh: __("Giữ nguyên — công tác / làm ở nhà"),
-			request: __("Giữ nguyên — có đơn chấm công"),
-			locked: __("Bỏ qua — kỳ đã chốt"),
+			create: __("Create (X)"),
+			repair: __("Set to Full Workday"),
+			attach: __("Record Check-in/out Times"),
+			leave: __("Keep: leave"),
+			trip_wfh: __("Keep: business trip / work from home"),
+			request: __("Keep: attendance request exists"),
+			locked: __("Skip: period finalized"),
 		};
 		const hang = (plan.rows || [])
 			.map(
@@ -174,45 +180,44 @@ class AttendanceReview {
 			.join("");
 
 		const d = new frappe.ui.Dialog({
-			title: __("Sinh công cho nhân viên miễn chấm công"),
+			title: __("Generate Workdays for Check-in-Exempt Employees"),
 			size: "large",
 			fields: [
 				{
 					fieldtype: "HTML",
 					options: `<p>${
 						viec
-							? __("Sẽ tạo {0} ngày, sửa {1} ngày, ghi giờ vào/ra {2} ngày.", [
-									s.create || 0,
-									s.repair || 0,
-									s.attach || 0,
-							  ])
+							? __(
+									"Will create {0} days, fix {1} days and record check-in/out times for {2} days.",
+									[s.create || 0, s.repair || 0, s.attach || 0]
+							  )
 							: __(
-									"Không có ngày nào cần sửa. {0} ngày dưới đây được giữ nguyên có chủ ý:",
+									"No days need fixing. The {0} days below are intentionally left unchanged:",
 									[(plan.rows || []).length]
 							  )
 					}</p>
 					<div style="max-height:50vh;overflow:auto">
 					<table class="table table-bordered">
 						<thead><tr>
-							<th>${__("Nhân viên")}</th><th>${__("Ngày")}</th>
-							<th>${__("Việc sẽ làm")}</th><th>${__("Mã cũ")}</th>
+							<th>${__("Employee")}</th><th>${__("Date")}</th>
+							<th>${__("Action", null, "Monthly Attendance Review")}</th><th>${__("Old Code")}</th>
 						</tr></thead>
 						<tbody>${hang}</tbody>
 					</table></div>`,
 				},
 			],
-			primary_action_label: __("Ghi {0} thay đổi", [viec]),
+			primary_action_label: __("Write {0} Changes", [viec]),
 			primary_action: () => {
 				d.hide();
 				frappe.call({
 					method: "miyano_hrm.miyano_timekeeping.attendance_exempt.generate_for_month",
 					args: this.filters(),
 					freeze: true,
-					freeze_message: __("Đang ghi ngày công..."),
+					freeze_message: __("Writing workdays..."),
 					callback: (r) => {
 						const done = (r.message && r.message.summary) || {};
 						frappe.show_alert({
-							message: __("Đã tạo {0}, sửa {1}, ghi giờ {2} ngày.", [
+							message: __("Created {0}, fixed {1}, recorded times for {2} days.", [
 								done.create || 0,
 								done.repair || 0,
 								done.attach || 0,
@@ -239,7 +244,7 @@ class AttendanceReview {
 			method: "miyano_hrm.miyano_timekeeping.doctype.monthly_attendance_sheet.monthly_attendance_sheet.get_or_create_sheet",
 			args: f,
 			freeze: true,
-			freeze_message: __("Đang mở bảng chốt công..."),
+			freeze_message: __("Opening the attendance sheet..."),
 			callback: (r) => {
 				if (r.message) frappe.set_route("Form", "Monthly Attendance Sheet", r.message);
 			},
@@ -262,7 +267,7 @@ class AttendanceReview {
 		if (!this.pending.size) return this.refresh();
 		frappe.confirm(
 			__(
-				"Còn {0} ô đã sửa chưa lưu. Tải lại lưới theo danh sách mới sẽ bỏ các thay đổi đó?",
+				"{0} edited cells are not saved yet. Reload the grid with the new list and discard those changes?",
 				[this.pending.size]
 			),
 			() => this.refresh()
@@ -288,7 +293,7 @@ class AttendanceReview {
 		this.data = data;
 		if (!data.rows.length) {
 			this.body.html(
-				`<div class="text-muted p-4">${__("Không có nhân viên nào trong kỳ này.")}</div>`
+				`<div class="text-muted p-4">${__("There are no employees in this period.")}</div>`
 			);
 			return;
 		}
@@ -299,9 +304,9 @@ class AttendanceReview {
 
 		let html =
 			'<div class="table-responsive"><table class="table table-bordered ar-grid"><thead><tr>';
-		html += `<th class="ar-emp">${__("Nhân viên")}</th>`;
+		html += `<th class="ar-emp">${__("Employee")}</th>`;
 		for (const d of days) html += `<th>${d}</th>`;
-		html += `<th>${__("Tổng công")}</th></tr></thead><tbody>`;
+		html += `<th>${__("Total Paid Days")}</th></tr></thead><tbody>`;
 
 		for (const row of data.rows) {
 			const flags = (data.flags || {})[row.employee] || {};
@@ -332,19 +337,21 @@ class AttendanceReview {
 		// Ngày nghỉ tuần / lễ / ngoài thời gian làm việc cũng không có bản ghi, nhưng đó là đúng.
 		const is_new = !attendance && flags.includes("NO_RECORD");
 		if (!attendance && !is_new) {
-			frappe.msgprint(__("Ngày này không phải ngày làm việc nên không có công để bổ sung."));
+			frappe.msgprint(__("This is not a working day, so there is no workday to add."));
 			return;
 		}
 
 		const d = new frappe.ui.Dialog({
 			title: is_new
-				? __("Bổ sung công ngày {0}", [$cell.data("day")])
-				: __("Sửa mã công ngày {0}", [$cell.data("day")]),
+				? __("Add Workday on {0}", [$cell.data("day")])
+				: __("Change Attendance Code on {0}", [$cell.data("day")]),
 			fields: [
 				{
 					fieldtype: "Link",
 					fieldname: "code",
-					label: is_new ? __("Mã công") : __("Mã công mới"),
+					label: is_new
+						? __("Attendance Code", null, "Monthly Attendance Review")
+						: __("New Attendance Code"),
 					options: "Attendance Code",
 					reqd: 1,
 					default: $cell.text().trim(),
@@ -352,12 +359,14 @@ class AttendanceReview {
 				{
 					fieldtype: "Small Text",
 					fieldname: "reason",
-					label: __("Lý do điều chỉnh"),
+					label: __("Adjustment Reason"),
 					reqd: 1,
-					description: __("Bắt buộc — lý do được ghi vào Nhật ký điều chỉnh công."),
+					description: __(
+						"Required: the reason is written to the Attendance Correction Log."
+					),
 				},
 			],
-			primary_action_label: __("Ghi nhận"),
+			primary_action_label: __("Record", null, "Monthly Attendance Review"),
 			primary_action: (values) => {
 				if (is_new) {
 					const employee = $cell.data("employee");
@@ -389,14 +398,16 @@ class AttendanceReview {
 
 	update_pending_label() {
 		this.page.set_indicator(
-			this.pending.size ? __("{0} ô chờ lưu", [this.pending.size]) : __("Chưa có thay đổi"),
+			this.pending.size
+				? __("{0} cells pending save", [this.pending.size])
+				: __("No Changes Yet"),
 			this.pending.size ? "orange" : "gray"
 		);
 	}
 
 	save_all() {
 		if (!this.pending.size) {
-			frappe.msgprint(__("Chưa có ô nào được sửa."));
+			frappe.msgprint(__("No cell has been changed yet."));
 			return;
 		}
 		frappe
@@ -404,18 +415,18 @@ class AttendanceReview {
 				method: "miyano_hrm.miyano_timekeeping.attendance_review.apply_corrections_bulk",
 				args: { corrections: Array.from(this.pending.values()) },
 				freeze: true,
-				freeze_message: __("Đang lưu điều chỉnh..."),
+				freeze_message: __("Saving adjustments..."),
 			})
 			.then((r) => {
 				const n = (r.message || {}).applied || 0;
 				frappe.show_alert({
-					message: __("Đã lưu {0} điều chỉnh", [n]),
+					message: __("Saved {0} adjustments", [n]),
 					indicator: "green",
 				});
 				this.refresh();
 				// soát xong thường là đi tiếp, nên hỏi luôn thay vì bắt tự nhớ đường
 				frappe.confirm(
-					__("Đã lưu {0} điều chỉnh. Xem lại bảng công tháng bây giờ?", [n]),
+					__("Saved {0} adjustments. Review the monthly attendance sheet now?", [n]),
 					() => this.go_to_report()
 				);
 			});

@@ -52,9 +52,9 @@ def require_timekeeping_role():
 		return
 	if TIMEKEEPING_ROLES.isdisjoint(frappe.get_roles()):
 		frappe.throw(
-			_("Chỉ Nhân sự mới được soát và điều chỉnh công."),
+			_("Only HR can review and adjust attendance."),
 			frappe.PermissionError,
-			title=_("Không có quyền"),
+			title=_("Not Permitted", context="Monthly Attendance Review"),
 		)
 
 
@@ -66,11 +66,11 @@ def flag_labels() -> dict:
 	mỗi request nhận đúng ngôn ngữ của mình.
 	"""
 	return {
-		FLAG_SINGLE_PUNCH: _("Chỉ có 1 lượt chấm"),
-		FLAG_SHORT_HOURS: _("Thiếu giờ so với quy định"),
-		FLAG_NO_RECORD: _("Ngày làm việc không có bản ghi"),
-		FLAG_CHECKIN_ON_HOLIDAY: _("Ngày nghỉ nhưng có chấm công"),
-		FLAG_ABSENT: _("Vắng không lý do"),
+		FLAG_SINGLE_PUNCH: _("Only one punch"),
+		FLAG_SHORT_HOURS: _("Fewer hours than required"),
+		FLAG_NO_RECORD: _("Working day without a record"),
+		FLAG_CHECKIN_ON_HOLIDAY: _("Day off but checked in"),
+		FLAG_ABSENT: _("Unexcused absence"),
 	}
 
 
@@ -233,9 +233,9 @@ def apply_correction(attendance: str, code: str, reason: str | None = None) -> d
 	đường thường; ta chạy lại cầu nối mã công rồi `db_set` kết quả — cùng bộ field mà một lần nhập
 	tay hợp lệ sẽ đặt, không hơn."""
 	if not reason or not reason.strip():
-		frappe.throw(_("Phải nhập lý do điều chỉnh."))
+		frappe.throw(_("An adjustment reason is required."))
 	if not frappe.db.exists("Attendance Code", code):
-		frappe.throw(_("Mã công {0} không tồn tại.").format(code))
+		frappe.throw(_("Attendance code {0} does not exist.").format(code))
 
 	doc = frappe.get_doc("Attendance", attendance)
 	doc.check_permission("write")
@@ -309,9 +309,9 @@ def create_reviewed_day(employee: str, date: str, code: str, reason: str | None 
 	tuần / lễ thì không phải ô thiếu công, và mọi đường nhập tay khác cũng bỏ qua những ngày đó."""
 	require_timekeeping_role()
 	if not reason or not reason.strip():
-		frappe.throw(_("Phải nhập lý do điều chỉnh."))
+		frappe.throw(_("An adjustment reason is required."))
 	if not frappe.db.exists("Attendance Code", code):
-		frappe.throw(_("Mã công {0} không tồn tại.").format(code))
+		frappe.throw(_("Attendance code {0} does not exist.").format(code))
 
 	from miyano_hrm.miyano_timekeeping.work_schedule import is_working_day
 
@@ -321,13 +321,13 @@ def create_reviewed_day(employee: str, date: str, code: str, reason: str | None 
 	)
 	if existing:
 		frappe.throw(
-			_("Ngày {0} đã có bản ghi công {1} — hãy sửa bản ghi đó thay vì tạo mới.").format(
-				frappe.utils.formatdate(day), existing
-			)
+			_(
+				"Day {0} already has attendance record {1}. Edit that record instead of creating a new one."
+			).format(frappe.utils.formatdate(day), existing)
 		)
 	if not is_working_day(employee, day):
 		frappe.throw(
-			_("Ngày {0} không phải ngày làm việc của nhân viên này.").format(frappe.utils.formatdate(day))
+			_("Day {0} is not a working day for this employee.").format(frappe.utils.formatdate(day))
 		)
 
 	doc = frappe.get_doc(

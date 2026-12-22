@@ -13,27 +13,27 @@
  "fields": [
   {
    "columns": 3,
-   "description": "Áp dụng khi thu nhập tính thuế < ngưỡng này (bậc cuối để trống = vô cực).",
+   "description": "Applies when taxable income < this threshold (leave the last bracket blank = infinity).",
    "fieldname": "threshold_upto",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Ngưỡng trên (<)"
+   "label": "Upper Threshold (<)"
   },
   {
    "columns": 2,
    "fieldname": "rate",
    "fieldtype": "Percent",
    "in_list_view": 1,
-   "label": "Thuế suất",
+   "label": "Tax Rate",
    "reqd": 1
   },
   {
    "columns": 3,
-   "description": "Số trừ của biểu lũy tiến từng phần.",
+   "description": "Amount subtracted in the progressive tax table.",
    "fieldname": "subtract",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Trừ"
+   "label": "Subtract"
   }
  ],
  "istable": 1,

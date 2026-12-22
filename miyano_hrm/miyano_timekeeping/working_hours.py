@@ -341,7 +341,7 @@ def get_week_buckets(year, month):
 			order.append(key)
 		buckets[key].append(day)
 
-	return [{"label": f"{_('Week')} {i}", "days": buckets[key]} for i, key in enumerate(order, start=1)]
+	return [{"label": _("Week {0}").format(i), "days": buckets[key]} for i, key in enumerate(order, start=1)]
 
 
 def prepare_filters(filters):

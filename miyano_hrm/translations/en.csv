@@ -1,0 +1,476 @@
+Nghỉ phép năm,Annual Leave
+Nghỉ ốm,Sick Leave
+Nghỉ chăm con ốm,Child Sick Care Leave
+Sáng,Morning
+Chiều,Afternoon
+Có,Yes
+Không,No
+Ngày nghỉ,Day Off
+Ngoài giờ,Outside Hours
+Tự động,Auto
+Công ty không nấu,Company Not Cooking
+Ăn ở ngoài,Ate Elsewhere
+Nháp,Draft
+Chờ COO duyệt,Awaiting COO Approval
+COO đã duyệt,COO Approved
+Đã ra QĐ,Decision Issued
+Hoàn tất,Completed
+Từ chối,Rejected
+Thử việc,Probation
+Xác định thời hạn,Fixed Term
+Không xác định thời hạn,Indefinite Term
+Khoán việc,Piecework
+Cộng tác viên,Collaborator
+Hợp đồng,Contract
+Phụ lục,Annex
+Biên bản thanh lý,Liquidation Record
+Dự thảo,Draft
+Hiệu lực,In Effect
+Sắp hết hạn,Expiring Soon
+Hết hạn,Expired
+Đã thanh lý,Liquidated
+HĐLĐ - Xem lương,Employment Contract - View Salary
+Công,Workday
+Phép,Annual Leave
+Ốm,Sick
+Thai sản,Maternity
+TNLĐ,Work Accident
+Nghỉ bù,Compensatory Off
+Việc riêng,Personal Leave
+Không lương,Unpaid
+Vắng,Absent
+Họ và tên,Full Name
+Tên,Given Name
+Mã nhân viên,Employee ID
+Phòng ban,Department
+Thứ tự đã chọn,Selected Order
+Nghỉ lễ,Public Holiday
+Làm bù,Make-up Working Day
+BẢNG CHẤM CÔNG THEO THÁNG,MONTHLY ATTENDANCE SHEET
+Chọn tháng:,Select month:
+Xem,View
+Xuất Excel,Export to Excel
+Chấm công tháng,Monthly Attendance
+« Tháng trước,« Previous Month
+Tháng sau »,Next Month »
+Đủ IN/OUT,Both IN/OUT
+Thiếu IN hoặc OUT,Missing IN or OUT
+Không có bản ghi,No records
+Tạm ứng nhân viên,Employee Advances
+Yêu cầu thanh toán,Expense Claims
+-- Tất cả trạng thái --,-- All statuses --
+Đang tải...,Loading...
+Tổng: 0,Total: 0
+Chưa Check-in,Not Checked In
+Nghỉ hôm nay,On Leave Today
+Công tác tuần,Business Trips This Week
+Sinh nhật tháng,Birthdays This Month
+Đồng phục & 5S,Uniform & 5S
+Nhân viên chưa Check-in hôm nay,Employees not checked in today
+Nhân viên nghỉ hôm nay,Employees on leave today
+Công tác trong tuần này,Business trips this week
+Sinh nhật trong tháng này,Birthdays this month
+Kiểm tra đồng phục & 5S hôm nay,Today's uniform & 5S check
+Công tác,Business Trip
+Yêu cầu đi công tác,Travel Requests
+Mục đích công tác,Trip Purpose
+Tạm ứng,Advances
+Phiếu thanh toán,Payment Entries
+Bút toán kế toán,Journal Entries
+Phiếu đề nghị thanh toán,Expense Claims
+Loại đề nghị thanh toán,Expense Claim Types
+Báo cáo kế toán,Accounting Reports
+Các khoản phải thu,Accounts Receivable
+Các khoản phải trả,Accounts Payable
+Sổ cái tổng hợp,General Ledger
+Nghỉ phép,On Leave
+Đơn xin nghỉ phép,Leave Applications
+Yêu cầu nghỉ bù,Compensatory Leave Requests
+Chấm công,Attendance
+Yêu cầu chấm công,Attendance Requests
+Điểm danh,Attendance Records
+Nhân sự,Human Resources
+Nhân viên,Employee
+Nhóm nhân viên,Employee Groups
+Cấp bậc,Employee Grades
+Phím tắt của bạn,Your Shortcuts
+Chương trình đào tạo,Training Program
+Sự kiện đào tạo,Training Event
+Phản hồi đào tạo,Training Feedback
+Kết quả đào tạo,Training Result
+Đào tạo,Training
+Chấm công VN,Vietnam Attendance
+Bảng Công Tháng,Monthly Attendance Sheet
+Công Tác,Business Trip
+Mã công,Attendance Code
+Nhật ký sửa công,Attendance Correction Log
+Cấu hình lịch làm việc,Work Calendar Settings
+Loại ca,Shift Type
+Địa điểm ca làm việc,Shift Location
+Phân công ca làm việc,Shift Assignment
+Lịch trình,Shift Schedule
+Yêu cầu ca làm việc,Shift Request
+Bảng chấm công,Timesheet
+Loại hoạt động,Activity Type
+Báo cáo,Reports
+Bảng chấm công tháng,Monthly Attendance Report
+Giờ làm việc nhân viên,Employee Working Hours
+Hiệu suất giờ làm của nhân viên theo bảng chấm công,Employee Hours Utilization Based On Timesheet
+Nhân viên làm việc vào ngày lễ,Employees Working on a Holiday
+Trả lương,Outgoing Salary
+Chi trả lương,Salary Payout
+Tổng quan,Overview
+Báo cáo chính,Main Reports
+Bảng chấm công hàng tháng,Monthly Attendance Sheet Report
+Phân tích tuyển dụng,Recruitment Analytics
+Phân tích nhân viên,Employee Analytics
+Số dư phép nhân viên,Employee Leave Balance
+Tổng hợp số dư phép nhân viên,Employee Leave Balance Summary
+Tổng hợp tạm ứng nhân viên,Employee Advance Summary
+Nhân viên nghỉ việc,Employee Exits
+Báo cáo khác,Other Reports
+Thông tin nhân viên,Employee Information
+Ngày sinh nhân viên,Employee Birthday
+Nhân viên làm việc vào ngày nghỉ,Employees Working on a Day Off
+Bảng điều khiển nhân sự,Human Resource Dashboard
+Bảng điều khiển tiền lương,Payroll Dashboard
+Dữ liệu &amp; Báo cáo,Data &amp; Reports
+Nghỉ thai sản,Maternity Leave
+Nghỉ tai nạn lao động,Work Accident Leave
+Nghỉ không lương,Unpaid Leave
+Nghỉ kết hôn,Marriage Leave
+Nghỉ con kết hôn,Child's Marriage Leave
+Nghỉ tang,Bereavement Leave
+Làm tại nhà (Work From Home),Work From Home
+Đi làm đủ công,Full Workday
+Làm nửa ngày (thiếu giờ),Half Day (short hours)
+Nghỉ phép nửa ngày,Half-day Annual Leave
+Nghỉ ốm (bản thân),Sick Leave (self)
+Nghỉ không lương cả ngày,Full-day Unpaid Leave
+Nghỉ không lương nửa ngày,Half-day Unpaid Leave
+Vắng không lý do,Unexcused Absence
+Đi công tác,Business Trip
+khoản tạm ứng,Employee Advances
+Chính thức,Permanent
+Bán thời gian,Part-time
+Khoán,Lump-sum
+Chuyên gia,Expert
+Soát công tháng,Monthly Attendance Review
+Đạt,Passed
+Không đạt,Failed
+"<p>Tham số tính lương Miyano (engine MVL) (theo <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Đóng gói sẵn khi cài app, sửa được tại đây khi luật thay đổi. Số liệu riêng từng nhân viên nằm ở <b>Salary Structure Assignment</b>.</p>",<p>Miyano payroll parameters (MVL engine) (per <code>docs/Cong_thuc_tinh_luong_MVL.md</code>). Packaged with the app at install; edit here when the law changes. Per-employee figures are in <b>Salary Structure Assignment</b>.</p>
+Phiếu lương MVL,MVL Salary Slip
+Giay Di Duong,Travel Pass
+QD Cu Di Cong Tac,Business Trip Decision
+Giấy đề nghị tạm ứng,Advance Request Form
+Giấy thanh toán tiền tạm ứng,Advance Settlement Form
+Mẫu in lương,Salary Print Template
+Giấy đề nghị đi công tác,Business Trip Request Form
+Giấy đề nghị đi công tác 2.0,Business Trip Request Form 2.0
+Giấy đi đường ( quản lý tạo cho nhân viên),Travel Pass (created by manager for employee)
+Quyết định của ban giám đốc,Board of Directors' Decision
+HĐLĐ Miyano,Miyano Employment Contract
+Chính thức GROSS,Permanent GROSS
+Bán thời gian GROSS,Part-time GROSS
+Thực nhận của nhân viên,Employee take-home pay
+Lương cơ bản,Basic Salary
+Thưởng,Bonus
+Thực lĩnh (Net Pay),Net Pay
+Chỉ tiêu kê khai thuế,Tax declaration figures
+Tổng thu nhập chịu thuế (TNCT),Total assessable income
+Thuế TNCN (Công ty đóng),Personal income tax (paid by the company)
+Giảm trừ bản thân,Personal Deduction
+Tổng giảm trừ gia cảnh,Total Family Deductions
+"Lưu ý: Thuế TNCN do công ty nộp thay, không khấu trừ vào lương thực nhận.",Note: Personal income tax is paid by the company on the employee's behalf and is not deducted from take-home pay.
+GIẤY ĐỀ NGHỊ ĐI CÔNG TÁC,BUSINESS TRIP REQUEST FORM
+Kính gửi:,To:
+Ban Giám đốc Công ty TNHH Miyano Việt Nam,"The Board of Directors of Miyano Vietnam Co., Ltd."
+Người đề nghị:,Requested by:
+Chức vụ:,Position:
+Đang làm việc tại Bộ phận:,Currently working in Department:
+1/- Đề nghị được đi công tác tại:,1/- Requests a business trip to:
+Về việc:,Regarding:
+Chi tiết chuyến đi công tác:,Business trip details:
+Thời gian công tác từ ngày,Business trip period from
+đến ngày,to
+2/- Phương tiện:,2/- Means of transport:
+Vé máy bay (Khứ hồi: Có ☐ &nbsp;&nbsp; Không ☐),Air ticket (Round trip: Yes ☐ &nbsp;&nbsp; No ☐)
+Vé tàu / xe (Tàu hỏa ☐ &nbsp;&nbsp; Xe ☐),Train / bus ticket (Train ☐ &nbsp;&nbsp; Bus ☐)
+3/- Số tiền tạm ứng đi công tác:,3/- Business trip advance amount:
+(Bằng chữ: {0} ),(In words: {0} )
+Bảng kê tạm tính chi đối với khoản tạm ứng:,Provisional expense breakdown for the advance:
+STT,No.
+Chỉ tiêu,Item
+Số tiền (VND),Amount (VND)
+Số ngày đi công tác,Number of business trip days
+Tiền ăn tạm tính,Estimated meal expenses
+Tiền khách sạn tạm tính,Estimated hotel expenses
+Tiền công tác phí tạm tính,Estimated business trip allowance
+Tiền di chuyển tạm tính,Estimated travel expenses
+TỔNG CỘNG,TOTAL
+"Hà Nội, ngày ...... tháng ...... năm ......","Hanoi, day ...... month ...... year ......"
+Người đề nghị,Requested by
+"(Ký, ghi rõ họ tên)","(Signature, full name)"
+Trưởng bộ phận,Head of Department
+Ban Giám đốc,Board of Directors
+Ban Giám đốc {0},The Board of Directors of {0}
+Đề nghị được đi công tác tại:,Requests a business trip to:
+Nơi đi,Departure point
+Nơi đến,Destination
+Hình thức di chuyển,Mode of Travel
+Thời gian khởi hành,Departure Time
+Loại chi phí,Expense Type
+Số tiền được tài trợ,Sponsored Amount
+Số tiền tạm ứng,Advance Amount
+Tổng chi phí,Total Cost
+Tổng cộng:,Total:
+(Bằng chữ:,(In words:
+Không có dữ liệu chi phí.,No cost data.
+Mẫu số: 03 - TT,Form No. 03 - TT
+(Ban hành theo Thông tư số: 200/2014/TT-BTC,(Issued under Circular No. 200/2014/TT-BTC
+ngày 22/12/2014 của BTC),dated 22/12/2014 of the Ministry of Finance)
+GIẤY ĐỀ NGHỊ TẠM ỨNG,ADVANCE PAYMENT REQUEST
+Số:,No.:
+Ngày,Date
+tháng,month
+năm,year
+Tên tôi là:,Full name:
+Thuộc Bộ phận:,Department:
+Đề nghị cho tạm ứng số tiền:,Requested advance amount:
+(Viết bằng chữ),(In words)
+Lý do tạm ứng:,Reason for advance:
+Thời hạn hoàn tạm ứng:,Advance settlement deadline:
+Giám đốc Vận hành,Operations Director
+Phụ trách bộ phận,Head of Department
+Người đề nghị tạm ứng,Advance Requester
+GIẤY ĐI ĐƯỜNG,TRAVEL PASS
+Cấp cho ông/bà:,Issued to Mr./Ms.:
+Nơi đến công tác:,Business trip destination:
+Thời gian:,Period:
+từ {0} đến {1},from {0} to {1}
+Phương tiện:,Transport:
+Theo QĐ số:,Per Decision No.:
+Nơi đi / Nơi đến,Departure / Destination
+"Xác nhận của nơi đến (Ký, đóng dấu)","Confirmation by destination (Signature, seal)"
+NGƯỜI ĐI CÔNG TÁC,TRAVELER
+THỦ TRƯỞNG ĐƠN VỊ,HEAD OF UNIT
+Cấp cho :,Issued to:
+Chức vụ :,Position:
+Đang làm việc tại Bộ phận :,Currently working in Department:
+Được cử đi công tác tại :,Assigned on a business trip to:
+Theo công lệnh (hoặc giấy giới thiệu) số :,Under business trip order (or letter of introduction) No.:
+ngày,day
+Từ ngày,From
+Người duyệt,Approved by
+"(Ký, họ tên, đóng dấu)","(Signature, full name, seal)"
+Phương tiện,Transport
+sử dụng,used
+Độ dài,Length
+chặng đường,of route
+Số ngày,Number of days
+công tác,on business
+Lý do,Reason
+lưu trú,for stay
+Chứng nhận của cơ quan,Certification by the host organization
+"(Ký tên, đóng dấu)","(Signature, seal)"
+Máy bay,Airplane
+Tàu hỏa,Train
+Xe ô tô,Car
+Xe khách,Bus
+Nơi đi: {0},Departure point: {0}
+Nơi đến: {0},Destination: {0}
+Mẫu số: 04 - TT,Form No. 04 - TT
+ngày 24/12/2014 của BTC),dated 24/12/2014 of the Ministry of Finance)
+GIẤY THANH TOÁN TIỀN TẠM ỨNG,ADVANCE SETTLEMENT FORM
+Số: {0},No.: {0}
+Ngày {0} tháng {1} năm {2},Date: {0}/{1}/{2}
+Nợ:,Debit:
+Có:,Credit:
+Kính gửi: Ban Giám đốc {0},To: The Board of Directors of {0}
+Người đề nghị: {0},Requester: {0}
+Đang làm việc tại Bộ phận: {0},Department: {0}
+Chi tiết chi phí:,Expense details:
+Ngày chứng từ,Document Date
+Nội dung chi,Expense Description
+Số tiền ({0}),Amount ({0})
+Được duyệt,Approved Amount
+Không có dòng chi phí,No expense lines
+Tổng cộng chi phí được duyệt:,Total approved expenses:
+Chi tiết tạm ứng đã nhận:,Advances received:
+Mã tạm ứng,Advance ID
+Chưa quyết toán,Unsettled Amount
+Đã phân bổ,Allocated Amount
+Không có tạm ứng liên kết,No linked advances
+Tổng đã phân bổ vào quyết toán:,Total allocated to settlement:
+Kết quả đối chiếu tạm ứng:,Advance reconciliation result:
+Số tạm ứng đã nhận:,Advance received:
+Số chênh lệch:,Difference:
+Doanh nghiệp còn phải thanh toán cho người lao động,Amount still payable by the company to the employee
+Số tiền bằng chữ:,Amount in words:
+Giám đốc vận hành,Operations Director
+"(Ký, họ tên)","(Signature, full name)"
+Người phụ trách bộ phận,Head of Department
+Người đề nghị thanh toán,Settlement Requester
+HỢP ĐỒNG THỬ VIỆC,PROBATION CONTRACT
+HỢP ĐỒNG KHOÁN VIỆC,PIECEWORK CONTRACT
+HỢP ĐỒNG CỘNG TÁC VIÊN,COLLABORATOR CONTRACT
+HỢP ĐỒNG LAO ĐỘNG,LABOR CONTRACT
+PHỤ LỤC {0},ANNEX TO {0}
+BIÊN BẢN THANH LÝ {0},LIQUIDATION RECORD OF {0}
+CÔNG TY TNHH MIYANO VIỆT NAM,"MIYANO VIETNAM CO., LTD."
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM,SOCIALIST REPUBLIC OF VIETNAM
+Độc lập – Tự do – Hạnh phúc,Independence – Freedom – Happiness
+"Hà Nội, ngày {0} tháng {1} năm {2}","Hanoi, {0}/{1}/{2}"
+kèm theo hợp đồng {0},attached to contract {0}
+Căn cứ Bộ luật Lao động năm 2019 và các văn bản hướng dẫn thi hành;,Pursuant to the 2019 Labor Code and its implementing guidelines;
+Căn cứ nhu cầu và thỏa thuận của hai bên.,Based on the needs and agreement of both parties.
+BÊN A – NGƯỜI SỬ DỤNG LAO ĐỘNG,PARTY A – EMPLOYER
+Tên đơn vị:,Organization name:
+Công ty TNHH Miyano Việt Nam,"Miyano Vietnam Co., Ltd."
+Mã số thuế:,Tax ID:
+Đại diện:,Representative:
+Điện thoại:,Phone:
+BÊN B – NGƯỜI LAO ĐỘNG,PARTY B – EMPLOYEE
+Họ và tên:,Full name:
+Ngày sinh:,Date of birth:
+Địa chỉ:,Address:
+Hai bên thỏa thuận ký kết {0} với các nội dung sau:,The two parties agree to sign the {0} with the following terms:
+"Điều 1. Công việc, địa điểm và thời hạn","Article 1. Job, workplace and term"
+Chức danh:,Job title:
+Loại hợp đồng:,Contract type:
+Thời hạn:,Term:
+Từ ngày {0},From {0}
+đến ngày {0},to {0}
+(không xác định thời hạn),(indefinite term)
+Thử việc đến:,Probation until:
+Địa điểm làm việc:,Workplace:
+Theo quy định của Công ty,As prescribed by the Company
+Thời giờ làm việc:,Working hours:
+Công việc phải làm:,Duties:
+"Điều 2. Tiền lương, phụ cấp và chế độ","Article 2. Salary, allowances and benefits"
+Lương cơ bản:,Basic salary:
+{0} / tháng,{0} / month
+Phụ cấp:,Allowance:
+Lương đóng BHXH:,Social insurance salary:
+Điều 3. Quyền và nghĩa vụ của hai bên,Article 3. Rights and obligations of both parties
+"Thực hiện theo quy định của Bộ luật Lao động, Nội quy lao động và các quy chế của Công ty. Các nội dung không nêu trong hợp đồng này áp dụng theo quy định của pháp luật hiện hành.","Governed by the Labor Code, the Labor Regulations and the Company's rules. Matters not stated in this contract are governed by current law."
+Điều khoản khác,Other terms
+"Hợp đồng được lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản và có hiệu lực kể từ ngày {0}.","This contract is made in 02 copies of equal validity, each party keeping 01 copy, and takes effect from {0}."
+NGƯỜI LAO ĐỘNG,EMPLOYEE
+NGƯỜI SỬ DỤNG LAO ĐỘNG,EMPLOYER
+BẢNG CHẤM CÔNG THÁNG {0}/{1},ATTENDANCE SHEET FOR {0}/{1}
+Kỳ công:,Attendance period:
+Mã NV,Employee ID
+Họ tên,Full Name
+Tổng<br>công,Total<br>days
+Ăn,Meals
+Chú thích:,Legend:
+-=Ngày nghỉ; NL=Nghỉ lễ.,-=Day off; NL=Public holiday.
+Tổng công,Total days
+"= số ngày công ty trả lương (ngày đi làm + phép, kết hôn (KH), việc riêng (VR), nghỉ bù, tai nạn LĐ). Ốm/thai sản do BHXH chi trả, không lương và vắng đều KHÔNG tính vào Tổng công.","= days paid by the company (working days + annual leave, marriage leave (KH), personal leave (VR), compensatory leave, work accident). Sick and maternity leave paid by social insurance, unpaid leave and absences are NOT counted in Total days."
+Màu:,Colors:
+NGƯỜI CHẤM CÔNG,TIMEKEEPER
+PHÒNG NHÂN SỰ,HUMAN RESOURCES DEPARTMENT
+PHIẾU LƯƠNG,PAYSLIP
+Kỳ lương:,Pay period:
+Thông số,Parameter
+Giá trị,Value
+Loại lương,Salary Type
+Số người phụ thuộc,Number of dependents
+Công chuẩn / thực tế,Standard / actual working days
+Số ngày ăn trưa,Lunch days
+Số ngày tính chuyên cần,Attendance bonus days
+Thu nhập,Income
+Lương tháng,Monthly salary
+Lương đóng BHXH,Social insurance salary
+Lương theo công,Salary by working days
+Phụ cấp ăn trưa,Lunch allowance
+Trang phục,Uniform allowance
+Hỗ trợ điện thoại,Phone allowance
+"Hỗ trợ xăng xe, đi lại",Fuel and travel allowance
+Thưởng KPI,KPI bonus
+Thưởng chuyên cần,Attendance bonus
+Trực lãnh đạo/hotline,Management duty / hotline
+Thưởng (Lễ/Tết),Bonus (holidays/Tet)
+Phụ cấp BH (NLĐ nghỉ hưu),Insurance allowance (retired employee)
+Tổng thu nhập,Total income
+Tính thuế thu nhập cá nhân,Personal income tax calculation
+Thu nhập miễn thuế,Tax-exempt income
+Thu nhập chịu thuế,Taxable income
+Thu nhập tính thuế,Assessable income
+Các khoản trừ vào lương,Deductions from salary
+BHXH,Social insurance
+BHYT,Health insurance
+BHTN,Unemployment insurance
+Thuế TNCN,Personal income tax
+Tổng khấu trừ,Total deductions
+THỰC LĨNH,NET PAY
+Công ty đóng thêm (không trừ vào lương),Paid additionally by the company (not deducted from salary)
+Kinh phí công đoàn,Trade union fee
+(GROSS),(GROSS)
+Hệ số lương (E),Salary coefficient (E)
+Số người phụ thuộc (M),Number of dependents (M)
+Công chuẩn / thực tế (H),Standard / actual working days (H)
+Lương ngày công (F),Salary per working day (F)
+Lương đóng BHXH (G),Social insurance salary (G)
+Lương theo công (I),Salary by working days (I)
+Phụ cấp ăn trưa (J) — miễn thuế,Lunch allowance (J) — tax-exempt
+Tổng thu nhập (K),Total income (K)
+Giảm trừ gia cảnh,Family deductions
+Giảm trừ bản thân (L),Personal deduction (L)
+Tổng giảm trừ (N),Total deductions (N)
+Thuế thu nhập cá nhân,Personal income tax
+Thu nhập quy đổi (O),Grossed-up income (O)
+Thu nhập tính thuế (P),Assessable income (P)
+Thuế TNCN (Q) — khấu trừ vào lương,Personal income tax (Q) — deducted from salary
+Thuế TNCN (Q) — công ty nộp thay,Personal income tax (Q) — paid by the company on behalf
+Bảo hiểm bắt buộc,Compulsory insurance
+BHXH - Công ty trả (R),Social insurance - company share (R)
+BHXH - NLĐ (S),Social insurance - employee share (S)
+BHXH - NLĐ (S) — công ty nộp thay,Social insurance - employee share (S) — paid by the company on behalf
+KPCĐ — công ty chịu,Trade union fee — borne by the company
+THỰC LĨNH (T),NET PAY (T)
+Thu nhập chịu thuế kê khai (U),Declared taxable income (U)
+Lương GROSS: THỰC LĨNH = Tổng thu nhập − bảo hiểm phần người lao động − thuế TNCN. Thu nhập chịu thuế = Tổng thu nhập − Thu nhập miễn thuế.,GROSS salary: NET PAY = Total income − employee insurance contributions − personal income tax. Taxable income = Total income − Tax-exempt income.
+"Lương GROSS: thuế TNCN (Q) khấu trừ vào lương, người lao động tự chịu — THỰC LĨNH T = Tổng thu nhập (K) − Q. Thu nhập chịu thuế kê khai (U) = K − ăn trưa, không cộng thêm thuế.","GROSS salary: personal income tax (Q) is deducted from salary and borne by the employee — NET PAY T = Total income (K) − Q. Declared taxable income (U) = K − lunch allowance, with no tax added."
+"Lương NET: người lao động nhận đúng THỰC LĨNH (T = lương theo công + ăn trưa + phụ cấp + thưởng); thuế TNCN (Q) và BHXH phần NLĐ (S) do công ty nộp thay, KHÔNG trừ vào thực lĩnh. Tổng chi phí công ty = T + Q + S + R + KPCĐ.",NET salary: the employee receives exactly the NET PAY (T = salary by working days + lunch + allowances + bonuses); personal income tax (Q) and the employee's social insurance share (S) are paid by the company on the employee's behalf and are NOT deducted from net pay. Total company cost = T + Q + S + R + trade union fee.
+NGƯỜI LẬP,PREPARED BY
+NGƯỜI NHẬN,RECEIVED BY
+Độc lập - Tự do - Hạnh phúc,Independence - Freedom - Happiness
+QUYẾT ĐỊNH,DECISION
+Về việc cử cán bộ đi công tác,On sending staff on a business trip
+ngày {0},dated {0}
+"Căn cứ yêu cầu công tác, nay cử các cán bộ sau đây đi công tác:","Based on work requirements, the following staff are hereby assigned to a business trip:"
+Nơi đến:,Destination:
+Mục đích:,Purpose:
+GIÁM ĐỐC,DIRECTOR
+CÔNG TY TNHH MIYANO,"MIYANO CO., LTD."
+VIỆT NAM,VIETNAM
+QUYẾT ĐỊNH CỦA BAN GIÁM ĐỐC,DECISION OF THE BOARD OF DIRECTORS
+(Về việc cử cán bộ đi công tác),(On assigning staff on a business trip)
+Căn cứ Quy chế tài chính của Công ty.,Pursuant to the Company's Financial Regulations.
+Căn cứ chế độ Công tác phí của Công ty.,Pursuant to the Company's business trip expense policy.
+Căn cứ chức năng và quyền hạn Giám đốc công ty.,Pursuant to the functions and powers of the Company Director.
+Căn cứ nhu cầu và kế hoạch kinh doanh của Công ty.,Pursuant to the Company's business needs and plans.
+Điều 1: Nay cử Ông/bà :,Article 1: Hereby assign Mr./Ms.:
+Thuộc Bộ phận :,Department:
+Đi công tác tại :,Business trip to:
+Thời gian: Từ ngày,Period: From
+Phương tiện di chuyển:,Means of transport:
+Điều 2: Ông/bà {0} được thanh toán công tác phí theo chế độ công tác phí của Công ty.,Article 2: Mr./Ms. {0} shall be paid business trip expenses in accordance with the Company's business trip expense policy.
+Điều 3: Các Ông/bà Trưởng Bộ phận và nhân sự có tên ở Điều 1 chịu trách nhiệm thi hành Quyết định này.,Article 3: Heads of Departments and the employee named in Article 1 are responsible for implementing this Decision.
+Nơi nhận,Recipients
+Như điều 3,As in Article 3
+Phòng kế toán,Accounting Department
+Lưu VT,Archive: Records Office
+Hết hạn,Expired,Employment Contract
+Tết Dương lịch,New Year's Day
+Ngày Giải phóng miền Nam,Reunification Day
+Quốc tế Lao động,International Labour Day
+Nghỉ Quốc khánh,National Day holiday
+Quốc khánh,National Day
+Nghỉ bù Tết Dương lịch,Compensatory day off for New Year's Day
+Nghỉ bù Ngày Giải phóng miền Nam,Compensatory day off for Reunification Day
+Nghỉ bù Quốc tế Lao động,Compensatory day off for International Labour Day
+Nghỉ bù Nghỉ Quốc khánh,Compensatory day off for the National Day holiday
+Nghỉ bù Quốc khánh,Compensatory day off for National Day

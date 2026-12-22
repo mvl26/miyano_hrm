@@ -111,7 +111,7 @@ class TestSegments(ProbationSplitBase):
 		make_ssa(emp, "Chính thức", "2099-06-16")
 		hint = probation_split.missing_assignment_hint(emp, PS, PE)
 		self.assertIn(formatdate("2099-06-15"), hint)
-		self.assertNotIn("điền Confirmation Date", hint)
+		self.assertNotIn("enter Confirmation Date", hint)
 
 	def test_no_split_for_part_time(self):
 		# Bán thời gian có ghi Confirmation Date (như HR-EMP-00001 trên site) → giữ nguyên 1 phiếu
@@ -150,7 +150,7 @@ class TestValidateSplitSetup(ProbationSplitBase):
 		make_ssa(emp, "Chính thức", "2099-06-01")
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			probation_split.validate_split_setup(emp, PS, PE)
-		self.assertIn("Thử việc", str(ctx.exception))
+		self.assertIn("Probation", str(ctx.exception))
 		self.assertIn(formatdate(D), str(ctx.exception))
 
 
@@ -265,7 +265,7 @@ class TestSegmentSlips(SlipBase):
 		make_ssa(emp, "Chính thức", "2099-05-01", base=20_000_000)
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			make_period_slip(emp, "2099-05-01", "2099-05-31")
-		self.assertIn("Thử việc", str(ctx.exception))
+		self.assertIn("Probation", str(ctx.exception))
 		self.assertIn(formatdate(D), str(ctx.exception))
 
 
@@ -462,7 +462,7 @@ class TestSheetGateOnSplitSlips(ProbationSplitBase):
 		a = make_period_slip(self.emp, "2099-06-01", "2099-06-15")
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			a.submit()
-		self.assertIn("2 phiếu", str(ctx.exception))
+		self.assertIn("2 slips", str(ctx.exception))
 
 	@change_settings("Payroll Settings", {"payroll_based_on": "Attendance"})
 	def test_both_slips_summing_to_sheet_total_submit(self):

@@ -235,7 +235,7 @@ def create_full_day(employee: str, date) -> str:
 	doc.flags.ignore_permissions = True
 	doc.insert(ignore_permissions=True)
 	doc.submit()
-	doc.add_comment("Comment", _("Tự sinh: nhân viên miễn chấm công (full công)"))
+	doc.add_comment("Comment", _("Auto-generated: employee exempt from check-in (full workday)"))
 	return doc.name
 
 
@@ -258,8 +258,8 @@ def repair_day(row) -> str:
 	)
 	doc.add_comment(
 		"Comment",
-		_("Sửa về đủ công: nhân viên miễn chấm công (mã cũ {0}).").format(
-			row.get("custom_attendance_code") or _("trống")
+		_("Set to a full workday: employee exempt from check-in (old code {0}).").format(
+			row.get("custom_attendance_code") or _("blank")
 		),
 	)
 	return doc.name

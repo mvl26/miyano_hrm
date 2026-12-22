@@ -23,7 +23,7 @@ from calendar import monthrange
 from datetime import date
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import cint, flt, getdate
 from frappe.utils.nestedset import get_descendants_of
 
@@ -56,7 +56,15 @@ BUCKET_MARRIAGE = "Nghỉ kết hôn"
 CODE_OWN_BUCKET = {"KH": BUCKET_MARRIAGE}
 
 # Thứ trong tuần theo lối viết của bảng chấm công VN. `date.weekday()`: 0 = thứ Hai … 6 = Chủ nhật.
-WEEKDAY_LABELS = ("T2", "T3", "T4", "T5", "T6", "T7", "CN")
+WEEKDAY_LABELS = (
+	"Mon",
+	"Tue",
+	"Wed",
+	"Thu",
+	"Fri",
+	"Sat",
+	"Sun",
+)  # bản tiếng Việt: T2…T7, CN (vi.csv, ngữ cảnh "Weekday")
 
 # Sắp xếp nhân viên trên bảng công. Một bộ chuỗi dùng chung cho bộ lọc report (JS), trang Soát công
 # và trường `sort_by` của Bảng Công Tháng — `test_sort_options_are_one_list_for_every_screen` giữ ba
@@ -79,13 +87,13 @@ TOTAL_PAID = "Tổng công"
 # sản KHÔNG gộp (BHXH chi trả — xem `is_paid_leave`) nên phải có cột riêng, nếu không số ngày đó
 # biến mất khỏi mọi cột tổng. Vắng/Nghỉ lễ chỉ còn ký hiệu trong lưới.
 REPORT_CATEGORIES = [
-	("Phép", "Phép năm"),
-	("Ốm", "Ốm / chăm con ốm"),
-	("Thai sản", "Thai sản"),
-	("TNLĐ", "TNLĐ"),  # nhãn ngắn: cột hẹp, "Tai nạn lao động" phải xuống 2-3 dòng
-	(BUCKET_MARRIAGE, "Nghỉ kết hôn"),
-	("Việc riêng", "Nghỉ riêng"),
-	("Không lương", "Không lương"),
+	("Phép", N_("Annual Leave")),
+	("Ốm", N_("Sick / Child Sick Care")),
+	("Thai sản", N_("Maternity")),
+	("TNLĐ", N_("Work Accident")),  # nhãn ngắn: cột hẹp, "Tai nạn lao động" phải xuống 2-3 dòng
+	(BUCKET_MARRIAGE, N_("Marriage Leave")),
+	("Việc riêng", N_("Personal Leave")),
+	("Không lương", N_("Unpaid")),
 ]
 
 
@@ -115,7 +123,7 @@ CATEGORY_STATE = {
 STATE_STYLE = {
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"work": {  # nosemgrep
-		"label": "Đi làm đủ / công tác",
+		"label": N_("Full workday / business trip"),
 		"bg": "#d9efdc",
 		"fg": "#1d6b34",
 		"bg_dark": "#1f3a2a",
@@ -123,7 +131,7 @@ STATE_STYLE = {
 	},
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"half": {  # nosemgrep
-		"label": "Nghỉ phép / Làm nửa ngày",
+		"label": N_("Leave / half day"),
 		"bg": "#e8dcf7",
 		"fg": "#6b3fb0",
 		"bg_dark": "#312145",
@@ -131,7 +139,7 @@ STATE_STYLE = {
 	},
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"leave": {  # nosemgrep
-		"label": "Việc riêng",
+		"label": N_("Personal leave (paid)"),
 		"bg": "#fbedc4",
 		"fg": "#8a6410",
 		"bg_dark": "#3d3416",
@@ -140,7 +148,7 @@ STATE_STYLE = {
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	# nosemgrep
 	"sick": {
-		"label": "Ốm / thai sản / TNLĐ",
+		"label": N_("Sick / maternity / work accident"),
 		"bg": "#fbe0cc",
 		"fg": "#a54e18",
 		"bg_dark": "#3f2a19",
@@ -149,7 +157,7 @@ STATE_STYLE = {
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	# nosemgrep
 	"absent": {
-		"label": "Vắng",
+		"label": N_("Absent (unexcused)"),
 		"bg": "#f7d3d3",
 		"fg": "#b32626",
 		"bg_dark": "#3f2020",
@@ -157,7 +165,7 @@ STATE_STYLE = {
 	},  # nosemgrep
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"unpaid": {  # nosemgrep
-		"label": "Nghỉ không lương",
+		"label": N_("Unpaid leave"),
 		"bg": "#ecd7dd",
 		"fg": "#8f3a52",
 		"bg_dark": "#3a2028",
@@ -165,7 +173,7 @@ STATE_STYLE = {
 	},
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"comp": {  # nosemgrep
-		"label": "Nghỉ bù",
+		"label": N_("Compensatory off"),
 		"bg": "#cfeae5",
 		"fg": "#187a6d",
 		"bg_dark": "#173430",
@@ -173,7 +181,7 @@ STATE_STYLE = {
 	},
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"holiday": {  # nosemgrep
-		"label": "Nghỉ lễ (có lương)",
+		"label": N_("Public holiday (paid)"),
 		"bg": "#d3e3f7",
 		"fg": "#245fa0",
 		"bg_dark": "#1c2c40",
@@ -181,7 +189,7 @@ STATE_STYLE = {
 	},
 	# nhãn hằng số ở module level: bọc _() sẽ đóng băng bản dịch lúc import; dịch tại nơi render
 	"off": {  # nosemgrep
-		"label": "Nghỉ tuần / nghỉ việc",
+		"label": N_("Weekly off / relieved"),
 		"bg": "#eae8e2",
 		"fg": "#918d84",
 		"bg_dark": "#2a2924",
@@ -242,8 +250,13 @@ def attendance_cell_style(symbol: str) -> str:
 
 
 def attendance_state_styles() -> dict:
-	"""STATE_STYLE cho khối chú giải màu trên print format (Jinja method)."""
-	return STATE_STYLE
+	"""STATE_STYLE cho khối chú giải màu trên print format (Jinja method). Nhãn dịch theo ngôn ngữ bản in (mẫu
+	in đặt default_print_language = vi), nên HTML mẫu in giữ nguyên `{{ sty.label }}`."""
+	out = {}
+	for state, s in STATE_STYLE.items():
+		label = s["label"]  # biến, không phải s["label"] trong _(): bộ trích pot lấy nhầm "label" làm msgid
+		out[state] = dict(s, label=_(label))
+	return out
 
 
 def execute(filters: Filters | None = None) -> tuple:
@@ -390,7 +403,13 @@ def employee_options(
 			"value": r.name,
 			"label": r.employee_name or r.name,
 			"description": " · ".join(
-				x for x in (r.name, r.department, _(r.status) if r.status != "Active" else None) if x
+				x
+				for x in (
+					r.name,
+					r.department,
+					_(r.status, context="Employee") if r.status != "Active" else None,
+				)
+				if x
 			),
 			"department": r.department,
 		}
@@ -494,19 +513,19 @@ def get_day_kinds(employees: list, start, end) -> dict:
 
 def weekday_label(year: int, month: int, day: int) -> str:
 	"""Thứ của một ngày trong tháng — `T2`…`T7`, `CN`. Suy từ lịch, không đọc dữ liệu nào."""
-	return WEEKDAY_LABELS[date(cint(year), cint(month), cint(day)).weekday()]
+	return _(WEEKDAY_LABELS[date(cint(year), cint(month), cint(day)).weekday()], context="Weekday")
 
 
 def get_columns(days: int, year: int, month: int) -> list:
 	columns = [
 		{
 			"fieldname": "employee",
-			"label": _("Mã NV"),
+			"label": _("Employee ID", context="Monthly Attendance Report"),
 			"fieldtype": "Link",
 			"options": "Employee",
 			"width": 110,
 		},
-		{"fieldname": "employee_name", "label": _("Nhân viên"), "fieldtype": "Data", "width": 180},
+		{"fieldname": "employee_name", "label": _("Employee"), "fieldtype": "Data", "width": 180},
 	]
 	for day in range(1, days + 1):
 		# Nhãn gộp ngày + thứ trên MỘT dòng: datatable đặt `white-space: nowrap` + `overflow: hidden`
@@ -524,21 +543,31 @@ def get_columns(days: int, year: int, month: int) -> list:
 		)
 	# Cột chủ đạo: Tổng công = số ngày được trả lương (in đậm ở formatter JS + bản in)
 	columns.append(
-		{"fieldname": "tong_cong", "label": _(TOTAL_PAID), "fieldtype": "Float", "width": 90, "precision": 2}
+		{
+			"fieldname": "tong_cong",
+			"label": _("Total Paid Days"),
+			"fieldtype": "Float",
+			"width": 90,
+			"precision": 2,
+		}
 	)
 	for idx, (_cat, label) in enumerate(REPORT_CATEGORIES):
 		columns.append(
-			{"fieldname": f"cat_{idx}", "label": _(label), "fieldtype": "Float", "width": 85, "precision": 2}
+			{
+				"fieldname": f"cat_{idx}",
+				"label": _(label, context="Monthly Attendance Report"),
+				"fieldtype": "Float",
+				"width": 85,
+				"precision": 2,
+			}
 		)
-	columns.append(
-		{"fieldname": "lunch_days", "label": _("Số buổi ăn trưa"), "fieldtype": "Int", "width": 90}
-	)
+	columns.append({"fieldname": "lunch_days", "label": _("Lunches"), "fieldtype": "Int", "width": 90})
 	# Giờ CÓ MẶT trung bình, không phải giờ quy công — xem `office_hours_map`.
 	# Hiển thị dạng thời lượng ("7h45") nên là Data, không phải Float: 7,75 giờ không ai đọc ra 7 giờ 45.
 	columns.append(
 		{
 			"fieldname": "avg_office_hours",
-			"label": _("TB giờ/ngày"),
+			"label": _("Avg Hours/Day"),
 			"fieldtype": "Data",
 			"width": 90,
 			"align": "center",

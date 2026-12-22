@@ -201,6 +201,13 @@ mục "Holiday List" của inventory (spec mục 5.8).
   đúng mục `[pre_model_sync]` hoặc `[post_model_sync]`.
 - Lệnh chạy tay (`bench execute`, `console`) gọi `miyano_hrm.core_patches.apply()` trước, vì bản vá chỉ tự áp
   trong request và job.
+- **Bản dịch** (spec `docs/superpowers/specs/2026-12-21-ba-ngon-ngu-miyano-hrm-design.md`):
+  - chuỗi gốc tiếng Anh;
+  - tiếng Việt ở `translations/vi.csv`, tiếng Anh của chuỗi gốc tiếng Việt ở `translations/en.csv`;
+  - tiếng Nhật ở `locale/ja.po`.
+  - `main.pot` chỉ sinh bằng `bench generate-pot-file --app miyano_hrm` (bộ trích ở `babel_extractors.csv`), không
+    thêm tay.
+  - Tiếng Nhật của chuỗi `hrms` gốc gieo một lần thành bản ghi Translation từ `seed_data/core_translations_ja.csv`.
 
 ## Quy tắc v16
 

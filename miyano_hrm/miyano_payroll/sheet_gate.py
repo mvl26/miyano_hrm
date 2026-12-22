@@ -87,14 +87,13 @@ def require_submitted_sheet(doc, method=None):
 	if not submitted_sheet_for(doc.employee, doc.start_date, doc.end_date):
 		frappe.throw(
 			_(
-				"Kỳ lương {0} - {1} chưa có Bảng Công Tháng nào được chốt cho nhân viên {2}. "
-				"Phải soát công và chốt công trước khi tính lương."
+				"Payroll period {0} - {1} has no finalized Monthly Attendance Sheet for employee {2}. Review and finalize attendance before calculating salary."
 			).format(
 				frappe.utils.formatdate(doc.start_date),
 				frappe.utils.formatdate(doc.end_date),
 				frappe.bold(doc.employee),
 			),
-			title=_("Chưa chốt công"),
+			title=_("Attendance Not Finalized"),
 		)
 
 
@@ -107,10 +106,10 @@ def sheet_and_row(doc) -> tuple:
 	row = sheet_row_for(doc.employee, doc.start_date)
 	if not row:
 		frappe.throw(
-			_("Nhân viên {0} không có hàng nào trong Bảng Công Tháng đã chốt {1}.").format(
+			_("Employee {0} has no row in the finalized Monthly Attendance Sheet {1}.").format(
 				frappe.bold(doc.employee), sheet
 			),
-			title=_("Thiếu trong bảng công"),
+			title=_("Missing from Attendance Sheet"),
 		)
 	return sheet, row
 
@@ -119,12 +118,9 @@ def assert_matches_sheet(sheet: str, from_sheet: float, from_slip: float, slip_l
 	if abs(from_sheet - from_slip) > TOLERANCE:
 		frappe.throw(
 			_(
-				"Phiếu lương không khớp Bảng Công Tháng đã chốt {0}.<br>"
-				"Bảng đã chốt: <b>{1}</b> công được trả<br>"
-				"Phiếu lương: <b>{2}</b> (payment_days{4})<br>"
-				"Lệch <b>{3}</b> ngày. Hãy mở lại bảng chốt, soát công rồi chốt lại."
+				"The salary slip does not match the finalized Monthly Attendance Sheet {0}.<br>Finalized sheet: <b>{1}</b> paid workdays<br>Salary slip: <b>{2}</b> (payment_days{4})<br>Difference: <b>{3}</b> days. Reopen the finalized sheet, review attendance and finalize it again."
 			).format(sheet, from_sheet, from_slip, round(from_slip - from_sheet, 3), slip_label),
-			title=_("Lệch giữa bảng công và phiếu lương"),
+			title=_("Attendance Sheet and Salary Slip Differ"),
 		)
 
 
@@ -167,16 +163,15 @@ def reconcile_split_slips(doc) -> None:
 	if len(siblings) + 1 < len(parts):
 		frappe.throw(
 			_(
-				"Kỳ lương của nhân viên {0} gồm 2 phiếu (thử việc và chính thức). Phải lập đủ 2 phiếu "
-				"trước khi submit để đối soát tổng công với Bảng Công Tháng."
+				"The payroll period of employee {0} has 2 slips (probation and official). Create both slips before submitting so that total workdays can be checked against the Monthly Attendance Sheet."
 			).format(frappe.bold(doc.get("employee_name") or doc.employee)),
-			title=_("Chưa đủ 2 phiếu"),
+			title=_("Both Slips Not Created Yet"),
 		)
 
 	sheet, row = sheet_and_row(doc)
 	if sheet:
 		total = flt(doc.get("payment_days")) + sum(flt(s.payment_days) for s in siblings)
-		assert_matches_sheet(sheet, paid_days_in_sheet(row), total, _(", tổng 2 phiếu"))
+		assert_matches_sheet(sheet, paid_days_in_sheet(row), total, _(", total of 2 slips"))
 
 
 def gate(doc, method=None):

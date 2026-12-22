@@ -42,7 +42,7 @@ class TestPwaPayloadAttendanceRequest(PerTestRollback, FrappeTestCase):
 
 	def test_half_day_over_several_days_is_refused(self):
 		"""PWA gốc hiện ô Half Day cho mọi đơn; đơn nhiều ngày tick nửa ngày bị server chặn."""
-		with self.assertRaisesRegex(frappe.ValidationError, "một ngày"):
+		with self.assertRaisesRegex(frappe.ValidationError, "single-day"):
 			self.pwa_insert(to_date="2098-05-15", half_day=1, half_day_date="2098-05-14")
 
 	def test_half_day_date_sent_by_the_pwa_is_replaced_by_the_request_day(self):
@@ -65,7 +65,7 @@ class TestPwaPayloadAttendanceRequest(PerTestRollback, FrappeTestCase):
 		"""Chạy thật, không vá `lunch_field_ready`: trường `custom_had_lunch` phải có trên site."""
 		self.assertTrue(lunch_field_ready(), "chưa migrate: trường custom_had_lunch chưa lên site")
 		for reason in ("Missed Punch", "Late Or Early Leave"):
-			with self.subTest(reason=reason), self.assertRaisesRegex(frappe.ValidationError, "ăn trưa"):
+			with self.subTest(reason=reason), self.assertRaisesRegex(frappe.ValidationError, "lunch"):
 				self.pwa_insert(reason=reason)
 
 	def test_lunch_answer_lets_the_request_through_and_other_reasons_need_none(self):

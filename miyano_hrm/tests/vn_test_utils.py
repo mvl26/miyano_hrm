@@ -45,6 +45,38 @@ def call_endpoint(cmd: str, **kwargs):
 	return method(**kwargs)
 
 
+_built_locales = False
+
+
+def use_reader_language(test, lang: str) -> None:
+	"""Đọc bằng `lang` tới hết test, từ bản dịch đã dựng như `bench build` dựng.
+
+	`.mo` của app dựng lại một lần mỗi tiến trình, vì `locale/*.po` có thể mới hơn bản trong `sites/assets`.
+	Ngôn ngữ cũ được trả lại khi test xong."""
+	global _built_locales
+	from frappe.gettext import translate as gettext
+	from frappe.translate import clear_cache
+
+	if not _built_locales:
+		for locale in gettext.get_locales("miyano_hrm"):
+			gettext._compile_translation("miyano_hrm", locale, force=True)
+		_built_locales = True
+		clear_cache()
+	test.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+	frappe.local.lang = lang
+
+
+def print_like_print_view(doctype: str, name: str, print_format: str) -> str:
+	"""`frappe.get_print` bằng ngôn ngữ in của mẫu (`default_print_language`), như màn in, tải PDF và email.
+
+	Chữ của mẫu in đi qua `_()`: gọi thẳng `frappe.get_print` thì in theo ngôn ngữ của phiên test (`en` trên CI), không
+	phải thứ người dùng thấy khi bấm In."""
+	from frappe.translate import print_language
+
+	with print_language(frappe.db.get_value("Print Format", print_format, "default_print_language")):
+		return frappe.get_print(doctype, name, print_format=print_format)
+
+
 def default_company() -> str:
 	"""Công ty để dựng dữ liệu test — KHÔNG hardcode tên.
 
