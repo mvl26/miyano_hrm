@@ -54,7 +54,11 @@ function render_preview(frm) {
 				const diff = after - before;
 				const style = diff ? ' style="background:#fdf1d7;font-weight:600"' : "";
 				const note = diff ? ` (${diff > 0 ? "+" : ""}${diff})` : "";
-				return `<td${style}>T${m}<br>${after}${note}</td>`;
+				return `<td${style}>${__(
+					"M{0}",
+					[m],
+					"Work Calendar Settings"
+				)}<br>${after}${note}</td>`;
 			})
 			.join("");
 

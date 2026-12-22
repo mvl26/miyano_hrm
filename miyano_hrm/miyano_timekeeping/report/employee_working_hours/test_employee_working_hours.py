@@ -16,7 +16,7 @@ from miyano_hrm.miyano_timekeeping.report.employee_working_hours.employee_workin
 	prepare_filters,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import default_company, use_reader_language
 from miyano_hrm.tests.work_calendar_fixture import MON_TO_FRI, set_company_weekdays
 
 # Mốc thời gian neo: quá khứ (Attendance cấm ngày tương lai) và đủ xa dữ liệu thật của site.
@@ -142,6 +142,16 @@ class TestEmployeeWorkingHoursDaily(PerTestRollback, FrappeTestCase):
 		row = get_daily_rows(base_filters(employee=employee))[0]
 
 		self.assertEqual(row["day_of_week"], _("Mon"))
+
+	def test_detail_status_follows_the_reader_language(self):
+		"""Cột Status là kiểu Data: Desk không dịch, report phải tự dịch (mà vẫn tính bằng giá trị gốc)."""
+		employee = make_employee("ewh_status_lang@miyano.test", company=default_company())
+		make_attendance(employee, MONDAY, status="Work From Home", in_time="08:00:00", out_time="17:30:00")
+
+		use_reader_language(self, "vi")
+		_columns, rows, *_rest = execute(base_filters(employee=employee, view="Detail"))
+
+		self.assertEqual(rows[0]["status"], "Làm việc tại nhà")
 
 	def test_draft_and_cancelled_attendance_are_ignored(self):
 		employee = make_employee("ewh_docstatus@miyano.test", company=default_company())

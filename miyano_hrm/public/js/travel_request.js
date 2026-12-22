@@ -5,10 +5,10 @@ frappe.ui.form.on("Travel Request", {
 
 		// ========== Employee Advance ==========
 		frm.add_custom_button(
-			"Employee Advance",
+			__("Employee Advance"),
 			async function () {
 				if (!frm.doc.employee) {
-					frappe.msgprint("Missing Employee on Travel Request.");
+					frappe.msgprint(__("Missing Employee on Travel Request."));
 					return;
 				}
 
@@ -33,15 +33,15 @@ frappe.ui.form.on("Travel Request", {
 					advance_amount: frm.doc.total_estimated_cost || 0,
 				});
 			},
-			"Create"
+			__("Create")
 		);
 
 		// ========== Expense Claim ==========
 		frm.add_custom_button(
-			"Expense Claim",
+			__("Expense Claim"),
 			async function () {
 				if (!frm.doc.employee) {
-					frappe.msgprint("Missing Employee on Travel Request.");
+					frappe.msgprint(__("Missing Employee on Travel Request."));
 					return;
 				}
 
@@ -64,7 +64,7 @@ frappe.ui.form.on("Travel Request", {
 					remarks: "Expense from Travel Request: " + frm.doc.name,
 				});
 			},
-			"Create"
+			__("Create")
 		);
 	},
 });

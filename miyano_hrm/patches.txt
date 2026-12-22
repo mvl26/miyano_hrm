@@ -12,4 +12,5 @@ miyano_hrm.patches.v16.clean_hr_workspaces
 miyano_hrm.patches.v16.english_field_labels
 miyano_hrm.patches.v16.translate_html_blocks
 miyano_hrm.patches.v16.translate_print_formats
+miyano_hrm.patches.v16.translate_html_block_values
 miyano_hrm.patches.v16.seed_core_ja_translations

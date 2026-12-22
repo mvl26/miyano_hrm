@@ -24,7 +24,7 @@ Chuyển từ `hrms/setup_vn_holiday.py` của fork `0c2e5de` (Task 6); đườn
 from datetime import timedelta
 
 import frappe
-from frappe import _
+from frappe import N_, _
 from frappe.utils import getdate
 
 from miyano_hrm.miyano_timekeeping.work_schedule import company_default_weekdays, scheduled_dates
@@ -38,13 +38,24 @@ SOLAR_HOLIDAYS = [
 	(9, 2),  # Quốc khánh
 ]
 
+# Tên ngày lễ ghi vào `Holiday.description`: chuỗi gốc tiếng Việt, có tiếng Anh ở `translations/en.csv` và tiếng
+# Nhật ở `locale/ja.po`. Nơi hiện tên phải dịch lúc hiện (`__(description)`).
 SOLAR_LABELS = {
-	(1, 1): "Tết Dương lịch",
-	(4, 30): "Ngày Giải phóng miền Nam",
-	(5, 1): "Quốc tế Lao động",
-	(9, 1): "Nghỉ Quốc khánh",
-	(9, 2): "Quốc khánh",
+	(1, 1): N_("Tết Dương lịch"),
+	(4, 30): N_("Ngày Giải phóng miền Nam"),
+	(5, 1): N_("Quốc tế Lao động"),
+	(9, 1): N_("Nghỉ Quốc khánh"),
+	(9, 2): N_("Quốc khánh"),
 }
+
+# Tên ngày nghỉ bù của các lễ trên (`f"Nghỉ bù {label}"` trong `create_vn_holiday_list`), viết ra để bộ trích đọc được.
+MAKE_UP_LABELS = (
+	N_("Nghỉ bù Tết Dương lịch"),
+	N_("Nghỉ bù Ngày Giải phóng miền Nam"),
+	N_("Nghỉ bù Quốc tế Lao động"),
+	N_("Nghỉ bù Nghỉ Quốc khánh"),
+	N_("Nghỉ bù Quốc khánh"),
+)
 
 
 def vn_holiday_list_name(company, year) -> str:

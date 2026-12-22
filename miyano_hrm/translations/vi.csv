@@ -1327,7 +1327,6 @@ Human Resource,Nhân sự
 Invoice Issue Date,Ngày lập hoá đơn
 Jun,Tháng Sáu
 Jul,Tháng Bảy
-MST: {0},MST: {0}
 Maps to Status,Ứng với trạng thái
 Masters,Danh mục
 Salary Payout,Chi trả lương
@@ -1401,3 +1400,15 @@ Has Tax Commitment,Có cam kết thuế
 Part-time GROSS only: tick = the employee has signed a tax commitment → no PIT withholding.,Chỉ dùng cho Bán thời gian GROSS: tick = người lao động có bản cam kết thuế → không khấu trừ thuế TNCN.
 "Days that do not earn the diligence bonus (late arrival, early leave, leave… per company rules). Leave blank → all working days count.","Số ngày không được tính thưởng chuyên cần (đi muộn, về sớm, nghỉ phép… theo quy định công ty). Để trống → tính đủ số công."
 Health insurance plus unemployment insurance rates cannot exceed {0}: the remainder is social insurance.,Tỷ lệ BHYT cộng BHTN không được lớn hơn {0}: phần còn lại là BHXH.
+Attendance status unchanged,Trạng thái chấm công không đổi
+Attendance already marked,Đã có bản chấm công
+Overwrite,Ghi đè
+Week {0},Tuần {0}
+Tax ID: {0},MST: {0}
+M{0},T{0},Work Calendar Settings
+Missing Employee on Travel Request.,Yêu cầu công tác chưa có nhân viên.
+Attendance Code,Mã công
+Seller Address,Địa chỉ người bán,Expense Invoice
+Left,Đã nghỉ việc,Employee
+Hết hạn,Hết hạn,Employment Contract
+Returned,Đã trả lại,HR Workspace Block

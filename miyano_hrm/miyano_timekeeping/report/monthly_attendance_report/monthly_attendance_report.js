@@ -136,7 +136,7 @@ frappe.query_reports["Monthly Attendance Report"] = {
 									c.employee_name || c.employee
 								)}</td>
 								 <td>${c.attendance_date}</td>
-								 <td>${frappe.utils.escape_html(c.leave_type || c.status || "")}</td>
+								 <td>${frappe.utils.escape_html(__(c.leave_type || c.status || ""))}</td>
 								 <td>${
 										c.old_code === c.new_code
 											? frappe.utils.escape_html(c.new_code)

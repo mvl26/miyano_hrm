@@ -18,7 +18,7 @@ from frappe.utils import getdate
 
 from miyano_hrm import core_patches
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import call_endpoint
+from miyano_hrm.tests.vn_test_utils import call_endpoint, use_reader_language
 from miyano_hrm.tests.work_calendar_fixture import ALL_WEEK, COMPANY_HOLIDAY, build_scenario, ensure_shift
 
 # Tháng 6/2027 của bộ dựng cảnh: ca hành chính T2-T6, lễ riêng công ty thứ Tư 16/06.
@@ -103,6 +103,22 @@ class TestLeaveDays(HolidayReadersBase):
 		self.assertIn(getdate(COMPANY_HOLIDAY), titles)
 		self.assertNotIn(getdate(TUESDAY), titles)
 		self.assertNotEqual(titles[getdate(SATURDAY)], titles[getdate(COMPANY_HOLIDAY)])
+
+	def test_reader_tells_public_holidays_from_rest_days(self):
+		"""Ngày lễ có lương nên lịch gọi tên riêng. Tiếng Việt và tiếng Nhật dịch cả "Holiday" lẫn "Day Off" là một chữ."""
+		from hrms.hr.doctype.attendance.attendance import add_holidays as attendance_holidays
+		from hrms.hr.doctype.leave_application.leave_application import add_holidays as leave_holidays
+
+		for lang in ("vi", "ja"):
+			use_reader_language(self, lang)
+			events = []
+			leave_holidays(events, *JUNE, self.employee, self.scenario.company)
+			titles = {getdate(e["from_date"]): e["title"] for e in events}
+			self.assertNotEqual(titles[getdate(SATURDAY)], titles[getdate(COMPANY_HOLIDAY)], lang)
+			events = []
+			attendance_holidays(events, *JUNE, self.employee)
+			titles = {getdate(e["attendance_date"]): e["title"] for e in events}
+			self.assertNotEqual(titles[getdate(SATURDAY)], titles[getdate(COMPANY_HOLIDAY)], lang)
 
 
 class TestPwaAttendanceCalendar(HolidayReadersBase):
@@ -204,6 +220,16 @@ class TestEmployeesWorkingOnAHoliday(HolidayReadersBase):
 	def test_column_names_the_kind_of_day(self):
 		columns, _data = self.run_report()
 		self.assertEqual(columns[-1]["label"], "Day Type")
+
+	def test_status_column_follows_the_reader_language(self):
+		"""Cột Status là kiểu Data: Desk không dịch, report phải tự dịch."""
+		employee = self.scenario.employees["C"]
+		self.mark(employee, COMPANY_HOLIDAY, status="Work From Home")
+
+		use_reader_language(self, "vi")
+		_columns, data = self.run_report()
+
+		self.assertIn((employee, "Làm việc tại nhà"), {(r[0], r[3]) for r in data})
 
 	def test_report_follows_each_employees_shift(self):
 		emp_sun, emp_mon, emp_tue = (self.scenario.employees[k] for k in ("A", "B", "C"))

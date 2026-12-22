@@ -118,7 +118,7 @@ def validate_leave_type_has_code(doc, method=None):
 		frappe.throw(
 			frappe._(
 				"Leave type {0} has no attendance code for status {1}. Create an Attendance Code with Status = {1} and Leave Type = {0}, then save this application again."
-			).format(frappe.bold(leave_type), frappe.bold(status)),
+			).format(frappe.bold(leave_type), frappe.bold(frappe._(status))),
 			title=frappe._("Attendance Code Missing"),
 		)
 

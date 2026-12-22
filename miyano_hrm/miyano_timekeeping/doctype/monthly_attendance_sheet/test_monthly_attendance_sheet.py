@@ -422,7 +422,10 @@ class TestMonthlyAttendanceSheet(PerTestRollback, FrappeTestCase):
 		self.assertIn(f'<td style="{attendance_cell_style("X")}">X</td>', html)
 		# bảng màu ở chân bản in, nhãn theo ngôn ngữ in của mẫu
 		lang = frappe.db.get_value("Print Format", "Monthly Attendance Sheet", "default_print_language")
-		self.assertIn(frappe._(STATE_STYLE["work"]["label"], lang=lang), html)
+		label = STATE_STYLE["work"][
+			"label"
+		]  # biến, không viết thẳng trong _(): bộ trích sẽ lấy "work", "label" làm msgid
+		self.assertIn(frappe._(label, lang=lang), html)
 
 
 class TestSubmitWarnsAboutUnreviewedDays(PerTestRollback, FrappeTestCase):

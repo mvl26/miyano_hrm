@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Miyano HRM VERSION\n"
 "Report-Msgid-Bugs-To: info@miyano.com.vn\n"
-"POT-Creation-Date: 2026-12-22 09:45+0707\n"
-"PO-Revision-Date: 2026-12-22 09:45+0707\n"
+"POT-Creation-Date: 2026-12-22 10:36+0707\n"
+"PO-Revision-Date: 2026-12-22 10:36+0707\n"
 "Last-Translator: info@miyano.com.vn\n"
 "Language-Team: info@miyano.com.vn\n"
 "MIME-Version: 1.0\n"
@@ -340,7 +340,7 @@ msgstr ""
 msgid "A half-day leave must specify the session: Morning or Afternoon."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:73
+#: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:77
 msgid "A make-up working day should be in the same month as the day off it makes up for; otherwise the working days of both months change."
 msgstr ""
 
@@ -430,7 +430,7 @@ msgid "Actual Salary"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1347
+#: miyano_hrm/translations/vi.csv:1346
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Actual Salary"
 msgstr ""
@@ -732,7 +732,7 @@ msgid "Assessable Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1358
+#: miyano_hrm/translations/vi.csv:1357
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Assessable Income"
 msgstr ""
@@ -809,7 +809,7 @@ msgstr ""
 msgid "Attendance Code (Old)"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:87
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:89
 msgid "Attendance Code Already Assigned"
 msgstr ""
 
@@ -856,6 +856,10 @@ msgstr ""
 msgid "Attendance Updated"
 msgstr ""
 
+#: miyano_hrm/overrides/attendance_request.py:353
+msgid "Attendance already marked"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/attendance_review.py:238
 #: miyano_hrm/miyano_timekeeping/attendance_review.py:314
 #, python-brace-format
@@ -867,7 +871,7 @@ msgstr ""
 msgid "Attendance code {0} is already mapped to leave type {1} with status {2}. A (status, leave type) pair can have only one code: edit or unlink the other code first."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:85
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:87
 #, python-brace-format
 msgid "Attendance code {0} is mapped to leave type {1}. Choose another code, or unlink it in Attendance Code {0} first if you really want to move the code to {2}."
 msgstr ""
@@ -894,6 +898,10 @@ msgstr ""
 #: miyano_hrm/overrides/attendance_request.py:228
 #, python-brace-format
 msgid "Attendance not submitted for {0} as {1} is on leave."
+msgstr ""
+
+#: miyano_hrm/overrides/attendance_request.py:343
+msgid "Attendance status unchanged"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/dashboard_chart_source/working_hours_by_department/working_hours_by_department.js:25
@@ -935,21 +943,21 @@ msgstr ""
 msgid "Average Working Hours per Employee"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:242
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:321
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:438
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:247
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:326
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:448
 msgid "Avg Hours / Day"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:564
+#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:570
 msgid "Avg Hours/Day"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:328
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:333
 msgid "Avg In Time"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:334
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:339
 msgid "Avg Out Time"
 msgstr ""
 
@@ -1286,6 +1294,7 @@ msgid "Chart of Cost Centers"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module nhân sự'
+#. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Check-in"
 msgstr ""
@@ -1297,6 +1306,7 @@ msgid "Check-in"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module nhân sự'
+#. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Check-out"
 msgstr ""
@@ -1570,7 +1580,7 @@ msgid "Contract Type"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1340
+#: miyano_hrm/translations/vi.csv:1339
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type"
 msgstr ""
@@ -1587,7 +1597,7 @@ msgid "Contract Type (Status)"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1341
+#: miyano_hrm/translations/vi.csv:1340
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type (Status)"
 msgstr ""
@@ -1633,7 +1643,7 @@ msgstr ""
 msgid "Could not open the camera. Check the Camera permission for ERPNext Mobile."
 msgstr ""
 
-#: miyano_hrm/overrides/salary_slip.py:464
+#: miyano_hrm/overrides/salary_slip.py:482
 #, python-brace-format
 msgid "Could not send {0} salary slips (see Error Log): {1}"
 msgstr ""
@@ -1658,6 +1668,11 @@ msgstr ""
 msgid "Course Schedule"
 msgstr ""
 
+#: miyano_hrm/public/js/travel_request.js:36
+#: miyano_hrm/public/js/travel_request.js:67
+msgid "Create"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:163
 msgid "Create (X)"
 msgstr ""
@@ -1671,7 +1686,7 @@ msgstr ""
 msgid "Created {0}, fixed {1}, recorded times for {2} days."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:129
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:140
 #, python-brace-format
 msgid "Created {0}. Remember to declare Lunar New Year + Hung Kings' Commemoration (10th day of the 3rd lunar month) of {1} in Work Calendar Settings."
 msgstr ""
@@ -1681,7 +1696,7 @@ msgstr ""
 msgid "Creating the attendance log..."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:402
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:407
 msgid "Credited Hours"
 msgstr ""
 
@@ -1875,7 +1890,7 @@ msgstr ""
 #. Log'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.json:59
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:202
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:358
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:363
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:167
 msgid "Date"
 msgstr ""
@@ -1912,7 +1927,7 @@ msgstr ""
 msgid "Day Name"
 msgstr ""
 
-#: miyano_hrm/core_patches.py:55
+#: miyano_hrm/core_patches.py:54
 msgid "Day Off"
 msgstr ""
 
@@ -1922,7 +1937,7 @@ msgstr ""
 msgid "Day Off = outside the weekly schedule or a public holiday. Outside Hours = a working day but outside the shift hours."
 msgstr ""
 
-#: miyano_hrm/core_patches.py:56
+#: miyano_hrm/core_patches.py:55
 msgid "Day Type"
 msgstr ""
 
@@ -1944,7 +1959,7 @@ msgstr ""
 msgid "Day {0} is not a working day for this employee."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:305
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:310
 msgid "Days At Office"
 msgstr ""
 
@@ -2025,8 +2040,9 @@ msgstr ""
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:67
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:32
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:61
+#: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:53
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.js:39
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:298
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:303
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:46
 msgid "Department"
 msgstr ""
@@ -2101,7 +2117,7 @@ msgid "Diligence Bonus"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1353
+#: miyano_hrm/translations/vi.csv:1352
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Diligence Bonus"
 msgstr ""
@@ -2123,7 +2139,7 @@ msgid "Diligence Rating"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1346
+#: miyano_hrm/translations/vi.csv:1345
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Diligence Rating"
 msgstr ""
@@ -2199,7 +2215,7 @@ msgstr ""
 msgid "Due"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.py:50
+#: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.py:52
 msgid "Duplicate Code for a Leave Type"
 msgstr ""
 
@@ -2215,6 +2231,10 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 msgid "Dự thảo"
+msgstr ""
+
+#: miyano_hrm/overrides/salary_slip.py:416
+msgid "Email Queue"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -2252,11 +2272,11 @@ msgstr ""
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:202
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:307
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.js:45
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:285
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:345
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:290
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:350
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:65
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:167
-#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:522
+#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:528
 msgid "Employee"
 msgstr ""
 
@@ -2264,6 +2284,7 @@ msgstr ""
 #. Label of a shortcut in the Expense Claims Workspace
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:125
+#: miyano_hrm/public/js/travel_request.js:8
 msgid "Employee Advance"
 msgstr ""
 
@@ -2345,13 +2366,13 @@ msgid "Employee ID"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1338
+#: miyano_hrm/translations/vi.csv:1337
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Employee ID"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:517
+#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:523
 #: miyano_hrm/translations/vi.csv:1100
 msgctxt "Monthly Attendance Report"
 msgid "Employee ID"
@@ -2407,8 +2428,8 @@ msgstr ""
 #. Label of the employee_name (Data) field in DocType 'Attendance Correction
 #. Log'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.json:52
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:292
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:352
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:297
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:357
 msgid "Employee Name"
 msgstr ""
 
@@ -2541,8 +2562,8 @@ msgstr ""
 msgid "Employee {0} is official from {1}, so the days before {1} must use a Probation structure assignment. The assignment effective on {2} is {3} (structure {4}, from {5}). Cancel it and create an official structure assignment starting on {1}."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:236
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:437
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:241
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:447
 msgid "Employees At Office"
 msgstr ""
 
@@ -2701,6 +2722,7 @@ msgstr ""
 #: miyano_hrm/miyano_business_trip/doctype/business_trip_traveler/business_trip_traveler.json:52
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:53
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:106
+#: miyano_hrm/public/js/travel_request.js:41
 msgid "Expense Claim"
 msgstr ""
 
@@ -2884,7 +2906,7 @@ msgid "Fuel & Travel Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1351
+#: miyano_hrm/translations/vi.csv:1350
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Fuel & Travel Allowance"
 msgstr ""
@@ -2915,7 +2937,7 @@ msgid "Full Name"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1339
+#: miyano_hrm/translations/vi.csv:1338
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Full Name"
 msgstr ""
@@ -3194,7 +3216,7 @@ msgid "Health Insurance - Employee"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1362
+#: miyano_hrm/translations/vi.csv:1361
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Health Insurance - Employee"
 msgstr ""
@@ -3204,7 +3226,7 @@ msgid "Health Insurance - Employer"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1363
+#: miyano_hrm/translations/vi.csv:1362
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Health Insurance - Employer"
 msgstr ""
@@ -3229,7 +3251,7 @@ msgstr ""
 msgid "Hiệu suất giờ làm của nhân viên theo bảng chấm công"
 msgstr ""
 
-#: miyano_hrm/core_patches.py:54
+#: miyano_hrm/overrides/attendance_request.py:333
 msgid "Holiday"
 msgstr ""
 
@@ -3254,7 +3276,7 @@ msgid "Holiday Bonus (Holiday/Tet)"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1355
+#: miyano_hrm/translations/vi.csv:1354
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr ""
@@ -3304,6 +3326,12 @@ msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
+msgid "Hết hạn"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1405
+msgctxt "Employment Contract"
 msgid "Hết hạn"
 msgstr ""
 
@@ -3387,7 +3415,7 @@ msgstr ""
 msgid "Imported from Old Data (No Scan)"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:383
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:388
 msgid "In Time"
 msgstr ""
 
@@ -3494,7 +3522,7 @@ msgid "Insurance Allowance (Retired Employees)"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1356
+#: miyano_hrm/translations/vi.csv:1355
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Insurance Allowance (Retired Employees)"
 msgstr ""
@@ -3524,7 +3552,7 @@ msgstr ""
 msgid "Interviews (This Week)"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:74
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:76
 msgid "Invalid Attendance Code"
 msgstr ""
 
@@ -3668,7 +3696,7 @@ msgid "KPI Bonus"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1352
+#: miyano_hrm/translations/vi.csv:1351
 msgctxt "MVL Salary Register (GROSS)"
 msgid "KPI Bonus"
 msgstr ""
@@ -3934,7 +3962,7 @@ msgstr ""
 msgid "Leave type {0} has no attendance code for status {1}. Create an Attendance Code with Status = {1} and Leave Type = {0}, then save this application again."
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:110
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:112
 #, python-brace-format
 msgid "Leave type {0} has no attendance code. Leave days of this type will give <b>0 workdays</b> and be blank on the attendance sheet, and leave applications of this type will be blocked. Choose \"Full-day Attendance Code\" above, or create an Attendance Code with Leave Type = {0}."
 msgstr ""
@@ -3947,6 +3975,12 @@ msgstr ""
 
 #: miyano_hrm/public/js/leave_type.js:7
 msgid "Leaves you can avail against a holiday you worked on. You can claim Compensatory Off Leave using Compensatory Leave Request."
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1404
+msgctxt "Employee"
+msgid "Left"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/attendance_legend.py:118
@@ -4036,7 +4070,7 @@ msgid "Lunch Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1348
+#: miyano_hrm/translations/vi.csv:1347
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Lunch Allowance"
 msgstr ""
@@ -4090,7 +4124,7 @@ msgid "Lunch {0}.{1}"
 msgstr ""
 
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:138
-#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:558
+#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:564
 msgid "Lunches"
 msgstr ""
 
@@ -4204,11 +4238,6 @@ msgstr ""
 msgid "Lịch trình"
 msgstr ""
 
-#: miyano_hrm/miyano_hrm/miyano_xlsx.py:76
-#, python-brace-format
-msgid "MST: {0}"
-msgstr ""
-
 #: miyano_hrm/miyano_payroll/setup_mvl.py:557
 msgid "MVL Salary Configuration"
 msgstr ""
@@ -4232,7 +4261,7 @@ msgid "Management/Hotline Duty"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1354
+#: miyano_hrm/translations/vi.csv:1353
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Management/Hotline Duty"
 msgstr ""
@@ -4341,6 +4370,11 @@ msgstr ""
 #. Property Setter Attendance Request.reason options
 #: miyano_hrm/fixtures/property_setter.json:16
 msgid "Missed Punch"
+msgstr ""
+
+#: miyano_hrm/public/js/travel_request.js:11
+#: miyano_hrm/public/js/travel_request.js:44
+msgid "Missing Employee on Travel Request."
 msgstr ""
 
 #: miyano_hrm/miyano_payroll/sheet_gate.py:112
@@ -4479,7 +4513,7 @@ msgid "Monthly Salary"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1343
+#: miyano_hrm/translations/vi.csv:1342
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Monthly Salary"
 msgstr ""
@@ -4501,6 +4535,14 @@ msgstr ""
 #. Name of a DocType
 #: miyano_hrm/miyano_payroll/doctype/mvl_tax_bracket/mvl_tax_bracket.json:44
 msgid "Mvl Tax Bracket"
+msgstr ""
+
+#. Context row of translations/vi.csv
+#: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:57
+#: miyano_hrm/translations/vi.csv:1400
+#, python-brace-format
+msgctxt "Work Calendar Settings"
+msgid "M{0}"
 msgstr ""
 
 #. Print Format 'Monthly Attendance Sheet'
@@ -4602,7 +4644,7 @@ msgstr ""
 msgid "NGƯỜI ĐI CÔNG TÁC"
 msgstr ""
 
-#: miyano_hrm/overrides/salary_slip.py:404
+#: miyano_hrm/overrides/salary_slip.py:422
 #, python-brace-format
 msgid "NOT sent: {0} slips because the employees have no email (preferred email / user / company email / personal email): {1}"
 msgstr ""
@@ -4612,7 +4654,7 @@ msgid "Net Pay"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1374
+#: miyano_hrm/translations/vi.csv:1373
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Net Pay"
 msgstr ""
@@ -4676,6 +4718,10 @@ msgctxt "HR Workspace Block"
 msgid "Next Month"
 msgstr ""
 
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:47
+msgid "Nghỉ Quốc khánh"
+msgstr ""
+
 #. Attendance Code name stored in Vietnamese
 #. Leave Type name stored in Vietnamese
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
@@ -4683,6 +4729,26 @@ msgstr ""
 #: miyano_hrm/miyano_hrm/seed_data/leave_type.json
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
 msgid "Nghỉ bù"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:56
+msgid "Nghỉ bù Nghỉ Quốc khánh"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:54
+msgid "Nghỉ bù Ngày Giải phóng miền Nam"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:57
+msgid "Nghỉ bù Quốc khánh"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:55
+msgid "Nghỉ bù Quốc tế Lao động"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:53
+msgid "Nghỉ bù Tết Dương lịch"
 msgstr ""
 
 #. Option for the 'Leave Type' (Select) field in DocType 'Leave Application'
@@ -4797,6 +4863,10 @@ msgstr ""
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Ngày"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:45
+msgid "Ngày Giải phóng miền Nam"
 msgstr ""
 
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
@@ -4922,7 +4992,7 @@ msgstr ""
 msgid "Nhật ký sửa công"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:112
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:114
 msgid "No Attendance Code Linked"
 msgstr ""
 
@@ -5120,7 +5190,7 @@ msgid "Number of Dependents"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1370
+#: miyano_hrm/translations/vi.csv:1369
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Number of Dependents"
 msgstr ""
@@ -5260,6 +5330,7 @@ msgstr ""
 
 #. Option for the 'Maps to Status' (Select) field in DocType 'Attendance Code'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:65
+#: miyano_hrm/overrides/attendance_request.py:337
 msgid "On Leave"
 msgstr ""
 
@@ -5356,7 +5427,7 @@ msgstr ""
 msgid "Other Reports"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:389
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:394
 msgid "Out Time"
 msgstr ""
 
@@ -5375,6 +5446,10 @@ msgstr ""
 #. Checkin'
 #: miyano_hrm/fixtures/custom_field.json:716
 msgid "Outside Work Schedule"
+msgstr ""
+
+#: miyano_hrm/overrides/attendance_request.py:355
+msgid "Overwrite"
 msgstr ""
 
 #. Description of the 'Marriage Leave' (Float) field in DocType 'Monthly
@@ -5415,7 +5490,7 @@ msgid "PIT"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1373
+#: miyano_hrm/translations/vi.csv:1372
 msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
 msgstr ""
@@ -5584,7 +5659,7 @@ msgid "Personal Deduction"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1369
+#: miyano_hrm/translations/vi.csv:1368
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Personal Deduction"
 msgstr ""
@@ -5639,7 +5714,7 @@ msgid "Phone Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1350
+#: miyano_hrm/translations/vi.csv:1349
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Phone Allowance"
 msgstr ""
@@ -5677,7 +5752,6 @@ msgstr ""
 #. Option for the 'Sort By' (Select) field in DocType 'Monthly Attendance
 #. Sheet'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.json
-#: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:53
 msgid "Phòng ban"
 msgstr ""
 
@@ -5805,7 +5879,7 @@ msgstr ""
 msgid "Preparer's Job Title"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:395
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:400
 msgid "Presence Hours"
 msgstr ""
 
@@ -5860,7 +5934,7 @@ msgstr ""
 
 #. Label of the public_holiday (Float) field in DocType 'Monthly Attendance
 #. Sheet Detail'
-#: miyano_hrm/core_patches.py:57
+#: miyano_hrm/core_patches.py:56
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:354
 msgid "Public Holiday"
 msgstr ""
@@ -5903,7 +5977,7 @@ msgstr ""
 msgid "QUYẾT ĐỊNH CỦA BAN GIÁM ĐỐC"
 msgstr ""
 
-#: miyano_hrm/overrides/salary_slip.py:396
+#: miyano_hrm/overrides/salary_slip.py:414
 #, python-brace-format
 msgid "Queued {0} salary slip emails. See the status in {1}."
 msgstr ""
@@ -5916,6 +5990,14 @@ msgstr ""
 #. Print Format name (Travel Request)
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Quyết định của ban giám đốc"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:48
+msgid "Quốc khánh"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:46
+msgid "Quốc tế Lao động"
 msgstr ""
 
 #. Description of the 'Insurance - Company (%)' (Float) field in DocType
@@ -6056,6 +6138,12 @@ msgstr ""
 msgid "Returned"
 msgstr ""
 
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1406
+msgctxt "HR Workspace Block"
+msgid "Returned"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:38
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:82
 msgid "Review Attendance"
@@ -6118,7 +6206,7 @@ msgid "Salary Coefficient"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1342
+#: miyano_hrm/translations/vi.csv:1341
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Salary Coefficient"
 msgstr ""
@@ -6302,6 +6390,12 @@ msgstr ""
 msgid "Seller Address"
 msgstr ""
 
+#. Context row of translations/vi.csv
+#: miyano_hrm/translations/vi.csv:1403
+msgctxt "Expense Invoice"
+msgid "Seller Address"
+msgstr ""
+
 #. Label of the seller_name (Data) field in DocType 'Expense Invoice'
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:66
 msgid "Seller Name"
@@ -6312,7 +6406,7 @@ msgstr ""
 msgid "Seller Tax ID"
 msgstr ""
 
-#: miyano_hrm/overrides/salary_slip.py:455
+#: miyano_hrm/overrides/salary_slip.py:473
 #, python-brace-format
 msgid "Sending salary slip email {0} failed"
 msgstr ""
@@ -6378,7 +6472,7 @@ msgstr ""
 msgid "Several rates - see each row"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:370
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:375
 msgid "Shift"
 msgstr ""
 
@@ -6503,6 +6597,12 @@ msgstr ""
 msgid "Sinh nhật trong tháng này"
 msgstr ""
 
+#: miyano_hrm/overrides/attendance_request.py:333
+#: miyano_hrm/overrides/attendance_request.py:337
+#: miyano_hrm/overrides/attendance_request.py:344
+msgid "Skip"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:169
 msgid "Skip: period finalized"
 msgstr ""
@@ -6522,7 +6622,7 @@ msgid "Social Insurance - Employee"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1360
+#: miyano_hrm/translations/vi.csv:1359
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance - Employee"
 msgstr ""
@@ -6532,7 +6632,7 @@ msgid "Social Insurance - Employer"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1361
+#: miyano_hrm/translations/vi.csv:1360
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance - Employer"
 msgstr ""
@@ -6566,7 +6666,7 @@ msgid "Social Insurance Salary"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1344
+#: miyano_hrm/translations/vi.csv:1343
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance Salary"
 msgstr ""
@@ -6607,7 +6707,7 @@ msgstr ""
 msgid "Staffing Plan"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:98
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:103
 #: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:128
 msgid "Standard Hours"
 msgstr ""
@@ -6630,7 +6730,7 @@ msgstr ""
 #. Label of the status (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:123
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:145
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:377
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:382
 msgid "Status"
 msgstr ""
 
@@ -6894,6 +6994,11 @@ msgstr ""
 msgid "Tax ID"
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/miyano_xlsx.py:76
+#, python-brace-format
+msgid "Tax ID: {0}"
+msgstr ""
+
 #. Label of the rate (Percent) field in DocType 'Mvl Tax Bracket'
 #: miyano_hrm/miyano_payroll/doctype/mvl_tax_bracket/mvl_tax_bracket.json:27
 msgid "Tax Rate"
@@ -6904,7 +7009,7 @@ msgid "Tax-exempt Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1359
+#: miyano_hrm/translations/vi.csv:1358
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Tax-exempt Income"
 msgstr ""
@@ -6925,7 +7030,7 @@ msgid "Taxable Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1372
+#: miyano_hrm/translations/vi.csv:1371
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Taxable Income"
 msgstr ""
@@ -7411,7 +7516,7 @@ msgctxt "MVL Salary Register"
 msgid "Total"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:81
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:86
 #: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:142
 msgid "Total (Month)"
 msgstr ""
@@ -7427,7 +7532,7 @@ msgid "Total Employee Insurance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1367
+#: miyano_hrm/translations/vi.csv:1366
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Employee Insurance"
 msgstr ""
@@ -7437,7 +7542,7 @@ msgid "Total Employer Insurance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1368
+#: miyano_hrm/translations/vi.csv:1367
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Employer Insurance"
 msgstr ""
@@ -7454,7 +7559,7 @@ msgid "Total Family Deductions"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1371
+#: miyano_hrm/translations/vi.csv:1370
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Family Deductions"
 msgstr ""
@@ -7469,7 +7574,7 @@ msgid "Total Income"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1357
+#: miyano_hrm/translations/vi.csv:1356
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Income"
 msgstr ""
@@ -7484,18 +7589,18 @@ msgstr ""
 #. Sheet Detail'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:264
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:309
-#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:542
+#: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:548
 msgid "Total Paid Days"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:230
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:314
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:436
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:235
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:319
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/test_employee_working_hours.py:446
 msgid "Total Presence Hours"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:79
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:90
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:84
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:95
 #: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:127
 #: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:216
 msgid "Total Working Hours"
@@ -7530,7 +7635,7 @@ msgid "Trade Union Fee"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1366
+#: miyano_hrm/translations/vi.csv:1365
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Trade Union Fee"
 msgstr ""
@@ -7686,6 +7791,10 @@ msgstr ""
 msgid "Tạm ứng nhân viên"
 msgstr ""
 
+#: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:44
+msgid "Tết Dương lịch"
+msgstr ""
+
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "TỔNG CỘNG"
@@ -7817,7 +7926,7 @@ msgid "Unemployment Insurance - Employee"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1364
+#: miyano_hrm/translations/vi.csv:1363
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Unemployment Insurance - Employee"
 msgstr ""
@@ -7827,7 +7936,7 @@ msgid "Unemployment Insurance - Employer"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1365
+#: miyano_hrm/translations/vi.csv:1364
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Unemployment Insurance - Employer"
 msgstr ""
@@ -7853,7 +7962,7 @@ msgid "Uniform Allowance"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1349
+#: miyano_hrm/translations/vi.csv:1348
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Uniform Allowance"
 msgstr ""
@@ -7950,7 +8059,7 @@ msgstr ""
 msgid "Valid: {0} → {1}"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:100
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:105
 #: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:129
 msgid "Variance"
 msgstr ""
@@ -8033,18 +8142,22 @@ msgctxt "Calendar Weekday"
 msgid "Wednesday"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:74
-#: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:141
 #: miyano_hrm/miyano_timekeeping/tests/test_working_hours.py:96
-#: miyano_hrm/miyano_timekeeping/working_hours.py:344
 msgid "Week"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:364
+#: miyano_hrm/miyano_timekeeping/monthly_attendance_sheet_hours.py:75
+#: miyano_hrm/miyano_timekeeping/tests/test_monthly_attendance_sheet_hours.py:141
+#: miyano_hrm/miyano_timekeeping/working_hours.py:344
+#, python-brace-format
+msgid "Week {0}"
+msgstr ""
+
+#: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:369
 msgid "Weekday"
 msgstr ""
 
-#: miyano_hrm/core_patches.py:58
+#: miyano_hrm/core_patches.py:57
 msgid "Weekend Off"
 msgstr ""
 
@@ -8161,7 +8274,7 @@ msgid "Working Days"
 msgstr ""
 
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1345
+#: miyano_hrm/translations/vi.csv:1344
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Working Days"
 msgstr ""
@@ -8203,7 +8316,7 @@ msgstr ""
 msgid "Working day without a record"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:62
+#: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:66
 #, python-brace-format
 msgid "Working days change in {0} months — this is the DENOMINATOR of the salary slip."
 msgstr ""
@@ -8424,7 +8537,7 @@ msgstr ""
 msgid "only {0}"
 msgstr ""
 
-#: miyano_hrm/miyano_timekeeping/leave_type_code.py:72
+#: miyano_hrm/miyano_timekeeping/leave_type_code.py:74
 msgid "or"
 msgstr ""
 
@@ -8514,7 +8627,7 @@ msgid "{0}, {1}/{2}/{3}"
 msgstr ""
 
 #: miyano_hrm/overrides/salary_slip.py:300
-#: miyano_hrm/overrides/salary_slip.py:450
+#: miyano_hrm/overrides/salary_slip.py:468
 #, python-brace-format
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr ""

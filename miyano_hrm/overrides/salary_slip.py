@@ -123,7 +123,7 @@ class MiyanoSalarySlip(SalarySlip):
 		elif lwp != actual_lwp:
 			frappe.msgprint(
 				_("Leave Without Pay does not match with approved {} records").format(
-					payroll_settings.payroll_based_on
+					_(payroll_settings.payroll_based_on)
 				)
 			)
 
@@ -413,7 +413,7 @@ def enqueue_email_salary_slips(names) -> None:
 		frappe.msgprint(
 			_("Queued {0} salary slip emails. See the status in {1}.").format(
 				len(sendable),
-				f"""<a href='{frappe.utils.get_url_to_list("Email Queue")}' target='blank'>Email Queue</a>""",
+				f"""<a href='{frappe.utils.get_url_to_list("Email Queue")}' target='blank'>{_("Email Queue")}</a>""",
 			)
 		)
 	if missing:

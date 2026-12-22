@@ -539,6 +539,31 @@ class TestReaderLanguage(PerTestRollback, FrappeTestCase):
 		self.assertEqual(self.translate("ja", "Unpaid", "Monthly Attendance Report"), "無給")
 		self.assertEqual(self.translate("ja", "Unpaid"), "未払い")
 
+	# `miyano_erp` cài sau nên dòng không ngữ cảnh của nó thắng. Dòng có ngữ cảnh của app thắng lại ở chỗ Frappe
+	# truyền ngữ cảnh: nhãn trường và giá trị Select trên form (ngữ cảnh là tên DocType).
+
+	def test_expense_invoice_label_is_vietnamese(self):
+		"""`miyano_erp` dịch "Seller Address" thành chính nó."""
+		self.assertEqual(self.translate("vi", "Seller Address", "Expense Invoice"), "Địa chỉ người bán")
+
+	def test_expired_contract(self):
+		"""`miyano_erp` dịch "Hết hạn" thành "Expiry Date" / 有効期限: đó là ngày, không phải trạng thái."""
+		self.assertEqual(self.translate("en", "Hết hạn", "Employment Contract"), "Expired")
+		self.assertEqual(self.translate("ja", "Hết hạn", "Employment Contract"), "期限切れ")
+
+	def test_employee_who_left(self):
+		"""Dòng chung của "Left" là "bên trái": "Còn lại" / 左."""
+		self.assertEqual(self.translate("vi", "Left", "Employee"), "Đã nghỉ việc")
+		self.assertEqual(self.translate("ja", "Left", "Employee"), "退職")
+
+	def test_returned_advance_in_hr_blocks(self):
+		"""Tạm ứng "Returned" là tiền đã hoàn, không phải hàng trả lại (返品済み)."""
+		self.assertEqual(self.translate("ja", "Returned", "HR Workspace Block"), "返金済み")
+
+	def test_attendance_code_doctype_name(self):
+		"""Tên DocType hiện không ngữ cảnh: tiêu đề list, breadcrumb, ô tìm kiếm."""
+		self.assertEqual(self.translate("vi", "Attendance Code"), "Mã công")
+
 
 def print_format_records() -> list[dict]:
 	"""Mẫu in app sở hữu: mẫu chuẩn `*/print_format/*/*.json` và tám mẫu gieo trong `seed_data/hr_customizations.json`."""
@@ -730,3 +755,117 @@ class TestTranslatePrintFormatsPatch(FrappeTestCase):
 		self.assertEqual(sorted(self.patch.ORIGINAL_TEMPLATE_SHA1), sorted(seeded))
 		for name, sha1 in self.patch.ORIGINAL_TEMPLATE_SHA1.items():
 			self.assertNotEqual(sha1, self.patch.template_sha1(seeded[name]), name)
+
+
+def script_sources() -> dict[str, str]:
+	"""Mã JS người xem chạy: file `.js` của app và script của các khối HTML gieo cho workspace."""
+	from miyano_hrm.miyano_hrm import hr_customizations, hr_workspaces
+
+	app_path = frappe.get_app_path(APP)
+	sources = {}
+	for path in sorted(glob.glob(os.path.join(app_path, "**", "*.js"), recursive=True)):
+		if f"{os.sep}dist{os.sep}" in path or f"{os.sep}node_modules{os.sep}" in path:
+			continue
+		with open(path, encoding="utf-8") as handle:
+			sources[os.path.relpath(path, app_path)] = handle.read()
+	blocks = [
+		*hr_workspaces.load_data()["custom_html_blocks"],
+		hr_customizations.load_data()["custom_html_block"],
+	]
+	for block in blocks:
+		sources[f"Custom HTML Block {block['name']}"] = block.get("script") or ""
+	return sources
+
+
+# Chỗ mã JS đưa chữ ra màn hình mà không qua `__()`, kèm lý do.
+UNTRANSLATED_SCRIPT_TEXT = (
+	(
+		re.compile(r"\$\{\s*\w+\.(?:status|leave_type|shift_type|event_type|log_type)\s*\}"),
+		"giá trị Select / tên Leave Type chèn thô: bọc __()",
+	),
+	(
+		re.compile(r"escape_html\(\s*\w+\.(?:status|leave_type)\b"),
+		"giá trị chèn thô: bọc __() trước escape_html",
+	),
+	(re.compile(r"\[\s*\w+\.reference_type\b"), "tên DocType đưa vào câu mà không dịch"),
+	(re.compile(r"[?:]\s*\"Check-(?:in|out)\""), "chữ hiển thị chưa bọc __()"),
+	(re.compile(r"add_custom_button\(\s*[\"'`]"), "nhãn nút chưa bọc __()"),
+	(re.compile(r"msgprint\(\s*[\"'`]"), "thông báo chưa bọc __()"),
+	(re.compile(r">T\$\{"), "nhãn tháng ghép tay"),
+)
+
+
+class TestScriptsTranslateWhatTheyShow(unittest.TestCase):
+	def test_no_untranslated_text_reaches_the_screen(self):
+		found = []
+		for source, code in script_sources().items():
+			for pattern, why in UNTRANSLATED_SCRIPT_TEXT:
+				found += [f"{source}: {m.group(0)!r} ({why})" for m in pattern.finditer(code)]
+		self.assertEqual(found, [])
+
+	def test_code_messages_have_an_english_source(self):
+		"""Chuỗi gốc trong `_()` / `__()` của code là tiếng Anh (spec D1). Chuỗi gốc tiếng Việt chỉ có ở dữ liệu
+		gieo (kể cả tên bản ghi code tạo, đánh dấu `N_()`), `fixtures` và mẫu in."""
+		app_path = frappe.get_pymodule_path(APP)
+		method_map = [m for m in gettext.get_method_map("frappe") if m[0].endswith((".py", ".js"))]
+		record_names = set()
+		for path in glob.glob(os.path.join(app_path, "**", "*.py"), recursive=True):
+			with open(path, encoding="utf-8") as handle:
+				record_names |= set(re.findall(r'\bN_\(\s*"([^"]+)"', handle.read()))
+		vietnamese = sorted(
+			f"{filename}: {message!r}"
+			for filename, _lineno, message, _comments, _context in extract_from_dir(app_path, method_map)
+			for message in ([message] if isinstance(message, str) else [m for m in message if m])
+			if VIETNAMESE.search(message) and message not in record_names
+		)
+		self.assertEqual(vietnamese, [])
+
+
+class TestTranslateHtmlBlockValuesPatch(FrappeTestCase):
+	"""Khối HTML gieo chỉ được tạo khi site chưa có. Site đã chạy `translate_html_blocks` giữ script của đợt dịch đầu:
+	patch thay bản đó bằng bản bọc thêm giá trị dữ liệu, không đụng bản người đã sửa."""
+
+	NAME = "Chi phí (Tạm ứng + hoàn ứng)"
+
+	def setUp(self):
+		from miyano_hrm.miyano_hrm import hr_workspaces
+		from miyano_hrm.patches.v16 import translate_html_block_values
+
+		self.patch = translate_html_block_values
+		self.seed = next(b for b in hr_workspaces.load_data()["custom_html_blocks"] if b["name"] == self.NAME)
+		frappe.db.savepoint("translate_html_block_values")
+		self.addCleanup(frappe.clear_cache)
+		self.addCleanup(frappe.db.rollback, save_point="translate_html_block_values")
+
+	def put_on_site(self, script: str):
+		frappe.db.set_value("Custom HTML Block", self.NAME, "script", script, update_modified=False)
+
+	def site_script(self) -> str:
+		return frappe.db.get_value("Custom HTML Block", self.NAME, "script")
+
+	def test_copy_from_the_first_translation_gets_the_new_script(self):
+		self.put_on_site("/* bản đợt đầu */")
+		previous = {self.NAME: self.patch.script_sha1("/* bản đợt đầu */")}
+		with mock.patch.dict(self.patch.PREVIOUS_SCRIPT_SHA1, previous, clear=True):
+			self.patch.execute()
+		self.assertEqual(self.site_script(), self.seed["script"])
+
+	def test_edited_copy_is_left_alone(self):
+		self.put_on_site("/* đã sửa trên site */")
+		previous = {self.NAME: self.patch.script_sha1("/* bản đợt đầu */")}
+		with mock.patch.dict(self.patch.PREVIOUS_SCRIPT_SHA1, previous, clear=True):
+			self.patch.execute()
+		self.assertEqual(self.site_script(), "/* đã sửa trên site */")
+
+	def test_known_versions_are_not_the_current_seed(self):
+		"""Mã băm ghi trong patch là của bản đợt đầu, không phải của bản gieo hiện tại."""
+		from miyano_hrm.miyano_hrm import hr_customizations, hr_workspaces
+
+		blocks = [
+			*hr_workspaces.load_data()["custom_html_blocks"],
+			hr_customizations.load_data()["custom_html_block"],
+		]
+		seeded = {b["name"]: b.get("script") or "" for b in blocks}
+		self.assertLessEqual(set(self.patch.PREVIOUS_SCRIPT_SHA1), set(seeded))
+		for name, sha1 in self.patch.PREVIOUS_SCRIPT_SHA1.items():
+			self.assertNotEqual(sha1, self.patch.script_sha1(seeded[name]), name)

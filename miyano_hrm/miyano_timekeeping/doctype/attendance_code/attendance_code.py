@@ -46,6 +46,8 @@ class AttendanceCode(Document):
 			frappe.throw(
 				_(
 					"Attendance code {0} is already mapped to leave type {1} with status {2}. A (status, leave type) pair can have only one code: edit or unlink the other code first."
-				).format(frappe.bold(clash), frappe.bold(self.leave_type), frappe.bold(self.maps_to_status)),
+				).format(
+					frappe.bold(clash), frappe.bold(self.leave_type), frappe.bold(_(self.maps_to_status))
+				),
 				title=_("Duplicate Code for a Leave Type"),
 			)

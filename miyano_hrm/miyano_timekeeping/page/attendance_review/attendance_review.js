@@ -50,7 +50,7 @@ class AttendanceReview {
 		this.department = this.page.add_field({
 			fieldtype: "Link",
 			fieldname: "department",
-			label: __("Phòng ban"),
+			label: __("Department"),
 			options: "Department",
 		});
 

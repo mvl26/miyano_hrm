@@ -403,7 +403,13 @@ def employee_options(
 			"value": r.name,
 			"label": r.employee_name or r.name,
 			"description": " · ".join(
-				x for x in (r.name, r.department, _(r.status) if r.status != "Active" else None) if x
+				x
+				for x in (
+					r.name,
+					r.department,
+					_(r.status, context="Employee") if r.status != "Active" else None,
+				)
+				if x
 			),
 			"department": r.department,
 		}

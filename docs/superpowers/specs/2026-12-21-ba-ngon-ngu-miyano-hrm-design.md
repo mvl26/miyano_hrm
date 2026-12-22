@@ -85,6 +85,27 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 - Bản dịch tiếng Anh nằm ở `en.csv`, tiếng Nhật ở `ja.po` (`may-dich`). Ký hiệu mã công (`Ô`, `Cô`, `KH`…) in nguyên ở
   mọi ngôn ngữ.
 
+**D9. Chữ code sinh lúc chạy theo ngôn ngữ người xem** (ngày 22/12/2026, theo kiểm toán bản dịch cùng ngày).
+- Giá trị Select chèn vào câu hay cột report thì dịch lúc hiện: `frappe.bold(_(status))`, `_(r.status)`, `__(x.status)`.
+  Phần tính toán vẫn so với giá trị gốc tiếng Anh, chỉ bản trả cho người xem là bản dịch (report Employee Working
+  Hours dịch cột Status ở bước trả về).
+- **Tên bản ghi giữ nguyên trong câu hướng dẫn** (Leave Type, Attendance Code, Salary Structure…): người dùng phải tìm
+  đúng tên đó ở ô Link, mà ô Link chưa hiện tên đã dịch. Ở chỗ chỉ để xem (khối HTML của workspace) thì dịch.
+- Hằng đưa vào `_()` bằng biến phải đánh dấu `N_()` để vào `main.pot`: cảnh báo của Attendance Request, tên ngày lễ
+  `setup_vn_holiday.SOLAR_LABELS` và `MAKE_UP_LABELS` (chuỗi gốc tiếng Việt, tiếng Anh ở `en.csv`).
+- Không viết chuỗi thẳng bên trong `_()` nếu nó không phải chữ hiển thị: `_(row["status"])` làm bộ trích lấy `status`
+  làm msgid. Gán ra biến trước.
+- Câu có số viết một chuỗi có chỗ trống (`_("Week {0}")`), không ghép `_("Week") + số`.
+- `miyano_erp` cài sau nên dòng không ngữ cảnh của nó thắng. Chỗ nó dịch sai cho nhãn của app này thì thêm dòng có
+  ngữ cảnh ở `vi.csv` / `en.csv` (thắng ở nhãn trường và giá trị Select trên form): `Seller Address` (Expense
+  Invoice), `Hết hạn` (Employment Contract), `Left` (Employee). Badge ở list không truyền ngữ cảnh, phải sửa ở
+  `miyano_erp`.
+- Khối HTML của workspace bọc giá trị dữ liệu bằng `__()` (trạng thái tạm ứng, loại nghỉ, ca, tên DocType, tên ngày
+  lễ, Check-in/Check-out). Site đã cài nhận script mới qua patch `translate_html_blocks` (so mã băm bản gốc như cũ).
+- Người xem tiếng Việt thấy khác: trạng thái chấm công trong thông báo, cảnh báo của Attendance Request và cột Status
+  của hai report chuyển từ chữ Anh sang chữ Việt; lịch chấm công và lịch nghỉ gọi ngày lễ là "Nghỉ lễ" thay vì "Ngày
+  nghỉ" (trước đây trùng chữ với ngày nghỉ tuần).
+
 **D7. Ngoài phạm vi:**
 - Tiếng Nhật của nhãn `frappe` và `erpnext`: `erp_ai` đã gieo 966 nhãn lõi.
 - Chuyển `vi.csv` sang `.po` (lý do ở D2).
@@ -119,10 +140,16 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 | `TestPrintFormatTranslations` | 12 mẫu in không còn chữ tĩnh ngoài `_()`, không che `_` bằng `{% set _ %}`, đều để `default_print_language = vi` |
 | `TestPrintFormatReaderLanguage` | Bảng Công Tháng in `vi` giữ chữ gốc; in `ja`, `en` không còn chữ Việt (trừ ký hiệu mã công) |
 | `TestTranslatePrintFormatsPatch` | Patch thay mẫu gieo còn nguyên gốc, giữ mẫu đã sửa; mã băm bản gốc đúng |
+| `TestScriptsTranslateWhatTheyShow` | JS của app và script khối HTML không đưa chữ hay giá trị ra màn hình mà không qua `__()`; chuỗi gốc trong `_()` / `__()` của code là tiếng Anh (trừ tên bản ghi đánh dấu `N_()`) |
 
 Test in khác (`test_packaging`, `test_salary_slip_gross`, `test_business_trip`, `test_monthly_attendance_sheet`) in qua
 `vn_test_utils.print_like_print_view`, tức theo ngôn ngữ in của mẫu như màn in. `test_salary_slip_email` kiểm phiếu
 lương trong email vẫn tiếng Việt khi người gửi đặt `en`.
+
+`miyano_hrm/tests/test_runtime_text_language.py` (D9): cảnh báo và thông báo của Attendance Request, lỗi mã công, thông
+báo gửi phiếu lương, nhãn tuần, dòng MST của tiêu đề Excel, trạng thái nhân viên trong bộ chọn, tên ngày lễ. Report
+"Employees working on a holiday", lịch nghỉ (`test_holiday_list_readers`) và Employee Working Hours kiểm cột Status
+và tên ngày lễ theo ngôn ngữ người xem. `vn_test_utils.use_reader_language` đặt ngôn ngữ đọc cho test.
 
 ## 5. Triển khai lên một site
 
@@ -150,4 +177,4 @@ lương trong email vẫn tiếng Việt khi người gửi đặt `en`.
 - `miyano_hrm/patches/v16/seed_core_ja_translations.py`, `miyano_hrm/patches/v16/translate_print_formats.py`
 - `miyano_hrm/overrides/salary_slip.py` (`slip_print_language`), `miyano_hrm/tests/vn_test_utils.py`
   (`print_like_print_view`)
-- `miyano_hrm/tests/test_translations.py`
+- `miyano_hrm/tests/test_translations.py`, `miyano_hrm/tests/test_runtime_text_language.py`

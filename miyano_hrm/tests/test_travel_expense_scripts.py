@@ -44,6 +44,7 @@ const log = {{ buttons: [], new_doc: [], route: [], msg: [] }};
 const handlers = [];
 const existing = {json.dumps(existing)};
 const ctx = {{
+	__: (text) => text,  // như Desk khi chưa có bản dịch
 	frappe: {{
 		ui: {{ form: {{ on: (dt, h) => handlers.push([dt, h]) }} }},
 		db: {{ get_list: async (dt, args) => existing[dt] && existing[dt].travel === args.filters.travel_request

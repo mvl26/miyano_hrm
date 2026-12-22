@@ -138,7 +138,7 @@ class TestColumnsAndValues(SheetHoursBase):
 		labels = {c["fieldname"]: c["label"] for c in result[0]}
 		# 1/3 (CN) | 2-8 | 9-15 | 16-22 | 23-29 | 30-31
 		self.assertEqual([f for f in labels if f.startswith("week_")], [f"week_{i}" for i in range(1, 7)])
-		self.assertEqual(labels["week_1"], f"{_('Week')} 1")
+		self.assertEqual(labels["week_1"], _("Week {0}").format(1))
 		self.assertEqual(labels["total_working_hours"], _("Total (Month)"))
 
 		(row,) = self.rows(result)

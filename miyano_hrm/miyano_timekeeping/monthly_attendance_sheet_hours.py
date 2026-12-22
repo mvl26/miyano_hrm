@@ -71,7 +71,12 @@ def get_working_hours_columns(filters) -> list[dict]:
 	if buckets is not None:
 		for idx in range(1, len(buckets) + 1):
 			columns.append(
-				{"label": f"{_('Week')} {idx}", "fieldname": f"week_{idx}", "fieldtype": "Float", "width": 90}
+				{
+					"label": _("Week {0}").format(idx),
+					"fieldname": f"week_{idx}",
+					"fieldtype": "Float",
+					"width": 90,
+				}
 			)
 		columns.append(
 			{

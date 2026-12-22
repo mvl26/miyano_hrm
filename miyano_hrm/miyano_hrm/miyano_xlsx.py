@@ -73,7 +73,7 @@ def company_lines(company: str | None) -> list[str]:
 	tax_id = frappe.db.get_value("Company", company, "tax_id") if company else None
 	lines = [MIYANO_LETTERHEAD["name"]]
 	if tax_id or MIYANO_LETTERHEAD["tax_id"]:
-		lines.append(_("MST: {0}").format(tax_id or MIYANO_LETTERHEAD["tax_id"]))
+		lines.append(_("Tax ID: {0}").format(tax_id or MIYANO_LETTERHEAD["tax_id"]))
 	address = company_address(company) or MIYANO_LETTERHEAD["address"]
 	if address:
 		lines.append(_("Address: {0}").format(address))

@@ -69,7 +69,9 @@ def sync_code_to_leave_type(doc, method=None):
 			_(
 				"Attendance code {0} is not a leave code (it is mapped to status {1}). Choose a code with status {2}."
 			).format(
-				frappe.bold(code), frappe.bold(status or "?"), (" " + _("or") + " ").join(LEAVE_STATUSES)
+				frappe.bold(code),
+				frappe.bold(_(status) if status else "?"),
+				(" " + _("or") + " ").join(_(s) for s in LEAVE_STATUSES),
 			),
 			title=_("Invalid Attendance Code"),
 		)
