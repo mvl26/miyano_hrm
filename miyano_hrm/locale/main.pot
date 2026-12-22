@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Miyano HRM VERSION\n"
 "Report-Msgid-Bugs-To: info@miyano.com.vn\n"
-"POT-Creation-Date: 2026-12-21 11:08+0707\n"
-"PO-Revision-Date: 2026-12-21 11:08+0707\n"
+"POT-Creation-Date: 2026-12-22 09:45+0707\n"
+"PO-Revision-Date: 2026-12-22 09:45+0707\n"
 "Last-Translator: info@miyano.com.vn\n"
 "Language-Team: info@miyano.com.vn\n"
 "MIME-Version: 1.0\n"
@@ -16,10 +16,77 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Ban hành theo Thông tư số: 200/2014/TT-BTC"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Bằng chữ:"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "(Bằng chữ: {0} )"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "(GROSS)"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Ký tên, đóng dấu)"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#. Print Format 'Phiếu lương MVL'
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "(Ký, ghi rõ họ tên)"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Ký, họ tên)"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Ký, họ tên, đóng dấu)"
+msgstr ""
+
 #. Description of the 'Attendance Code (Old)' (Link) field in DocType 'Leave
 #. Application'
 #: miyano_hrm/fixtures/custom_field.json:1607
 msgid "(No longer used, replaced by 'Leave Type'.) The attendance code is derived from the Leave Type."
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Viết bằng chữ)"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(Về việc cử cán bộ đi công tác)"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "(không xác định thời hạn)"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -50,9 +117,19 @@ msgstr ""
 msgid "-- Tất cả trạng thái --"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "-=Ngày nghỉ; NL=Nghỉ lễ."
+msgstr ""
+
 #. Label of the d01 (Data) field in DocType 'Monthly Attendance Sheet Detail'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:75
 msgid "1"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "1/- Đề nghị được đi công tác tại:"
 msgstr ""
 
 #. Label of the d10 (Data) field in DocType 'Monthly Attendance Sheet Detail'
@@ -110,6 +187,11 @@ msgstr ""
 msgid "2"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "2/- Phương tiện:"
+msgstr ""
+
 #. Label of the d20 (Data) field in DocType 'Monthly Attendance Sheet Detail'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:189
 msgid "20"
@@ -163,6 +245,11 @@ msgstr ""
 #. Label of the d03 (Data) field in DocType 'Monthly Attendance Sheet Detail'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:87
 msgid "3"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "3/- Số tiền tạm ứng đi công tác:"
 msgstr ""
 
 #. Label of the d30 (Data) field in DocType 'Monthly Attendance Sheet Detail'
@@ -242,6 +329,11 @@ msgstr ""
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:193
 #, python-brace-format
 msgid "<span class='text-danger'>Could not calculate {0} slips:</span><br>{1}"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "= số ngày công ty trả lương (ngày đi làm + phép, kết hôn (KH), việc riêng (VR), nghỉ bù, tai nạn LĐ). Ốm/thai sản do BHXH chi trả, không lương và vắng đều KHÔNG tính vào Tổng công."
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/leave_attendance_code.py:134
@@ -866,8 +958,62 @@ msgstr ""
 msgid "Avg/Day"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHTN"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHXH"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHXH - Công ty trả (R)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHXH - NLĐ (S)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHXH - NLĐ (S) — công ty nộp thay"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "BHYT"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "BIÊN BẢN THANH LÝ {0}"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:125
 msgid "Back to Monthly Attendance Sheet"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Ban Giám đốc"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Ban Giám đốc Công ty TNHH Miyano Việt Nam"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Ban Giám đốc {0}"
 msgstr ""
 
 #. Label of the custom_bank (Link) field in DocType 'Expense Claim'
@@ -954,6 +1100,16 @@ msgstr ""
 msgid "Buyer Tax ID"
 msgstr ""
 
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "BÊN A – NGƯỜI SỬ DỤNG LAO ĐỘNG"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "BÊN B – NGƯỜI LAO ĐỘNG"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/setup_mvl.py:164
 msgid "Bán thời gian"
 msgstr ""
@@ -992,6 +1148,12 @@ msgstr ""
 msgid "BẢNG CHẤM CÔNG THEO THÁNG"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+#, python-brace-format
+msgid "BẢNG CHẤM CÔNG THÁNG {0}/{1}"
+msgstr ""
+
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a shortcut in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
@@ -1014,6 +1176,11 @@ msgstr ""
 msgid "Bảng chấm công tháng"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Bảng kê tạm tính chi đối với khoản tạm ứng:"
+msgstr ""
+
 #. Label of a shortcut in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Bảng điều khiển nhân sự"
@@ -1022,6 +1189,11 @@ msgstr ""
 #. Label of a shortcut in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Bảng điều khiển tiền lương"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Bảo hiểm bắt buộc"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
@@ -1150,6 +1322,23 @@ msgstr ""
 msgid "Checking workdays..."
 msgstr ""
 
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chi tiết chi phí:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chi tiết chuyến đi công tác:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chi tiết tạm ứng đã nhận:"
+msgstr ""
+
 #. Header text in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Chi trả lương"
@@ -1180,10 +1369,20 @@ msgstr ""
 msgid "Chính thức GROSS"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Chú thích:"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Chưa Check-in"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chưa quyết toán"
 msgstr ""
 
 #. Label of a Link in the Employee Lifecycle Workspace
@@ -1206,6 +1405,16 @@ msgstr ""
 msgid "Chấm công tháng"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chỉ tiêu"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chỉ tiêu kê khai thuế"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Attendance'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
 msgid "Chọn tháng:"
@@ -1214,6 +1423,28 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'Business Trip'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json
 msgid "Chờ COO duyệt"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chức danh:"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chức vụ :"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chức vụ:"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Chứng nhận của cơ quan"
 msgstr ""
 
 #. Label of the custom_citizen_id (Data) field in DocType 'Employee'
@@ -1459,6 +1690,17 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "CÔNG TY TNHH MIYANO"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "CÔNG TY TNHH MIYANO VIỆT NAM"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Các khoản phải thu"
@@ -1469,10 +1711,20 @@ msgstr ""
 msgid "Các khoản phải trả"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Các khoản trừ vào lương"
+msgstr ""
+
 #. Option for the 'Had Lunch?' (Select) field in DocType 'Attendance Request'
 #. Option for the 'Lunch' (Select) field in DocType 'Attendance'
 #: miyano_hrm/fixtures/custom_field.json
 msgid "Có"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Có:"
 msgstr ""
 
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
@@ -1485,9 +1737,29 @@ msgstr ""
 msgid "Công Tác"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Công chuẩn / thực tế"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Công chuẩn / thực tế (H)"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Công ty TNHH Miyano Việt Nam"
+msgstr ""
+
 #. Option for the 'Lunch Money Kept' (Select) field in DocType 'Attendance'
 #: miyano_hrm/fixtures/custom_field.json
 msgid "Công ty không nấu"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Công ty đóng thêm (không trừ vào lương)"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
@@ -1507,14 +1779,72 @@ msgstr ""
 msgid "Công tác tuần"
 msgstr ""
 
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Công việc phải làm:"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ Bộ luật Lao động năm 2019 và các văn bản hướng dẫn thi hành;"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ Quy chế tài chính của Công ty."
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ chế độ Công tác phí của Công ty."
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ chức năng và quyền hạn Giám đốc công ty."
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ nhu cầu và kế hoạch kinh doanh của Công ty."
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Căn cứ nhu cầu và thỏa thuận của hai bên."
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Căn cứ yêu cầu công tác, nay cử các cán bộ sau đây đi công tác:"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Cấp bậc"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Cấp cho :"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "Cấp cho ông/bà:"
+msgstr ""
+
 #. Label of a Link in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Cấu hình lịch làm việc"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'HĐLĐ Miyano'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
 msgstr ""
 
 #. Option for the 'Contract Type' (Select) field in DocType 'Employment
@@ -1807,6 +2137,11 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:1125
 msgctxt "Mvl Grossup Bracket"
 msgid "Divisor"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Doanh nghiệp còn phải thanh toán cho người lao động"
 msgstr ""
 
 #. Label of the document_kind (Select) field in DocType 'Employment Contract'
@@ -2604,6 +2939,34 @@ msgstr ""
 msgid "Full-time"
 msgstr ""
 
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "GIÁM ĐỐC"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "GIẤY THANH TOÁN TIỀN TẠM ỨNG"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "GIẤY ĐI ĐƯỜNG"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "GIẤY ĐỀ NGHỊ TẠM ỨNG"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "GIẤY ĐỀ NGHỊ ĐI CÔNG TÁC"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/setup_mvl.py:407
 msgid "GROSS Salary (from 01/2027)"
 msgstr ""
@@ -2691,6 +3054,38 @@ msgstr ""
 msgid "Giay Di Duong"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Giá trị"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Giám đốc Vận hành"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Giám đốc vận hành"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Giảm trừ bản thân"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Giảm trừ bản thân (L)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Giảm trừ gia cảnh"
+msgstr ""
+
 #. Print Format name (Expense Claim)
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Giấy thanh toán tiền tạm ứng"
@@ -2769,6 +3164,12 @@ msgstr ""
 #. Label of the custom_had_lunch (Select) field in DocType 'Attendance Request'
 #: miyano_hrm/fixtures/custom_field.json:260
 msgid "Had Lunch?"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Hai bên thỏa thuận ký kết {0} với các nội dung sau:"
 msgstr ""
 
 #. Option for the 'Maps to Status' (Select) field in DocType 'Attendance Code'
@@ -2873,6 +3274,24 @@ msgstr ""
 msgid "Human Resource"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Hà Nội, ngày ...... tháng ...... năm ......"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Hà Nội, ngày {0} tháng {1} năm {2}"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Hình thức di chuyển"
+msgstr ""
+
 #. Name of a role
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 msgid "HĐLĐ - Xem lương"
@@ -2888,16 +3307,69 @@ msgstr ""
 msgid "Hết hạn"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Hệ số lương (E)"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Họ tên"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
 #. Option for the 'Sort By' (Select) field in DocType 'Monthly Attendance
 #. Sheet'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.json
 msgid "Họ và tên"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Họ và tên:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Hỗ trợ xăng xe, đi lại"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Hỗ trợ điện thoại"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "HỢP ĐỒNG CỘNG TÁC VIÊN"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "HỢP ĐỒNG KHOÁN VIỆC"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "HỢP ĐỒNG LAO ĐỘNG"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "HỢP ĐỒNG THỬ VIỆC"
 msgstr ""
 
 #. Option for the 'Document Type' (Select) field in DocType 'Employment
 #. Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 msgid "Hợp đồng"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Hợp đồng được lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản và có hiệu lực kể từ ngày {0}."
 msgstr ""
 
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:92
@@ -3179,6 +3651,11 @@ msgctxt "HR Workspace Block"
 msgid "June"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "KPCĐ — công ty chịu"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:41
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:77
 msgid "KPI Bonus"
@@ -3244,6 +3721,21 @@ msgstr ""
 msgid "Không có bản ghi"
 msgstr ""
 
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Không có dòng chi phí"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Không có dữ liệu chi phí."
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Không có tạm ứng liên kết"
+msgstr ""
+
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
 msgid "Không lương"
@@ -3261,15 +3753,48 @@ msgstr ""
 msgid "Không đạt"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Kinh phí công đoàn"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Kiểm tra đồng phục & 5S hôm nay"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Kính gửi:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Kính gửi: Ban Giám đốc {0}"
+msgstr ""
+
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Kết quả đào tạo"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Kết quả đối chiếu tạm ứng:"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Kỳ công:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Kỳ lương:"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -3458,9 +3983,24 @@ msgstr ""
 msgid "Loại ca"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Loại chi phí"
+msgstr ""
+
 #. Label of a Link in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Loại hoạt động"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Loại hợp đồng:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Loại lương"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
@@ -3577,6 +4117,86 @@ msgstr ""
 #. Attendance Code name stored in Vietnamese
 #: miyano_hrm/miyano_hrm/seed_data/attendance_code.json
 msgid "Làm tại nhà (Work From Home)"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lý do"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lý do tạm ứng:"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lưu VT"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lưu ý: Thuế TNCN do công ty nộp thay, không khấu trừ vào lương thực nhận."
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương GROSS: THỰC LĨNH = Tổng thu nhập − bảo hiểm phần người lao động − thuế TNCN. Thu nhập chịu thuế = Tổng thu nhập − Thu nhập miễn thuế."
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương GROSS: thuế TNCN (Q) khấu trừ vào lương, người lao động tự chịu — THỰC LĨNH T = Tổng thu nhập (K) − Q. Thu nhập chịu thuế kê khai (U) = K − ăn trưa, không cộng thêm thuế."
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương NET: người lao động nhận đúng THỰC LĨNH (T = lương theo công + ăn trưa + phụ cấp + thưởng); thuế TNCN (Q) và BHXH phần NLĐ (S) do công ty nộp thay, KHÔNG trừ vào thực lĩnh. Tổng chi phí công ty = T + Q + S + R + KPCĐ."
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lương cơ bản"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lương cơ bản:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương ngày công (F)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương theo công"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương theo công (I)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương tháng"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương đóng BHXH"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Lương đóng BHXH (G)"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Lương đóng BHXH:"
 msgstr ""
 
 #. Label of a Link in the Shift & Attendance Workspace
@@ -3883,6 +4503,23 @@ msgstr ""
 msgid "Mvl Tax Bracket"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Màu:"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Máy bay"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Mã NV"
+msgstr ""
+
 #. Label of a Link in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Mã công"
@@ -3894,9 +4531,29 @@ msgstr ""
 msgid "Mã nhân viên"
 msgstr ""
 
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Mã số thuế:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Mã tạm ứng"
+msgstr ""
+
 #. Print Format name (Salary Slip)
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Mẫu in lương"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Mẫu số: 03 - TT"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Mẫu số: 04 - TT"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
@@ -3904,10 +4561,45 @@ msgstr ""
 msgid "Mục đích công tác"
 msgstr ""
 
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Mục đích:"
+msgstr ""
+
 #. Label of the grossup_section (Section Break) field in DocType 'Payroll
 #. Settings'
 #: miyano_hrm/fixtures/custom_field.json
 msgid "NET → Taxable Income Conversion Table"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "NGƯỜI CHẤM CÔNG"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "NGƯỜI LAO ĐỘNG"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "NGƯỜI LẬP"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "NGƯỜI NHẬN"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "NGƯỜI SỬ DỤNG LAO ĐỘNG"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "NGƯỜI ĐI CÔNG TÁC"
 msgstr ""
 
 #: miyano_hrm/overrides/salary_slip.py:404
@@ -4098,6 +4790,20 @@ msgstr ""
 msgid "Ngoài giờ"
 msgstr ""
 
+#. Print Format 'Giay Di Duong'
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Ngày"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Ngày chứng từ"
+msgstr ""
+
 #. Option for the 'Outside Schedule Reason' (Select) field in DocType 'Employee
 #. Checkin'
 #: miyano_hrm/fixtures/custom_field.json
@@ -4107,6 +4813,55 @@ msgstr ""
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Ngày sinh nhân viên"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Ngày sinh:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Ngày {0} tháng {1} năm {2}"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người duyệt"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người phụ trách bộ phận"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người đề nghị"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người đề nghị thanh toán"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người đề nghị tạm ứng"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Người đề nghị:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Người đề nghị: {0}"
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Business Trip'
@@ -4155,6 +4910,11 @@ msgstr ""
 #. Text shown in the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Nhóm nhân viên"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Như điều 3"
 msgstr ""
 
 #. Label of a Link in the Shift & Attendance Workspace
@@ -4380,6 +5140,62 @@ msgstr ""
 msgid "Number of lunches in the period (used for the lunch allowance)."
 msgstr ""
 
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Nơi nhận"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Nơi đi"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "Nơi đi / Nơi đến"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Nơi đi: {0}"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Nơi đến"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "Nơi đến công tác:"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Nơi đến:"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Nơi đến: {0}"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Nội dung chi"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Nợ:"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/dashboard_chart_source/working_hours_by_department/working_hours_by_department.js:27
 #: miyano_hrm/miyano_timekeeping/dashboard_chart_source/working_hours_by_week/working_hours_by_week.js:27
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:22
@@ -4569,6 +5385,22 @@ msgstr ""
 
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:57
 msgid "PAYROLL"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "PHIẾU LƯƠNG"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "PHÒNG NHÂN SỰ"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "PHỤ LỤC {0}"
 msgstr ""
 
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:49
@@ -4828,7 +5660,9 @@ msgid "Phân tích tuyển dụng"
 msgstr ""
 
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
+#. Print Format 'Monthly Attendance Sheet'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
 msgid "Phép"
 msgstr ""
 
@@ -4847,15 +5681,62 @@ msgstr ""
 msgid "Phòng ban"
 msgstr ""
 
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Phòng kế toán"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Phương tiện"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Phương tiện di chuyển:"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Phương tiện:"
+msgstr ""
+
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Phản hồi đào tạo"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Phụ cấp BH (NLĐ nghỉ hưu)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Phụ cấp ăn trưa"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Phụ cấp ăn trưa (J) — miễn thuế"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Phụ cấp:"
 msgstr ""
 
 #. Option for the 'Document Type' (Select) field in DocType 'Employment
 #. Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 msgid "Phụ lục"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Phụ trách bộ phận"
 msgstr ""
 
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.py:27
@@ -5008,6 +5889,18 @@ msgstr ""
 #. Print Format name
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
 msgid "QD Cu Di Cong Tac"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "QUYẾT ĐỊNH"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "QUYẾT ĐỊNH CỦA BAN GIÁM ĐỐC"
 msgstr ""
 
 #: miyano_hrm/overrides/salary_slip.py:396
@@ -5182,6 +6075,17 @@ msgstr ""
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.py:43
 #, python-brace-format
 msgid "Row {0}: date {1} is not in year {2}."
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "STT"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
@@ -5832,9 +6736,91 @@ msgstr ""
 msgid "Sắp hết hạn"
 msgstr ""
 
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số chênh lệch:"
+msgstr ""
+
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Số dư phép nhân viên"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số ngày"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Số ngày tính chuyên cần"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Số ngày ăn trưa"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số ngày đi công tác"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Số người phụ thuộc"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Số người phụ thuộc (M)"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số tiền (VND)"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Số tiền ({0})"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số tiền bằng chữ:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số tiền tạm ứng"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số tiền được tài trợ"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số tạm ứng đã nhận:"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'HĐLĐ Miyano'
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Số:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Số: {0}"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
@@ -5847,10 +6833,27 @@ msgstr ""
 msgid "Sự kiện đào tạo"
 msgstr ""
 
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "THỦ TRƯỞNG ĐƠN VỊ"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "THỰC LĨNH"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "THỰC LĨNH (T)"
+msgstr ""
+
 #. Attendance Code name stored in Vietnamese
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
+#. Print Format 'Monthly Attendance Sheet'
 #: miyano_hrm/miyano_hrm/seed_data/attendance_code.json
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
 msgid "TNLĐ"
 msgstr ""
 
@@ -6062,6 +7065,21 @@ msgstr ""
 msgid "The weekdays this shift works. Leave blank to use the default calendar in Work Calendar Settings. This is the DENOMINATOR of the salary slip: changing it changes pay. Make-up working days are declared in Work Calendar Settings, not here."
 msgstr ""
 
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "Theo QĐ số:"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Theo công lệnh (hoặc giấy giới thiệu) số :"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Theo quy định của Công ty"
+msgstr ""
+
 #: miyano_hrm/overrides/salary_slip.py:99
 msgid "There are more holidays than working days this month."
 msgstr ""
@@ -6114,6 +7132,41 @@ msgctxt "Weekday"
 msgid "Thu"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập chịu thuế"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập chịu thuế kê khai (U)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập miễn thuế"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập quy đổi (O)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập tính thuế"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thu nhập tính thuế (P)"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
@@ -6122,14 +7175,113 @@ msgctxt "Calendar Weekday"
 msgid "Thursday"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thuế TNCN"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thuế TNCN (Công ty đóng)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thuế TNCN (Q) — công ty nộp thay"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thuế TNCN (Q) — khấu trừ vào lương"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thuế thu nhập cá nhân"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thuộc Bộ phận :"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thuộc Bộ phận:"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Tháng sau »"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thông số"
+msgstr ""
+
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Thông tin nhân viên"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thưởng"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thưởng (Lễ/Tết)"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thưởng KPI"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Thưởng chuyên cần"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời gian công tác từ ngày"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời gian khởi hành"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Thời gian:"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời gian: Từ ngày"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời giờ làm việc:"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời hạn hoàn tạm ứng:"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thời hạn:"
 msgstr ""
 
 #. Option for the 'Sort By' (Select) field in DocType 'Monthly Attendance
@@ -6143,6 +7295,26 @@ msgstr ""
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 #: miyano_hrm/miyano_payroll/setup_mvl.py:143
 msgid "Thử việc"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thử việc đến:"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thực hiện theo quy định của Bộ luật Lao động, Nội quy lao động và các quy chế của Công ty. Các nội dung không nêu trong hợp đồng này áp dụng theo quy định của pháp luật hiện hành."
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thực lĩnh (Net Pay)"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Thực nhận của nhân viên"
 msgstr ""
 
 #. Description of the 'Exclude from Attendance Sheet' (Check) field in DocType
@@ -6163,6 +7335,26 @@ msgstr ""
 #. Label of the contract_title (Data) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:137
 msgid "Title / Main Content"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tiền công tác phí tạm tính"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tiền di chuyển tạm tính"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tiền khách sạn tạm tính"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tiền ăn tạm tính"
 msgstr ""
 
 #. Label of the to_date (Date) field in DocType 'Business Trip'
@@ -6390,6 +7582,11 @@ msgstr ""
 msgid "Training Result"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Trang phục"
+msgstr ""
+
 #. Label of the transport (Data) field in DocType 'Business Trip'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:91
 msgid "Transport"
@@ -6414,9 +7611,20 @@ msgstr ""
 msgid "Trip Purpose"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Trưởng bộ phận"
+msgstr ""
+
 #. Label of a chart in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Trả lương"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Trực lãnh đạo/hotline"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Attendance'
@@ -6442,10 +7650,30 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tàu hỏa"
+msgstr ""
+
 #. Option for the 'Sort By' (Select) field in DocType 'Monthly Attendance
 #. Sheet'
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.json
 msgid "Tên"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tên tôi là:"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tên đơn vị:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tính thuế thu nhập cá nhân"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module chi phí'
@@ -6458,6 +7686,43 @@ msgstr ""
 msgid "Tạm ứng nhân viên"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "TỔNG CỘNG"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tổng chi phí"
+msgstr ""
+
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Tổng công"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tổng cộng chi phí được duyệt:"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tổng cộng:"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tổng giảm trừ (N)"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tổng giảm trừ gia cảnh"
+msgstr ""
+
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Tổng hợp số dư phép nhân viên"
@@ -6468,9 +7733,34 @@ msgstr ""
 msgid "Tổng hợp tạm ứng nhân viên"
 msgstr ""
 
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tổng khấu trừ"
+msgstr ""
+
 #. Name of a Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Tổng quan"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tổng thu nhập"
+msgstr ""
+
+#. Print Format 'Phiếu lương MVL'
+#: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
+msgid "Tổng thu nhập (K)"
+msgstr ""
+
+#. Print Format 'Mẫu in lương'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tổng thu nhập chịu thuế (TNCT)"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Tổng đã phân bổ vào quyết toán:"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -6478,9 +7768,25 @@ msgstr ""
 msgid "Tổng: 0"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Tổng<br>công"
+msgstr ""
+
 #. Option for the 'Status' (Select) field in DocType 'Business Trip'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json
 msgid "Từ chối"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Từ ngày"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Từ ngày {0}"
 msgstr ""
 
 #. Option for the 'Lunch' (Select) field in DocType 'Attendance'
@@ -6633,6 +7939,11 @@ msgstr ""
 msgid "Upper Threshold (<=)"
 msgstr ""
 
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "VIỆT NAM"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
@@ -6673,6 +7984,16 @@ msgstr ""
 msgid "Việc riêng"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Vé máy bay (Khứ hồi: Có ☐ &nbsp;&nbsp; Không ☐)"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Vé tàu / xe (Tàu hỏa ☐ &nbsp;&nbsp; Xe ☐)"
+msgstr ""
+
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
 msgid "Vắng"
@@ -6681,6 +8002,17 @@ msgstr ""
 #. Attendance Code name stored in Vietnamese
 #: miyano_hrm/miyano_hrm/seed_data/attendance_code.json
 msgid "Vắng không lý do"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+msgid "Về việc cử cán bộ đi công tác"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Về việc:"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Attendance'
@@ -6895,6 +8227,16 @@ msgstr ""
 msgid "Wrong Assignment for the Probation Period"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Xe khách"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Xe ô tô"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Attendance'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
 msgid "Xem"
@@ -6903,6 +8245,11 @@ msgstr ""
 #. Text shown in the Custom HTML Block 'Attendance'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
 msgid "Xuất Excel"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+msgid "Xác nhận của nơi đến (Ký, đóng dấu)"
 msgstr ""
 
 #. Option for the 'Contract Type' (Select) field in DocType 'Employment
@@ -6989,6 +8336,16 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "chặng đường"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "công tác"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:436
 #, python-brace-format
 msgid "excluding {0}"
@@ -7009,6 +8366,38 @@ msgstr ""
 msgid "khoản tạm ứng"
 msgstr ""
 
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "kèm theo hợp đồng {0}"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "lưu trú"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "ngày"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "ngày 22/12/2014 của BTC)"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "ngày 24/12/2014 của BTC)"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#, python-brace-format
+msgid "ngày {0}"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "no end date"
@@ -7016,6 +8405,13 @@ msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/attendance_request_miyano.py:151
 msgid "not assigned"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "năm"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:157
@@ -7037,6 +8433,26 @@ msgstr ""
 msgid "pending approval"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "sử dụng"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị tạm ứng'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "tháng"
+msgstr ""
+
+#. Print Format 'Giay Di Duong'
+#. Print Format 'QD Cu Di Cong Tac'
+#: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#, python-brace-format
+msgid "từ {0} đến {1}"
+msgstr ""
+
 #. Option for the 'Social Insurance Policy Code' (Select) field in DocType
 #. 'Employee'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:32
@@ -7047,6 +8463,12 @@ msgstr ""
 #. 'Employee'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:32
 msgid "vn-standard-gross"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "{0} / tháng"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:402
@@ -7147,9 +8569,31 @@ msgstr ""
 msgid "« Tháng trước"
 msgstr ""
 
+#. Print Format 'Monthly Attendance Sheet'
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
+msgid "Ăn"
+msgstr ""
+
 #. Option for the 'Lunch Money Kept' (Select) field in DocType 'Attendance'
 #: miyano_hrm/fixtures/custom_field.json
 msgid "Ăn ở ngoài"
+msgstr ""
+
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đang làm việc tại Bộ phận :"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đang làm việc tại Bộ phận:"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Đang làm việc tại Bộ phận: {0}"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -7164,9 +8608,50 @@ msgstr ""
 msgid "Đi công tác"
 msgstr ""
 
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đi công tác tại :"
+msgstr ""
+
 #. Attendance Code name stored in Vietnamese
 #: miyano_hrm/miyano_hrm/seed_data/attendance_code.json
 msgid "Đi làm đủ công"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều 1. Công việc, địa điểm và thời hạn"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều 1: Nay cử Ông/bà :"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều 2. Tiền lương, phụ cấp và chế độ"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "Điều 2: Ông/bà {0} được thanh toán công tác phí theo chế độ công tác phí của Công ty."
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều 3. Quyền và nghĩa vụ của hai bên"
+msgstr ""
+
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều 3: Các Ông/bà Trưởng Bộ phận và nhân sự có tên ở Điều 1 chịu trách nhiệm thi hành Quyết định này."
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điều khoản khác"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Phần dưới module nhân sự'
@@ -7174,9 +8659,19 @@ msgstr ""
 msgid "Điểm danh"
 msgstr ""
 
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Điện thoại:"
+msgstr ""
+
 #. Label of a Card Break in the Performance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Đào tạo"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đã phân bổ"
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Business Trip'
@@ -7194,15 +8689,50 @@ msgstr ""
 msgid "Đơn xin nghỉ phép"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Được cử đi công tác tại :"
+msgstr ""
+
+#. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Được duyệt"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đại diện:"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Đạt"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị tạm ứng'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đề nghị cho tạm ứng số tiền:"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị đi công tác'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Đề nghị được đi công tác tại:"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Địa chỉ:"
+msgstr ""
+
 #. Label of a Link in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Địa điểm ca làm việc"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Địa điểm làm việc:"
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -7211,13 +8741,46 @@ msgstr ""
 msgid "Đồng phục & 5S"
 msgstr ""
 
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Độ dài"
+msgstr ""
+
+#. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Độc lập - Tự do - Hạnh phúc"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "Độc lập – Tự do – Hạnh phúc"
+msgstr ""
+
 #. Text shown in the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Đủ IN/OUT"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị đi công tác'
+#. Print Format 'Giấy đề nghị đi công tác 2.0'
+#. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
+#. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+msgid "đến ngày"
+msgstr ""
+
+#. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#, python-brace-format
+msgid "đến ngày {0}"
+msgstr ""
+
 #. Option for the 'Category' (Select) field in DocType 'Attendance Code'
+#. Print Format 'Monthly Attendance Sheet'
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:42
+#: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
 msgid "Ốm"
 msgstr ""
 

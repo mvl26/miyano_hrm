@@ -27,7 +27,7 @@ from miyano_hrm.miyano_payroll.tests.test_salary_slip_mvl import (
 	slip_amounts,
 )
 from miyano_hrm.tests.isolation import PerTestRollback
-from miyano_hrm.tests.vn_test_utils import default_company
+from miyano_hrm.tests.vn_test_utils import default_company, print_like_print_view
 from miyano_hrm.tests.work_calendar_fixture import set_company_weekdays
 
 PAYROLL = {"payroll_based_on": "Attendance", "lunch_rate_per_day": 50_000}
@@ -291,7 +291,7 @@ class TestGrossPrintAndSplit(GrossCase):
 		frappe.reload_doc("miyano_payroll", "print_format", "phieu_luong_mvl", force=True)
 		ss = make_slip(self.official("gross_print@codes.com"), salary_type=GROSS_OFFICIAL)
 		ss.submit()
-		html = frappe.get_print("Salary Slip", ss.name, print_format="Phiếu lương MVL")
+		html = print_like_print_view("Salary Slip", ss.name, "Phiếu lương MVL")
 		for text in ("GROSS", "Thưởng chuyên cần", "BHXH", "BHYT", "BHTN", "Thu nhập miễn thuế", "THỰC LĨNH"):
 			self.assertIn(text, html)
 		self.assertNotIn("nộp thay", html)

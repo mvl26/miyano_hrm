@@ -339,7 +339,13 @@ class MiyanoSalarySlip(SalarySlip):
 					).format(payroll_settings.password_policy)
 				)
 			attachments = [
-				frappe.attach_print(self.doctype, self.name, file_name=self.name, password=password)
+				frappe.attach_print(
+					self.doctype,
+					self.name,
+					file_name=self.name,
+					password=password,
+					lang=self.slip_print_language(),
+				)
 			]
 		else:
 			message = (message + "<br>" if message else "") + self.slip_html_for_email()
@@ -363,6 +369,7 @@ class MiyanoSalarySlip(SalarySlip):
 
 		CSS để trong `<style>`: lúc gửi Frappe chạy Premailer, chuyển thành style inline nên Gmail /
 		Outlook vẫn hiện đúng bảng."""
+		from frappe.translate import print_language
 		from frappe.www.printview import get_rendered_template
 
 		print_format = frappe.get_meta(self.doctype).default_print_format
@@ -371,12 +378,23 @@ class MiyanoSalarySlip(SalarySlip):
 		ignore = frappe.flags.ignore_print_permissions
 		frappe.flags.ignore_print_permissions = True  # như `attach_print`: job gửi thay HR
 		try:
-			html = get_rendered_template(self, print_format=print_format, no_letterhead=1)
+			with print_language(self.slip_print_language()):
+				html = get_rendered_template(self, print_format=print_format, no_letterhead=1)
 		finally:
 			frappe.flags.ignore_print_permissions = ignore
 
 		css = print_format.css if print_format else None
 		return f"<style>{css}</style>{html}" if css else html
+
+	def slip_print_language(self) -> str | None:
+		"""Ngôn ngữ in của mẫu in mặc định (`default_print_language`), như màn in và email thông báo của Frappe.
+
+		Job gửi chạy theo ngôn ngữ người bấm gửi. Chữ của mẫu in đi qua `_()`, nên không đặt ngôn ngữ thì phiếu ra
+		theo ngôn ngữ của HR (đa số đặt `en`) chứ không phải tiếng Việt như màn in."""
+		print_format = frappe.get_meta(self.doctype).default_print_format
+		if not print_format:
+			return None
+		return frappe.db.get_value("Print Format", print_format, "default_print_language")
 
 
 @frappe.whitelist(methods=["POST"])

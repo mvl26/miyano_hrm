@@ -68,6 +68,23 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 - Nút "Generate Holiday List" ở Work Calendar Settings trở lại nhãn cũ "Sinh Holiday List" (dòng có ngữ cảnh).
 - Ngoài các mục trên, giao diện tiếng Việt giữ như trước khi đổi chuỗi gốc.
 
+**D8. Mẫu in dịch theo ngôn ngữ chọn ở màn in, mặc định vẫn tiếng Việt** (ngày 22/12/2026).
+- 12 mẫu app sở hữu: 4 mẫu chuẩn (`*/print_format/*/*.json`) và 8 mẫu gieo trong `seed_data/hr_customizations.json`.
+- Chuỗi gốc của mẫu in **giữ tiếng Việt**, khác D1. Mẫu in là giấy tờ tiếng Việt, và bản in tiếng Việt phải giống
+  hệt trước. Mọi chữ người đọc thấy đi qua `_()` của Jinja. Câu có giá trị chèn viết `_("... {0}").format(x)`.
+  Chuỗi dùng làm khoá (tên thành phần lương, giá trị so sánh) giữ nguyên.
+- Giá trị Select có bản dịch được bọc `_()` khi in: Mã công (`code_name`), Loại lương, Loại hợp đồng.
+- Cả 12 mẫu đặt `default_print_language = vi`. Màn in, tải PDF và email thông báo lấy ngôn ngữ này. Hai mẫu trước để
+  `en` ("Mẫu in lương", "Giấy đi đường ( quản lý tạo cho nhân viên)") chuyển sang `vi`.
+- `frappe.get_print` gọi thẳng thì in theo ngôn ngữ của người đang chạy. Vì vậy email phiếu lương
+  (`MiyanoSalarySlip.deliver_email`) in theo `default_print_language` của mẫu in mặc định. Nếu không, HR đặt `en`
+  sẽ gửi phiếu lương tiếng Anh cho nhân viên.
+- Site đã cài app: 4 mẫu chuẩn được `migrate` đồng bộ lại (đã nâng `modified`). 8 mẫu gieo được patch
+  `translate_print_formats` thay, chỉ khi bản trên site còn đúng bản gốc (so mã băm). Mẫu đã sửa trên site thì giữ
+  nguyên và in cảnh báo.
+- Bản dịch tiếng Anh nằm ở `en.csv`, tiếng Nhật ở `ja.po` (`may-dich`). Ký hiệu mã công (`Ô`, `Cô`, `KH`…) in nguyên ở
+  mọi ngôn ngữ.
+
 **D7. Ngoài phạm vi:**
 - Tiếng Nhật của nhãn `frappe` và `erpnext`: `erp_ai` đã gieo 966 nhãn lõi.
 - Chuyển `vi.csv` sang `.po` (lý do ở D2).
@@ -99,13 +116,21 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 | `TestCoreJapaneseFile` | File gieo: mỗi chuỗi một dòng, đều là chuỗi `hrms`, không trùng chủ với `ja.po`, phủ hết chuỗi `hrms` |
 | `TestCoreJapaneseSeed` | Gieo thêm chuỗi còn thiếu, người xem tiếng Nhật thấy bản dịch, bản người đã sửa được giữ, gieo lần hai không thêm gì |
 | `TestReaderLanguage` | Người xem `vi`, `ja`, `en` thấy đúng chữ, kể cả chuỗi có ngữ cảnh |
+| `TestPrintFormatTranslations` | 12 mẫu in không còn chữ tĩnh ngoài `_()`, không che `_` bằng `{% set _ %}`, đều để `default_print_language = vi` |
+| `TestPrintFormatReaderLanguage` | Bảng Công Tháng in `vi` giữ chữ gốc; in `ja`, `en` không còn chữ Việt (trừ ký hiệu mã công) |
+| `TestTranslatePrintFormatsPatch` | Patch thay mẫu gieo còn nguyên gốc, giữ mẫu đã sửa; mã băm bản gốc đúng |
+
+Test in khác (`test_packaging`, `test_salary_slip_gross`, `test_business_trip`, `test_monthly_attendance_sheet`) in qua
+`vn_test_utils.print_like_print_view`, tức theo ngôn ngữ in của mẫu như màn in. `test_salary_slip_email` kiểm phiếu
+lương trong email vẫn tiếng Việt khi người gửi đặt `en`.
 
 ## 5. Triển khai lên một site
 
 1. Kéo code, rồi chạy `bench build --app miyano_hrm` để dựng `.mo` trong `sites/assets/locale/<lang>/LC_MESSAGES/`.
    Chỉ dựng `.mo` thì dùng `bench compile-po-to-mo --app miyano_hrm`.
-2. Chạy `bench --site <site> migrate`. Lệnh này chạy các patch `english_field_labels`, `translate_html_blocks` và
-   `seed_core_ja_translations`.
+2. Chạy `bench --site <site> migrate`. Lệnh này chạy các patch `english_field_labels`, `translate_html_blocks`,
+   `translate_print_formats` và `seed_core_ja_translations`, và đồng bộ lại 4 mẫu in chuẩn. Patch
+   `translate_print_formats` in tên mẫu gieo nào đã bị sửa trên site mà nó không thay.
 3. Chạy `bench --site <site> clear-cache`.
 4. Chạy `sudo supervisorctl restart all`.
 5. **Kiểm ngôn ngữ của người dùng trước khi phát hành.**
@@ -122,5 +147,7 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 - `miyano_hrm/locale/main.pot`, `miyano_hrm/locale/ja.po`
 - `miyano_hrm/translations/vi.csv`, `miyano_hrm/translations/en.csv`
 - `miyano_hrm/miyano_hrm/core_translations.py`, `miyano_hrm/miyano_hrm/seed_data/core_translations_ja.csv`
-- `miyano_hrm/patches/v16/seed_core_ja_translations.py`
+- `miyano_hrm/patches/v16/seed_core_ja_translations.py`, `miyano_hrm/patches/v16/translate_print_formats.py`
+- `miyano_hrm/overrides/salary_slip.py` (`slip_print_language`), `miyano_hrm/tests/vn_test_utils.py`
+  (`print_like_print_view`)
 - `miyano_hrm/tests/test_translations.py`

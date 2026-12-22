@@ -4,9 +4,9 @@
 `bench generate-pot-file --app miyano_hrm` chạy các hàm này trước bộ trích của Frappe, nên `locale/main.pot` sinh lại
 được, không phải chép tay. Chúng lấy chữ người xem thấy mà bộ trích của Frappe không đọc:
 
-- dữ liệu gieo (`seed_data/*.json`): nhãn workspace, chữ tĩnh và lời gọi `__()` của khối HTML, Custom Field, tên mẫu
-  in, tên Mã công, Leave Type, Report;
-- fixtures Property Setter, tên Page, Print Format, Number Card, Module;
+- dữ liệu gieo (`seed_data/*.json`): nhãn workspace, chữ tĩnh và lời gọi `__()` của khối HTML, Custom Field, tên và
+  chuỗi `_()` của mẫu in, tên Mã công, Leave Type, Report;
+- fixtures Property Setter, tên Page, Number Card, Module; tên Print Format và chuỗi qua `_()` trong mẫu Jinja của nó;
 - dòng có ngữ cảnh của `translations/vi.csv`: chuỗi hiện ở một chỗ riêng (cột báo cáo, nhãn trên một DocType) nên
   tiếng Nhật cũng cần bản theo ngữ cảnh đó.
 
@@ -19,7 +19,7 @@ import io
 import json
 from html.parser import HTMLParser
 
-from frappe.gettext.extractors import javascript, workspace
+from frappe.gettext.extractors import html_template, javascript, workspace
 from frappe.gettext.extractors.utils import (
 	EXCLUDE_SELECT_OPTIONS,
 	extract_messages_from_docfield,
@@ -153,8 +153,9 @@ def seed_customizations(fileobj, keywords=None, comment_tags=(), options=None):
 	formats = [data["print_format"]] if data.get("print_format") else []
 	for print_format in formats + list(data.get("print_formats") or []):
 		name = print_format.get("name")
-		comment = f"Print Format name ({print_format.get('doc_type')})"
-		yield get_line_number(text, "name", name), "_", name, [comment]
+		lineno = get_line_number(text, "name", name)
+		yield lineno, "_", name, [f"Print Format name ({print_format.get('doc_type')})"]
+		yield from print_format_messages(print_format, lineno, keywords, comment_tags, options)
 	yield from property_setter_messages(data.get("property_setters") or [], text)
 
 
@@ -200,8 +201,45 @@ def single_field(doctype: str, field: str, comment: str):
 
 
 page = single_field("Page", "title", "Page title")
-print_format = single_field("Print Format", "name", "Print Format name")
 number_card = single_field("Number Card", "label", "Number Card label")
+
+
+def print_format_templates(print_format: dict) -> list[str]:
+	"""Mẫu Jinja của một Print Format: `html` của mẫu tự viết và `options` của các trường HTML, Custom HTML (tiêu đề in)
+	trong `format_data` của mẫu dựng bằng builder cũ: Frappe render từng trường đó bằng `frappe.render_template`."""
+	templates = [print_format["html"]] if print_format.get("html") else []
+	layout = print_format.get("format_data")
+	items = json.loads(layout) if isinstance(layout, str) and layout else layout or []
+	if isinstance(items, list):
+		templates += [
+			item["options"]
+			for item in items
+			if isinstance(item, dict)
+			and item.get("fieldtype") in ("HTML", "Custom HTML")
+			and item.get("options")
+		]
+	return templates
+
+
+def print_format_messages(print_format: dict, lineno: int, keywords, comment_tags, options):
+	"""Chuỗi qua `_()` trong mẫu Jinja của Print Format: chữ tĩnh không qua `_()` thì không được dịch lúc in."""
+	comment = f"Print Format '{print_format.get('name')}'"
+	for template in print_format_templates(print_format):
+		for _line, funcname, message, _comments in html_template.extract(
+			io.BytesIO(template.encode("utf-8")), keywords or ("_",), comment_tags, options or {}
+		):
+			yield lineno, funcname, message, [comment]
+
+
+def print_format(fileobj, keywords=None, comment_tags=(), options=None):
+	"""JSON của Print Format chuẩn: tên mẫu, và chuỗi qua `_()` trong mẫu Jinja."""
+	text = fileobj.read().decode("utf-8")
+	data = json.loads(text)
+	if not isinstance(data, dict) or data.get("doctype") != "Print Format" or not data.get("name"):
+		return
+	lineno = get_line_number(text, "name", data["name"])
+	yield lineno, "_", data["name"], ["Print Format name"]
+	yield from print_format_messages(data, lineno, keywords, comment_tags, options)
 
 
 def module_names(fileobj, keywords=None, comment_tags=(), options=None):

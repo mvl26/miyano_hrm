@@ -14,11 +14,14 @@ Spec: `docs/superpowers/specs/2026-12-21-ba-ngon-ngu-miyano-hrm-design.md`.
 """
 
 import csv
+import glob
 import io
 import json
 import os
 import re
 import unittest
+from html.parser import HTMLParser
+from unittest import mock
 
 import frappe
 from babel.messages.extract import extract, extract_from_dir
@@ -342,12 +345,24 @@ class TestSeedExtractors(unittest.TestCase):
 				]
 			},
 			"custom_html_block": {"name": "Lịch", "html": "<b>Lịch tháng</b>", "script": ""},
+			# Mẫu in: chỉ chữ qua `_()` mới được dịch lúc in, chữ tĩnh thì không
 			"print_format": {
 				"name": "HĐLĐ Miyano",
 				"doc_type": "Employment Contract",
-				"html": "<p>Điều 1</p>",
+				"html": '<p>Điều 1</p><p>{{ _("Điều 2") }}</p>',
 			},
-			"print_formats": [{"name": "Mẫu in lương", "doc_type": "Salary Slip"}],
+			"print_formats": [
+				{
+					"name": "Mẫu in lương",
+					"doc_type": "Salary Slip",
+					"format_data": json.dumps(
+						[
+							{"fieldtype": "HTML", "options": '<h4>{{ _("Thực nhận") }}</h4>'},
+							{"fieldname": "employee", "fieldtype": "Data"},
+						]
+					),
+				}
+			],
 			"property_setters": [
 				{"doc_type": "Employee", "field_name": "x", "property": "label", "value": "Nhãn mới"},
 				{"doc_type": "Employee", "field_name": "y", "property": "in_list_view", "value": "1"},
@@ -357,7 +372,21 @@ class TestSeedExtractors(unittest.TestCase):
 		found = extracted(gettext_extractors.seed_customizations, json.dumps(data))
 		self.assertEqual(
 			{message for message, _context in found},
-			{"Tax ID", "MST", "Lịch tháng", "HĐLĐ Miyano", "Mẫu in lương", "Nhãn mới"},
+			{"Tax ID", "MST", "Lịch tháng", "HĐLĐ Miyano", "Mẫu in lương", "Nhãn mới", "Điều 2", "Thực nhận"},
+		)
+
+	def test_print_format_name_and_template_text(self):
+		data = {
+			"doctype": "Print Format",
+			"name": "Giay Di Duong",
+			"html": (
+				'<h3>{{ _("GIẤY ĐI ĐƯỜNG") }}</h3><p>{{ _("Kỳ công: {0}").format(doc.month) }}'
+				" {{ doc.employee_name }}</p><p>Chữ tĩnh</p>"
+			),
+		}
+		self.assertEqual(
+			extracted(gettext_extractors.print_format, json.dumps(data)),
+			{("Giay Di Duong", None), ("GIẤY ĐI ĐƯỜNG", None), ("Kỳ công: {0}", None)},
 		)
 
 	def test_seed_records_names(self):
@@ -509,3 +538,195 @@ class TestReaderLanguage(PerTestRollback, FrappeTestCase):
 	def test_japanese_context_row_wins_over_the_plain_one(self):
 		self.assertEqual(self.translate("ja", "Unpaid", "Monthly Attendance Report"), "無給")
 		self.assertEqual(self.translate("ja", "Unpaid"), "未払い")
+
+
+def print_format_records() -> list[dict]:
+	"""Mẫu in app sở hữu: mẫu chuẩn `*/print_format/*/*.json` và tám mẫu gieo trong `seed_data/hr_customizations.json`."""
+	from miyano_hrm.miyano_hrm import hr_customizations
+
+	records = []
+	for path in sorted(glob.glob(os.path.join(frappe.get_app_path(APP), "*", "print_format", "*", "*.json"))):
+		with open(path, encoding="utf-8") as handle:
+			records.append(json.load(handle))
+	seed = hr_customizations.load_data()
+	return [*records, seed["print_format"], *seed["print_formats"]]
+
+
+class StaticText(HTMLParser):
+	"""Nút chữ và thuộc tính title/placeholder/alt của HTML đã bỏ phần Jinja."""
+
+	def __init__(self):
+		super().__init__(convert_charrefs=True)
+		self.texts = []
+		self.hidden_depth = 0
+
+	def handle_starttag(self, tag, attrs):
+		if tag in ("script", "style"):
+			self.hidden_depth += 1
+		self.texts += [value for name, value in attrs if name in ("title", "placeholder", "alt") and value]
+
+	def handle_endtag(self, tag):
+		if tag in ("script", "style") and self.hidden_depth:
+			self.hidden_depth -= 1
+
+	def handle_data(self, data):
+		if not self.hidden_depth:
+			self.texts.append(data)
+
+
+# Ký hiệu như nhau ở mọi ngôn ngữ: mã công làm tiêu đề cột (KH, NB, V), chữ cột của mẫu ((F)), dấu
+SYMBOL = re.compile(r"^[A-Z0-9/()=.,;:\-\u2013\u2014 ]{1,6}$")
+
+
+def untranslated_text(template: str) -> list[str]:
+	"""Chữ tĩnh của mẫu in Jinja: nằm ngoài `{{ }}`/`{% %}` nên in y nguyên ở mọi ngôn ngữ."""
+	stripped = re.sub(r"\{#.*?#\}", "", template, flags=re.S)
+	stripped = re.sub(r"\{\{.*?\}\}|\{%.*?%\}", " ", stripped, flags=re.S)
+	parser = StaticText()
+	parser.feed(stripped)
+	parser.close()
+	texts = (re.sub(r"\s+", " ", text).strip() for text in parser.texts)
+	return [text for text in texts if any(char.isalpha() for char in text) and not SYMBOL.match(text)]
+
+
+class TestPrintFormatTranslations(unittest.TestCase):
+	"""Mẫu in giữ chuỗi gốc tiếng Việt và in mặc định tiếng Việt; chữ nào cũng qua `_()` để in được bản dịch khi chọn
+	ngôn ngữ khác ở màn in."""
+
+	@classmethod
+	def setUpClass(cls):
+		cls.records = print_format_records()
+
+	def test_the_app_owns_twelve_print_formats(self):
+		self.assertEqual(len(self.records), 12)
+
+	def test_print_formats_show_no_untranslated_text(self):
+		left = {}
+		for record in self.records:
+			for template in gettext_extractors.print_format_templates(record):
+				if texts := untranslated_text(template):
+					left.setdefault(record["name"], []).extend(texts)
+		self.assertEqual(left, {})
+
+	def test_translate_function_is_not_shadowed(self):
+		"""`{% set _ = ... %}` che hàm dịch `_` của Jinja."""
+		shadowed = [
+			record["name"]
+			for record in self.records
+			for template in gettext_extractors.print_format_templates(record)
+			if re.search(r"\{%-?\s*set\s+_\s*=", template)
+		]
+		self.assertEqual(shadowed, [])
+
+	def test_print_formats_print_in_vietnamese_by_default(self):
+		"""Màn in, in hàng loạt và email lấy `default_print_language`: để `vi` thì bản in mặc định như trước khi bọc `_()`."""
+		self.assertEqual(
+			{
+				record["name"]: record.get("default_print_language")
+				for record in self.records
+				if record.get("default_print_language") != "vi"
+			},
+			{},
+		)
+
+
+class TestPrintFormatReaderLanguage(PerTestRollback, FrappeTestCase):
+	"""Bảng Công Tháng in ra đúng ngôn ngữ người in chọn, từ file dịch đã dựng."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		for locale in gettext.get_locales(APP):
+			gettext._compile_translation(APP, locale, force=True)
+		clear_translation_cache()
+		path = frappe.get_app_path(
+			APP,
+			"miyano_timekeeping",
+			"print_format",
+			"monthly_attendance_sheet",
+			"monthly_attendance_sheet.json",
+		)
+		with open(path, encoding="utf-8") as handle:
+			cls.template = json.load(handle)["html"]
+
+	def setUp(self):
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		self.sheet = frappe.get_doc(
+			{"doctype": "Monthly Attendance Sheet", "month": 12, "year": 2026, "employees": []}
+		)
+
+	def printed(self, lang: str) -> str:
+		frappe.local.lang = lang
+		parser = StaticText()
+		parser.feed(frappe.render_template(self.template, {"doc": self.sheet}))
+		parser.close()
+		return re.sub(r"\s+", " ", " ".join(parser.texts))
+
+	def test_vietnamese_print_keeps_the_source_text(self):
+		self.assertIn("NGƯỜI CHẤM CÔNG", self.printed("vi"))
+
+	def test_japanese_and_english_prints_have_no_vietnamese(self):
+		"""Ký hiệu mã công ở phần chú thích (`Ô`, `Cô`) như nhau ở mọi ngôn ngữ: ô ngày cũng in đúng ký hiệu đó."""
+		symbols = set(frappe.get_all("Attendance Code", pluck="name"))
+		for lang in ("ja", "en"):
+			with self.subTest(lang=lang):
+				words = {w for w in WORD.findall(self.printed(lang)) if VIETNAMESE.search(w)}
+				self.assertEqual(sorted(words - symbols), [])
+
+
+class TestTranslatePrintFormatsPatch(FrappeTestCase):
+	"""Mẫu in gieo chỉ được tạo khi site chưa có: patch thay bản còn nguyên gốc bằng bản đã bọc `_()`, không đụng bản
+	người đã sửa."""
+
+	NAME = "Giấy đề nghị tạm ứng"
+
+	def setUp(self):
+		from miyano_hrm.miyano_hrm import hr_customizations
+		from miyano_hrm.patches.v16 import translate_print_formats
+
+		self.patch = translate_print_formats
+		self.seed = next(f for f in hr_customizations.load_data()["print_formats"] if f["name"] == self.NAME)
+		frappe.db.savepoint("translate_print_formats")
+		self.addCleanup(frappe.clear_cache)
+		self.addCleanup(frappe.db.rollback, save_point="translate_print_formats")
+
+	def site_copy(self) -> dict:
+		return frappe.db.get_value(
+			"Print Format", self.NAME, ["html", "format_data", "default_print_language"], as_dict=True
+		)
+
+	def put_on_site(self, format_data: str, language: str):
+		frappe.db.set_value(
+			"Print Format",
+			self.NAME,
+			{"format_data": format_data, "html": None, "default_print_language": language},
+			update_modified=False,
+		)
+
+	def test_original_copy_gets_the_translated_template(self):
+		self.put_on_site("[]", "en")
+		original = {self.NAME: self.patch.template_sha1({"format_data": "[]"})}
+		with mock.patch.dict(self.patch.ORIGINAL_TEMPLATE_SHA1, original, clear=True):
+			self.patch.execute()
+		site = self.site_copy()
+		self.assertEqual(site.format_data, self.seed["format_data"])
+		self.assertEqual(site.default_print_language, "vi")
+
+	def test_edited_copy_is_left_alone(self):
+		self.put_on_site('[{"fieldtype": "HTML", "options": "đã sửa"}]', "en")
+		original = {self.NAME: self.patch.template_sha1({"format_data": "[]"})}
+		with mock.patch.dict(self.patch.ORIGINAL_TEMPLATE_SHA1, original, clear=True):
+			self.patch.execute()
+		site = self.site_copy()
+		self.assertEqual(site.format_data, '[{"fieldtype": "HTML", "options": "đã sửa"}]')
+		self.assertEqual(site.default_print_language, "en")
+
+	def test_known_originals_are_the_seed_before_wrapping(self):
+		"""Mã băm ghi trong patch là của tám mẫu gieo trước khi bọc `_()`, không phải của bản hiện tại."""
+		from miyano_hrm.miyano_hrm import hr_customizations
+
+		data = hr_customizations.load_data()
+		seeded = {f["name"]: f for f in [data["print_format"], *data["print_formats"]]}
+		self.assertEqual(sorted(self.patch.ORIGINAL_TEMPLATE_SHA1), sorted(seeded))
+		for name, sha1 in self.patch.ORIGINAL_TEMPLATE_SHA1.items():
+			self.assertNotEqual(sha1, self.patch.template_sha1(seeded[name]), name)

@@ -5,6 +5,9 @@ dung như bản xuất site chính, gieo cái còn thiếu, không ghi đè, và
 
 Chuyển từ `miyano_erp/miyano_hr/tests/test_mau_in.py` (spec mục 5.9)."""
 
+import json
+import re
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -12,9 +15,8 @@ from miyano_hrm.miyano_hrm import hr_customizations
 from miyano_hrm.miyano_hrm.tests.people import make_person
 from miyano_hrm.tests.vn_test_utils import default_company
 
-# `doc.get_component_totals()` không truyền tham số bắt buộc của hrms gốc: mẫu này lỗi khi in ở đây
-# (chưa kiểm được trên site chính; mẫu in mặc định của phiếu lương ở đó là "Phiếu lương MVL").
-MAU_LOI_TREN_HRMS_GOC = {"Mẫu in lương"}
+# "Mẫu in lương" in phiếu lương: chứng từ in thử cần tên kỳ lương, không có tên nhân viên trên mẫu
+MAU_IN_TEN_CHUNG_TU = {"Mẫu in lương"}
 
 
 class TestMauInNhanSu(FrappeTestCase):
@@ -93,6 +95,7 @@ class TestMauInNhanSu(FrappeTestCase):
 		nv = make_person("MI Nhân viên in thử")
 		cong_ty = default_company()
 		chung_tu = {
+			"Salary Slip": {"posting_date": frappe.utils.today()},
 			"Travel Request": {"travel_type": "Domestic", "purpose_of_travel": None},
 			"Employee Advance": {
 				"advance_amount": 1500000,
@@ -103,7 +106,7 @@ class TestMauInNhanSu(FrappeTestCase):
 		}
 		da_in = 0
 		for m in self.du_lieu["print_formats"]:
-			if m.get("disabled") or m["name"] in MAU_LOI_TREN_HRMS_GOC:
+			if m.get("disabled"):
 				continue
 			doc = frappe.get_doc(
 				dict(
@@ -116,6 +119,47 @@ class TestMauInNhanSu(FrappeTestCase):
 			)
 			doc.employee_name = "MI Nhân viên in thử"
 			html = frappe.get_print(m["doc_type"], doc.name, print_format=m["name"], doc=doc)
-			self.assertIn("MI Nhân viên in thử", html, m["name"])
+			self.assertIn(
+				"MI-IN-THU" if m["name"] in MAU_IN_TEN_CHUNG_TU else "MI Nhân viên in thử", html, m["name"]
+			)
 			da_in += 1
-		self.assertEqual(da_in, 5)
+		self.assertEqual(da_in, 6)
+
+	def test_mau_in_luong_lay_so_theo_thanh_phan_luong_mvl(self):
+		"""Bản chép từ site chính gọi `doc.get_component_totals()` không tham số rồi `.get("BASE")`: hàm của hrms (fork,
+		v15, v16) đòi `component_type` và trả về một số, nên mẫu lỗi khi in ở mọi bản; các mã BASE, THUONG, TNCT, PIT,
+		GTGC cũng không có trên site. Mẫu nay lấy số theo tên thành phần lương MVL như "Phiếu lương MVL"."""
+		mau = next(m for m in self.du_lieu["print_formats"] if m["name"] == "Mẫu in lương")
+		khoi = [i["options"] for i in json.loads(mau["format_data"]) if i.get("fieldtype") == "HTML"]
+		phieu = frappe.get_doc(
+			{
+				"doctype": "Salary Slip",
+				"net_pay": 9200000,
+				"earnings": [
+					{"salary_component": "Lương ngày công", "amount": 10000000},
+					{"salary_component": "Tiền thưởng", "amount": 500000},
+					{"salary_component": "Thu nhập chịu thuế kê khai", "amount": 9800000},
+				],
+				"deductions": [
+					{"salary_component": "Thuế TNCN (nộp thay)", "amount": 300000},
+					{"salary_component": "Giảm trừ bản thân", "amount": 15500000},
+					{"salary_component": "Tổng giảm trừ gia cảnh", "amount": 21700000},
+				],
+			}
+		)
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		frappe.local.lang = "vi"
+		html = "".join(frappe.render_template(k, {"doc": phieu}) for k in khoi)
+		dong = dict(re.findall(r"<t[dh]>([^<]+)</t[dh]><t[dh][^>]*>([^<]*)</t[dh]>", html))
+		self.assertEqual(
+			dong,
+			{
+				"Lương cơ bản": "10000000",
+				"Thưởng": "500000",
+				"Thực lĩnh (Net Pay)": "9200000",
+				"Tổng thu nhập chịu thuế (TNCT)": "9800000",
+				"Thuế TNCN (Công ty đóng)": "300000",
+				"Giảm trừ bản thân": "15500000",
+				"Tổng giảm trừ gia cảnh": "21700000",
+			},
+		)
