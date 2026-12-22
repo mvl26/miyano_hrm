@@ -13,6 +13,7 @@ from frappe.desk.desktop import get_desktop_page
 from frappe.tests.utils import FrappeTestCase
 
 from miyano_hrm.miyano_hrm import hr_customizations, hr_reports, hr_workspaces
+from miyano_hrm.patches.v16 import training_card_label
 
 WORKSPACES = {
 	"HR",
@@ -193,6 +194,24 @@ class TestHrWorkspaces(FrappeTestCase):
 		self.assertIsNone(hr_workspaces.app_original("Leaves", "Module Không Có"))
 		self.assertIsNone(hr_workspaces.app_original("Tổng quan", "HR"))
 
+	def test_cards_in_content_have_their_card_break(self):
+		"""Khối thẻ trong `content` tìm dòng "Card Break" cùng nhãn; đổi nhãn một bên thì thẻ biến mất."""
+		for w in self.workspaces:
+			cards = {b["data"]["card_name"] for b in json.loads(w["content"]) if b["type"] == "card"}
+			breaks = {r["label"] for r in w.get("links") or [] if r["type"] == "Card Break"}
+			self.assertLessEqual(cards, breaks, w["name"])
+
+	def test_training_card_is_not_a_train(self):
+		"""Frappe dịch không theo ngữ cảnh: "Train" là phương tiện đi lại của Travel Itinerary (vi Tàu, ja 列車), nên
+		thẻ đào tạo dùng nhãn "Training" như `hrms` gốc."""
+		cards = [
+			(w["name"], r["label"])
+			for w in self.workspaces
+			for r in w.get("links") or []
+			if r["type"] == "Card Break" and r["label"] in ("Train", "Training")
+		]
+		self.assertEqual(cards, [("Employee Lifecycle", "Training"), ("Performance", "Training")])
+
 	def test_every_seeded_workspace_opens(self):
 		for w in self.workspaces:
 			page = get_desktop_page(json.dumps({"name": w["name"], "title": w["title"], "public": 1}))
@@ -245,3 +264,54 @@ class TestHrWorkspaces(FrappeTestCase):
 		}
 		self.assertEqual({r.role for r in doc.roles}, wanted)
 		self.assertEqual(hr_reports.seed_reports(), [])
+
+
+class TestTrainingCardLabel(FrappeTestCase):
+	"""Patch đổi nhãn thẻ "Train" thành "Training" ở workspace site đã gieo trước đó."""
+
+	WORKSPACES = ("Employee Lifecycle", "Performance")
+
+	def setUp(self):
+		frappe.db.savepoint("training_card_test")
+		self.addCleanup(frappe.clear_cache)
+		self.addCleanup(frappe.db.rollback, save_point="training_card_test")
+
+	def label_card(self, name: str, old: str, new: str) -> None:
+		for row in frappe.get_all(
+			"Workspace Link", filters={"parent": name, "type": "Card Break"}, fields=["name", "label"]
+		):
+			if row.label == old:
+				frappe.db.set_value("Workspace Link", row.name, "label", new, update_modified=False)
+		blocks = json.loads(frappe.db.get_value("Workspace", name, "content"))
+		for block in blocks:
+			if block["type"] == "card" and block["data"]["card_name"] == old:
+				block["data"]["card_name"] = new
+		frappe.db.set_value("Workspace", name, "content", json.dumps(blocks), update_modified=False)
+
+	def cards(self, name: str) -> tuple[list[str], list[str]]:
+		breaks = frappe.get_all(
+			"Workspace Link", filters={"parent": name, "type": "Card Break"}, pluck="label", order_by="idx"
+		)
+		blocks = json.loads(frappe.db.get_value("Workspace", name, "content"))
+		cards = [b["data"]["card_name"] for b in blocks if b["type"] == "card"]
+		pick = lambda labels: [label for label in labels if label in ("Train", "Training")]  # noqa: E731
+		return pick(breaks), pick(cards)
+
+	def test_renames_the_card_and_its_block(self):
+		for name in self.WORKSPACES:
+			self.label_card(name, "Training", "Train")
+		training_card_label.execute()
+		for name in self.WORKSPACES:
+			self.assertEqual(self.cards(name), (["Training"], ["Training"]), name)
+
+	def test_other_workspaces_are_left_alone(self):
+		"""Chỉ đổi ở workspace mà dữ liệu gieo có thẻ "Training"; thẻ "Train" ở chỗ khác là của người khác."""
+		self.label_card("Leaves", "Setup", "Train")
+		training_card_label.execute()
+		self.assertEqual(self.cards("Leaves"), (["Train"], ["Train"]))
+
+	def test_second_run_changes_nothing(self):
+		training_card_label.execute()
+		before = [self.cards(name) for name in self.WORKSPACES]
+		training_card_label.execute()
+		self.assertEqual([self.cards(name) for name in self.WORKSPACES], before)

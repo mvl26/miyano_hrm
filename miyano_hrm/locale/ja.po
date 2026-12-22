@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miyano_hrm VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 10:36+0707\n"
+"POT-Creation-Date: 2026-12-22 15:29+0707\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -120,7 +120,7 @@ msgstr "（開始日に表示）"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1129
+#: miyano_hrm/translations/vi.csv:1123
 #, python-brace-format
 msgctxt "HR Workspace Block"
 msgid "+{0} more"
@@ -437,7 +437,7 @@ msgstr "欠勤"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:957
+#: miyano_hrm/translations/vi.csv:951
 msgctxt "Monthly Attendance Sheet Detail"
 msgid "Absent"
 msgstr "欠勤"
@@ -492,7 +492,7 @@ msgstr "会計設定"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:203
-#: miyano_hrm/translations/vi.csv:1039
+#: miyano_hrm/translations/vi.csv:1033
 msgctxt "Monthly Attendance Review"
 msgid "Action"
 msgstr "処理内容"
@@ -505,14 +505,14 @@ msgstr "実給与"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:800
+#: miyano_hrm/translations/vi.csv:794
 msgctxt "MVL Salary Register"
 msgid "Actual Salary"
 msgstr "実給与"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1346
+#: miyano_hrm/translations/vi.csv:1341
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Actual Salary"
 msgstr "実給与"
@@ -574,7 +574,7 @@ msgstr "午後の勤怠コード"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1135
+#: miyano_hrm/translations/vi.csv:1129
 msgctxt "HR Workspace Block"
 msgid "All"
 msgstr "すべて"
@@ -629,7 +629,7 @@ msgstr "金額"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:822
+#: miyano_hrm/translations/vi.csv:816
 msgctxt "MVL Salary Register"
 msgid "Amount"
 msgstr "金額"
@@ -678,7 +678,7 @@ msgstr "年次有給休暇"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1085
+#: miyano_hrm/translations/vi.csv:1079
 msgctxt "Monthly Attendance Report"
 msgid "Annual Leave"
 msgstr "年次有給休暇"
@@ -762,7 +762,7 @@ msgstr "承認"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:678
+#: miyano_hrm/translations/vi.csv:672
 msgctxt "Business Trip"
 msgid "Approval"
 msgstr "承認"
@@ -786,7 +786,7 @@ msgstr "承認者"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:740
+#: miyano_hrm/translations/vi.csv:734
 msgctxt "Signature"
 msgid "Approved By"
 msgstr "承認者"
@@ -799,7 +799,7 @@ msgstr "承認者"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:611
+#: miyano_hrm/translations/vi.csv:605
 msgctxt "Attendance Request"
 msgid "Approver"
 msgstr "承認者"
@@ -807,7 +807,7 @@ msgstr "承認者"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:109
-#: miyano_hrm/translations/vi.csv:786
+#: miyano_hrm/translations/vi.csv:780
 msgctxt "MVL Salary Register"
 msgid "Approver"
 msgstr "承認者"
@@ -815,7 +815,7 @@ msgstr "承認者"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:315
-#: miyano_hrm/translations/vi.csv:1076
+#: miyano_hrm/translations/vi.csv:1070
 msgctxt "Monthly Attendance Report"
 msgid "Approver"
 msgstr "承認者"
@@ -839,10 +839,12 @@ msgid "Apr"
 msgstr "4月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1139
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1133
 msgctxt "HR Workspace Block"
 msgid "April"
 msgstr "4月"
@@ -862,14 +864,14 @@ msgstr "課税対象収入"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:817
+#: miyano_hrm/translations/vi.csv:811
 msgctxt "MVL Salary Register"
 msgid "Assessable Income"
 msgstr "課税対象収入"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1357
+#: miyano_hrm/translations/vi.csv:1352
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Assessable Income"
 msgstr "課税対象収入"
@@ -929,7 +931,7 @@ msgstr "勤怠コード"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:609
+#: miyano_hrm/translations/vi.csv:603
 msgctxt "Attendance"
 msgid "Attendance Code"
 msgstr "勤怠コード"
@@ -937,7 +939,7 @@ msgstr "勤怠コード"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:171
-#: miyano_hrm/translations/vi.csv:1069
+#: miyano_hrm/translations/vi.csv:1063
 msgctxt "Monthly Attendance Report"
 msgid "Attendance Code"
 msgstr "勤怠コード"
@@ -945,7 +947,7 @@ msgstr "勤怠コード"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:353
-#: miyano_hrm/translations/vi.csv:1049
+#: miyano_hrm/translations/vi.csv:1043
 msgctxt "Monthly Attendance Review"
 msgid "Attendance Code"
 msgstr "勤怠コード"
@@ -1003,6 +1005,12 @@ msgstr "勤怠記録"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1456
 msgid "Attendance Request"
 msgstr "勤怠申請"
+
+# trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+msgid "Attendance Sheet"
+msgstr "勤怠表"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/sheet_gate.py:123
@@ -1080,10 +1088,12 @@ msgid "Aug"
 msgstr "8月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1143
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1138
 msgctxt "HR Workspace Block"
 msgid "August"
 msgstr "8月"
@@ -1199,7 +1209,7 @@ msgstr "月次勤怠表に戻る"
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Ban Giám đốc"
-msgstr "取締役会"
+msgstr "経営陣"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -1280,7 +1290,7 @@ msgstr "出張"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:657
+#: miyano_hrm/translations/vi.csv:651
 msgctxt "Expense Claim"
 msgid "Business Trip"
 msgstr "出張"
@@ -1546,7 +1556,7 @@ msgstr "出勤打刻"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1294
+#: miyano_hrm/translations/vi.csv:1289
 msgctxt "HR Workspace Block"
 msgid "Check-in"
 msgstr "出勤打刻"
@@ -1560,7 +1570,7 @@ msgstr "退勤打刻"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1295
+#: miyano_hrm/translations/vi.csv:1290
 msgctxt "HR Workspace Block"
 msgid "Check-out"
 msgstr "退勤打刻"
@@ -1612,7 +1622,7 @@ msgstr "給与支給"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:117
-#: miyano_hrm/translations/vi.csv:789
+#: miyano_hrm/translations/vi.csv:783
 msgctxt "MVL Salary Register"
 msgid "Chief Operating Officer"
 msgstr "最高執行責任者（COO）"
@@ -1754,7 +1764,7 @@ msgstr "クラス：{0}"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:48
-#: miyano_hrm/translations/vi.csv:1008
+#: miyano_hrm/translations/vi.csv:1002
 msgctxt "Employee Picker"
 msgid "Clear All"
 msgstr "すべてクリア"
@@ -1869,14 +1879,14 @@ msgstr "契約タイプ"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:794
+#: miyano_hrm/translations/vi.csv:788
 msgctxt "MVL Salary Register"
 msgid "Contract Type"
 msgstr "契約タイプ"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1339
+#: miyano_hrm/translations/vi.csv:1334
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type"
 msgstr "契約タイプ"
@@ -1889,14 +1899,14 @@ msgstr "契約タイプ（ステータス）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:795
+#: miyano_hrm/translations/vi.csv:789
 msgctxt "MVL Salary Register"
 msgid "Contract Type (Status)"
 msgstr "契約タイプ（ステータス）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1340
+#: miyano_hrm/translations/vi.csv:1335
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Contract Type (Status)"
 msgstr "契約タイプ（ステータス）"
@@ -2352,10 +2362,12 @@ msgid "Dec"
 msgstr "12月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1162
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1157
 msgctxt "HR Workspace Block"
 msgid "December"
 msgstr "12月"
@@ -2431,7 +2443,7 @@ msgstr "部署"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:706
+#: miyano_hrm/translations/vi.csv:700
 msgctxt "Employment Contract"
 msgid "Department"
 msgstr "部署"
@@ -2454,7 +2466,7 @@ msgstr "部署長"
 #. Label of a chart in the Recruitment Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1189
 msgid "Department Wise Openings"
-msgstr "部署別求人"
+msgstr "部署別求人数"
 
 # trang-thai: may-dich
 #. Description of the 'Department Head' (Link) field in DocType 'Department'
@@ -2512,7 +2524,7 @@ msgstr "精勤手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1352
+#: miyano_hrm/translations/vi.csv:1347
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Diligence Bonus"
 msgstr "精勤手当"
@@ -2539,7 +2551,7 @@ msgstr "精勤評価"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1345
+#: miyano_hrm/translations/vi.csv:1340
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Diligence Rating"
 msgstr "精勤評価"
@@ -2552,7 +2564,7 @@ msgstr "除数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1125
+#: miyano_hrm/translations/vi.csv:1119
 msgctxt "Mvl Grossup Bracket"
 msgid "Divisor"
 msgstr "除数"
@@ -2571,7 +2583,7 @@ msgstr "ドキュメントタイプ"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:708
+#: miyano_hrm/translations/vi.csv:702
 msgctxt "Employment Contract"
 msgid "Document Type"
 msgstr "書類タイプ"
@@ -2586,7 +2598,7 @@ msgstr "ドキュメント：{0} {1}"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:204
-#: miyano_hrm/translations/vi.csv:1122
+#: miyano_hrm/translations/vi.csv:1116
 msgctxt "Monthly Attendance Report"
 msgid "Done"
 msgstr "完了"
@@ -2594,7 +2606,7 @@ msgstr "完了"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:25
-#: miyano_hrm/translations/vi.csv:1123
+#: miyano_hrm/translations/vi.csv:1117
 msgctxt "Work Calendar Settings"
 msgid "Done"
 msgstr "完了"
@@ -2602,7 +2614,7 @@ msgstr "完了"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:120
-#: miyano_hrm/translations/vi.csv:790
+#: miyano_hrm/translations/vi.csv:784
 msgctxt "MVL Salary Register"
 msgid "Download"
 msgstr "ダウンロード"
@@ -2610,7 +2622,7 @@ msgstr "ダウンロード"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:320
-#: miyano_hrm/translations/vi.csv:1077
+#: miyano_hrm/translations/vi.csv:1071
 msgctxt "Monthly Attendance Report"
 msgid "Download"
 msgstr "ダウンロード"
@@ -2713,7 +2725,7 @@ msgstr "従業員仮払金"
 #. Label of a Link in the Expense Claims Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:210
 msgid "Employee Advance Summary"
-msgstr "従業員仮払金サマリー"
+msgstr "従業員仮払金概要"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
@@ -2745,7 +2757,7 @@ msgstr "従業員福利厚生請求"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:251
 msgid "Employee Birthday"
-msgstr "従業員誕生日"
+msgstr "従業員の誕生日"
 
 # trang-thai: may-dich
 #. Label of a Link in the Shift & Attendance Workspace
@@ -2753,14 +2765,14 @@ msgstr "従業員誕生日"
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1466
 msgid "Employee Checkin"
-msgstr "従業員打刻"
+msgstr "打刻"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:220
 msgid "Employee Exits"
-msgstr "従業員退職"
+msgstr "退職者"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tổng quan Workspace
@@ -2774,7 +2786,7 @@ msgstr "従業員等級"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:389
 msgid "Employee Grievance"
-msgstr "従業員苦情"
+msgstr "苦情申立"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tổng quan Workspace
@@ -2793,14 +2805,14 @@ msgstr "従業員ID"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:792
+#: miyano_hrm/translations/vi.csv:786
 msgctxt "MVL Salary Register"
 msgid "Employee ID"
 msgstr "従業員ID"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1337
+#: miyano_hrm/translations/vi.csv:1332
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Employee ID"
 msgstr "従業員ID"
@@ -2808,7 +2820,7 @@ msgstr "従業員ID"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.py:523
-#: miyano_hrm/translations/vi.csv:1100
+#: miyano_hrm/translations/vi.csv:1094
 msgctxt "Monthly Attendance Report"
 msgid "Employee ID"
 msgstr "従業員ID"
@@ -2841,7 +2853,7 @@ msgstr "従業員負担保険料"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:814
+#: miyano_hrm/translations/vi.csv:808
 msgctxt "MVL Salary Register"
 msgid "Employee Insurance"
 msgstr "従業員負担保険料"
@@ -2851,14 +2863,14 @@ msgstr "従業員負担保険料"
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:188
 msgid "Employee Leave Balance"
-msgstr "従業員休暇残高"
+msgstr "従業員休暇残日数"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:199
 msgid "Employee Leave Balance Summary"
-msgstr "従業員休暇残高サマリー"
+msgstr "従業員休暇残日数概要"
 
 # trang-thai: may-dich
 #. Label of a shortcut in the HR Workspace
@@ -2882,13 +2894,13 @@ msgstr "従業員名"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:369
 msgid "Employee Onboarding"
-msgstr "従業員オンボーディング"
+msgstr "入社手続き"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:359
 msgid "Employee Onboarding Template"
-msgstr "従業員オンボーディングテンプレート"
+msgstr "入社手続きテンプレート"
 
 # trang-thai: may-dich
 #. Label of a Link in the Performance Workspace
@@ -2902,7 +2914,7 @@ msgstr "従業員パフォーマンスフィードバック"
 #. Label of a Link in the Performance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:609
 msgid "Employee Promotion"
-msgstr "従業員昇進"
+msgstr "昇進"
 
 # trang-thai: may-dich
 #. Label of a Link in the Recruitment Workspace
@@ -2923,13 +2935,13 @@ msgstr "対象従業員"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:418
 msgid "Employee Separation"
-msgstr "従業員退職手続き"
+msgstr "退職手続き"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:437
 msgid "Employee Separation Template"
-msgstr "従業員退職手続きテンプレート"
+msgstr "退職手続きテンプレート"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
@@ -2941,32 +2953,32 @@ msgstr "従業員スキルマップ"
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2324
 msgid "Employee Tax Exemption Category"
-msgstr "従業員税控除カテゴリ"
+msgstr "従業員税免除カテゴリ"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #. Label of a shortcut in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2353
 msgid "Employee Tax Exemption Declaration"
-msgstr "従業員税控除申告"
+msgstr "従業員税免除申告"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2363
 msgid "Employee Tax Exemption Proof Submission"
-msgstr "従業員税控除証明書提出"
+msgstr "従業員税免除証明提出"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2334
 msgid "Employee Tax Exemption Sub Category"
-msgstr "従業員税控除サブカテゴリ"
+msgstr "従業員税免除サブカテゴリ"
 
 # trang-thai: may-dich
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:601
 msgid "Employee Transfer"
-msgstr "従業員異動"
+msgstr "異動"
 
 # trang-thai: may-dich
 #. Name of a report
@@ -3058,7 +3070,7 @@ msgstr "会社負担保険料"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:813
+#: miyano_hrm/translations/vi.csv:807
 msgctxt "MVL Salary Register"
 msgid "Employer Insurance"
 msgstr "会社負担保険料"
@@ -3138,7 +3150,7 @@ msgstr "見積原価"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:698
+#: miyano_hrm/translations/vi.csv:692
 msgctxt "Business Trip Traveler"
 msgid "Estimated Cost"
 msgstr "概算費用"
@@ -3160,7 +3172,7 @@ msgstr "週間スケジュールと異なるすべての日です。<b>祝日</b
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1174
+#: miyano_hrm/translations/vi.csv:1169
 msgctxt "HR Workspace Block"
 msgid "Everyone"
 msgstr "全員"
@@ -3227,7 +3239,7 @@ msgstr "経費精算"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:699
+#: miyano_hrm/translations/vi.csv:693
 msgctxt "Business Trip Traveler"
 msgid "Expense Claim"
 msgstr "経費精算"
@@ -3261,7 +3273,7 @@ msgstr "レポートをエクスポート"
 #. công tác tuần + sinh nhật tháng'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1175
+#: miyano_hrm/translations/vi.csv:1170
 msgctxt "HR Workspace Block"
 msgid "Failed"
 msgstr "不合格"
@@ -3274,10 +3286,12 @@ msgid "Feb"
 msgstr "2月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1176
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1171
 msgctxt "HR Workspace Block"
 msgid "February"
 msgstr "2月"
@@ -3345,7 +3359,7 @@ msgstr "実出勤として数える日の割合です（0、0.5、または1）�
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1119
+#: miyano_hrm/translations/vi.csv:1113
 msgctxt "Weekday"
 msgid "Fri"
 msgstr "金"
@@ -3354,7 +3368,7 @@ msgstr "金"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1177
+#: miyano_hrm/translations/vi.csv:1172
 msgctxt "Calendar Weekday"
 msgid "Friday"
 msgstr "金曜日"
@@ -3370,14 +3384,14 @@ msgstr "開始日"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:674
+#: miyano_hrm/translations/vi.csv:668
 msgctxt "Business Trip"
 msgid "From Date"
 msgstr "開始日"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:933
+#: miyano_hrm/translations/vi.csv:927
 msgctxt "Monthly Attendance Sheet"
 msgid "From Date"
 msgstr "開始日"
@@ -3409,7 +3423,7 @@ msgstr "開始日 "
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1301
+#: miyano_hrm/translations/vi.csv:1296
 msgctxt "Travel Request"
 msgid "From-date "
 msgstr "開始日 "
@@ -3430,14 +3444,14 @@ msgstr "燃料・交通手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:803
+#: miyano_hrm/translations/vi.csv:797
 msgctxt "MVL Salary Register"
 msgid "Fuel & Travel Allowance"
 msgstr "燃料・交通手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1350
+#: miyano_hrm/translations/vi.csv:1345
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Fuel & Travel Allowance"
 msgstr "燃料・交通手当"
@@ -3458,28 +3472,28 @@ msgstr "氏名"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:697
+#: miyano_hrm/translations/vi.csv:691
 msgctxt "Business Trip Traveler"
 msgid "Full Name"
 msgstr "氏名"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:793
+#: miyano_hrm/translations/vi.csv:787
 msgctxt "MVL Salary Register"
 msgid "Full Name"
 msgstr "氏名"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1338
+#: miyano_hrm/translations/vi.csv:1333
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Full Name"
 msgstr "氏名"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:962
+#: miyano_hrm/translations/vi.csv:956
 msgctxt "Monthly Attendance Sheet Detail"
 msgid "Full Name"
 msgstr "氏名"
@@ -3566,7 +3580,7 @@ msgstr "休日リスト生成"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1124
+#: miyano_hrm/translations/vi.csv:1118
 msgctxt "Work Calendar Settings"
 msgid "Generate Holiday List"
 msgstr "休日リスト生成"
@@ -3620,7 +3634,7 @@ msgstr "勤怠データを取得"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:16
-#: miyano_hrm/translations/vi.csv:906
+#: miyano_hrm/translations/vi.csv:900
 msgctxt "Monthly Attendance Sheet"
 msgid "Get Employees"
 msgstr "従業員を取得"
@@ -3641,7 +3655,7 @@ msgstr "出張旅程証明書"
 #. Print Format 'Phiếu lương MVL'
 #: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
 msgid "Giá trị"
-msgstr "値"
+msgstr "金額"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -3723,7 +3737,7 @@ msgstr "目標"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:398
 msgid "Grievance Type"
-msgstr "苦情タイプ"
+msgstr "苦情申立タイプ"
 
 # trang-thai: may-dich
 #. Name of a Workspace
@@ -3803,7 +3817,7 @@ msgstr "健康保険（従業員負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1361
+#: miyano_hrm/translations/vi.csv:1356
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Health Insurance - Employee"
 msgstr "健康保険（従業員負担）"
@@ -3815,7 +3829,7 @@ msgstr "健康保険（会社負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1362
+#: miyano_hrm/translations/vi.csv:1357
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Health Insurance - Employer"
 msgstr "健康保険（会社負担）"
@@ -3830,7 +3844,7 @@ msgstr "健康保険と失業保険の料率の合計は{0}を超えることは
 #. Label of a chart in the HR Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:8
 msgid "Hiring vs Attrition Count"
-msgstr "採用数と離職数"
+msgstr "採用者数・離職者数"
 
 # trang-thai: may-dich
 #. Option for the 'Status' (Select) field in DocType 'Employment Contract'
@@ -3854,7 +3868,7 @@ msgstr "休日"
 #. công tác tuần + sinh nhật tháng'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1180
+#: miyano_hrm/translations/vi.csv:1175
 msgctxt "HR Workspace Block"
 msgid "Holiday"
 msgstr "祝日"
@@ -3867,14 +3881,14 @@ msgstr "祝日ボーナス（祝日・テト）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:805
+#: miyano_hrm/translations/vi.csv:799
 msgctxt "MVL Salary Register"
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr "祝日ボーナス（祝日・テト）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1354
+#: miyano_hrm/translations/vi.csv:1349
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Holiday Bonus (Holiday/Tet)"
 msgstr "祝日ボーナス（祝日・テト）"
@@ -3934,11 +3948,11 @@ msgstr "Miyano 労働契約書"
 #. Option for the 'Status' (Select) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json
 msgid "Hết hạn"
-msgstr "有効期限"
+msgstr "期限切れ"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1405
+#: miyano_hrm/translations/vi.csv:1400
 msgctxt "Employment Contract"
 msgid "Hết hạn"
 msgstr "期限切れ"
@@ -4112,7 +4126,7 @@ msgstr "換算基準所得"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:810
+#: miyano_hrm/translations/vi.csv:804
 msgctxt "MVL Salary Register"
 msgid "Income Basis for Conversion"
 msgstr "換算基準所得"
@@ -4167,7 +4181,7 @@ msgstr "保険手当（定年退職者）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1355
+#: miyano_hrm/translations/vi.csv:1350
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Insurance Allowance (Retired Employees)"
 msgstr "保険手当（定年退職者）"
@@ -4239,10 +4253,12 @@ msgid "Jan"
 msgstr "1月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1182
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1177
 msgctxt "HR Workspace Block"
 msgid "January"
 msgstr "1月"
@@ -4285,7 +4301,7 @@ msgstr "求人"
 #. Label of a Link in the Recruitment Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1306
 msgid "Job Requisition"
-msgstr "採用要請"
+msgstr "採用依頼"
 
 # trang-thai: may-dich
 #. Label of the designation (Link) field in DocType 'Employment Contract'
@@ -4295,7 +4311,7 @@ msgstr "肩書き"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:707
+#: miyano_hrm/translations/vi.csv:701
 msgctxt "Employment Contract"
 msgid "Job Title"
 msgstr "職位"
@@ -4324,10 +4340,12 @@ msgid "July"
 msgstr "7月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1183
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1178
 msgctxt "HR Workspace Block"
 msgid "July"
 msgstr "7月"
@@ -4344,10 +4362,12 @@ msgid "June"
 msgstr "6月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1184
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1179
 msgctxt "HR Workspace Block"
 msgid "June"
 msgstr "6月"
@@ -4366,14 +4386,14 @@ msgstr "KPIボーナス"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:804
+#: miyano_hrm/translations/vi.csv:798
 msgctxt "MVL Salary Register"
 msgid "KPI Bonus"
 msgstr "KPIボーナス"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1351
+#: miyano_hrm/translations/vi.csv:1346
 msgctxt "MVL Salary Register (GROSS)"
 msgid "KPI Bonus"
 msgstr "KPIボーナス"
@@ -4406,7 +4426,7 @@ msgstr "本人受取"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:823
+#: miyano_hrm/translations/vi.csv:817
 msgctxt "MVL Salary Register"
 msgid "Kept"
 msgstr "本人受取"
@@ -4563,13 +4583,13 @@ msgstr "休暇申請"
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:788
 msgid "Leave Block List"
-msgstr "休暇ブロックリスト"
+msgstr "休暇禁止リスト"
 
 # trang-thai: may-dich
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:892
 msgid "Leave Control Panel"
-msgstr "休暇コントロールパネル"
+msgstr "休暇管理パネル"
 
 # trang-thai: may-dich
 #. Label of a Link in the Leaves Workspace
@@ -4615,7 +4635,7 @@ msgstr "休暇タイプ"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:591
+#: miyano_hrm/translations/vi.csv:585
 msgctxt "Leave Application"
 msgid "Leave Type"
 msgstr "休暇タイプ"
@@ -4623,7 +4643,7 @@ msgstr "休暇タイプ"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:167
-#: miyano_hrm/translations/vi.csv:1068
+#: miyano_hrm/translations/vi.csv:1062
 msgctxt "Monthly Attendance Report"
 msgid "Leave Type"
 msgstr "休暇タイプ"
@@ -4708,7 +4728,7 @@ msgstr "休日出勤した日に対して取得できる休暇です。代休は
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1404
+#: miyano_hrm/translations/vi.csv:1399
 msgctxt "Employee"
 msgid "Left"
 msgstr "退職"
@@ -4809,14 +4829,14 @@ msgstr "昼食手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:801
+#: miyano_hrm/translations/vi.csv:795
 msgctxt "MVL Salary Register"
 msgid "Lunch Allowance"
 msgstr "昼食手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1347
+#: miyano_hrm/translations/vi.csv:1342
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Lunch Allowance"
 msgstr "昼食手当"
@@ -4887,7 +4907,7 @@ msgstr "昼食回数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:821
+#: miyano_hrm/translations/vi.csv:815
 msgctxt "MVL Salary Register"
 msgid "Lunches"
 msgstr "昼食回数"
@@ -5046,7 +5066,7 @@ msgstr "管理者・ホットライン当番手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1353
+#: miyano_hrm/translations/vi.csv:1348
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Management/Hotline Duty"
 msgstr "管理者・ホットライン当番手当"
@@ -5065,10 +5085,12 @@ msgid "Mar"
 msgstr "3月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1191
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1186
 msgctxt "HR Workspace Block"
 msgid "March"
 msgstr "3月"
@@ -5096,7 +5118,7 @@ msgstr "結婚休暇"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1084
+#: miyano_hrm/translations/vi.csv:1078
 msgctxt "Monthly Attendance Report"
 msgid "Marriage Leave"
 msgstr "結婚休暇"
@@ -5123,7 +5145,7 @@ msgstr "産休"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1087
+#: miyano_hrm/translations/vi.csv:1081
 msgctxt "Monthly Attendance Report"
 msgid "Maternity"
 msgstr "産休"
@@ -5149,10 +5171,12 @@ msgid "May"
 msgstr "5月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1193
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1188
 msgctxt "HR Workspace Block"
 msgid "May"
 msgstr "5月"
@@ -5237,7 +5261,7 @@ msgstr "月"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1115
+#: miyano_hrm/translations/vi.csv:1109
 msgctxt "Weekday"
 msgid "Mon"
 msgstr "月"
@@ -5246,7 +5270,7 @@ msgstr "月"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1195
+#: miyano_hrm/translations/vi.csv:1190
 msgctxt "Calendar Weekday"
 msgid "Monday"
 msgstr "月曜日"
@@ -5304,7 +5328,7 @@ msgstr "月次勤怠表"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:66
-#: miyano_hrm/translations/vi.csv:913
+#: miyano_hrm/translations/vi.csv:907
 msgctxt "Monthly Attendance Sheet"
 msgid "Monthly Attendance Sheet"
 msgstr "月次勤怠表"
@@ -5335,14 +5359,14 @@ msgstr "月給"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:797
+#: miyano_hrm/translations/vi.csv:791
 msgctxt "MVL Salary Register"
 msgid "Monthly Salary"
 msgstr "月給"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1342
+#: miyano_hrm/translations/vi.csv:1337
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Monthly Salary"
 msgstr "月給"
@@ -5373,7 +5397,7 @@ msgstr "MVL税率区分"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:57
-#: miyano_hrm/translations/vi.csv:1400
+#: miyano_hrm/translations/vi.csv:1395
 #, python-brace-format
 msgctxt "Work Calendar Settings"
 msgid "M{0}"
@@ -5510,7 +5534,7 @@ msgstr "差引支給額"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1373
+#: miyano_hrm/translations/vi.csv:1368
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Net Pay"
 msgstr "差引支給額"
@@ -5522,7 +5546,7 @@ msgstr "個人所得税・社会保険控除後の差引支給額"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:816
+#: miyano_hrm/translations/vi.csv:810
 msgctxt "MVL Salary Register"
 msgid "Net Pay after PIT and Social Insurance"
 msgstr "個人所得税・社会保険控除後の差引支給額"
@@ -5534,7 +5558,7 @@ msgstr "個人所得税・社会保険控除前の支給額"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:806
+#: miyano_hrm/translations/vi.csv:800
 msgctxt "MVL Salary Register"
 msgid "Net Pay before PIT and Social Insurance"
 msgstr "個人所得税・社会保険控除前の支給額"
@@ -5580,7 +5604,7 @@ msgstr "新規作成：<b>{0}</b>件"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1197
+#: miyano_hrm/translations/vi.csv:1192
 msgctxt "HR Workspace Block"
 msgid "Next Month"
 msgstr "翌月"
@@ -6014,7 +6038,7 @@ msgstr "No."
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1126
+#: miyano_hrm/translations/vi.csv:1120
 msgctxt "Row Number"
 msgid "No."
 msgstr "No."
@@ -6035,7 +6059,7 @@ msgstr "承認権限なし"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/attendance_review.py:57
-#: miyano_hrm/translations/vi.csv:872
+#: miyano_hrm/translations/vi.csv:866
 msgctxt "Monthly Attendance Review"
 msgid "Not Permitted"
 msgstr "権限がありません"
@@ -6113,10 +6137,12 @@ msgid "Nov"
 msgstr "11月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1210
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1205
 msgctxt "HR Workspace Block"
 msgid "November"
 msgstr "11月"
@@ -6134,14 +6160,14 @@ msgstr "扶養家族数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:808
+#: miyano_hrm/translations/vi.csv:802
 msgctxt "MVL Salary Register"
 msgid "Number of Dependents"
 msgstr "扶養家族数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1369
+#: miyano_hrm/translations/vi.csv:1364
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Number of Dependents"
 msgstr "扶養家族数"
@@ -6238,10 +6264,12 @@ msgid "Oct"
 msgstr "10月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1212
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1207
 msgctxt "HR Workspace Block"
 msgid "October"
 msgstr "10月"
@@ -6318,7 +6346,7 @@ msgstr "休暇中"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1213
+#: miyano_hrm/translations/vi.csv:1208
 msgctxt "HR Workspace Block"
 msgid "On Leave"
 msgstr "休暇中"
@@ -6327,7 +6355,7 @@ msgstr "休暇中"
 #. Label of a Card Break in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:350
 msgid "Onboarding"
-msgstr "オンボーディング"
+msgstr "入社手続き"
 
 # trang-thai: may-dich
 #. Description of the 'Only These Employees' (Small Text) field in DocType
@@ -6431,7 +6459,7 @@ msgstr "退勤時刻"
 #. Label of a chart in the Payroll Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1807
 msgid "Outgoing Salary"
-msgstr "支給給与"
+msgstr "給与支払額"
 
 # trang-thai: may-dich
 #. Label of the custom_outside_reason (Select) field in DocType 'Employee
@@ -6491,14 +6519,14 @@ msgstr "個人所得税"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:812
+#: miyano_hrm/translations/vi.csv:806
 msgctxt "MVL Salary Register"
 msgid "PIT"
 msgstr "個人所得税"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1372
+#: miyano_hrm/translations/vi.csv:1367
 msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
 msgstr "個人所得税"
@@ -6535,7 +6563,7 @@ msgstr "食堂基金納付"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:824
+#: miyano_hrm/translations/vi.csv:818
 msgctxt "MVL Salary Register"
 msgid "Paid to Canteen Fund"
 msgstr "食堂基金納付"
@@ -6548,7 +6576,7 @@ msgstr "親契約"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:716
+#: miyano_hrm/translations/vi.csv:710
 msgctxt "Employment Contract"
 msgid "Parent Contract"
 msgstr "親契約"
@@ -6567,14 +6595,14 @@ msgstr "パートタイムのみ：チェックあり＝居住者→「本人控
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Partly Claimed and Returned"
-msgstr "一部請求済み・返却済み"
+msgstr "一部精算・返金済み"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1218
+#: miyano_hrm/translations/vi.csv:1213
 msgctxt "HR Workspace Block"
 msgid "Passed"
 msgstr "合格"
@@ -6692,14 +6720,14 @@ msgstr "本人控除"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:807
+#: miyano_hrm/translations/vi.csv:801
 msgctxt "MVL Salary Register"
 msgid "Personal Deduction"
 msgstr "本人控除"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1368
+#: miyano_hrm/translations/vi.csv:1363
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Personal Deduction"
 msgstr "本人控除"
@@ -6714,7 +6742,7 @@ msgstr "私用休暇"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1089
+#: miyano_hrm/translations/vi.csv:1083
 msgctxt "Monthly Attendance Report"
 msgid "Personal Leave"
 msgstr "私用休暇"
@@ -6757,14 +6785,14 @@ msgstr "電話手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:802
+#: miyano_hrm/translations/vi.csv:796
 msgctxt "MVL Salary Register"
 msgid "Phone Allowance"
 msgstr "電話手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1349
+#: miyano_hrm/translations/vi.csv:1344
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Phone Allowance"
 msgstr "電話手当"
@@ -6950,7 +6978,7 @@ msgstr "作成者"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:739
+#: miyano_hrm/translations/vi.csv:733
 msgctxt "Signature"
 msgid "Prepared By"
 msgstr "作成者"
@@ -7135,7 +7163,7 @@ msgstr "受取人名"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:369
-#: miyano_hrm/translations/vi.csv:1052
+#: miyano_hrm/translations/vi.csv:1046
 msgctxt "Monthly Attendance Review"
 msgid "Record"
 msgstr "記録"
@@ -7254,7 +7282,7 @@ msgstr "居住者"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1988
 msgid "Retention Bonus"
-msgstr "リテンションボーナス"
+msgstr "定着ボーナス"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/setup_mvl.py:606
@@ -7269,7 +7297,7 @@ msgstr "返却済み"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1406
+#: miyano_hrm/translations/vi.csv:1401
 msgctxt "HR Workspace Block"
 msgid "Returned"
 msgstr "返金済み"
@@ -7291,7 +7319,7 @@ msgstr "教室：{0}"
 #. Label of a shortcut in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1744
 msgid "Roster"
-msgstr "勤務表"
+msgstr "シフト表"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.py:43
@@ -7340,14 +7368,14 @@ msgstr "給与係数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:796
+#: miyano_hrm/translations/vi.csv:790
 msgctxt "MVL Salary Register"
 msgid "Salary Coefficient"
 msgstr "給与係数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1341
+#: miyano_hrm/translations/vi.csv:1336
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Salary Coefficient"
 msgstr "給与係数"
@@ -7373,7 +7401,7 @@ msgstr "支払方法別給与支払"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2213
 msgid "Salary Payments via ECS"
-msgstr "ECSによる給与支払"
+msgstr "ECSによる給与支払い"
 
 # trang-thai: may-dich
 #. Name of a Workspace
@@ -7425,7 +7453,7 @@ msgstr "給与区分"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2125
 msgid "Salary Withholding"
-msgstr "給与保留"
+msgstr "給与支払保留"
 
 # trang-thai: may-dich
 #. Label of the sb3 (Section Break) field in DocType 'Employment Contract'
@@ -7446,7 +7474,7 @@ msgstr "試用期間中の給与係数（85%）です。"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1120
+#: miyano_hrm/translations/vi.csv:1114
 msgctxt "Weekday"
 msgid "Sat"
 msgstr "土"
@@ -7462,7 +7490,7 @@ msgstr "土曜日"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1232
+#: miyano_hrm/translations/vi.csv:1227
 msgctxt "Calendar Weekday"
 msgid "Saturday"
 msgstr "土曜日"
@@ -7504,7 +7532,7 @@ msgstr "氏名、ID、部署で検索…"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:43
-#: miyano_hrm/translations/vi.csv:1007
+#: miyano_hrm/translations/vi.csv:1001
 msgctxt "Employee Picker"
 msgid "Select All"
 msgstr "すべて選択"
@@ -7567,7 +7595,7 @@ msgstr "販売者住所"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1403
+#: miyano_hrm/translations/vi.csv:1398
 msgctxt "Expense Invoice"
 msgid "Seller Address"
 msgstr "販売者住所"
@@ -7598,10 +7626,12 @@ msgid "Sep"
 msgstr "9月"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Attendance'
 #. Script of the Custom HTML Block 'Biểu đồ chấm công của tôi'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1235
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
+#: miyano_hrm/translations/vi.csv:1230
 msgctxt "HR Workspace Block"
 msgid "September"
 msgstr "9月"
@@ -7676,7 +7706,7 @@ msgstr "シフトと勤怠"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1236
+#: miyano_hrm/translations/vi.csv:1231
 msgctxt "HR Workspace Block"
 msgid "Shift Assignment"
 msgstr "シフト割当"
@@ -7737,7 +7767,7 @@ msgstr "病気・子の看護"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1086
+#: miyano_hrm/translations/vi.csv:1080
 msgctxt "Monthly Attendance Report"
 msgid "Sick / Child Sick Care"
 msgstr "病気・子の看護"
@@ -7841,7 +7871,7 @@ msgstr "社会保険（従業員負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1359
+#: miyano_hrm/translations/vi.csv:1354
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance - Employee"
 msgstr "社会保険（従業員負担）"
@@ -7853,7 +7883,7 @@ msgstr "社会保険（会社負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1360
+#: miyano_hrm/translations/vi.csv:1355
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance - Employer"
 msgstr "社会保険（会社負担）"
@@ -7885,14 +7915,14 @@ msgstr "社会保険算定給与"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:798
+#: miyano_hrm/translations/vi.csv:792
 msgctxt "MVL Salary Register"
 msgid "Social Insurance Salary"
 msgstr "社会保険算定給与"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1343
+#: miyano_hrm/translations/vi.csv:1338
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Social Insurance Salary"
 msgstr "社会保険算定給与"
@@ -8017,7 +8047,7 @@ msgstr "概要"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1121
+#: miyano_hrm/translations/vi.csv:1115
 msgctxt "Weekday"
 msgid "Sun"
 msgstr "日"
@@ -8029,7 +8059,7 @@ msgstr "日"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1242
+#: miyano_hrm/translations/vi.csv:1237
 msgctxt "Calendar Weekday"
 msgid "Sunday"
 msgstr "日曜日"
@@ -8255,7 +8285,7 @@ msgstr "写真の撮影に失敗しました。もう一度お試しください
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1245
+#: miyano_hrm/translations/vi.csv:1240
 msgctxt "HR Workspace Block"
 msgid "Tasks"
 msgstr "タスク"
@@ -8264,7 +8294,7 @@ msgstr "タスク"
 #. Name of a Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2300
 msgid "Tax & Benefits"
-msgstr "税金と福利厚生"
+msgstr "税と福利厚生"
 
 # trang-thai: may-dich
 #. Label of the tax_brackets (Table) field in DocType 'Payroll Settings'
@@ -8297,7 +8327,7 @@ msgstr "非課税所得"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1358
+#: miyano_hrm/translations/vi.csv:1353
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Tax-exempt Income"
 msgstr "非課税所得"
@@ -8315,14 +8345,14 @@ msgstr "課税所得"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:811
+#: miyano_hrm/translations/vi.csv:805
 msgctxt "MVL Salary Register"
 msgid "Taxable Income"
 msgstr "課税所得"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1371
+#: miyano_hrm/translations/vi.csv:1366
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Taxable Income"
 msgstr "課税所得"
@@ -8564,7 +8594,7 @@ msgstr "INまたはOUTの欠落"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1118
+#: miyano_hrm/translations/vi.csv:1112
 msgctxt "Weekday"
 msgid "Thu"
 msgstr "木"
@@ -8615,7 +8645,7 @@ msgstr "課税対象所得（P）"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1249
+#: miyano_hrm/translations/vi.csv:1244
 msgctxt "Calendar Weekday"
 msgid "Thursday"
 msgstr "木曜日"
@@ -8848,14 +8878,14 @@ msgstr "終了日"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:680
+#: miyano_hrm/translations/vi.csv:674
 msgctxt "Business Trip"
 msgid "To Date"
 msgstr "終了日"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:941
+#: miyano_hrm/translations/vi.csv:935
 msgctxt "Monthly Attendance Sheet"
 msgid "To Date"
 msgstr "終了日"
@@ -8895,7 +8925,7 @@ msgstr "本日は休日です（{0}）。"
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:585
-#: miyano_hrm/translations/vi.csv:828
+#: miyano_hrm/translations/vi.csv:822
 msgctxt "MVL Salary Register"
 msgid "Total"
 msgstr "合計"
@@ -8920,7 +8950,7 @@ msgstr "従業員負担保険料合計"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1366
+#: miyano_hrm/translations/vi.csv:1361
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Employee Insurance"
 msgstr "従業員負担保険料合計"
@@ -8932,7 +8962,7 @@ msgstr "会社負担保険料合計"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1367
+#: miyano_hrm/translations/vi.csv:1362
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Employer Insurance"
 msgstr "会社負担保険料合計"
@@ -8945,14 +8975,14 @@ msgstr "控除合計"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:809
+#: miyano_hrm/translations/vi.csv:803
 msgctxt "MVL Salary Register"
 msgid "Total Family Deductions"
 msgstr "控除合計"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1370
+#: miyano_hrm/translations/vi.csv:1365
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Family Deductions"
 msgstr "控除合計"
@@ -8970,7 +9000,7 @@ msgstr "総収入"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1356
+#: miyano_hrm/translations/vi.csv:1351
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Total Income"
 msgstr "総収入"
@@ -9034,14 +9064,14 @@ msgstr "労働組合費"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:815
+#: miyano_hrm/translations/vi.csv:809
 msgctxt "MVL Salary Register"
 msgid "Trade Union Fee"
 msgstr "労働組合費"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1365
+#: miyano_hrm/translations/vi.csv:1360
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Trade Union Fee"
 msgstr "労働組合費"
@@ -9060,15 +9090,11 @@ msgid "Trade union fee borne by the company, calculated on the Social Insurance 
 msgstr "会社が負担する労働組合費で、社会保険算定給与に基づいて計算されます（正社員のみ、2%）。従業員の給与からは控除されません。"
 
 # trang-thai: may-dich
+#. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Label of a Card Break in the Employee Lifecycle Workspace
 #. Label of a Card Break in the Performance Workspace
-#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:496
-msgid "Train"
-msgstr "研修"
-
-# trang-thai: may-dich
-#. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
+#: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:496
 msgid "Training"
 msgstr "研修"
 
@@ -9161,7 +9187,7 @@ msgstr "管理当番／ホットライン"
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1116
+#: miyano_hrm/translations/vi.csv:1110
 msgctxt "Weekday"
 msgid "Tue"
 msgstr "火"
@@ -9170,7 +9196,7 @@ msgstr "火"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1256
+#: miyano_hrm/translations/vi.csv:1251
 msgctxt "Calendar Weekday"
 msgid "Tuesday"
 msgstr "火曜日"
@@ -9343,7 +9369,7 @@ msgstr "却下"
 #. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Từ ngày"
-msgstr "自"
+msgstr "開始日"
 
 # trang-thai: may-dich
 #. Print Format 'HĐLĐ Miyano'
@@ -9386,7 +9412,7 @@ msgstr "失業保険（従業員負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1363
+#: miyano_hrm/translations/vi.csv:1358
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Unemployment Insurance - Employee"
 msgstr "失業保険（従業員負担）"
@@ -9398,7 +9424,7 @@ msgstr "失業保険（会社負担）"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1364
+#: miyano_hrm/translations/vi.csv:1359
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Unemployment Insurance - Employer"
 msgstr "失業保険（会社負担）"
@@ -9429,7 +9455,7 @@ msgstr "被服手当"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1348
+#: miyano_hrm/translations/vi.csv:1343
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Uniform Allowance"
 msgstr "被服手当"
@@ -9446,7 +9472,7 @@ msgstr "制服："
 #. công tác tuần + sinh nhật tháng'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
-#: miyano_hrm/translations/vi.csv:1262
+#: miyano_hrm/translations/vi.csv:1257
 msgctxt "HR Workspace Block"
 msgid "Unknown"
 msgstr "不明"
@@ -9463,14 +9489,14 @@ msgstr "未払い"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1090
+#: miyano_hrm/translations/vi.csv:1084
 msgctxt "Monthly Attendance Report"
 msgid "Unpaid"
 msgstr "無給"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:976
+#: miyano_hrm/translations/vi.csv:970
 msgctxt "Monthly Attendance Sheet Detail"
 msgid "Unpaid"
 msgstr "無給"
@@ -9552,7 +9578,7 @@ msgstr "差異"
 #. Label of a Link in the Expense Claims Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:672
 msgid "Vehicle Expenses"
-msgstr "車両経費"
+msgstr "車両費"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
@@ -9626,7 +9652,7 @@ msgstr "用件："
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
-#: miyano_hrm/translations/vi.csv:1117
+#: miyano_hrm/translations/vi.csv:1111
 msgctxt "Weekday"
 msgid "Wed"
 msgstr "水"
@@ -9635,7 +9661,7 @@ msgstr "水"
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
-#: miyano_hrm/translations/vi.csv:1268
+#: miyano_hrm/translations/vi.csv:1263
 msgctxt "Calendar Weekday"
 msgid "Wednesday"
 msgstr "水曜日"
@@ -9724,7 +9750,7 @@ msgstr "労災"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1088
+#: miyano_hrm/translations/vi.csv:1082
 msgctxt "Monthly Attendance Report"
 msgid "Work Accident"
 msgstr "労災"
@@ -9794,14 +9820,14 @@ msgstr "勤務日数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:799
+#: miyano_hrm/translations/vi.csv:793
 msgctxt "MVL Salary Register"
 msgid "Working Days"
 msgstr "勤務日数"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:1344
+#: miyano_hrm/translations/vi.csv:1339
 msgctxt "MVL Salary Register (GROSS)"
 msgid "Working Days"
 msgstr "勤務日数"
@@ -9823,7 +9849,7 @@ msgstr "稼働時間"
 
 # trang-thai: may-dich
 #. Context row of translations/vi.csv
-#: miyano_hrm/translations/vi.csv:733
+#: miyano_hrm/translations/vi.csv:727
 msgctxt "Employment Contract"
 msgid "Working Hours"
 msgstr "勤務時間"

@@ -142,6 +142,9 @@ after_install = [
 	# Tiếng Nhật của chuỗi `hrms` gốc thành bản ghi Translation, gieo một lần; site có sẵn nhận từ patch
 	# `seed_core_ja_translations`
 	"miyano_hrm.miyano_hrm.core_translations.seed_core_translations",
+	# Bản dịch của app thắng ở chuỗi chỉ HR dùng (bảng thuật ngữ `docs/thuat-ngu-hr.csv`); site có sẵn nhận từ
+	# patch `own_hr_translations`. Chạy sau khi gieo tiếng Nhật của `hrms`
+	"miyano_hrm.miyano_hrm.hr_translations.own_hr_translations",
 ]
 after_migrate = [
 	"miyano_hrm.miyano_hrm.setup_vn_defaults.ensure_defaults",

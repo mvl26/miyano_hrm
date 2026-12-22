@@ -196,7 +196,6 @@ Row {0}: {1} is required in the expenses table to book an expense claim.,Dòng {
 Set the default account for the {0} {1},Thiết lập tài khoản mặc định cho {0} {1}
 (Half Day),(Nửa ngày)
 Repay From Salary can be selected only for term loans,Chỉ có thể chọn Khấu trừ từ lương cho các khoản vay có kỳ hạn
-Salary Component Account,Tài khoản Thành phần lương
 Default Bank / Cash account will be automatically updated in Salary Journal Entry when this mode is selected.,Tài khoản Ngân hàng/Tiền mặt mặc định sẽ được tự động cập nhật trong Bút toán lương khi chọn phương thức này
 Result,Kết quả
 Joining Date,Ngày vào làm
@@ -207,7 +206,7 @@ Payroll Date,Ngày bảng lương
 Salary Component Type,Loại Thành phần lương
 Appointment Letter,Thư mời nhận việc
 Appointment Date,Ngày bổ nhiệm
-Appointment Letter Template,Mẫu Thư mời nhận việc
+Appointment Letter Template,Mẫu thư mời nhận việc
 Appointment Letter content,Nội dung Thư mời nhận việc
 HR-APR-.YY.-.MM.,HR-APR-.YY.-.MM.
 For Employee Name,Theo Tên Nhân viên
@@ -217,7 +216,6 @@ Total Score (Out of 5),Tổng điểm (trên 5)
 Key Responsibility Area,Khu vực Trách nhiệm Chính
 Score (0-5),Điểm (0-5)
 Appraisal Template Title,Tiêu đề Mẫu đánh giá
-Appraisal Template Goal,Mục tiêu Mẫu đánh giá
 Key Performance Area,Khu vực Hiệu suất Chính
 HR-ATT-.YYYY.-,HR-ATT-.YYYY.-
 Leave Application,Đơn nghỉ phép
@@ -231,16 +229,15 @@ Daily Work Summary Group User,Người dùng Nhóm tổng hợp công việc h�
 email,email
 Designation Skill,Kỹ năng theo chức danh
 HR-EAD-.YYYY.-,HR-EAD-.YYYY.-
-Employee Attendance Tool,Công cụ Chấm công Nhân viên
 Unmarked Attendance,Chấm công chưa ghi nhận
 Marked Attendance,Chấm công đã ghi nhận
 Marked Attendance HTML,Chấm công đã ghi nhận HTML
-Employee Benefit Application,Đơn đăng ký Phúc lợi Nhân viên
+Employee Benefit Application,Đơn đăng ký phúc lợi nhân viên
 Max Benefits (Yearly),Phúc lợi tối đa (Hằng năm)
 Remaining Benefits (Yearly),Phúc lợi còn lại (Hằng năm)
 Payroll Period,Kỳ bảng lương
 Dispensed Amount (Pro-rated),Số tiền đã chi (Theo tỷ lệ)
-Employee Benefit Application Detail,Chi tiết Đơn đăng ký Phúc lợi Nhân viên
+Employee Benefit Application Detail,Chi tiết đơn đăng ký phúc lợi nhân viên
 Pay Against Benefit Claim,Thanh toán theo yêu cầu phúc lợi
 Max Benefit Amount,Mức phúc lợi tối đa
 Max Amount Eligible,Số tiền đủ điều kiện tối đa
@@ -275,7 +272,7 @@ Tax ID,Mã số thuế
 Employee Tax Exemption Proof Submission Detail,Chi tiết nộp minh chứng miễn giảm thuế của nhân viên
 Maximum Exemption Amount,Mức miễn giảm tối đa
 Type of Proof,Loại chứng từ
-Employee Tax Exemption Sub Category,Danh mục miễn giảm thuế phụ của nhân viên
+Employee Tax Exemption Sub Category,Danh mục con miễn giảm thuế của nhân viên
 Tax Exemption Category,Danh mục miễn giảm thuế
 Employee Transfer,Điều chuyển nhân viên
 Transfer Date,Ngày điều chuyển
@@ -293,7 +290,6 @@ Expense Claim Account,Tài khoản đề nghị thanh toán
 Expense Claim Advance,Tạm ứng đề nghị thanh toán
 Expense Claim Detail,Chi tiết đề nghị thanh toán
 Expense Claim Type,Loại đề nghị thanh toán
-HR Settings,Cài đặt HR
 Expense Approver Mandatory In Expense Claim,Bắt buộc người phê duyệt trong đề nghị thanh toán
 Payroll Settings,Cài đặt bảng lương
 Max working hours against Timesheet,Số giờ làm việc tối đa theo bảng chấm công
@@ -324,8 +320,8 @@ Resume Attachment,Tệp đính kèm CV
 Applicant Email Address,Email ứng viên
 Job Offer Terms,Điều khoản thư mời nhận việc
 Select Terms and Conditions,Chọn điều khoản và điều kiện
-Job Offer Term,Điều khoản thư mời
-Offer Term,Điều khoản đề nghị
+Job Offer Term,Điều khoản thư mời làm việc
+Offer Term,Điều khoản thư mời làm việc
 "Job profile, qualifications required etc.","Hồ sơ công việc, yêu cầu trình độ, v.v."
 HR-LAL-.YYYY.-,HR-LAL-.YYYY.-
 New Leaves Allocated,Ngày nghỉ mới được phân bổ
@@ -433,14 +429,13 @@ Number Of Positions,Số lượng vị trí
 From Amount,Từ mức tiền
 To Amount,Đến mức tiền
 Percent Deduction,Tỷ lệ khấu trừ (%)
-Workshop,Thực hành
+Workshop,Hội thảo thực hành
 Internet,Trực tuyến
 Training Event Employee,Nhân viên tham gia đào tạo
 Training Result Employee,Kết quả đào tạo của nhân viên
 Travel Itinerary,Lịch trình di chuyển
 Travel From,Điểm đi
 Travel To,Điểm đến
-Train,Đào tạo
 Meal Preference,Sở thích bữa ăn
 Non-Vegetarian,Không ăn chay
 Non Diary,Không sữa
@@ -474,7 +469,7 @@ Oil Change,Thay dầu
 Mileage,Số km đã chạy
 Salary Slip Loan,Vay theo phiếu lương
 Loan Repayment Entry,Bút toán hoàn trả khoản vay
-May,Tháng Năm
+May,Tháng 5
 June,Tháng Sáu
 July,Tháng Bảy
 Daily Work Summary Replies,Phản hồi báo cáo công việc hằng ngày
@@ -506,15 +501,14 @@ Professional Tax,Thuế nghề nghiệp
 Component properties and references ,Thuộc tính và tham chiếu của thành phần
 Absent Days,Số ngày vắng mặt
 Conditions and Formula variable and example,Điều kiện và biến công thức kèm ví dụ
-Jan,Tháng Một
-Feb,Tháng Hai
-Mar,Tháng Ba
-Apr,Tháng Tư
-Aug,Tháng Tám
-Sep,Tháng Chín
-Oct,Tháng Mười
-Nov,Tháng Mười Một
-Dec,Tháng Mười Hai
+Jan,Tháng 1
+Feb,Tháng 2
+Mar,Tháng 3
+Aug,Tháng 8
+Sep,Tháng 9
+Oct,Tháng 10
+Nov,Tháng 11
+Dec,Tháng 12
 Summarized View,Chế độ xem tổng hợp
 Professional Tax Deductions,Khấu trừ thuế nghề nghiệp
 Provident Fund Deductions,Khấu trừ quỹ bảo hiểm xã hội
@@ -555,7 +549,7 @@ Working Hours by Week,Giờ làm theo tuần
 Working Hours by Department,Giờ làm theo phòng ban
 Monthly Attendance Sheet,Bảng Công Tháng
 Monthly Attendance Sheet Detail,Chi tiết Bảng Công Tháng
-Business Trip,Công Tác
+Business Trip,Công tác
 Business Trip Traveler,Người đi công tác
 Monthly Attendance Report,Bảng chấm công tháng
 Employee Working Hours,Giờ làm việc nhân viên
@@ -1148,6 +1142,7 @@ April,Tháng 4,HR Workspace Block
 Are you sure you want to <b>Check-out</b> at <b>{0}</b>?,Bạn chắc chắn muốn <b>Check-out</b> lúc <b>{0}</b>?
 Assigned by: {0},Giao bởi: {0}
 Assigned to: {0},Phụ trách: {0}
+Attendance Sheet,Bảng chấm công
 August,Tháng 8,HR Workspace Block
 Avg/Day,TB/ngày
 CANCEL,HỦY
@@ -1321,23 +1316,23 @@ Code Name,Tên mã công
 Device IP,IP máy chấm công
 Employee Lifecycle,Vòng đời nhân viên
 Employment Contract,Hợp đồng lao động
-Expense Invoice,Hoá đơn chi phí
-Hiring vs Attrition Count,Số tuyển mới và nghỉ việc
+Expense Invoice,Hóa đơn chi phí
+Hiring vs Attrition Count,So sánh tuyển dụng và nghỉ việc
 Human Resource,Nhân sự
-Invoice Issue Date,Ngày lập hoá đơn
-Jun,Tháng Sáu
-Jul,Tháng Bảy
+Invoice Issue Date,Ngày lập hóa đơn
+Jun,Tháng 6
+Jul,Tháng 7
 Maps to Status,Ứng với trạng thái
 Masters,Danh mục
 Salary Payout,Chi trả lương
 Seller Address,Địa chỉ người bán
 Seller Name,Tên người bán
-Seller Tax ID,MST người bán
+Seller Tax ID,Mã số thuế người bán
 "The attendance symbol, e.g. X, P, Ô.","Ký hiệu công, ví dụ X, P, Ô."
 To-date,Đến ngày
 Training Event (Week),Sự kiện đào tạo (tuần)
 Work Calendar Day,Ngày lịch làm việc
-Work Calendar Settings,Cấu hình lịch làm việc
+Work Calendar Settings,Cài đặt lịch làm việc
 Work Fraction,Hệ số công
 vn-net-to-gross,vn-net-to-gross
 vn-standard-gross,vn-standard-gross
@@ -1412,3 +1407,15 @@ Seller Address,Địa chỉ người bán,Expense Invoice
 Left,Đã nghỉ việc,Employee
 Hết hạn,Hết hạn,Employment Contract
 Returned,Đã trả lại,HR Workspace Block
+Job Offer Term Template,Mẫu điều khoản thư mời làm việc
+Leave Policy,Chính sách nghỉ phép
+Vehicle Expenses,Chi phí xe
+Interview,Phỏng vấn
+Interview Feedback,Phản hồi phỏng vấn
+Organizational Chart,Sơ đồ tổ chức
+Overtime Slip,Phiếu tăng ca
+PWA Notification,Thông báo PWA
+Payroll Correction,Điều chỉnh lương
+Exit Questionnaire Web Form,Biểu mẫu web khảo sát nghỉ việc
+"Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.","Nhân viên có thể được đặt tên theo Mã nhân viên nếu bạn gán, hoặc theo chuỗi đánh số. Chọn cách bạn muốn tại đây."
+Application Web Form Route,Đường dẫn biểu mẫu web ứng tuyển
