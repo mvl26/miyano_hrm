@@ -24,11 +24,20 @@ VN_TIMEKEEPING_LABELS = {
 	"Monthly Attendance Sheet": "Bảng Công Tháng",
 	"Monthly Attendance Sheet Detail": "Chi tiết Bảng Công Tháng",
 	"Monthly Attendance Report": "Bảng chấm công tháng",
-	"Business Trip": "Công Tác",
+	"Business Trip": "Công tác",
 	"Business Trip Traveler": "Người đi công tác",
 	# Đổi tên 2026-08-25: tên cũ "Bảng Lương MVL" có dấu nên `scrub(name)` ra đường dẫn không khớp
 	# thư mục ASCII, báo cáo không import được.
 	"MVL Salary Register": "Bảng lương MVL",
+}
+
+
+# Dòng trùng bản `hrms` nhưng vẫn phải có: `miyano_erp` (cài sau) dịch chuỗi chỉ HR dùng này khác bảng thuật ngữ, và
+# `hr_translations.own_hr_translations` chỉ đưa lên bản dịch có trong file của `miyano_hrm` (spec mục D10).
+NEEDED_OVER_LATER_APPS = {
+	"Interview": "miyano_erp: Vòng phỏng vấn",
+	"Interview Feedback": "miyano_erp: Phỏng vấn",
+	"Leave Policy": "miyano_erp: Chính sách nghỉ",
 }
 
 
@@ -77,12 +86,13 @@ class TestVnTranslations(PerTestRollback, FrappeTestCase):
 		self.assertEqual(bad, [], f"dòng của vi.csv phải có 2 hoặc 3 cột: {bad}")
 
 	def test_only_rows_that_differ_from_upstream(self):
-		"""vi.csv chỉ giữ dòng khác `hrms/locale/vi.po`; dòng trùng bản upstream là thừa."""
+		"""vi.csv chỉ giữ dòng khác `hrms/locale/vi.po`; dòng trùng bản upstream là thừa, trừ `NEEDED_OVER_LATER_APPS`."""
 		upstream = upstream_po_translations()
 		redundant = [
 			row[0]
 			for row in read_vi_csv()
 			if len(row) == 2
+			and row[0] not in NEEDED_OVER_LATER_APPS
 			and upstream.get(row[0], None) is not None
 			and upstream[row[0]].strip() == row[1].strip()
 		]

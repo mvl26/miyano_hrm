@@ -507,7 +507,7 @@ Employee Feedback Criteria,従業員フィードバック基準
 Employee Feedback Rating,従業員フィードバック評価
 Employee Health Insurance,従業員健康保険
 Employee Hours Utilization,従業員稼働時間率
-Employee Hours Utilization Based On Timesheet,タイムシートに基づく従業員稼働時間率
+Employee Hours Utilization Based On Timesheet,工数表に基づく従業員稼働率
 Employee Image,従業員画像
 Employee Info,従業員情報
 Employee Loan,従業員ローン
@@ -526,14 +526,14 @@ Employee Settings,従業員設定
 Employee Skill,従業員スキル
 Employee Skills,従業員スキル
 Employee Status,従業員ステータス
-Employee Tax Exemption Declaration Category,従業員税控除申告カテゴリ
-Employee Tax Exemption Proof Submission Detail,従業員税控除証明提出明細
+Employee Tax Exemption Declaration Category,従業員税免除申告カテゴリ
+Employee Tax Exemption Proof Submission Detail,従業員税免除証明提出明細
 Employee Training,従業員研修
 Employee Transfer Detail,従業員異動明細
 Employee Transfer Details,従業員異動詳細
 Employee Transfer cannot be submitted before Transfer Date,従業員異動は異動日より前に提出できません
 Employee advance account {0} should be of type {1}.,従業員仮払金勘定 {0} のタイプは {1} である必要があります。
-"Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.",従業員の名前は、割り当てた従業員ID、または命名シリーズで付けることができます。ここで方法を選択してください。
+"Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.",従業員の名前は、割り当てた従業員ID、または採番シリーズで付けることができます。ここで方法を選択してください。
 Employee name,従業員名
 Employee not found,従業員が見つかりません
 Employee records are created using the selected option,従業員レコードは選択したオプションで作成されます
@@ -979,9 +979,9 @@ Leave Approver Name,休暇承認者名
 Leave Balance,休暇残日数
 Leave Balance Before Application,申請前の休暇残日数
 Leave Balance Summary,休暇残日数サマリー
-Leave Block List Allow,休暇ブロックリスト許可
+Leave Block List Allow,休暇禁止リスト許可
 Leave Block List Allowed,休暇ブロックリスト許可対象
-Leave Block List Date,休暇ブロックリスト日付
+Leave Block List Date,休暇禁止リスト日付
 Leave Block List Dates,休暇ブロックリスト日付
 Leave Block List Name,休暇ブロックリスト名
 Leave Blocked,休暇ブロック中
@@ -1209,7 +1209,7 @@ Odometer Reading,走行距離計の読み取り値
 Odometer Value,走行距離計の値
 Off-Shift,シフト外
 Off-shift,シフト外
-Offer Term,オファー条件
+Offer Term,内定条件
 Offer Terms,オファー条件
 On Date,日付
 Onboarding Activities,オンボーディング活動
@@ -1267,7 +1267,7 @@ PAN Number,PAN 番号
 PF Account,PF 勘定科目
 PF Amount,PF 金額
 PF Loan,PF ローン
-PWA Notification,PWA 通知
+PWA Notification,PWA通知
 Paid via Salary Slip,給与明細で支払済み
 Parent Goal,親目標
 Part-time,パートタイム
@@ -1552,7 +1552,7 @@ Salary Structure not assigned for employee {0} for date {1},日付{1}の従業�
 Salary Structure {0} does not belong to company {1},給与体系{0}は会社{1}に属していません
 Salary Structure: ,給与体系： 
 Salary Structures updated successfully,給与体系を更新しました
-Salary Withholding Cycle,給与保留サイクル
+Salary Withholding Cycle,給与支払保留サイクル
 Salary Withholding {0} already exists for employee {1} for the selected period,選択した期間で、従業員{1}の給与保留{0}はすでに存在します
 "Salary already processed for period between {0} and {1}, Leave application period cannot be between this date range.",{0}から{1}までの期間の給与はすでに処理済みのため、休暇申請の期間をこの日付範囲内にすることはできません。
 Salary breakup based on Earning and Deduction.,支給と控除に基づく給与内訳。
@@ -1993,7 +1993,7 @@ based on,基準
 cancellation,取消
 cancelled,取消済み
 create/submit,作成/提出
-created,作成済み
+created,作成
 here,こちら
 johndoe@mail.com,johndoe@mail.com
 modify_half_day_status,modify_half_day_status

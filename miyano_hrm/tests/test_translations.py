@@ -13,6 +13,7 @@ Spec: `docs/superpowers/specs/2026-12-21-ba-ngon-ngu-miyano-hrm-design.md`.
   bản ghi `Translation`: site sở hữu, người dùng sửa được, lần nạp sau không ghi đè.
 """
 
+import contextlib
 import csv
 import glob
 import io
@@ -31,7 +32,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.translate import clear_cache as clear_translation_cache
 
 from miyano_hrm import gettext_extractors
-from miyano_hrm.miyano_hrm import core_translations
+from miyano_hrm.miyano_hrm import core_translations, hr_translations
 from miyano_hrm.tests.isolation import PerTestRollback
 
 APP = "miyano_hrm"
@@ -467,6 +468,21 @@ def japanese_records(source: str) -> list[str]:
 	)
 
 
+@contextlib.contextmanager
+def another_app_translates(source: str, japanese: str):
+	"""Như khi một app cài cùng (như `miyano_erp`) hiện `source` và dịch nó sang tiếng Nhật."""
+	other, shown = hr_translations.other_app_messages, hr_translations.shown_translations
+	with (
+		mock.patch.object(hr_translations, "other_app_messages", lambda: other() | {source}),
+		mock.patch.object(
+			hr_translations,
+			"shown_translations",
+			lambda lang: {**shown(lang), **({source: japanese} if lang == "ja" else {})},
+		),
+	):
+		yield
+
+
 class TestCoreJapaneseSeed(PerTestRollback, FrappeTestCase):
 	"""Nạp tiếng Nhật của `hrms` thành bản ghi `Translation`: thêm cái còn thiếu, không đụng cái đã có."""
 
@@ -500,6 +516,12 @@ class TestCoreJapaneseSeed(PerTestRollback, FrappeTestCase):
 		).insert()
 		core_translations.seed_core_translations()
 		self.assertEqual(japanese_records(self.SOURCE), ["慰労金"])
+
+	def test_seed_yields_a_string_another_app_shows_and_translates(self):
+		"""Bản ghi `Translation` thắng mọi app: gieo chuỗi app khác cũng hiện là đổi màn hình của app đó."""
+		with another_app_translates(self.SOURCE, "退職手当"):
+			core_translations.seed_core_translations()
+		self.assertEqual(japanese_records(self.SOURCE), [])
 
 	def test_second_seed_adds_nothing(self):
 		core_translations.seed_core_translations()

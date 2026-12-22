@@ -1199,7 +1199,7 @@ msgstr "月次勤怠表に戻る"
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Ban Giám đốc"
-msgstr "取締役会"
+msgstr "経営陣"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -2454,7 +2454,7 @@ msgstr "部署長"
 #. Label of a chart in the Recruitment Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1189
 msgid "Department Wise Openings"
-msgstr "部署別求人"
+msgstr "部署別求人数"
 
 # trang-thai: may-dich
 #. Description of the 'Department Head' (Link) field in DocType 'Department'
@@ -2713,7 +2713,7 @@ msgstr "従業員仮払金"
 #. Label of a Link in the Expense Claims Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:210
 msgid "Employee Advance Summary"
-msgstr "従業員仮払金サマリー"
+msgstr "従業員仮払金概要"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
@@ -2745,7 +2745,7 @@ msgstr "従業員福利厚生請求"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:251
 msgid "Employee Birthday"
-msgstr "従業員誕生日"
+msgstr "従業員の誕生日"
 
 # trang-thai: may-dich
 #. Label of a Link in the Shift & Attendance Workspace
@@ -2753,14 +2753,14 @@ msgstr "従業員誕生日"
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1466
 msgid "Employee Checkin"
-msgstr "従業員打刻"
+msgstr "打刻"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:220
 msgid "Employee Exits"
-msgstr "従業員退職"
+msgstr "退職者"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tổng quan Workspace
@@ -2774,7 +2774,7 @@ msgstr "従業員等級"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:389
 msgid "Employee Grievance"
-msgstr "従業員苦情"
+msgstr "苦情申立"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tổng quan Workspace
@@ -2851,14 +2851,14 @@ msgstr "従業員負担保険料"
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:188
 msgid "Employee Leave Balance"
-msgstr "従業員休暇残高"
+msgstr "従業員休暇残日数"
 
 # trang-thai: may-dich
 #. Label of a Link in the HR Workspace
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:199
 msgid "Employee Leave Balance Summary"
-msgstr "従業員休暇残高サマリー"
+msgstr "従業員休暇残日数概要"
 
 # trang-thai: may-dich
 #. Label of a shortcut in the HR Workspace
@@ -2882,13 +2882,13 @@ msgstr "従業員名"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:369
 msgid "Employee Onboarding"
-msgstr "従業員オンボーディング"
+msgstr "入社手続き"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:359
 msgid "Employee Onboarding Template"
-msgstr "従業員オンボーディングテンプレート"
+msgstr "入社手続きテンプレート"
 
 # trang-thai: may-dich
 #. Label of a Link in the Performance Workspace
@@ -2902,7 +2902,7 @@ msgstr "従業員パフォーマンスフィードバック"
 #. Label of a Link in the Performance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:609
 msgid "Employee Promotion"
-msgstr "従業員昇進"
+msgstr "昇進"
 
 # trang-thai: may-dich
 #. Label of a Link in the Recruitment Workspace
@@ -2923,13 +2923,13 @@ msgstr "対象従業員"
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:418
 msgid "Employee Separation"
-msgstr "従業員退職手続き"
+msgstr "退職手続き"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:437
 msgid "Employee Separation Template"
-msgstr "従業員退職手続きテンプレート"
+msgstr "退職手続きテンプレート"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
@@ -2941,32 +2941,32 @@ msgstr "従業員スキルマップ"
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2324
 msgid "Employee Tax Exemption Category"
-msgstr "従業員税控除カテゴリ"
+msgstr "従業員税免除カテゴリ"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #. Label of a shortcut in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2353
 msgid "Employee Tax Exemption Declaration"
-msgstr "従業員税控除申告"
+msgstr "従業員税免除申告"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2363
 msgid "Employee Tax Exemption Proof Submission"
-msgstr "従業員税控除証明書提出"
+msgstr "従業員税免除証明提出"
 
 # trang-thai: may-dich
 #. Label of a Link in the Tax & Benefits Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2334
 msgid "Employee Tax Exemption Sub Category"
-msgstr "従業員税控除サブカテゴリ"
+msgstr "従業員税免除サブカテゴリ"
 
 # trang-thai: may-dich
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:601
 msgid "Employee Transfer"
-msgstr "従業員異動"
+msgstr "異動"
 
 # trang-thai: may-dich
 #. Name of a report
@@ -3641,7 +3641,7 @@ msgstr "出張旅程証明書"
 #. Print Format 'Phiếu lương MVL'
 #: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
 msgid "Giá trị"
-msgstr "値"
+msgstr "金額"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -3723,7 +3723,7 @@ msgstr "目標"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:398
 msgid "Grievance Type"
-msgstr "苦情タイプ"
+msgstr "苦情申立タイプ"
 
 # trang-thai: may-dich
 #. Name of a Workspace
@@ -3830,7 +3830,7 @@ msgstr "健康保険と失業保険の料率の合計は{0}を超えることは
 #. Label of a chart in the HR Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:8
 msgid "Hiring vs Attrition Count"
-msgstr "採用数と離職数"
+msgstr "採用者数・離職者数"
 
 # trang-thai: may-dich
 #. Option for the 'Status' (Select) field in DocType 'Employment Contract'
@@ -4285,7 +4285,7 @@ msgstr "求人"
 #. Label of a Link in the Recruitment Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1306
 msgid "Job Requisition"
-msgstr "採用要請"
+msgstr "採用依頼"
 
 # trang-thai: may-dich
 #. Label of the designation (Link) field in DocType 'Employment Contract'
@@ -4563,13 +4563,13 @@ msgstr "休暇申請"
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:788
 msgid "Leave Block List"
-msgstr "休暇ブロックリスト"
+msgstr "休暇禁止リスト"
 
 # trang-thai: may-dich
 #. Label of a Link in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:892
 msgid "Leave Control Panel"
-msgstr "休暇コントロールパネル"
+msgstr "休暇管理パネル"
 
 # trang-thai: may-dich
 #. Label of a Link in the Leaves Workspace
@@ -6327,7 +6327,7 @@ msgstr "休暇中"
 #. Label of a Card Break in the Employee Lifecycle Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:350
 msgid "Onboarding"
-msgstr "オンボーディング"
+msgstr "入社手続き"
 
 # trang-thai: may-dich
 #. Description of the 'Only These Employees' (Small Text) field in DocType
@@ -6431,7 +6431,7 @@ msgstr "退勤時刻"
 #. Label of a chart in the Payroll Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1807
 msgid "Outgoing Salary"
-msgstr "支給給与"
+msgstr "給与支払額"
 
 # trang-thai: may-dich
 #. Label of the custom_outside_reason (Select) field in DocType 'Employee
@@ -6567,7 +6567,7 @@ msgstr "パートタイムのみ：チェックあり＝居住者→「本人控
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Partly Claimed and Returned"
-msgstr "一部請求済み・返却済み"
+msgstr "一部精算・返金済み"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -7254,7 +7254,7 @@ msgstr "居住者"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1988
 msgid "Retention Bonus"
-msgstr "リテンションボーナス"
+msgstr "定着ボーナス"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/setup_mvl.py:606
@@ -7291,7 +7291,7 @@ msgstr "教室：{0}"
 #. Label of a shortcut in the Shift & Attendance Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:1744
 msgid "Roster"
-msgstr "勤務表"
+msgstr "シフト表"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.py:43
@@ -7373,7 +7373,7 @@ msgstr "支払方法別給与支払"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2213
 msgid "Salary Payments via ECS"
-msgstr "ECSによる給与支払"
+msgstr "ECSによる給与支払い"
 
 # trang-thai: may-dich
 #. Name of a Workspace
@@ -7425,7 +7425,7 @@ msgstr "給与区分"
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2125
 msgid "Salary Withholding"
-msgstr "給与保留"
+msgstr "給与支払保留"
 
 # trang-thai: may-dich
 #. Label of the sb3 (Section Break) field in DocType 'Employment Contract'
@@ -8264,7 +8264,7 @@ msgstr "タスク"
 #. Name of a Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2300
 msgid "Tax & Benefits"
-msgstr "税金と福利厚生"
+msgstr "税と福利厚生"
 
 # trang-thai: may-dich
 #. Label of the tax_brackets (Table) field in DocType 'Payroll Settings'
@@ -9343,7 +9343,7 @@ msgstr "却下"
 #. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Từ ngày"
-msgstr "自"
+msgstr "開始日"
 
 # trang-thai: may-dich
 #. Print Format 'HĐLĐ Miyano'
@@ -9552,7 +9552,7 @@ msgstr "差異"
 #. Label of a Link in the Expense Claims Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:672
 msgid "Vehicle Expenses"
-msgstr "車両経費"
+msgstr "車両費"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'

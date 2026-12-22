@@ -28,15 +28,20 @@ def read_core_translations() -> list[tuple[str, str]]:
 def seed_core_translations() -> None:
 	"""Thêm bản ghi Translation tiếng Nhật cho mỗi chuỗi của file gieo chưa có bản ghi tiếng Nhật nào.
 
-	Chuỗi đã có bản ghi (do người sửa, do `erp_ai` hay do lần gieo trước) giữ nguyên. Ghi một lần bằng
+	Chuỗi đã có bản ghi (do người sửa, do `erp_ai` hay do lần gieo trước) giữ nguyên. Chuỗi app khác cũng hiện và đã
+	dịch sang tiếng Nhật thì không gieo, để màn hình của app đó giữ bản dịch của nó (`hr_translations.yielded_sources`,
+	spec mục D10). Ghi một lần bằng
 	`bulk_insert` (khoảng hai nghìn chuỗi ngắn, không có HTML), rồi xoá cache bản dịch của ngôn ngữ như
 	khi lưu một bản ghi Translation.
 	"""
+	from miyano_hrm.miyano_hrm.hr_translations import yielded_sources
+
 	if not frappe.db.exists("Language", CORE_TRANSLATION_LANGUAGE):
 		return
 	have = set(
 		frappe.get_all("Translation", filters={"language": CORE_TRANSLATION_LANGUAGE}, pluck="source_text")
 	)
+	have |= yielded_sources()
 	now, user = frappe.utils.now(), frappe.session.user
 	values = []
 	for source, translation in read_core_translations():

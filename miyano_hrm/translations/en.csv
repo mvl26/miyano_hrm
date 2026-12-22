@@ -11,7 +11,7 @@ Tự động,Auto
 Công ty không nấu,Company Not Cooking
 Ăn ở ngoài,Ate Elsewhere
 Nháp,Draft
-Chờ COO duyệt,Awaiting COO Approval
+Chờ COO duyệt,Pending COO Approval
 COO đã duyệt,COO Approved
 Đã ra QĐ,Decision Issued
 Hoàn tất,Completed
@@ -23,12 +23,12 @@ Khoán việc,Piecework
 Cộng tác viên,Collaborator
 Hợp đồng,Contract
 Phụ lục,Annex
-Biên bản thanh lý,Liquidation Record
+Biên bản thanh lý,Termination Record
 Dự thảo,Draft
 Hiệu lực,In Effect
 Sắp hết hạn,Expiring Soon
 Hết hạn,Expired
-Đã thanh lý,Liquidated
+Đã thanh lý,Terminated
 HĐLĐ - Xem lương,Employment Contract - View Salary
 Công,Workday
 Phép,Annual Leave
@@ -260,7 +260,7 @@ Chức vụ :,Position:
 Được cử đi công tác tại :,Assigned on a business trip to:
 Theo công lệnh (hoặc giấy giới thiệu) số :,Under business trip order (or letter of introduction) No.:
 ngày,day
-Từ ngày,From
+Từ ngày,From Date
 Người duyệt,Approved by
 "(Ký, họ tên, đóng dấu)","(Signature, full name, seal)"
 Phương tiện,Transport
@@ -316,7 +316,7 @@ HỢP ĐỒNG KHOÁN VIỆC,PIECEWORK CONTRACT
 HỢP ĐỒNG CỘNG TÁC VIÊN,COLLABORATOR CONTRACT
 HỢP ĐỒNG LAO ĐỘNG,LABOR CONTRACT
 PHỤ LỤC {0},ANNEX TO {0}
-BIÊN BẢN THANH LÝ {0},LIQUIDATION RECORD OF {0}
+BIÊN BẢN THANH LÝ {0},TERMINATION RECORD OF {0}
 CÔNG TY TNHH MIYANO VIỆT NAM,"MIYANO VIETNAM CO., LTD."
 CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM,SOCIALIST REPUBLIC OF VIETNAM
 Độc lập – Tự do – Hạnh phúc,Independence – Freedom – Happiness
