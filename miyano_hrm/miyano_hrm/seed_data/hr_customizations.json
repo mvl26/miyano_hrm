@@ -354,7 +354,6 @@
  ],
  "default_print_formats": {
   "Employee Advance": "Giấy đề nghị tạm ứng",
-  "Expense Claim": "Giấy thanh toán tiền tạm ứng",
   "Travel Request": "Giấy đề nghị đi công tác"
  },
  "property_setters": [

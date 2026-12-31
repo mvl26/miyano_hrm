@@ -72,6 +72,7 @@ Ngày 21/12/2026, nhánh `feat/i18n-tieng-anh-tieng-nhat` (v16). Người dùng 
 
 **D8. Mẫu in dịch theo ngôn ngữ chọn ở màn in, mặc định vẫn tiếng Việt** (ngày 22/12/2026).
 - 12 mẫu app sở hữu: 4 mẫu chuẩn (`*/print_format/*/*.json`) và 8 mẫu gieo trong `seed_data/hr_customizations.json`.
+  Từ ngày 30/12/2026 là 13 mẫu: thêm mẫu chuẩn "Giấy đề nghị thanh toán".
 - Chuỗi gốc của mẫu in **giữ tiếng Việt**, khác D1. Mẫu in là giấy tờ tiếng Việt, và bản in tiếng Việt phải giống
   hệt trước. Mọi chữ người đọc thấy đi qua `_()` của Jinja. Câu có giá trị chèn viết `_("... {0}").format(x)`.
   Chuỗi dùng làm khoá (tên thành phần lương, giá trị so sánh) giữ nguyên.

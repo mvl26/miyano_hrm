@@ -1419,3 +1419,55 @@ Payroll Correction,Điều chỉnh lương
 Exit Questionnaire Web Form,Biểu mẫu web khảo sát nghỉ việc
 "Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.","Nhân viên có thể được đặt tên theo Mã nhân viên nếu bạn gán, hoặc theo chuỗi đánh số. Chọn cách bạn muốn tại đây."
 Application Web Form Route,Đường dẫn biểu mẫu web ứng tuyển
+Requester,Người đề nghị
+Another System Manager must verify this signature.,Chữ ký này phải do một System Manager khác kiểm.
+Approval Signature,Nhật ký ký duyệt
+User Signature,Chữ ký tài khoản
+Content Hash,Mã băm nội dung
+Document cancelled,Phiếu đã hủy
+Document deleted,Phiếu đã xóa
+Only these signatures are printed in the Director box of the payment request.,Chỉ chữ ký được đánh dấu mới in ở ô Giám đốc của giấy đề nghị thanh toán.
+"PNG or JPG, at most 10 MB. A new image must be verified again before it is printed.","PNG hoặc JPG, tối đa 10 MB. Đổi ảnh thì phải được kiểm lại mới in được."
+Revoked On,Thu hồi lúc
+Revoked Reason,Lý do thu hồi
+Signature Image,Ảnh chữ ký
+Signature Snapshot,Bản chụp chữ ký
+Signed As,Ký với vai trò
+Signed On,Ký lúc
+Signed again,Đã ký lại
+Signs as Director,Ký ô Giám đốc
+The approval log cannot be edited by hand.,Không sửa tay được nhật ký ký duyệt.
+The signature must be a PNG or JPG image of at most 10 MB.,"Chữ ký phải là ảnh PNG hoặc JPG, tối đa 10 MB."
+Upload the signature image from this form.,Hãy tải ảnh chữ ký lên ngay từ biểu mẫu này.
+Verified By,Người kiểm
+Verified On,Kiểm lúc
+You can only manage your own signature.,Bạn chỉ quản lý được chữ ký của chính mình.
+My Signature,Chữ ký của tôi
+Draw Signature,Vẽ chữ ký
+Current signature,Chữ ký hiện tại
+In use,Đang dùng
+Turned off by IT,IT đã tắt
+Waiting for IT to check,Đang chờ IT kiểm
+Sign here with your finger,Dùng ngón tay ký vào đây
+Undo stroke,Bỏ nét cuối
+Clear drawing,"Xóa, vẽ lại"
+Save signature,Lưu chữ ký
+Saving...,Đang lưu...
+Saved. IT will check it before it is printed.,Đã lưu. IT kiểm xong thì chữ ký mới được in.
+Could not save. Check the connection and try again.,Chưa lưu được. Hãy kiểm tra mạng rồi thử lại.
+Your current signature will stop being printed until IT checks the new one. Save the new signature?,Chữ ký hiện tại sẽ ngừng được in cho tới khi IT kiểm chữ ký mới. Lưu chữ ký mới?
+Turn the phone sideways for more room. IT checks a new signature before it is printed on payment requests. Claims signed earlier keep the old signature.,Xoay ngang điện thoại để có chỗ ký rộng hơn. IT kiểm chữ ký mới rồi mới in lên giấy đề nghị thanh toán. Phiếu đã ký trước đó vẫn giữ chữ ký cũ.
+Only company accounts can save a signature.,Chỉ tài khoản của công ty mới lưu được chữ ký.
+The drawing could not be read. Please draw again.,Không đọc được nét vẽ. Hãy vẽ lại.
+The signature is empty or too small. Please draw again.,Chữ ký trống hoặc quá nhỏ. Hãy vẽ lại.
+Your current signature will stop being printed until IT checks the new one.,Chữ ký hiện tại sẽ ngừng được in cho tới khi IT kiểm chữ ký mới.
+IT checks a new signature before it is printed on payment requests.,IT kiểm chữ ký mới rồi mới in lên giấy đề nghị thanh toán.
+Upload for another account,Tải lên cho tài khoản khác
+Printed on payment requests after they are approved.,In lên giấy đề nghị thanh toán sau khi phiếu được duyệt.
+No signature yet,Chưa có chữ ký
+Sign again,Ký lại
+Add signature,Thêm chữ ký
+Signature,Chữ ký
+Open signature record,Mở bản ghi
+The signature goes outside the frame. Clear it and draw again.,Chữ ký ra ngoài khung. Hãy xóa và vẽ lại.
+No signature was found in the image. Sign with a dark pen on white paper and try again.,Không thấy chữ ký trong ảnh. Hãy ký bằng bút đậm trên giấy trắng rồi thử lại.

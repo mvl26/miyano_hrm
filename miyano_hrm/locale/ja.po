@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miyano_hrm VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 15:29+0707\n"
+"POT-Creation-Date: 2026-12-31 17:55+0707\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -498,6 +498,12 @@ msgid "Action"
 msgstr "処理内容"
 
 # trang-thai: may-dich
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Active"
+msgstr "有効"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:72
 msgid "Actual Salary"
@@ -536,6 +542,11 @@ msgstr "{0}の勤怠を追加"
 #, python-brace-format
 msgid "Add event on {0}/{1}"
 msgstr "{1}月{0}日にイベントを追加"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:58
+msgid "Add signature"
+msgstr "署名を追加"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:29
@@ -691,6 +702,11 @@ msgid "Annual leave: paid by the company, included in Total Paid Days."
 msgstr "年次有給休暇：会社が給与を支払い、支給対象日数に含まれます。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:95
+msgid "Another System Manager must verify this signature."
+msgstr "この署名は別のSystem Managerが確認する必要があります。"
+
+# trang-thai: may-dich
 #. Label of a Card Break in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:798
 msgid "Application"
@@ -768,6 +784,12 @@ msgid "Approval"
 msgstr "承認"
 
 # trang-thai: may-dich
+#. Name of a DocType
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:133
+msgid "Approval Signature"
+msgstr "承認署名"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/attendance_request_miyano.py:121
 #, python-brace-format
 msgid "Approve attendance request {0} ({1})"
@@ -793,7 +815,9 @@ msgstr "承認者"
 
 # trang-thai: tm-v15
 #. Label of the custom_approver (Link) field in DocType 'Attendance Request'
+#. Option for the 'Signed As' (Select) field in DocType 'Approval Signature'
 #: miyano_hrm/fixtures/custom_field.json:146
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:49
 msgid "Approver"
 msgstr "承認者"
 
@@ -1441,6 +1465,12 @@ msgid "Bảo hiểm bắt buộc"
 msgstr "強制保険"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Bộ phận:"
+msgstr "部署："
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "CANCEL"
@@ -1458,6 +1488,24 @@ msgstr "撮影"
 #, python-brace-format
 msgid "CHECK-INS {0}/{1}: {2} people, {3} logs"
 msgstr "打刻 {1}月{0}日：{2}人、{3}件"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHƯA ĐƯỢC DUYỆT – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
+msgstr "未承認 – 支払には無効"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHỨNG TỪ BỊ TỪ CHỐI – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
+msgstr "却下 – 支払には無効"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHỨNG TỪ ĐÃ HỦY – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
+msgstr "取消済み – 支払には無効"
 
 # trang-thai: may-dich
 #. Name of a role
@@ -1743,6 +1791,12 @@ msgid "Chứng nhận của cơ quan"
 msgstr "訪問先機関の証明"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Chứng từ kèm theo gồm hóa đơn GTGT hợp lệ ghi đúng tên và mã số thuế Công ty, bảng kê chi tiết (nếu có) và các chứng từ liên quan khác."
+msgstr "添付書類：会社名と税コードが正しく記載された有効なVAT請求書、明細書（該当する場合）、その他の関連書類。"
+
+# trang-thai: may-dich
 #. Label of the custom_citizen_id (Data) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:830
 msgid "Citizen ID No."
@@ -1768,6 +1822,12 @@ msgstr "クラス：{0}"
 msgctxt "Employee Picker"
 msgid "Clear All"
 msgstr "すべてクリア"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:53
+#: miyano_hrm/www/my-signature.html:47
+msgid "Clear drawing"
+msgstr "消去"
 
 # trang-thai: tm-v15
 #. Label of the code (Data) field in DocType 'Attendance Code'
@@ -1862,6 +1922,12 @@ msgstr "強制加入保険"
 #: miyano_hrm/miyano_payroll/probation_split.py:115
 msgid "Confirmation Date Mismatch"
 msgstr "正式採用日の不一致"
+
+# trang-thai: may-dich
+#. Label of the content_hash (Data) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:114
+msgid "Content Hash"
+msgstr "内容ハッシュ"
 
 # trang-thai: may-dich
 #. Label of the contract_number (Data) field in DocType 'Employment Contract'
@@ -1961,6 +2027,11 @@ msgid "Could not open the camera. Check the Camera permission for ERPNext Mobile
 msgstr "カメラを起動できませんでした。ERPNext Mobileのカメラ権限を確認してください。"
 
 # trang-thai: may-dich
+#: miyano_hrm/www/my-signature.html:64
+msgid "Could not save. Check the connection and try again."
+msgstr "保存できませんでした。接続を確認して再度お試しください。"
+
+# trang-thai: may-dich
 #: miyano_hrm/overrides/salary_slip.py:482
 #, python-brace-format
 msgid "Could not send {0} salary slips (see Error Log): {1}"
@@ -2034,6 +2105,18 @@ msgstr "算入時間"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2066
 msgid "Currency"
 msgstr "通貨"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:34 miyano_hrm/www/my-signature.html:36
+#: miyano_hrm/www/my-signature.html:38
+msgid "Current signature"
+msgstr "現在の署名"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CÔNG TY TNHH"
+msgstr "有限責任会社"
 
 # trang-thai: may-dich
 #. Print Format 'Quyết định của ban giám đốc'
@@ -2215,9 +2298,11 @@ msgstr "勤務カレンダー設定"
 
 # trang-thai: may-dich
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
 #. Print Format 'Quyết định của ban giám đốc'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
 msgstr "ベトナム社会主義共和国"
@@ -2557,6 +2642,12 @@ msgid "Diligence Rating"
 msgstr "精勤評価"
 
 # trang-thai: may-dich
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Disabled"
+msgstr "無効"
+
+# trang-thai: may-dich
 #. Label of the divisor (Float) field in DocType 'Mvl Grossup Bracket'
 #: miyano_hrm/miyano_payroll/doctype/mvl_grossup_bracket/mvl_grossup_bracket.json:35
 msgid "Divisor"
@@ -2587,6 +2678,16 @@ msgstr "ドキュメントタイプ"
 msgctxt "Employment Contract"
 msgid "Document Type"
 msgstr "書類タイプ"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/approval_signing.py:85
+msgid "Document cancelled"
+msgstr "伝票が取り消されました"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/approval_signing.py:90
+msgid "Document deleted"
+msgstr "伝票が削除されました"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -2632,6 +2733,12 @@ msgstr "ダウンロード"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Draft"
 msgstr "下書き"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.js:7
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature_list.js:12
+msgid "Draw Signature"
+msgstr "署名を描く"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -2693,6 +2800,7 @@ msgstr "従業員ID：{0}"
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:154
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:62
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:390
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:117
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:288
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
@@ -3458,11 +3566,15 @@ msgstr "燃料・交通手当"
 
 # trang-thai: tm-v15
 #. Label of the employee_name (Data) field in DocType 'Business Trip Traveler'
+#. Label of the full_name (Data) field in DocType 'Approval Signature'
 #. Label of the employee_name (Data) field in DocType 'Employment Contract'
+#. Label of the full_name (Data) field in DocType 'User Signature'
 #. Label of the employee_name (Data) field in DocType 'Monthly Attendance Sheet
 #. Detail'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip_traveler/business_trip_traveler.json:28
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:66
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:71
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:37
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:64
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:69
@@ -3516,7 +3628,9 @@ msgstr "フルタイム"
 
 # trang-thai: may-dich
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 msgid "GIÁM ĐỐC"
 msgstr "社長"
 
@@ -3533,6 +3647,12 @@ msgstr "仮払金精算書"
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "GIẤY ĐI ĐƯỜNG"
 msgstr "出張旅程証明書"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "GIẤY ĐỀ NGHỊ THANH TOÁN"
+msgstr "支払依頼書"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -3646,6 +3766,18 @@ msgid "Get Employees - Month {0}/{1}"
 msgstr "従業員を取得：{1}年{0}月"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ghi chú"
+msgstr "備考"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ghi chú:"
+msgstr "備考："
+
+# trang-thai: may-dich
 #. Print Format name
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 msgid "Giay Di Duong"
@@ -3662,6 +3794,13 @@ msgstr "金額"
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Giám đốc Vận hành"
 msgstr "運営部長"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Giám đốc ký trên ERP: {0}"
+msgstr "社長のERP署名日時：{0}"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
@@ -3700,6 +3839,18 @@ msgstr "仮払金精算書"
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Giấy đi đường ( quản lý tạo cho nhân viên)"
 msgstr "出張旅程証明書（管理者が従業員用に作成）"
+
+# trang-thai: may-dich
+#. Print Format name
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Giấy đề nghị thanh toán"
+msgstr "支払依頼書"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Giấy đề nghị thanh toán chỉ dùng cho phiếu VND."
+msgstr "支払依頼書はVND建ての経費精算のみ対応しています。"
 
 # trang-thai: may-dich
 #. Print Format name (Employee Advance)
@@ -3918,8 +4069,10 @@ msgid "Hà Nội, ngày ...... tháng ...... năm ......"
 msgstr "ハノイ、......年......月......日"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
 #. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "Hà Nội, ngày {0} tháng {1} năm {2}"
@@ -4039,6 +4192,11 @@ msgstr "本契約書は同等の効力を有する2部を作成し、各当事�
 msgid "INCLUDES DRAFT SLIPS — NOT FINAL"
 msgstr "下書きの給与明細を含む — 未確定"
 
+# trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:29
+msgid "IT checks a new signature before it is printed on payment requests."
+msgstr "新しい署名は、ITの確認後に支払申請書へ印刷されます。"
+
 # trang-thai: tm-v15
 #. Label of the verification_image (Attach Image) field in DocType 'Employee
 #. Checkin'
@@ -4062,6 +4220,11 @@ msgstr "出勤時刻"
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:112
 msgid "In Words"
 msgstr "金額（文字表記）"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:10 miyano_hrm/www/my-signature.html:39
+msgid "In use"
+msgstr "使用中"
 
 # trang-thai: may-dich
 #. Label of a Card Break in the Salary Payout Workspace
@@ -4228,7 +4391,10 @@ msgid "Invoice Issue Date"
 msgstr "インボイス発行日"
 
 # trang-thai: may-dich
+#. Label of the custom_invoice_number (Data) field in DocType 'Expense Claim
+#. Detail'
 #. Label of the invoice_number (Data) field in DocType 'Expense Invoice'
+#: miyano_hrm/fixtures/custom_field.json:3281
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:41
 msgid "Invoice Number"
 msgstr "請求書番号"
@@ -4516,11 +4682,23 @@ msgid "Kính gửi:"
 msgstr "宛先："
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Kính gửi: Ban Giám đốc Công ty TNHH Miyano Việt Nam"
+msgstr "Miyano Vietnam Co., Ltd. 取締役会 御中"
+
+# trang-thai: may-dich
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "Kính gửi: Ban Giám đốc {0}"
 msgstr "{0} 取締役会 御中"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "KẾ TOÁN"
+msgstr "経理"
 
 # trang-thai: may-dich
 #. Label of a Link in the Employee Lifecycle Workspace
@@ -5038,6 +5216,12 @@ msgid "Lịch trình"
 msgstr "シフトスケジュール"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "MIYANO VIỆT NAM"
+msgstr "MIYANO VIETNAM"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/setup_mvl.py:557
 msgid "MVL Salary Configuration"
 msgstr "MVL給与設定"
@@ -5125,7 +5309,7 @@ msgstr "結婚休暇"
 
 # trang-thai: may-dich
 #. Property Setter Employee.marital_status options
-#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:540
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:539
 msgid "Married"
 msgstr "既婚"
 
@@ -5395,6 +5579,12 @@ msgid "Mvl Tax Bracket"
 msgstr "MVL税率区分"
 
 # trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:16
+#: miyano_hrm/www/my-signature.html:7 miyano_hrm/www/my-signature.html:32
+msgid "My Signature"
+msgstr "自分の署名"
+
+# trang-thai: may-dich
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:57
 #: miyano_hrm/translations/vi.csv:1395
@@ -5520,6 +5710,12 @@ msgstr "使用者"
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 msgid "NGƯỜI ĐI CÔNG TÁC"
 msgstr "出張者"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "NGƯỜI ĐỀ NGHỊ"
+msgstr "申請者"
 
 # trang-thai: may-dich
 #: miyano_hrm/overrides/salary_slip.py:422
@@ -5787,6 +5983,12 @@ msgid "Ngày Giải phóng miền Nam"
 msgstr "南部解放記念日"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ngày chi"
+msgstr "支出日"
+
+# trang-thai: may-dich
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Ngày chứng từ"
@@ -5838,6 +6040,13 @@ msgid "Người đề nghị"
 msgstr "申請者"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Người đề nghị ký trên ERP: {0}"
+msgstr "申請者のERP署名日時：{0}"
+
+# trang-thai: may-dich
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Người đề nghị thanh toán"
@@ -5850,8 +6059,10 @@ msgid "Người đề nghị tạm ứng"
 msgstr "仮払申請者"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy đề nghị đi công tác'
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Người đề nghị:"
 msgstr "申請者："
@@ -6031,6 +6242,16 @@ msgid "No one is on a business trip this week."
 msgstr "今週の出張者はいません。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:56
+msgid "No signature was found in the image. Sign with a dark pen on white paper and try again."
+msgstr "画像に署名が見つかりません。白い紙に濃いペンで署名して、もう一度お試しください。"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:46
+msgid "No signature yet"
+msgstr "署名は未登録です"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:69
 #: miyano_hrm/miyano_timekeeping/attendance_xlsx.py:79
 msgid "No."
@@ -6070,6 +6291,12 @@ msgstr "権限がありません"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Not checked"
 msgstr "未確認"
+
+# trang-thai: may-dich
+#. Label of the custom_note (Data) field in DocType 'Expense Claim Detail'
+#: miyano_hrm/fixtures/custom_field.json:3338
+msgid "Note"
+msgstr "備考"
 
 # trang-thai: may-dich
 #: miyano_hrm/overrides/salary_slip.py:338
@@ -6245,10 +6472,18 @@ msgid "Nơi đến: {0}"
 msgstr "到着地：{0}"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Nội dung chi"
 msgstr "支出内容"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Nội dung:"
+msgstr "内容："
 
 # trang-thai: may-dich
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
@@ -6393,6 +6628,11 @@ msgid "Only available when From Date and To Date are the same day; choose Mornin
 msgstr "開始日と終了日が同じ日の場合のみ選択できます。午前／午後は「セッション」欄で選択してください。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/signature_pad.py:47 miyano_hrm/www/my_signature.py:17
+msgid "Only company accounts can save a signature."
+msgstr "署名を保存できるのは会社のアカウントのみです。"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Only mine"
@@ -6413,6 +6653,18 @@ msgstr "この勤怠申請を承認できるのは、承認者（{0}）または
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:162
 msgid "Only the displayed attendance code changes. Status, leave type and half day stay the same, so pay does not change."
 msgstr "変更されるのは表示上の勤怠コードのみです。ステータス、休暇タイプ、半日区分は変わらないため、給与は変わりません。"
+
+# trang-thai: may-dich
+#. Description of the 'Signs as Director' (Check) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:69
+msgid "Only these signatures are printed in the Director box of the payment request."
+msgstr "支払申請書の社長欄には、ここで指定した署名のみ印刷されます。"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:55
+msgid "Open signature record"
+msgstr "レコードを開く"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
@@ -6530,6 +6782,13 @@ msgstr "個人所得税"
 msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
 msgstr "個人所得税"
+
+# trang-thai: may-dich
+#. Description of the 'Signature Image' (Attach Image) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:41
+msgid "PNG or JPG, at most 10 MB. A new image must be verified again before it is printed."
+msgstr "PNGまたはJPG、10MB以下。画像を変更した場合は、再度確認されるまで印刷されません。"
 
 # trang-thai: may-dich
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -6668,6 +6927,12 @@ msgstr "給与計算用ステータス（変更前／変更後）"
 #, python-brace-format
 msgid "Payroll period {0} - {1} has no finalized Monthly Attendance Sheet for employee {2}. Review and finalize attendance before calculating salary."
 msgstr "給与計算期間{0} - {1}に、従業員{2}の締め済み月次勤怠表がありません。給与を計算する前に勤怠を確認して締めてください。"
+
+# trang-thai: may-dich
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Pending"
+msgstr "保留中"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:117
@@ -7000,6 +7265,11 @@ msgid "Present"
 msgstr "出勤"
 
 # trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:37
+msgid "Printed on payment requests after they are approved."
+msgstr "承認後の支払申請書に印刷されます。"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
@@ -7123,6 +7393,12 @@ msgid "Quyết định của ban giám đốc"
 msgstr "取締役会決定書"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Quét mã để đối chiếu với chứng từ trên ERP."
+msgstr "コードを読み取り、ERP上の伝票と照合してください。"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:48
 msgid "Quốc khánh"
 msgstr "国慶節"
@@ -7188,6 +7464,19 @@ msgid "Recruitment Analytics"
 msgstr "採用分析"
 
 # trang-thai: may-dich
+#. Label of the reference_doctype (Link) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:27
+msgid "Reference DocType"
+msgstr "参照DocType"
+
+# trang-thai: may-dich
+#. Label of the reference_name (Dynamic Link) field in DocType 'Approval
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:37
+msgid "Reference Name"
+msgstr "参照名"
+
+# trang-thai: may-dich
 #: miyano_hrm/overrides/payroll_entry.py:48
 #, python-brace-format
 msgid "Reference: {0}"
@@ -7247,6 +7536,12 @@ msgstr "レポート"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:644
 msgid "Reports"
 msgstr "レポート"
+
+# trang-thai: may-dich
+#. Option for the 'Signed As' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:49
+msgid "Requester"
+msgstr "申請者"
 
 # trang-thai: may-dich
 #. Label of the custom_ten_nguoi_yeu_cau (Data) field in DocType 'Expense
@@ -7309,6 +7604,24 @@ msgid "Review Attendance"
 msgstr "勤怠確認"
 
 # trang-thai: may-dich
+#. Option for the 'Status' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:95
+msgid "Revoked"
+msgstr "取消済み"
+
+# trang-thai: may-dich
+#. Label of the revoked_on (Datetime) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:102
+msgid "Revoked On"
+msgstr "取消日時"
+
+# trang-thai: may-dich
+#. Label of the revoked_reason (Data) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:108
+msgid "Revoked Reason"
+msgstr "取消理由"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
@@ -7329,11 +7642,13 @@ msgstr "{0}行目：日付{1}は{2}年に含まれていません。"
 
 # trang-thai: may-dich
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #. Print Format 'Giấy đề nghị đi công tác'
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #. Print Format 'Monthly Attendance Sheet'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
 msgid "STT"
@@ -7501,6 +7816,12 @@ msgid "Save All"
 msgstr "すべて保存"
 
 # trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:33
+#: miyano_hrm/www/my-signature.html:50
+msgid "Save signature"
+msgstr "署名を保存"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
@@ -7520,9 +7841,20 @@ msgid "Saved {0} adjustments. Review the monthly attendance sheet now?"
 msgstr "{0}件の修正を保存しました。続けて月次勤怠表を確認しますか？"
 
 # trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:44
+#: miyano_hrm/www/my-signature.html:62
+msgid "Saved. IT will check it before it is printed."
+msgstr "保存しました。ITの確認後に印刷されます。"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:418
 msgid "Saving adjustments..."
 msgstr "修正を保存中…"
+
+# trang-thai: may-dich
+#: miyano_hrm/www/my-signature.html:61
+msgid "Saving..."
+msgstr "保存中..."
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:42
@@ -7785,10 +8117,40 @@ msgid "Sick leave / child sickness leave: paid by social insurance, NOT counted 
 msgstr "病気休暇・子の看護休暇：社会保険（BHXH）から支給され、支給対象日数には含まれません。"
 
 # trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:58
+msgid "Sign again"
+msgstr "署名し直す"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:60
+#: miyano_hrm/www/my-signature.html:71
+msgid "Sign here with your finger"
+msgstr "ここに指で署名してください"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:32
+msgid "Signature"
+msgstr "署名"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:89
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:303
 msgid "Signature Block"
 msgstr "署名欄"
+
+# trang-thai: may-dich
+#. Label of the signature_image (Attach Image) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:44
+msgid "Signature Image"
+msgstr "署名画像"
+
+# trang-thai: may-dich
+#. Label of the signature_image (Long Text) field in DocType 'Approval
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:121
+msgid "Signature Snapshot"
+msgstr "署名の控え"
 
 # trang-thai: may-dich
 #. Label of the is_signed (Check) field in DocType 'Employment Contract'
@@ -7797,10 +8159,27 @@ msgid "Signed"
 msgstr "署名済み"
 
 # trang-thai: may-dich
+#. Label of the role (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:48
+msgid "Signed As"
+msgstr "署名者の区分"
+
+# trang-thai: may-dich
+#. Label of the signed_on (Datetime) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:80
+msgid "Signed On"
+msgstr "署名日時"
+
+# trang-thai: may-dich
 #. Label of the signed_file (Attach) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:226
 msgid "Signed Scan"
 msgstr "署名済みスキャン"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/approval_signing.py:103
+msgid "Signed again"
+msgstr "再署名"
 
 # trang-thai: may-dich
 #. Label of the signed_by_company (Link) field in DocType 'Employment Contract'
@@ -7821,8 +8200,16 @@ msgid "Signing Date"
 msgstr "署名日"
 
 # trang-thai: may-dich
+#. Label of the is_director (Check) field in DocType 'Approval Signature'
+#. Label of the is_director (Check) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:73
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:73
+msgid "Signs as Director"
+msgstr "社長として署名"
+
+# trang-thai: may-dich
 #. Property Setter Employee.marital_status options
-#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:540
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:539
 msgid "Single"
 msgstr "独身"
 
@@ -7995,9 +8382,13 @@ msgstr "開始日"
 
 # trang-thai: tm-v15
 #. Label of the workflow_state (Select) field in DocType 'Business Trip'
+#. Label of the status (Select) field in DocType 'Approval Signature'
 #. Label of the status (Select) field in DocType 'Employment Contract'
+#. Label of the status (Select) field in DocType 'User Signature'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:123
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:94
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:145
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:62
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:382
 msgid "Status"
 msgstr "ステータス"
@@ -8100,7 +8491,9 @@ msgstr "同期中…"
 # trang-thai: tm-v15
 #. Name of a role
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:177
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:140
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:318
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:105
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:99
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.json:169
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.json:179
@@ -8128,10 +8521,29 @@ msgid "Số chênh lệch:"
 msgstr "差額："
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Số chứng từ ERP: {0}"
+msgstr "ERP伝票番号：{0}"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số cần thanh toán (VND)"
+msgstr "支払金額（VND）"
+
+# trang-thai: may-dich
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Số dư phép nhân viên"
 msgstr "従業員休暇残日数"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số hóa đơn"
+msgstr "請求書番号"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
@@ -8170,6 +8582,12 @@ msgid "Số người phụ thuộc (M)"
 msgstr "扶養家族数（M）"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số tiền"
+msgstr "金額"
+
+# trang-thai: may-dich
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền (VND)"
@@ -8183,7 +8601,9 @@ msgid "Số tiền ({0})"
 msgstr "金額（{0}）"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền bằng chữ:"
 msgstr "金額（文字表記）："
@@ -8194,6 +8614,12 @@ msgstr "金額（文字表記）："
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền tạm ứng"
 msgstr "仮払金額"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số tiền đã tạm ứng (nếu có)"
+msgstr "仮払済金額（該当する場合）"
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị đi công tác'
@@ -8389,6 +8815,11 @@ msgid "Thai sản"
 msgstr "産休"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.py:20
+msgid "The approval log cannot be edited by hand."
+msgstr "承認署名の記録は手動で編集できません。"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.py:26
 msgid "The attendance adjustment log is an audit trail and cannot be edited after creation."
 msgstr "勤怠修正ログは監査証跡のため、作成後は編集できません。"
@@ -8434,6 +8865,13 @@ msgstr "日付範囲が指定されていません"
 #: miyano_hrm/fixtures/custom_field.json:125
 msgid "The direct manager who approves attendance requests (filled automatically from the leave approver / reports-to)."
 msgstr "勤怠申請を承認する直属の上司です（休暇承認者または上長から自動入力）。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/signature_pad.py:68
+#: miyano_hrm/miyano_hrm/signature_pad.py:72
+#: miyano_hrm/miyano_hrm/signature_pad.py:85
+msgid "The drawing could not be read. Please draw again."
+msgstr "署名を読み取れませんでした。もう一度描いてください。"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.py:231
@@ -8504,6 +8942,24 @@ msgstr "給与明細が締め済み月次勤怠表{0}と一致しません。<br
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.py:222
 msgid "The sheet has no employees from the selected list. Check the Department, then click Get Employees to choose again."
 msgstr "勤怠表に、選択したリストの従業員がいません。部署を確認してから「従業員を取得」をクリックして選択し直してください。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/signature_pad.py:92
+#: miyano_hrm/public/js/signature_dialog.js:61
+#: miyano_hrm/www/my-signature.html:72
+msgid "The signature goes outside the frame. Clear it and draw again."
+msgstr "署名が枠からはみ出しています。消去して描き直してください。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/signature_pad.py:88
+msgid "The signature is empty or too small. Please draw again."
+msgstr "署名が空か、小さすぎます。もう一度描いてください。"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:45
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:131
+msgid "The signature must be a PNG or JPG image of at most 10 MB."
+msgstr "署名は10MB以下のPNGまたはJPG画像にしてください。"
 
 # trang-thai: may-dich
 #. Description of the 'Default Working Days' (Table) field in DocType 'Work
@@ -8649,6 +9105,12 @@ msgstr "課税対象所得（P）"
 msgctxt "Calendar Weekday"
 msgid "Thursday"
 msgstr "木曜日"
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Thuế GTGT (nhập riêng)"
+msgstr "付加価値税（別途入力）"
 
 # trang-thai: may-dich
 #. Print Format 'Phiếu lương MVL'
@@ -9201,6 +9663,16 @@ msgctxt "Calendar Weekday"
 msgid "Tuesday"
 msgstr "火曜日"
 
+# trang-thai: may-dich
+#: miyano_hrm/www/my-signature.html:55
+msgid "Turn the phone sideways for more room. IT checks a new signature before it is printed on payment requests. Claims signed earlier keep the old signature."
+msgstr "画面を横向きにすると広く書けます。新しい署名は、ITの確認後に支払申請書へ印刷されます。以前に署名した申請書の署名は変わりません。"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:11 miyano_hrm/www/my-signature.html:39
+msgid "Turned off by IT"
+msgstr "ITにより無効"
+
 # trang-thai: tm-v15
 #. Label of the day_type (Select) field in DocType 'Work Calendar Day'
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_day/work_calendar_day.json:38
@@ -9324,6 +9796,12 @@ msgid "Tổng quan"
 msgstr "概要"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Tổng số tiền (VND)"
+msgstr "合計金額（VND）"
+
+# trang-thai: may-dich
 #. Print Format 'Phiếu lương MVL'
 #: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
 msgid "Tổng thu nhập"
@@ -9404,6 +9882,11 @@ msgstr "データを読み込めませんでした。"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Unable to load the birthday list."
 msgstr "誕生日リストを読み込めませんでした。"
+
+# trang-thai: may-dich
+#: miyano_hrm/www/my-signature.html:46
+msgid "Undo stroke"
+msgstr "一画戻す"
 
 # trang-thai: may-dich
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:95
@@ -9537,6 +10020,16 @@ msgid "Upload failed."
 msgstr "アップロードに失敗しました。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature_list.js:17
+msgid "Upload for another account"
+msgstr "他のアカウントの署名を登録"
+
+# trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:85
+msgid "Upload the signature image from this form."
+msgstr "署名画像はこのフォームからアップロードしてください。"
+
+# trang-thai: may-dich
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Uploading the verification photo..."
@@ -9556,10 +10049,30 @@ msgid "Upper Threshold (<=)"
 msgstr "上限（<=）"
 
 # trang-thai: may-dich
+#. Label of the user (Link) field in DocType 'Approval Signature'
+#. Label of the user (Link) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:58
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:26
+msgid "User"
+msgstr "ユーザー"
+
+# trang-thai: may-dich
+#. Name of a DocType
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:97
+msgid "User Signature"
+msgstr "ユーザー署名"
+
+# trang-thai: may-dich
 #. Print Format 'Quyết định của ban giám đốc'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "VIỆT NAM"
 msgstr "ベトナム"
+
+# trang-thai: may-dich
+#. Option for the 'Status' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:95
+msgid "Valid"
+msgstr "有効"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -9585,6 +10098,18 @@ msgstr "車両費"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Verification Camera"
 msgstr "認証用カメラ"
+
+# trang-thai: may-dich
+#. Label of the verified_by (Link) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:79
+msgid "Verified By"
+msgstr "確認者"
+
+# trang-thai: may-dich
+#. Label of the verified_on (Datetime) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:87
+msgid "Verified On"
+msgstr "確認日時"
 
 # trang-thai: tm-v15
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.js:28
@@ -9645,6 +10170,12 @@ msgstr "職員の出張派遣について"
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Về việc:"
 msgstr "用件："
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/employee.js:12 miyano_hrm/www/my-signature.html:39
+#: miyano_hrm/www/my-signature.html:63
+msgid "Waiting for IT to check"
+msgstr "IT確認待ち"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Attendance'
@@ -9963,6 +10494,11 @@ msgid "Year for which to generate / update the public holiday list."
 msgstr "祝日リストを生成／更新する対象の年です。"
 
 # trang-thai: may-dich
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:31
+msgid "You can only manage your own signature."
+msgstr "自分の署名のみ管理できます。"
+
+# trang-thai: may-dich
 #: miyano_hrm/miyano_hrm/blocked_endpoints.py:16
 msgid "You do not have permission to access this resource."
 msgstr "このリソースにアクセスする権限がありません。"
@@ -9990,6 +10526,16 @@ msgstr "退勤打刻には写真の撮影が必要です。"
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Your Shortcuts"
 msgstr "ショートカット"
+
+# trang-thai: may-dich
+#: miyano_hrm/public/js/signature_dialog.js:26
+msgid "Your current signature will stop being printed until IT checks the new one."
+msgstr "ITが新しい署名を確認するまで、現在の署名は印刷されなくなります。"
+
+# trang-thai: may-dich
+#: miyano_hrm/www/my-signature.html:65
+msgid "Your current signature will stop being printed until IT checks the new one. Save the new signature?"
+msgstr "ITが新しい署名を確認するまで、現在の署名は印刷されなくなります。新しい署名を保存しますか？"
 
 # trang-thai: may-dich
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -10477,10 +11023,22 @@ msgid "Đạt"
 msgstr "合格"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Đề nghị Công ty xem xét và phê duyệt chi phí theo quy định."
+msgstr "規定に従い、費用の審査および承認をお願いいたします。"
+
+# trang-thai: may-dich
 #. Print Format 'Giấy đề nghị tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Đề nghị cho tạm ứng số tiền:"
 msgstr "仮払申請金額："
+
+# trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Đề nghị thanh toán như sau:"
+msgstr "下記のとおり支払を依頼します："
 
 # trang-thai: may-dich
 #. Print Format 'Giấy đề nghị đi công tác'
@@ -10528,7 +11086,9 @@ msgid "Độc lập - Tự do - Hạnh phúc"
 msgstr "独立・自由・幸福"
 
 # trang-thai: may-dich
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Độc lập – Tự do – Hạnh phúc"
 msgstr "独立・自由・幸福"

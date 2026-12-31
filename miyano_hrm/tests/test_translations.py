@@ -649,8 +649,8 @@ class TestPrintFormatTranslations(unittest.TestCase):
 	def setUpClass(cls):
 		cls.records = print_format_records()
 
-	def test_the_app_owns_twelve_print_formats(self):
-		self.assertEqual(len(self.records), 12)
+	def test_the_app_owns_thirteen_print_formats(self):
+		self.assertEqual(len(self.records), 13)
 
 	def test_print_formats_show_no_untranslated_text(self):
 		left = {}

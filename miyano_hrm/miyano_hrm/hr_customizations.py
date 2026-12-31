@@ -33,6 +33,8 @@ CORE_MODULE = "Miyano Core"
 # Sáu bản ghi Employee mà `miyano_core` từng sở hữu.
 CORE_CUSTOM_FIELDS = ("so_nguoi_phu_thuoc", "luong_dong_bhxh", "ma_chinh_sach_bhxh", "tax_id")
 CORE_PROPERTY_SETTERS = (("Employee", None, "autoname"), ("Employee", "marital_status", "options"))
+PAYMENT_REQUEST_PRINT_FORMAT = "Giấy đề nghị thanh toán"
+OLD_EXPENSE_CLAIM_PRINT_FORMAT = "Giấy thanh toán tiền tạm ứng"
 
 
 def load_data() -> dict:
@@ -45,6 +47,7 @@ def after_install():
 
 	ensure_structure()
 	seed_initial_data()
+	use_payment_request_print_format()
 	disable_converted_scripts.execute()
 
 
@@ -175,6 +178,39 @@ def seed_print_formats() -> list[str]:
 			is_system_generated=False,
 		)
 	return created
+
+
+def use_payment_request_print_format() -> bool:
+	"""Mẫu mặc định của Expense Claim là "Giấy đề nghị thanh toán" (TCKT chốt ngày 31/12/2026).
+
+	Chỉ thay khi chưa có mặc định, hoặc mặc định còn là mẫu app từng gieo; người dùng đã chọn mẫu khác thì giữ.
+	Chạy lúc cài và một lần bằng patch, không chạy mỗi lần migrate: chọn lại mẫu cũ thì không bị đổi nữa.
+	Mẫu cũ vẫn còn, chọn tay ở màn in. Trả về có đổi hay không."""
+	if not frappe.db.exists("Print Format", PAYMENT_REQUEST_PRINT_FORMAT):
+		return False
+	current = frappe.db.get_value(
+		"Property Setter",
+		{"doc_type": "Expense Claim", "property": "default_print_format"},
+		["name", "value"],
+		as_dict=True,
+	)
+	if current and current.value not in (None, "", OLD_EXPENSE_CLAIM_PRINT_FORMAT):
+		return False
+	if current:
+		frappe.db.set_value("Property Setter", current.name, "value", PAYMENT_REQUEST_PRINT_FORMAT)
+	else:
+		frappe.make_property_setter(
+			{
+				"doctype": "Expense Claim",
+				"doctype_or_field": "DocType",
+				"property": "default_print_format",
+				"value": PAYMENT_REQUEST_PRINT_FORMAT,
+				"property_type": "Data",
+			},
+			is_system_generated=False,
+		)
+	frappe.clear_cache(doctype="Expense Claim")
+	return True
 
 
 def rehome_core_records() -> int:

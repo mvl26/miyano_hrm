@@ -74,6 +74,9 @@ FIXTURE_CUSTOM_FIELDS = [
 	"Expense Claim-recipients_name",
 	# Công tác (Task 12): Link tới Business Trip
 	"Expense Claim-custom_business_trip",
+	# Mẫu in "Giấy đề nghị thanh toán": số hóa đơn và ghi chú của từng dòng chi
+	"Expense Claim Detail-custom_invoice_number",
+	"Expense Claim Detail-custom_note",
 	"Travel Request-designation",
 	"Salary Slip-so_nguoi_phu_thuoc",
 	"Salary Slip-ma_chinh_sach_bhxh",

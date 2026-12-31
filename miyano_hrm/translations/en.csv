@@ -474,3 +474,32 @@ Nghỉ bù Ngày Giải phóng miền Nam,Compensatory day off for Reunification
 Nghỉ bù Quốc tế Lao động,Compensatory day off for International Labour Day
 Nghỉ bù Nghỉ Quốc khánh,Compensatory day off for the National Day holiday
 Nghỉ bù Quốc khánh,Compensatory day off for National Day
+Giấy đề nghị thanh toán chỉ dùng cho phiếu VND.,The payment request form only supports claims in VND.
+CÔNG TY TNHH,COMPANY LIMITED
+MIYANO VIỆT NAM,MIYANO VIETNAM
+GIẤY ĐỀ NGHỊ THANH TOÁN,PAYMENT REQUEST
+CHỨNG TỪ ĐÃ HỦY – KHÔNG CÓ GIÁ TRỊ THANH TOÁN,CANCELLED – NOT VALID FOR PAYMENT
+CHỨNG TỪ BỊ TỪ CHỐI – KHÔNG CÓ GIÁ TRỊ THANH TOÁN,REJECTED – NOT VALID FOR PAYMENT
+CHƯA ĐƯỢC DUYỆT – KHÔNG CÓ GIÁ TRỊ THANH TOÁN,NOT APPROVED – NOT VALID FOR PAYMENT
+Kính gửi: Ban Giám đốc Công ty TNHH Miyano Việt Nam,"To: Board of Directors, Miyano Vietnam Co., Ltd."
+Bộ phận:,Department:
+Nội dung:,Purpose:
+Đề nghị thanh toán như sau:,Payment is requested as follows:
+Số tiền,Amount
+Ngày chi,Expense Date
+Số hóa đơn,Invoice No.
+Ghi chú,Note
+Thuế GTGT (nhập riêng),VAT (entered separately)
+Tổng số tiền (VND),Total amount (VND)
+Số tiền đã tạm ứng (nếu có),Amount already advanced (if any)
+Số cần thanh toán (VND),Amount payable (VND)
+Ghi chú:,Note:
+"Chứng từ kèm theo gồm hóa đơn GTGT hợp lệ ghi đúng tên và mã số thuế Công ty, bảng kê chi tiết (nếu có) và các chứng từ liên quan khác.","Attached documents include valid VAT invoices showing the correct Company name and tax code, a detailed statement (if any) and other related documents."
+Đề nghị Công ty xem xét và phê duyệt chi phí theo quy định.,The Company is kindly requested to review and approve the expenses in accordance with regulations.
+NGƯỜI ĐỀ NGHỊ,REQUESTER
+Số chứng từ ERP: {0},ERP document no.: {0}
+Quét mã để đối chiếu với chứng từ trên ERP.,Scan the code to check against the document in ERP.
+Giấy đề nghị thanh toán,Payment Request Form
+Người đề nghị ký trên ERP: {0},Signed by requester in ERP: {0}
+Giám đốc ký trên ERP: {0},Signed by director in ERP: {0}
+KẾ TOÁN,ACCOUNTANT

@@ -64,6 +64,8 @@ doctype_js = {
 	# nút tạo Tạm ứng / Thanh toán từ Đề nghị công tác đã gửi: Client Script "Action travel request" của production,
 	# chuyển từ `miyano_erp` (Task 16)
 	"Travel Request": "public/js/travel_request.js",
+	# khối "Chữ ký" và nút "+ Thêm chữ ký" trong tab Hồ sơ
+	"Employee": "public/js/employee.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 doctype_list_js = {
@@ -109,6 +111,11 @@ jinja = {
 	"methods": [
 		"miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report.attendance_cell_style",
 		"miyano_hrm.miyano_timekeeping.report.monthly_attendance_report.monthly_attendance_report.attendance_state_styles",
+		# mẫu in "Giấy đề nghị thanh toán" của Expense Claim: mã QR mở chứng từ, số tiền bằng chữ
+		"miyano_hrm.miyano_hrm.payment_request_print.payment_request_qr",
+		"miyano_hrm.miyano_hrm.payment_request_print.vnd_in_words",
+		# chữ ký theo tài khoản, chỉ của lần ký còn hiệu lực trên phiếu đã duyệt
+		"miyano_hrm.miyano_hrm.approval_signing.payment_request_signatures",
 	],
 }
 
@@ -216,6 +223,13 @@ after_migrate = [
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
 # }
+# Kho chữ ký: mỗi người chỉ thấy bản ghi của mình, System Manager thấy hết
+permission_query_conditions = {
+	"User Signature": "miyano_hrm.miyano_hrm.doctype.user_signature.user_signature.get_permission_query_conditions",
+}
+has_permission = {
+	"User Signature": "miyano_hrm.miyano_hrm.doctype.user_signature.user_signature.has_permission",
+}
 
 # DocType Class
 # ---------------
@@ -304,6 +318,11 @@ doc_events = {
 	# Công tác (Task 12): Expense Claim tạo từ chuyến thì ghi ngược số chứng từ lên dòng người đi
 	"Expense Claim": {
 		"after_insert": "miyano_hrm.miyano_business_trip.doctype.business_trip.business_trip.link_claim_to_trip",
+		# Nhật ký ký cho mẫu in "Giấy đề nghị thanh toán"
+		"on_update": "miyano_hrm.miyano_hrm.approval_signing.sign_as_requester",
+		"on_submit": "miyano_hrm.miyano_hrm.approval_signing.sign_as_approver",
+		"on_cancel": "miyano_hrm.miyano_hrm.approval_signing.revoke_on_cancel",
+		"on_trash": "miyano_hrm.miyano_hrm.approval_signing.revoke_on_trash",
 	},
 	# Gắn mã công cho Loại nghỉ ngay tại form Loại nghỉ (Task 7). Nguồn sự thật vẫn là
 	# `Attendance Code.leave_type` (một loại nghỉ ứng nhiều mã: P và 1/2P); ô trên Leave Type chỉ là
@@ -436,6 +455,8 @@ override_doctype_dashboards = {
 # -----------------------------------------------------------
 
 # ignore_links_on_delete = ["Communication", "ToDo"]
+# nhật ký ký giữ lại khi phiếu nháp bị xoá (đã thu hồi), không chặn việc xoá
+ignore_links_on_delete = ["Approval Signature"]
 
 # Request Events
 # ----------------

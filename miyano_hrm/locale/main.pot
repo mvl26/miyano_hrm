@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Miyano HRM VERSION\n"
 "Report-Msgid-Bugs-To: info@miyano.com.vn\n"
-"POT-Creation-Date: 2026-12-22 15:29+0707\n"
-"PO-Revision-Date: 2026-12-22 15:29+0707\n"
+"POT-Creation-Date: 2026-12-31 17:55+0707\n"
+"PO-Revision-Date: 2026-12-31 17:55+0707\n"
 "Last-Translator: info@miyano.com.vn\n"
 "Language-Team: info@miyano.com.vn\n"
 "MIME-Version: 1.0\n"
@@ -418,6 +418,11 @@ msgctxt "Monthly Attendance Review"
 msgid "Action"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Active"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:37
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:72
 msgid "Actual Salary"
@@ -450,6 +455,10 @@ msgstr ""
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "Add event on {0}/{1}"
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:58
+msgid "Add signature"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:29
@@ -581,6 +590,10 @@ msgstr ""
 msgid "Annual leave: paid by the company, included in Total Paid Days."
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:95
+msgid "Another System Manager must verify this signature."
+msgstr ""
+
 #. Label of a Card Break in the Leaves Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:798
 msgid "Application"
@@ -646,6 +659,11 @@ msgctxt "Business Trip"
 msgid "Approval"
 msgstr ""
 
+#. Name of a DocType
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:133
+msgid "Approval Signature"
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/attendance_request_miyano.py:121
 #, python-brace-format
 msgid "Approve attendance request {0} ({1})"
@@ -667,7 +685,9 @@ msgid "Approved By"
 msgstr ""
 
 #. Label of the custom_approver (Link) field in DocType 'Attendance Request'
+#. Option for the 'Signed As' (Select) field in DocType 'Approval Signature'
 #: miyano_hrm/fixtures/custom_field.json:146
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:49
 msgid "Approver"
 msgstr ""
 
@@ -1213,6 +1233,11 @@ msgstr ""
 msgid "Bảo hiểm bắt buộc"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Bộ phận:"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "CANCEL"
@@ -1227,6 +1252,21 @@ msgstr ""
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "CHECK-INS {0}/{1}: {2} people, {3} logs"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHƯA ĐƯỢC DUYỆT – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHỨNG TỪ BỊ TỪ CHỐI – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CHỨNG TỪ ĐÃ HỦY – KHÔNG CÓ GIÁ TRỊ THANH TOÁN"
 msgstr ""
 
 #. Name of a role
@@ -1466,6 +1506,11 @@ msgstr ""
 msgid "Chứng nhận của cơ quan"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Chứng từ kèm theo gồm hóa đơn GTGT hợp lệ ghi đúng tên và mã số thuế Công ty, bảng kê chi tiết (nếu có) và các chứng từ liên quan khác."
+msgstr ""
+
 #. Label of the custom_citizen_id (Data) field in DocType 'Employee'
 #: miyano_hrm/fixtures/custom_field.json:830
 msgid "Citizen ID No."
@@ -1487,6 +1532,11 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:1002
 msgctxt "Employee Picker"
 msgid "Clear All"
+msgstr ""
+
+#: miyano_hrm/public/js/signature_dialog.js:53
+#: miyano_hrm/www/my-signature.html:47
+msgid "Clear drawing"
 msgstr ""
 
 #. Label of the code (Data) field in DocType 'Attendance Code'
@@ -1568,6 +1618,11 @@ msgstr ""
 
 #: miyano_hrm/miyano_payroll/probation_split.py:115
 msgid "Confirmation Date Mismatch"
+msgstr ""
+
+#. Label of the content_hash (Data) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:114
+msgid "Content Hash"
 msgstr ""
 
 #. Label of the contract_number (Data) field in DocType 'Employment Contract'
@@ -1652,6 +1707,10 @@ msgstr ""
 msgid "Could not open the camera. Check the Camera permission for ERPNext Mobile."
 msgstr ""
 
+#: miyano_hrm/www/my-signature.html:64
+msgid "Could not save. Check the connection and try again."
+msgstr ""
+
 #: miyano_hrm/overrides/salary_slip.py:482
 #, python-brace-format
 msgid "Could not send {0} salary slips (see Error Log): {1}"
@@ -1712,6 +1771,16 @@ msgstr ""
 #. Label of a Link in the Salary Payout Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2066
 msgid "Currency"
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:34 miyano_hrm/www/my-signature.html:36
+#: miyano_hrm/www/my-signature.html:38
+msgid "Current signature"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "CÔNG TY TNHH"
 msgstr ""
 
 #. Print Format 'Quyết định của ban giám đốc'
@@ -1864,9 +1933,11 @@ msgid "Cấu hình lịch làm việc"
 msgstr ""
 
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
 #. Print Format 'Quyết định của ban giám đốc'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
 msgstr ""
@@ -2155,6 +2226,11 @@ msgctxt "MVL Salary Register (GROSS)"
 msgid "Diligence Rating"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Disabled"
+msgstr ""
+
 #. Label of the divisor (Float) field in DocType 'Mvl Grossup Bracket'
 #: miyano_hrm/miyano_payroll/doctype/mvl_grossup_bracket/mvl_grossup_bracket.json:35
 msgid "Divisor"
@@ -2180,6 +2256,14 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:702
 msgctxt "Employment Contract"
 msgid "Document Type"
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/approval_signing.py:85
+msgid "Document cancelled"
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/approval_signing.py:90
+msgid "Document deleted"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -2219,6 +2303,11 @@ msgstr ""
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Draft"
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.js:7
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature_list.js:12
+msgid "Draw Signature"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -2273,6 +2362,7 @@ msgstr ""
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:154
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:62
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:390
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:117
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:288
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json:2864
@@ -2925,11 +3015,15 @@ msgid "Fuel & Travel Allowance"
 msgstr ""
 
 #. Label of the employee_name (Data) field in DocType 'Business Trip Traveler'
+#. Label of the full_name (Data) field in DocType 'Approval Signature'
 #. Label of the employee_name (Data) field in DocType 'Employment Contract'
+#. Label of the full_name (Data) field in DocType 'User Signature'
 #. Label of the employee_name (Data) field in DocType 'Monthly Attendance Sheet
 #. Detail'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip_traveler/business_trip_traveler.json:28
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:66
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:71
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:37
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:30
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:64
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet_detail/monthly_attendance_sheet_detail.json:69
@@ -2975,7 +3069,9 @@ msgid "Full-time"
 msgstr ""
 
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 msgid "GIÁM ĐỐC"
 msgstr ""
 
@@ -2989,6 +3085,11 @@ msgstr ""
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "GIẤY ĐI ĐƯỜNG"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "GIẤY ĐỀ NGHỊ THANH TOÁN"
 msgstr ""
 
 #. Print Format 'Giấy đề nghị tạm ứng'
@@ -3084,6 +3185,16 @@ msgstr ""
 msgid "Get Employees - Month {0}/{1}"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ghi chú"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ghi chú:"
+msgstr ""
+
 #. Print Format name
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 msgid "Giay Di Duong"
@@ -3097,6 +3208,12 @@ msgstr ""
 #. Print Format 'Giấy đề nghị tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Giám đốc Vận hành"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Giám đốc ký trên ERP: {0}"
 msgstr ""
 
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
@@ -3129,6 +3246,16 @@ msgstr ""
 #. Print Format name (Travel Request)
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Giấy đi đường ( quản lý tạo cho nhân viên)"
+msgstr ""
+
+#. Print Format name
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Giấy đề nghị thanh toán"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Giấy đề nghị thanh toán chỉ dùng cho phiếu VND."
 msgstr ""
 
 #. Print Format name (Employee Advance)
@@ -3314,8 +3441,10 @@ msgstr ""
 msgid "Hà Nội, ngày ...... tháng ...... năm ......"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
 #. Print Format 'Quyết định của ban giám đốc'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "Hà Nội, ngày {0} tháng {1} năm {2}"
@@ -3417,6 +3546,10 @@ msgstr ""
 msgid "INCLUDES DRAFT SLIPS — NOT FINAL"
 msgstr ""
 
+#: miyano_hrm/public/js/signature_dialog.js:29
+msgid "IT checks a new signature before it is printed on payment requests."
+msgstr ""
+
 #. Label of the verification_image (Attach Image) field in DocType 'Employee
 #. Checkin'
 #: miyano_hrm/fixtures/custom_field.json:1799
@@ -3435,6 +3568,10 @@ msgstr ""
 #. Label of the in_words (Data) field in DocType 'Expense Invoice'
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:112
 msgid "In Words"
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:10 miyano_hrm/www/my-signature.html:39
+msgid "In use"
 msgstr ""
 
 #. Label of a Card Break in the Salary Payout Workspace
@@ -3574,7 +3711,10 @@ msgstr ""
 msgid "Invoice Issue Date"
 msgstr ""
 
+#. Label of the custom_invoice_number (Data) field in DocType 'Expense Claim
+#. Detail'
 #. Label of the invoice_number (Data) field in DocType 'Expense Invoice'
+#: miyano_hrm/fixtures/custom_field.json:3281
 #: miyano_hrm/miyano_business_trip/doctype/expense_invoice/expense_invoice.json:41
 msgid "Invoice Number"
 msgstr ""
@@ -3818,10 +3958,20 @@ msgstr ""
 msgid "Kính gửi:"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Kính gửi: Ban Giám đốc Công ty TNHH Miyano Việt Nam"
+msgstr ""
+
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
 msgid "Kính gửi: Ban Giám đốc {0}"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "KẾ TOÁN"
 msgstr ""
 
 #. Label of a Link in the Employee Lifecycle Workspace
@@ -4257,6 +4407,11 @@ msgstr ""
 msgid "Lịch trình"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "MIYANO VIỆT NAM"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/setup_mvl.py:557
 msgid "MVL Salary Configuration"
 msgstr ""
@@ -4331,7 +4486,7 @@ msgid "Marriage Leave"
 msgstr ""
 
 #. Property Setter Employee.marital_status options
-#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:540
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:539
 msgid "Married"
 msgstr ""
 
@@ -4560,6 +4715,11 @@ msgstr ""
 msgid "Mvl Tax Bracket"
 msgstr ""
 
+#: miyano_hrm/public/js/signature_dialog.js:16
+#: miyano_hrm/www/my-signature.html:7 miyano_hrm/www/my-signature.html:32
+msgid "My Signature"
+msgstr ""
+
 #. Context row of translations/vi.csv
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_settings/work_calendar_settings.js:57
 #: miyano_hrm/translations/vi.csv:1395
@@ -4665,6 +4825,11 @@ msgstr ""
 #. Print Format 'Giay Di Duong'
 #: miyano_hrm/miyano_business_trip/print_format/giay_di_duong/giay_di_duong.json:22
 msgid "NGƯỜI ĐI CÔNG TÁC"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "NGƯỜI ĐỀ NGHỊ"
 msgstr ""
 
 #: miyano_hrm/overrides/salary_slip.py:422
@@ -4892,6 +5057,11 @@ msgstr ""
 msgid "Ngày Giải phóng miền Nam"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Ngày chi"
+msgstr ""
+
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Ngày chứng từ"
@@ -4935,6 +5105,12 @@ msgstr ""
 msgid "Người đề nghị"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Người đề nghị ký trên ERP: {0}"
+msgstr ""
+
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Người đề nghị thanh toán"
@@ -4945,8 +5121,10 @@ msgstr ""
 msgid "Người đề nghị tạm ứng"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy đề nghị đi công tác'
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Người đề nghị:"
 msgstr ""
@@ -5097,6 +5275,14 @@ msgstr ""
 msgid "No one is on a business trip this week."
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:56
+msgid "No signature was found in the image. Sign with a dark pen on white paper and try again."
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:46
+msgid "No signature yet"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/salary_xlsx.py:69
 #: miyano_hrm/miyano_timekeeping/attendance_xlsx.py:79
 msgid "No."
@@ -5130,6 +5316,11 @@ msgstr ""
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Not checked"
+msgstr ""
+
+#. Label of the custom_note (Data) field in DocType 'Expense Claim Detail'
+#: miyano_hrm/fixtures/custom_field.json:3338
+msgid "Note"
 msgstr ""
 
 #: miyano_hrm/overrides/salary_slip.py:338
@@ -5281,9 +5472,16 @@ msgstr ""
 msgid "Nơi đến: {0}"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Nội dung chi"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Nội dung:"
 msgstr ""
 
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
@@ -5406,6 +5604,10 @@ msgstr ""
 msgid "Only available when From Date and To Date are the same day; choose Morning / Afternoon in the Session field."
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/signature_pad.py:47 miyano_hrm/www/my_signature.py:17
+msgid "Only company accounts can save a signature."
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Only mine"
@@ -5422,6 +5624,16 @@ msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:162
 msgid "Only the displayed attendance code changes. Status, leave type and half day stay the same, so pay does not change."
+msgstr ""
+
+#. Description of the 'Signs as Director' (Check) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:69
+msgid "Only these signatures are printed in the Director box of the payment request."
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:55
+msgid "Open signature record"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
@@ -5520,6 +5732,12 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:1367
 msgctxt "MVL Salary Register (GROSS)"
 msgid "PIT"
+msgstr ""
+
+#. Description of the 'Signature Image' (Attach Image) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:41
+msgid "PNG or JPG, at most 10 MB. A new image must be verified again before it is printed."
 msgstr ""
 
 #. Text shown in the Custom HTML Block 'Chi phí (Tạm ứng + hoàn ứng)'
@@ -5636,6 +5854,11 @@ msgstr ""
 #: miyano_hrm/miyano_payroll/sheet_gate.py:90
 #, python-brace-format
 msgid "Payroll period {0} - {1} has no finalized Monthly Attendance Sheet for employee {2}. Review and finalize attendance before calculating salary."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:63
+msgid "Pending"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.js:117
@@ -5915,6 +6138,10 @@ msgstr ""
 msgid "Present"
 msgstr ""
 
+#: miyano_hrm/public/js/employee.js:37
+msgid "Printed on payment requests after they are approved."
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
@@ -6019,6 +6246,11 @@ msgstr ""
 msgid "Quyết định của ban giám đốc"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Quét mã để đối chiếu với chứng từ trên ERP."
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/setup_vn_holiday.py:48
 msgid "Quốc khánh"
 msgstr ""
@@ -6074,6 +6306,17 @@ msgstr ""
 msgid "Recruitment Analytics"
 msgstr ""
 
+#. Label of the reference_doctype (Link) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:27
+msgid "Reference DocType"
+msgstr ""
+
+#. Label of the reference_name (Dynamic Link) field in DocType 'Approval
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:37
+msgid "Reference Name"
+msgstr ""
+
 #: miyano_hrm/overrides/payroll_entry.py:48
 #, python-brace-format
 msgid "Reference: {0}"
@@ -6126,6 +6369,11 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
+#. Option for the 'Signed As' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:49
+msgid "Requester"
+msgstr ""
+
 #. Label of the custom_ten_nguoi_yeu_cau (Data) field in DocType 'Expense
 #. Claim'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:90
@@ -6176,6 +6424,21 @@ msgstr ""
 msgid "Review Attendance"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:95
+msgid "Revoked"
+msgstr ""
+
+#. Label of the revoked_on (Datetime) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:102
+msgid "Revoked On"
+msgstr ""
+
+#. Label of the revoked_reason (Data) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:108
+msgid "Revoked Reason"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #, python-brace-format
@@ -6193,11 +6456,13 @@ msgid "Row {0}: date {1} is not in year {2}."
 msgstr ""
 
 #. Print Format 'QD Cu Di Cong Tac'
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
 #. Print Format 'Giấy đề nghị đi công tác'
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #. Print Format 'Monthly Attendance Sheet'
 #: miyano_hrm/miyano_business_trip/print_format/qd_cu_di_cong_tac/qd_cu_di_cong_tac.json:22
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 #: miyano_hrm/miyano_timekeeping/print_format/monthly_attendance_sheet/monthly_attendance_sheet.json:22
 msgid "STT"
@@ -6340,6 +6605,11 @@ msgstr ""
 msgid "Save All"
 msgstr ""
 
+#: miyano_hrm/public/js/signature_dialog.js:33
+#: miyano_hrm/www/my-signature.html:50
+msgid "Save signature"
+msgstr ""
+
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
@@ -6356,8 +6626,17 @@ msgstr ""
 msgid "Saved {0} adjustments. Review the monthly attendance sheet now?"
 msgstr ""
 
+#: miyano_hrm/public/js/signature_dialog.js:44
+#: miyano_hrm/www/my-signature.html:62
+msgid "Saved. IT will check it before it is printed."
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/page/attendance_review/attendance_review.js:418
 msgid "Saving adjustments..."
+msgstr ""
+
+#: miyano_hrm/www/my-signature.html:61
+msgid "Saving..."
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/employee_picker.js:42
@@ -6579,9 +6858,34 @@ msgstr ""
 msgid "Sick leave / child sickness leave: paid by social insurance, NOT counted in Total Paid Days."
 msgstr ""
 
+#: miyano_hrm/public/js/employee.js:58
+msgid "Sign again"
+msgstr ""
+
+#: miyano_hrm/public/js/signature_dialog.js:60
+#: miyano_hrm/www/my-signature.html:71
+msgid "Sign here with your finger"
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:32
+msgid "Signature"
+msgstr ""
+
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.js:89
 #: miyano_hrm/miyano_timekeeping/report/monthly_attendance_report/monthly_attendance_report.js:303
 msgid "Signature Block"
+msgstr ""
+
+#. Label of the signature_image (Attach Image) field in DocType 'User
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:44
+msgid "Signature Image"
+msgstr ""
+
+#. Label of the signature_image (Long Text) field in DocType 'Approval
+#. Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:121
+msgid "Signature Snapshot"
 msgstr ""
 
 #. Label of the is_signed (Check) field in DocType 'Employment Contract'
@@ -6589,9 +6893,23 @@ msgstr ""
 msgid "Signed"
 msgstr ""
 
+#. Label of the role (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:48
+msgid "Signed As"
+msgstr ""
+
+#. Label of the signed_on (Datetime) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:80
+msgid "Signed On"
+msgstr ""
+
 #. Label of the signed_file (Attach) field in DocType 'Employment Contract'
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:226
 msgid "Signed Scan"
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/approval_signing.py:103
+msgid "Signed again"
 msgstr ""
 
 #. Label of the signed_by_company (Link) field in DocType 'Employment Contract'
@@ -6609,8 +6927,15 @@ msgstr ""
 msgid "Signing Date"
 msgstr ""
 
+#. Label of the is_director (Check) field in DocType 'Approval Signature'
+#. Label of the is_director (Check) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:73
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:73
+msgid "Signs as Director"
+msgstr ""
+
 #. Property Setter Employee.marital_status options
-#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:540
+#: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json:539
 msgid "Single"
 msgstr ""
 
@@ -6756,9 +7081,13 @@ msgid "Start Date"
 msgstr ""
 
 #. Label of the workflow_state (Select) field in DocType 'Business Trip'
+#. Label of the status (Select) field in DocType 'Approval Signature'
 #. Label of the status (Select) field in DocType 'Employment Contract'
+#. Label of the status (Select) field in DocType 'User Signature'
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:123
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:94
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:145
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:62
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.py:382
 msgid "Status"
 msgstr ""
@@ -6846,7 +7175,9 @@ msgstr ""
 
 #. Name of a role
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.json:177
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:140
 #: miyano_hrm/miyano_hrm/doctype/employment_contract/employment_contract.json:318
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:105
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_code/attendance_code.json:99
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.json:169
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.json:179
@@ -6870,9 +7201,25 @@ msgstr ""
 msgid "Số chênh lệch:"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+#, python-brace-format
+msgid "Số chứng từ ERP: {0}"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số cần thanh toán (VND)"
+msgstr ""
+
 #. Label of a Link in the Tổng quan Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Số dư phép nhân viên"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số hóa đơn"
 msgstr ""
 
 #. Print Format 'Giấy đi đường ( quản lý tạo cho nhân viên)'
@@ -6905,6 +7252,11 @@ msgstr ""
 msgid "Số người phụ thuộc (M)"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số tiền"
+msgstr ""
+
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền (VND)"
@@ -6916,7 +7268,9 @@ msgstr ""
 msgid "Số tiền ({0})"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'Giấy thanh toán tiền tạm ứng'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền bằng chữ:"
 msgstr ""
@@ -6925,6 +7279,11 @@ msgstr ""
 #. Print Format 'Giấy đề nghị đi công tác'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Số tiền tạm ứng"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Số tiền đã tạm ứng (nếu có)"
 msgstr ""
 
 #. Print Format 'Giấy đề nghị đi công tác'
@@ -7090,6 +7449,10 @@ msgstr ""
 msgid "Thai sản"
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.py:20
+msgid "The approval log cannot be edited by hand."
+msgstr ""
+
 #: miyano_hrm/miyano_timekeeping/doctype/attendance_correction_log/attendance_correction_log.py:26
 msgid "The attendance adjustment log is an audit trail and cannot be edited after creation."
 msgstr ""
@@ -7127,6 +7490,12 @@ msgstr ""
 #. Description of the 'Approver' (Link) field in DocType 'Attendance Request'
 #: miyano_hrm/fixtures/custom_field.json:125
 msgid "The direct manager who approves attendance requests (filled automatically from the leave approver / reports-to)."
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/signature_pad.py:68
+#: miyano_hrm/miyano_hrm/signature_pad.py:72
+#: miyano_hrm/miyano_hrm/signature_pad.py:85
+msgid "The drawing could not be read. Please draw again."
 msgstr ""
 
 #: miyano_hrm/miyano_business_trip/doctype/business_trip/business_trip.py:231
@@ -7185,6 +7554,21 @@ msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/doctype/monthly_attendance_sheet/monthly_attendance_sheet.py:222
 msgid "The sheet has no employees from the selected list. Check the Department, then click Get Employees to choose again."
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/signature_pad.py:92
+#: miyano_hrm/public/js/signature_dialog.js:61
+#: miyano_hrm/www/my-signature.html:72
+msgid "The signature goes outside the frame. Clear it and draw again."
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/signature_pad.py:88
+msgid "The signature is empty or too small. Please draw again."
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:45
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:131
+msgid "The signature must be a PNG or JPG image of at most 10 MB."
 msgstr ""
 
 #. Description of the 'Default Working Days' (Table) field in DocType 'Work
@@ -7307,6 +7691,11 @@ msgstr ""
 #: miyano_hrm/translations/vi.csv:1244
 msgctxt "Calendar Weekday"
 msgid "Thursday"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Thuế GTGT (nhập riêng)"
 msgstr ""
 
 #. Print Format 'Phiếu lương MVL'
@@ -7776,6 +8165,14 @@ msgctxt "Calendar Weekday"
 msgid "Tuesday"
 msgstr ""
 
+#: miyano_hrm/www/my-signature.html:55
+msgid "Turn the phone sideways for more room. IT checks a new signature before it is printed on payment requests. Claims signed earlier keep the old signature."
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:11 miyano_hrm/www/my-signature.html:39
+msgid "Turned off by IT"
+msgstr ""
+
 #. Label of the day_type (Select) field in DocType 'Work Calendar Day'
 #: miyano_hrm/miyano_timekeeping/doctype/work_calendar_day/work_calendar_day.json:38
 msgid "Type"
@@ -7878,6 +8275,11 @@ msgstr ""
 msgid "Tổng quan"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Tổng số tiền (VND)"
+msgstr ""
+
 #. Print Format 'Phiếu lương MVL'
 #: miyano_hrm/miyano_payroll/print_format/phieu_luong_mvl/phieu_luong_mvl.json
 msgid "Tổng thu nhập"
@@ -7945,6 +8347,10 @@ msgstr ""
 #. công tác tuần + sinh nhật tháng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Unable to load the birthday list."
+msgstr ""
+
+#: miyano_hrm/www/my-signature.html:46
+msgid "Undo stroke"
 msgstr ""
 
 #: miyano_hrm/miyano_payroll/report/mvl_salary_register/mvl_salary_register.py:95
@@ -8058,6 +8464,14 @@ msgstr ""
 msgid "Upload failed."
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature_list.js:17
+msgid "Upload for another account"
+msgstr ""
+
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:85
+msgid "Upload the signature image from this form."
+msgstr ""
+
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Uploading the verification photo..."
@@ -8074,9 +8488,26 @@ msgstr ""
 msgid "Upper Threshold (<=)"
 msgstr ""
 
+#. Label of the user (Link) field in DocType 'Approval Signature'
+#. Label of the user (Link) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:58
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:26
+msgid "User"
+msgstr ""
+
+#. Name of a DocType
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:97
+msgid "User Signature"
+msgstr ""
+
 #. Print Format 'Quyết định của ban giám đốc'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "VIỆT NAM"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Approval Signature'
+#: miyano_hrm/miyano_hrm/doctype/approval_signature/approval_signature.json:95
+msgid "Valid"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Lịch tháng dạng lưới'
@@ -8098,6 +8529,16 @@ msgstr ""
 #. Script of the Custom HTML Block 'Phần dưới module nhân sự'
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Verification Camera"
+msgstr ""
+
+#. Label of the verified_by (Link) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:79
+msgid "Verified By"
+msgstr ""
+
+#. Label of the verified_on (Datetime) field in DocType 'User Signature'
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.json:87
+msgid "Verified On"
 msgstr ""
 
 #: miyano_hrm/miyano_timekeeping/report/employee_working_hours/employee_working_hours.js:28
@@ -8148,6 +8589,11 @@ msgstr ""
 #. Print Format 'Giấy đề nghị đi công tác 2.0'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Về việc:"
+msgstr ""
+
+#: miyano_hrm/public/js/employee.js:12 miyano_hrm/www/my-signature.html:39
+#: miyano_hrm/www/my-signature.html:63
+msgid "Waiting for IT to check"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Attendance'
@@ -8415,6 +8861,10 @@ msgstr ""
 msgid "Year for which to generate / update the public holiday list."
 msgstr ""
 
+#: miyano_hrm/miyano_hrm/doctype/user_signature/user_signature.py:31
+msgid "You can only manage your own signature."
+msgstr ""
+
 #: miyano_hrm/miyano_hrm/blocked_endpoints.py:16
 msgid "You do not have permission to access this resource."
 msgstr ""
@@ -8437,6 +8887,14 @@ msgstr ""
 #. Header text in the Payroll Workspace
 #: miyano_hrm/miyano_hrm/seed_data/hr_workspaces.json
 msgid "Your Shortcuts"
+msgstr ""
+
+#: miyano_hrm/public/js/signature_dialog.js:26
+msgid "Your current signature will stop being printed until IT checks the new one."
+msgstr ""
+
+#: miyano_hrm/www/my-signature.html:65
+msgid "Your current signature will stop being printed until IT checks the new one. Save the new signature?"
 msgstr ""
 
 #. Script of the Custom HTML Block 'Chưa chấm công hôm nay + nghỉ hôm nay +
@@ -8849,9 +9307,19 @@ msgstr ""
 msgid "Đạt"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Đề nghị Công ty xem xét và phê duyệt chi phí theo quy định."
+msgstr ""
+
 #. Print Format 'Giấy đề nghị tạm ứng'
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Đề nghị cho tạm ứng số tiền:"
+msgstr ""
+
+#. Print Format 'Giấy đề nghị thanh toán'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
+msgid "Đề nghị thanh toán như sau:"
 msgstr ""
 
 #. Print Format 'Giấy đề nghị đi công tác'
@@ -8892,7 +9360,9 @@ msgstr ""
 msgid "Độc lập - Tự do - Hạnh phúc"
 msgstr ""
 
+#. Print Format 'Giấy đề nghị thanh toán'
 #. Print Format 'HĐLĐ Miyano'
+#: miyano_hrm/miyano_hrm/print_format/giay_de_nghi_thanh_toan/giay_de_nghi_thanh_toan.json
 #: miyano_hrm/miyano_hrm/seed_data/hr_customizations.json
 msgid "Độc lập – Tự do – Hạnh phúc"
 msgstr ""

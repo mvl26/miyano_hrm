@@ -50,7 +50,7 @@ class TestMauInNhanSu(FrappeTestCase):
 
 	def test_mau_in_mac_dinh_nhu_site_chinh(self):
 		mac_dinh = self.du_lieu["default_print_formats"]
-		self.assertEqual(sorted(mac_dinh), ["Employee Advance", "Expense Claim", "Travel Request"])
+		self.assertEqual(sorted(mac_dinh), ["Employee Advance", "Travel Request"])
 		for doctype, ten in mac_dinh.items():
 			self.assertEqual(frappe.get_meta(doctype).default_print_format, ten, doctype)
 
